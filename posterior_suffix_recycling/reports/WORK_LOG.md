@@ -11,3 +11,5 @@ CPU测试16项通过；toy梯度/autograd、后验平稳性、固定target ratio
 实际修复记录包括scalar Gaussian mean处理、FP32 batch-size数值容差验证范围、Robomimic旧导入、Mac CGL/headless继承、controller/observable/warm-start恢复、XML精度损失。原失败日志保留，最终检查全部通过已测范围；未声明GPU训练或论文baseline优势。
 
 原始指标自动生成reports/results.md、research_decision.md及五张图。大checkpoint、数据、缓存与虚拟环境不入普通Git；本地19份checkpoint共约2.41GB，路径/大小/SHA256及复现入口见results/checkpoint_inventory.json。
+
+发布未完成：正常SSH push因本地身份SelinaMai-SYM无写权限失败。已有GitHub连接为仓库所有者Source且可写，尝试备用发布时287个新增blob及PSR子树已逐个SHA校验；完整根树却被GitHubAPI以GitRPC::SymlinkDisallowed拒绝（原仓库继承了旧模型符号链接，PSR本身无符号链接）。未修改旧工程以绕过此限制，未创建远端commit/ref。详情见results/publication_status.json。最后交付为完整本地提交，可在本地Git写权限修复后正常push。
