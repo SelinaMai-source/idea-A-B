@@ -1,6 +1,7 @@
 import json
 import os
 import sys
+import pickle
 import numpy as np
 from psr.utils import ROOT
 from psr.data import KEYS
@@ -71,6 +72,7 @@ class RobotEnv:
             "steps": self.steps,
             "integration": integration,
             "integration_spec": int(spec),
+            "native_model": pickle.dumps(sim.model._model, protocol=5),
             "runtime": capture_runtime(self.env.env),
             "observation": self.last_observation.copy(),
         }
@@ -81,10 +83,17 @@ class RobotEnv:
 
         self.env.reset_to(s["state"])
         sim = self.env.env.sim
+        # XML round-trips truncate model constants. Keep the exact native MJB
+        # serialization from this trusted local checkpoint for continuation.
+        sim.model._model = pickle.loads(s["native_model"])
+        sim.model.make_mappings()
+        sim.data._data = mujoco.MjData(sim.model._model)
         mujoco.mj_setState(
             sim.model._model, sim.data._data, s["integration"], s["integration_spec"]
         )
-        sim.forward()
+        # Do not advance the solver / warm start by an extra mj_forward here.
+        # Robosuite.step starts with its normal forward call; observations and
+        # controller caches below are the exact saved decision-boundary values.
         restore_runtime(self.env.env, s["runtime"])
         self.steps = s["steps"]
         self.last_observation = s["observation"].copy()
