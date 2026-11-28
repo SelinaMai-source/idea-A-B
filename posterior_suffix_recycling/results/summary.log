@@ -1,0 +1,22 @@
+# PSR v0：实际结果
+
+**尚未完成 baseline 优越性验证。** 主实验缺少 CUDA GPU；下列空缺没有用 toy、随机策略或未完成 run 替代。
+
+环境：macOS-14.5-arm64-arm-64bit；Python 3.10.22；PyTorch 2.4.0；CUDA available=False。
+
+| task | method | 完整 RL seeds | 实际 primitive steps（总计） | final success mean | AUC mean | status |
+|---|---|---:|---:|---:|---:|---|
+| can | full_joint_exact | 0 | 0 | — | — | BLOCKED_COMPUTE |
+| can | terminal_only_exact | 0 | 0 | — | — | BLOCKED_COMPUTE |
+| can | psr_m4 | 0 | 0 | — | — | BLOCKED_COMPUTE |
+| can | reinflow_adapted | 0 | 0 | — | — | BLOCKED_COMPUTE |
+| can | fpo_adapted | 0 | 0 | — | — | BLOCKED_COMPUTE |
+| can | dppo_adapted | 0 | 0 | — | — | BLOCKED_COMPUTE |
+| square | full_joint_exact | 0 | 0 | — | — | BLOCKED_COMPUTE |
+| square | terminal_only_exact | 0 | 0 | — | — | BLOCKED_COMPUTE |
+| square | psr_m4 | 0 | 0 | — | — | BLOCKED_COMPUTE |
+| square | reinflow_adapted | 0 | 0 | — | — | BLOCKED_COMPUTE |
+| square | fpo_adapted | 0 | 0 | — | — | BLOCKED_COMPUTE |
+| square | dppo_adapted | 0 | 0 | — | — | BLOCKED_COMPUTE |
+
+完整逐 seed 表：[main_comparison.csv](../results/main_comparison.csv)。`0 steps` 是执行计数，成功率缺失为 —。未达到 80% 写 NOT_REACHED；未运行不计算该指标。

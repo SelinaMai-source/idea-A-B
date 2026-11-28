@@ -9,7 +9,7 @@
 ```bash
 # 新机器有uv时；本机uv位于 .bootstrap/bin/uv
 uv python install 3.10.22
-uv sync --locked
+UV_SYSTEM_CERTS=true uv sync --locked
 # 所有以下命令使用本项目自己的Python，不继承父项目环境/pytest配置。
 .venv/bin/psr hardware
 .venv/bin/psr fetch-upstreams

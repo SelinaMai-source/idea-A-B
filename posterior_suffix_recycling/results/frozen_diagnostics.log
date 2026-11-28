@@ -8,15 +8,15 @@
   "posterior": {
     "acceptance_rate": 0.97265625,
     "suffix_movement": 0.18207378685474396,
-    "posterior_wall_seconds": 0.04466762486845255,
+    "posterior_wall_seconds": 0.033081499859690666,
     "effective_M": 4
   },
-  "posterior_total_seconds": 0.04468370880931616,
+  "posterior_total_seconds": 0.03309708368033171,
   "methods": [
     {
       "method": "full_joint_exact",
       "loss": -4.5122790742578925e-05,
-      "density_loss_backward_seconds": 0.03523458261042833,
+      "density_loss_backward_seconds": 0.029044208116829395,
       "log_ratio_quantiles": [
         -0.014810552806210353,
         -0.006403629091241214,
@@ -30,7 +30,7 @@
     {
       "method": "terminal_only_exact",
       "loss": -1.976131587778235e-05,
-      "density_loss_backward_seconds": 0.027643082663416862,
+      "density_loss_backward_seconds": 0.021407874301075935,
       "log_ratio_quantiles": [
         -0.011622592572408053,
         -0.005980286466776619,
@@ -44,7 +44,7 @@
     {
       "method": "psr_m4",
       "loss": -1.5770325139816133e-05,
-      "density_loss_backward_seconds": 0.11824954114854336,
+      "density_loss_backward_seconds": 0.07946912478655577,
       "log_ratio_quantiles": [
         -0.01212497507399779,
         -0.006019451962383349,
@@ -54,6 +54,122 @@
       ],
       "clip_fraction": 0.0,
       "last_layer_gradient_norm": 1.0602459907531738
+    }
+  ],
+  "mechanism_ablations": [
+    {
+      "K": 1,
+      "M": 1,
+      "loss": -2.3543864775075335e-05,
+      "last_layer_gradient_norm": 1.0278635025024414,
+      "acceptance_rate": null,
+      "suffix_movement": 0.0,
+      "posterior_wall_seconds": 3.516674041748047e-05,
+      "effective_M": 1
+    },
+    {
+      "K": 1,
+      "M": 2,
+      "loss": -1.9813638386810897e-05,
+      "last_layer_gradient_norm": 1.0193264484405518,
+      "acceptance_rate": 0.978515625,
+      "suffix_movement": 0.1043882817029953,
+      "posterior_wall_seconds": 0.020519167184829712,
+      "effective_M": 2
+    },
+    {
+      "K": 1,
+      "M": 4,
+      "loss": -2.056959724781003e-05,
+      "last_layer_gradient_norm": 1.0227007865905762,
+      "acceptance_rate": 0.9798177083333334,
+      "suffix_movement": 0.1818631887435913,
+      "posterior_wall_seconds": 0.03403283283114433,
+      "effective_M": 4
+    },
+    {
+      "K": 1,
+      "method": "all_step_prefix_mask",
+      "loss": 1.7831870400992003e-05
+    },
+    {
+      "K": 2,
+      "M": 1,
+      "loss": -1.976131587778235e-05,
+      "last_layer_gradient_norm": 1.06863534450531,
+      "acceptance_rate": null,
+      "suffix_movement": 0.0,
+      "posterior_wall_seconds": 9.791925549507141e-06,
+      "effective_M": 1
+    },
+    {
+      "K": 2,
+      "M": 2,
+      "loss": -1.6037741173407366e-05,
+      "last_layer_gradient_norm": 1.0676897764205933,
+      "acceptance_rate": 0.94921875,
+      "suffix_movement": 0.10388882458209991,
+      "posterior_wall_seconds": 0.019895749166607857,
+      "effective_M": 2
+    },
+    {
+      "K": 2,
+      "M": 4,
+      "loss": -1.36386212113912e-05,
+      "last_layer_gradient_norm": 1.0668472051620483,
+      "acceptance_rate": 0.970703125,
+      "suffix_movement": 0.18016578257083893,
+      "posterior_wall_seconds": 0.03377800062298775,
+      "effective_M": 4
+    },
+    {
+      "K": 2,
+      "method": "all_step_prefix_mask",
+      "loss": 5.318185304910815e-05
+    },
+    {
+      "K": 4,
+      "M": 1,
+      "loss": -4.5122790742578925e-05,
+      "last_layer_gradient_norm": 1.1130889654159546,
+      "acceptance_rate": null,
+      "suffix_movement": 0.0,
+      "posterior_wall_seconds": 2.1459534764289856e-05,
+      "effective_M": 1
+    },
+    {
+      "K": 4,
+      "M": 2,
+      "loss": -4.5122790742578925e-05,
+      "last_layer_gradient_norm": 1.1130889654159546,
+      "acceptance_rate": null,
+      "suffix_movement": 0.0,
+      "posterior_wall_seconds": 3.529060631990433e-05,
+      "effective_M": 1
+    },
+    {
+      "K": 4,
+      "M": 4,
+      "loss": -4.5122790742578925e-05,
+      "last_layer_gradient_norm": 1.1130889654159546,
+      "acceptance_rate": null,
+      "suffix_movement": 0.0,
+      "posterior_wall_seconds": 2.0833685994148254e-05,
+      "effective_M": 1
+    },
+    {
+      "K": 4,
+      "method": "all_step_prefix_mask",
+      "loss": -4.5122790742578925e-05
+    },
+    {
+      "K": 2,
+      "method": "all_rejected_or_repeated",
+      "max_logratio_difference_fp32_network": 0.0,
+      "acceptance_rate": 0.0,
+      "suffix_movement": 0.0,
+      "posterior_wall_seconds": 0.03305783215910196,
+      "effective_M": 4
     }
   ],
   "gradient_projection_scope": "One fixed random unit projection of last actor layer weight; 64 independent random batches of 32, same batches paired across estimators. Reward probe=sum final raw prefix, no robot reward. Finite-M clipped estimator, no guaranteed variance improvement."

@@ -1,0 +1,458 @@
+[
+  {
+    "stage": "bc",
+    "task": "can",
+    "family": "flow",
+    "steps": 100000,
+    "seed": 42,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr bc --task can --family flow"
+  },
+  {
+    "stage": "bc",
+    "task": "can",
+    "family": "diffusion",
+    "steps": 100000,
+    "seed": 42,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr bc --task can --family diffusion"
+  },
+  {
+    "stage": "bc",
+    "task": "square",
+    "family": "flow",
+    "steps": 100000,
+    "seed": 42,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr bc --task square --family flow"
+  },
+  {
+    "stage": "bc",
+    "task": "square",
+    "family": "diffusion",
+    "steps": 100000,
+    "seed": 42,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr bc --task square --family diffusion"
+  },
+  {
+    "stage": "pilot",
+    "run_id": "pilot_can_full_joint_exact_s97",
+    "task": "can",
+    "method": "full_joint_exact",
+    "seed": 97,
+    "steps": 131072,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr pilot --resume"
+  },
+  {
+    "stage": "pilot",
+    "run_id": "pilot_can_terminal_only_exact_s97",
+    "task": "can",
+    "method": "terminal_only_exact",
+    "seed": 97,
+    "steps": 131072,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr pilot --resume"
+  },
+  {
+    "stage": "pilot",
+    "run_id": "pilot_can_psr_m4_s97",
+    "task": "can",
+    "method": "psr_m4",
+    "seed": 97,
+    "steps": 131072,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr pilot --resume"
+  },
+  {
+    "stage": "pilot",
+    "run_id": "pilot_can_reinflow_adapted_s97",
+    "task": "can",
+    "method": "reinflow_adapted",
+    "seed": 97,
+    "steps": 131072,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr pilot --resume"
+  },
+  {
+    "stage": "pilot",
+    "run_id": "pilot_can_fpo_adapted_s97",
+    "task": "can",
+    "method": "fpo_adapted",
+    "seed": 97,
+    "steps": 131072,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr pilot --resume"
+  },
+  {
+    "stage": "pilot",
+    "run_id": "pilot_can_dppo_adapted_s97",
+    "task": "can",
+    "method": "dppo_adapted",
+    "seed": 97,
+    "steps": 131072,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr pilot --resume"
+  },
+  {
+    "stage": "main",
+    "run_id": "main_can_full_joint_exact_s0",
+    "task": "can",
+    "method": "full_joint_exact",
+    "seed": 0,
+    "steps": 1048576,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr matrix --resume (after pilot decision and psr freeze)"
+  },
+  {
+    "stage": "main",
+    "run_id": "main_can_terminal_only_exact_s0",
+    "task": "can",
+    "method": "terminal_only_exact",
+    "seed": 0,
+    "steps": 1048576,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr matrix --resume (after pilot decision and psr freeze)"
+  },
+  {
+    "stage": "main",
+    "run_id": "main_can_psr_m4_s0",
+    "task": "can",
+    "method": "psr_m4",
+    "seed": 0,
+    "steps": 1048576,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr matrix --resume (after pilot decision and psr freeze)"
+  },
+  {
+    "stage": "main",
+    "run_id": "main_can_reinflow_adapted_s0",
+    "task": "can",
+    "method": "reinflow_adapted",
+    "seed": 0,
+    "steps": 1048576,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr matrix --resume (after pilot decision and psr freeze)"
+  },
+  {
+    "stage": "main",
+    "run_id": "main_can_fpo_adapted_s0",
+    "task": "can",
+    "method": "fpo_adapted",
+    "seed": 0,
+    "steps": 1048576,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr matrix --resume (after pilot decision and psr freeze)"
+  },
+  {
+    "stage": "main",
+    "run_id": "main_can_dppo_adapted_s0",
+    "task": "can",
+    "method": "dppo_adapted",
+    "seed": 0,
+    "steps": 1048576,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr matrix --resume (after pilot decision and psr freeze)"
+  },
+  {
+    "stage": "main",
+    "run_id": "main_can_full_joint_exact_s1",
+    "task": "can",
+    "method": "full_joint_exact",
+    "seed": 1,
+    "steps": 1048576,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr matrix --resume (after pilot decision and psr freeze)"
+  },
+  {
+    "stage": "main",
+    "run_id": "main_can_dppo_adapted_s1",
+    "task": "can",
+    "method": "dppo_adapted",
+    "seed": 1,
+    "steps": 1048576,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr matrix --resume (after pilot decision and psr freeze)"
+  },
+  {
+    "stage": "main",
+    "run_id": "main_can_fpo_adapted_s1",
+    "task": "can",
+    "method": "fpo_adapted",
+    "seed": 1,
+    "steps": 1048576,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr matrix --resume (after pilot decision and psr freeze)"
+  },
+  {
+    "stage": "main",
+    "run_id": "main_can_reinflow_adapted_s1",
+    "task": "can",
+    "method": "reinflow_adapted",
+    "seed": 1,
+    "steps": 1048576,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr matrix --resume (after pilot decision and psr freeze)"
+  },
+  {
+    "stage": "main",
+    "run_id": "main_can_psr_m4_s1",
+    "task": "can",
+    "method": "psr_m4",
+    "seed": 1,
+    "steps": 1048576,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr matrix --resume (after pilot decision and psr freeze)"
+  },
+  {
+    "stage": "main",
+    "run_id": "main_can_terminal_only_exact_s1",
+    "task": "can",
+    "method": "terminal_only_exact",
+    "seed": 1,
+    "steps": 1048576,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr matrix --resume (after pilot decision and psr freeze)"
+  },
+  {
+    "stage": "main",
+    "run_id": "main_can_psr_m4_s2",
+    "task": "can",
+    "method": "psr_m4",
+    "seed": 2,
+    "steps": 1048576,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr matrix --resume (after pilot decision and psr freeze)"
+  },
+  {
+    "stage": "main",
+    "run_id": "main_can_reinflow_adapted_s2",
+    "task": "can",
+    "method": "reinflow_adapted",
+    "seed": 2,
+    "steps": 1048576,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr matrix --resume (after pilot decision and psr freeze)"
+  },
+  {
+    "stage": "main",
+    "run_id": "main_can_fpo_adapted_s2",
+    "task": "can",
+    "method": "fpo_adapted",
+    "seed": 2,
+    "steps": 1048576,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr matrix --resume (after pilot decision and psr freeze)"
+  },
+  {
+    "stage": "main",
+    "run_id": "main_can_dppo_adapted_s2",
+    "task": "can",
+    "method": "dppo_adapted",
+    "seed": 2,
+    "steps": 1048576,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr matrix --resume (after pilot decision and psr freeze)"
+  },
+  {
+    "stage": "main",
+    "run_id": "main_can_full_joint_exact_s2",
+    "task": "can",
+    "method": "full_joint_exact",
+    "seed": 2,
+    "steps": 1048576,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr matrix --resume (after pilot decision and psr freeze)"
+  },
+  {
+    "stage": "main",
+    "run_id": "main_can_terminal_only_exact_s2",
+    "task": "can",
+    "method": "terminal_only_exact",
+    "seed": 2,
+    "steps": 1048576,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr matrix --resume (after pilot decision and psr freeze)"
+  },
+  {
+    "stage": "main",
+    "run_id": "main_square_psr_m4_s0",
+    "task": "square",
+    "method": "psr_m4",
+    "seed": 0,
+    "steps": 1048576,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr matrix --resume (after pilot decision and psr freeze)"
+  },
+  {
+    "stage": "main",
+    "run_id": "main_square_terminal_only_exact_s0",
+    "task": "square",
+    "method": "terminal_only_exact",
+    "seed": 0,
+    "steps": 1048576,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr matrix --resume (after pilot decision and psr freeze)"
+  },
+  {
+    "stage": "main",
+    "run_id": "main_square_full_joint_exact_s0",
+    "task": "square",
+    "method": "full_joint_exact",
+    "seed": 0,
+    "steps": 1048576,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr matrix --resume (after pilot decision and psr freeze)"
+  },
+  {
+    "stage": "main",
+    "run_id": "main_square_dppo_adapted_s0",
+    "task": "square",
+    "method": "dppo_adapted",
+    "seed": 0,
+    "steps": 1048576,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr matrix --resume (after pilot decision and psr freeze)"
+  },
+  {
+    "stage": "main",
+    "run_id": "main_square_fpo_adapted_s0",
+    "task": "square",
+    "method": "fpo_adapted",
+    "seed": 0,
+    "steps": 1048576,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr matrix --resume (after pilot decision and psr freeze)"
+  },
+  {
+    "stage": "main",
+    "run_id": "main_square_reinflow_adapted_s0",
+    "task": "square",
+    "method": "reinflow_adapted",
+    "seed": 0,
+    "steps": 1048576,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr matrix --resume (after pilot decision and psr freeze)"
+  },
+  {
+    "stage": "main",
+    "run_id": "main_square_fpo_adapted_s1",
+    "task": "square",
+    "method": "fpo_adapted",
+    "seed": 1,
+    "steps": 1048576,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr matrix --resume (after pilot decision and psr freeze)"
+  },
+  {
+    "stage": "main",
+    "run_id": "main_square_dppo_adapted_s1",
+    "task": "square",
+    "method": "dppo_adapted",
+    "seed": 1,
+    "steps": 1048576,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr matrix --resume (after pilot decision and psr freeze)"
+  },
+  {
+    "stage": "main",
+    "run_id": "main_square_full_joint_exact_s1",
+    "task": "square",
+    "method": "full_joint_exact",
+    "seed": 1,
+    "steps": 1048576,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr matrix --resume (after pilot decision and psr freeze)"
+  },
+  {
+    "stage": "main",
+    "run_id": "main_square_terminal_only_exact_s1",
+    "task": "square",
+    "method": "terminal_only_exact",
+    "seed": 1,
+    "steps": 1048576,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr matrix --resume (after pilot decision and psr freeze)"
+  },
+  {
+    "stage": "main",
+    "run_id": "main_square_psr_m4_s1",
+    "task": "square",
+    "method": "psr_m4",
+    "seed": 1,
+    "steps": 1048576,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr matrix --resume (after pilot decision and psr freeze)"
+  },
+  {
+    "stage": "main",
+    "run_id": "main_square_reinflow_adapted_s1",
+    "task": "square",
+    "method": "reinflow_adapted",
+    "seed": 1,
+    "steps": 1048576,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr matrix --resume (after pilot decision and psr freeze)"
+  },
+  {
+    "stage": "main",
+    "run_id": "main_square_fpo_adapted_s2",
+    "task": "square",
+    "method": "fpo_adapted",
+    "seed": 2,
+    "steps": 1048576,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr matrix --resume (after pilot decision and psr freeze)"
+  },
+  {
+    "stage": "main",
+    "run_id": "main_square_reinflow_adapted_s2",
+    "task": "square",
+    "method": "reinflow_adapted",
+    "seed": 2,
+    "steps": 1048576,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr matrix --resume (after pilot decision and psr freeze)"
+  },
+  {
+    "stage": "main",
+    "run_id": "main_square_psr_m4_s2",
+    "task": "square",
+    "method": "psr_m4",
+    "seed": 2,
+    "steps": 1048576,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr matrix --resume (after pilot decision and psr freeze)"
+  },
+  {
+    "stage": "main",
+    "run_id": "main_square_terminal_only_exact_s2",
+    "task": "square",
+    "method": "terminal_only_exact",
+    "seed": 2,
+    "steps": 1048576,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr matrix --resume (after pilot decision and psr freeze)"
+  },
+  {
+    "stage": "main",
+    "run_id": "main_square_full_joint_exact_s2",
+    "task": "square",
+    "method": "full_joint_exact",
+    "seed": 2,
+    "steps": 1048576,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr matrix --resume (after pilot decision and psr freeze)"
+  },
+  {
+    "stage": "main",
+    "run_id": "main_square_dppo_adapted_s2",
+    "task": "square",
+    "method": "dppo_adapted",
+    "seed": 2,
+    "steps": 1048576,
+    "status": "BLOCKED_COMPUTE",
+    "command": ".venv/bin/psr matrix --resume (after pilot decision and psr freeze)"
+  }
+]
