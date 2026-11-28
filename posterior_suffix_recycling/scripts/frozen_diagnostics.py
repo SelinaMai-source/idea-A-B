@@ -53,6 +53,44 @@ def main():
                 "last_layer_gradient_norm": a.net[-1].weight.grad.norm().item(),
             }
         )
+    ablations = []
+    for K in [1, 2, 4]:
+        cc = Chain(K=K)
+        for M in [1, 2, 4]:
+            ss, dd = cc.posterior(old, o, trace, M, pg)
+            lr, _ = log_ratio_average(cc, a, old, o, ss)
+            loss = ppo_loss(lr, adv)
+            gg = torch.autograd.grad(loss, a.net[-1].weight)[0]
+            ablations.append(
+                {
+                    "K": K,
+                    "M": M,
+                    "loss": loss.item(),
+                    "last_layer_gradient_norm": gg.norm().item(),
+                    **dd,
+                }
+            )
+        mask = cc.log_density(a, o, trace, "all_step_prefix_mask") - cc.log_density(
+            old, o, trace, "all_step_prefix_mask"
+        )
+        ablations.append(
+            {
+                "K": K,
+                "method": "all_step_prefix_mask",
+                "loss": ppo_loss(mask, adv).item(),
+            }
+        )
+    rejected, dd = chain.posterior(old, o, trace, 4, pg, force_reject=True)
+    lr, _ = log_ratio_average(chain, a, old, o, rejected)
+    single, _ = log_ratio_average(chain, a, old, o, trace[:, None])
+    ablations.append(
+        {
+            "K": 2,
+            "method": "all_rejected_or_repeated",
+            "max_logratio_difference_fp32_network": float((lr - single).abs().max()),
+            **dd,
+        }
+    )
     # Compare batch gradient projections across independent old rollouts, limited to last layer.
     projection = torch.randn_like(a.net[-1].weight)
     projection = projection / projection.norm()
@@ -83,6 +121,7 @@ def main():
         "posterior": d,
         "posterior_total_seconds": posterior_time,
         "methods": rows,
+        "mechanism_ablations": ablations,
         "gradient_projection_scope": "One fixed random unit projection of last actor layer weight; 64 independent random batches of 32, same batches paired across estimators. Reward probe=sum final raw prefix, no robot reward. Finite-M clipped estimator, no guaranteed variance improvement.",
         "gradient_projection": {
             k: {

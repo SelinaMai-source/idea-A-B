@@ -1,6 +1,10 @@
 import copy
 import time
 import signal
+import json
+import hashlib
+import yaml
+from pathlib import Path
 import numpy as np
 import torch
 from psr.models.flow import Actor
@@ -42,6 +46,33 @@ def train_bc(
     out.mkdir(parents=True, exist_ok=True)
     log = ROOT / "results" / f"{task}_{label}"
     log.mkdir(parents=True, exist_ok=True)
+    config = {
+        "task": task,
+        "family": family,
+        "seed": 42,
+        "target_steps": steps,
+        "batch_size": 256,
+        "learning_rate": 1e-4,
+        "weight_decay": 1e-6,
+        "ema": 0.995,
+        "validation_interval": 1000,
+        "validation_windows": 1024,
+        "device": device,
+        "initialization": "random BC actor, no RL",
+    }
+    config_text = yaml.safe_dump(config, sort_keys=True)
+    (log / "config.yaml").write_text(config_text)
+    previous_status = (
+        json.loads((log / "status.json").read_text())
+        if (log / "status.json").exists()
+        else None
+    )
+    if (ROOT / "results/environment.json").exists():
+        (log / "environment.json").write_text(
+            (ROOT / "results/environment.json").read_text()
+        )
+    for name in ["eval_episodes.csv", "diagnostics.jsonl", "train.log"]:
+        (log / name).touch(exist_ok=True)
     step = 0
     best = float("inf")
     elapsed = 0.0
@@ -111,6 +142,8 @@ def train_bc(
                 "train_wall_seconds": elapsed + time.perf_counter() - start,
             }
             append(log / "metrics.jsonl", row)
+            with (log / "train.log").open("a") as f:
+                f.write(json.dumps(row) + "\n")
             if vl < best:
                 best = vl
                 torch.save(
@@ -160,4 +193,31 @@ def train_bc(
     )
     for sig, handler in previous.items():
         signal.signal(sig, handler)
+    json_write(
+        log / "manifest.json",
+        {
+            "run_id": f"{task}_{label}",
+            "method": f"{family}_BC",
+            "task": task,
+            "code_commit": commit(),
+            "bc_source_sha256": sha256(Path(__file__)),
+            "config_sha256": hashlib.sha256(config_text.encode()).hexdigest(),
+            "seed": 42,
+            "optimizer_steps": step,
+            "primitive_env_steps": 0,
+            "window_exposures": step * 256,
+            "H": 4,
+            "cond_steps": 1,
+            "data_files": data["files"],
+            "split_sha256": sha256(ROOT / "results" / f"{task}_split.json"),
+            "normalization_origin": data["normalization_origin"],
+            "checkpoint": str(out / "selected.pt"),
+            "checkpoint_sha256": sha256(out / "selected.pt"),
+            "train_wall_seconds": elapsed + time.perf_counter() - start,
+            "resumed": resume,
+            "previous_status": previous_status,
+            "evaluation_status": "NOT_RUN: this entry is BC optimization, not initial robot evaluation",
+            "actor_parameters": sum(p.numel() for p in actor.parameters()),
+        },
+    )
     return out / "selected.pt"

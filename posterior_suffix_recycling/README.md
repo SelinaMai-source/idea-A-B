@@ -54,3 +54,11 @@ PSR_GPU_ID=0 bash scripts/run_single_gpu.sh
 `configs/main_queue.json`为固定task/seed完整六方法比较块，顺序预先平衡。每run config/manifest/environment/metrics/eval_episodes/diagnostics/status/train.log保留。核心三组共享Gaussian链，仅估计器不同；三篇论文方法始终命名adapted，有专属sampler和proxy。源文件与公式审计、core loss/gradient parity边界见 [BASELINE_AUDIT](docs/BASELINE_AUDIT.md)。方法细节见 [METHOD](docs/METHOD.md)，预算、数据划分、checkpoint选择和统计规则见 [EXPERIMENT_PROTOCOL](docs/EXPERIMENT_PROTOCOL.md)。
 
 所有机器人缺失结果为null/空值和明确状态；不会绘制伪造零成功率曲线。主结果只使用固定预算末尾checkpoint，完整训练seed为统计单位。固定BC不包含预训练不确定性；3个RL seeds仅探索性证据。当前是否优于terminal_only/ReinFlow/FPO/DPPO均未知。
+
+本机额外执行了真实Can的六方法工程短运行：seed199、每方法16个primitive training actions、2步BC初始化，另有terminal-only恢复/连续运行对照。使用独立`engineering_smoke`命名空间，既不是seed97 pilot，也不是主比较。重跑时使用新的attempt标签以保留历史失败：
+
+```bash
+PSR_SMOKE_ATTEMPT=4 OMP_NUM_THREADS=4 .venv/bin/python scripts/smoke_runner.py
+```
+
+恢复checkpoint包含native MuJoCo model、完整integration state和控制器/观测缓存，单份约325MB；保存在被Git忽略的checkpoints内，路径与SHA见各manifest。XML恢复曾导致细微偏差，现已保留精确native模型常量。正式机器人训练仍需要CUDA GPU，并应准备足够checkpoint磁盘；本机没有将这些大文件提交到普通Git对象。
