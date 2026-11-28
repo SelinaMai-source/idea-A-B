@@ -1,18 +1,20 @@
 {
-  "status": "BLOCKED_PUBLISH",
+  "status": "PUBLISHED",
   "local_branch": "11.28_v0",
   "local_result_commit": "e4b26e586ce7dd1d316d970a2cdf07f7f4d41304",
   "local_tree": "257b2d658d0fe38b07ff3a9f24fcf621126adb0d",
-  "remote_branch_created": false,
+  "remote_branch_created": true,
   "normal_push": {
     "command": "git push -u origin 11.28_v0",
-    "status": "FAILED_AUTHORIZATION",
+    "status": "SUCCEEDED",
     "identity": "SelinaMai-SYM",
-    "error": "Permission to SelinaMai-source/idea-A-B.git denied to SelinaMai-SYM",
     "repo_permissions": {
       "pull": true,
-      "push": false
-    }
+      "push": true
+    },
+    "verified_result_commit": "3c47cd845bacda483dc030b7e8754f974c086984",
+    "date": "2026-11-29",
+    "timezone": "Asia/Shanghai"
   },
   "authorized_connector_fallback": {
     "identity": "SelinaMai-source",
@@ -29,5 +31,21 @@
     "ref_status": "NOT_CREATED"
   },
   "preservation": "No modifications to inherited idea_A/B/C or data_selection to work around publication. No reset, clean, stash or force push. All local original commits remain on branch11.28_v0.",
-  "resume_publish": "After local Git authentication has write permission for the target repository, run git push -u origin 11.28_v0 from the confirmed worktree. Then compare git rev-parse HEAD with git ls-remote origin refs/heads/11.28_v0."
+  "resume_publish": "For subsequent authorized changes, use normal git push from branch 11.28_v0; upstream is origin/11.28_v0.",
+  "previous_blocked_status": {
+    "status": "BLOCKED_PUBLISH",
+    "normal_push": {
+      "command": "git push -u origin 11.28_v0",
+      "status": "FAILED_AUTHORIZATION",
+      "identity": "SelinaMai-SYM",
+      "error": "Permission to SelinaMai-source/idea-A-B.git denied to SelinaMai-SYM",
+      "repo_permissions": {
+        "pull": true,
+        "push": false
+      }
+    },
+    "remote_branch_created": false
+  },
+  "remote_branch_url": "https://github.com/SelinaMai-source/idea-A-B/tree/11.28_v0",
+  "resolution": "Collaborator permission granted. Normal SSH push succeeded; original complete local commit history was published without changing inherited legacy trees. Prior failed attempts remain recorded above."
 }
