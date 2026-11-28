@@ -151,3 +151,7 @@ PP-bandit 官方 1-D 数值实验：
 - RewardBench schema sample：`idea_A/benchmarks/RewardBench/`
 
 不提交：`.venv/`、`.isolated_baselines_venv/`、`.cache/`、权重、HF hub、checkpoint、`.env`、token。
+
+## PSR：Posterior Suffix Recycling（11.28_v0）
+
+独立实现、实验与报告入口：[posterior_suffix_recycling](posterior_suffix_recycling/README.md)。

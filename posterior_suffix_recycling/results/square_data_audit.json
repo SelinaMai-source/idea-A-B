@@ -1,0 +1,154 @@
+{
+  "task": "square",
+  "source": "DPPO pinned script/download_url.py: MH lowdim branch",
+  "files": {
+    "train.npz": "443665cd09fc0457c85bc85de18ab92e7d34c7e33770af0cd451523dece34aac",
+    "normalization.npz": "68ec0abfd989d5f0121f0e9a1dd074b49f859c167ff941c70d2eff8006074ff3"
+  },
+  "trajectories": 300,
+  "transitions": 80731,
+  "length_min": 123,
+  "length_max": 1051,
+  "length_mean": 269.10333333333335,
+  "obs_dim": 23,
+  "action_dim": 7,
+  "obs_keys": [
+    "robot0_eef_pos",
+    "robot0_eef_quat",
+    "robot0_gripper_qpos",
+    "object"
+  ],
+  "train_windows": 71711,
+  "validation_windows": 8120,
+  "H": 4,
+  "normalization": {
+    "obs_min": [
+      -0.32626462493024466,
+      -0.16267172742010755,
+      0.0,
+      0.0,
+      -0.9047054760012992,
+      -0.1223054991500506,
+      -0.2879901177694968,
+      -0.0003484462651282413,
+      -0.04919017447754446,
+      -0.2886863658107414,
+      -0.05344962410589271,
+      0.0,
+      -0.506338214843115,
+      -0.5227619198529813,
+      -0.7286177272876564,
+      -0.9999975581011261,
+      -0.16325241408551788,
+      -0.35712998937478824,
+      -0.10810687135358332,
+      -0.9999918341636658,
+      -0.9999995231628418,
+      -0.5208014249801636,
+      0.0
+    ],
+    "obs_max": [
+      0.31836494380565766,
+      0.3602779977915408,
+      1.3663944144841855,
+      0.9999993483847823,
+      0.8506048828655938,
+      0.5003447894732194,
+      0.13586072078999473,
+      0.041773443222417335,
+      0.0019974989600461497,
+      0.29996479372082724,
+      0.30764405239074766,
+      1.1120395449629559,
+      0.6415418599961483,
+      0.49256304337270046,
+      0.9999968664786526,
+      0.9999292342824811,
+      0.25271134671474293,
+      0.1967931894511814,
+      0.433503860575587,
+      0.9999904036521912,
+      0.9999997615814209,
+      0.585874080657959,
+      0.7574875354766846
+    ],
+    "action_min": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -0.448332279920578,
+      -1.0,
+      -1.0,
+      -1.0
+    ],
+    "action_max": [
+      1.0,
+      1.0,
+      1.0,
+      0.20898620784282684,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "normalization_origin": "Upstream fixed min/max over original demonstrations, not fitted on this train split. NPZ states/actions already normalized; never normalize them again.",
+  "env_metadata": {
+    "env_name": "NutAssemblySquare",
+    "env_version": "1.4.1",
+    "type": 1,
+    "env_kwargs": {
+      "has_renderer": false,
+      "has_offscreen_renderer": false,
+      "ignore_done": true,
+      "use_object_obs": true,
+      "use_camera_obs": false,
+      "control_freq": 20,
+      "controller_configs": {
+        "type": "OSC_POSE",
+        "input_max": 1,
+        "input_min": -1,
+        "output_max": [
+          0.05,
+          0.05,
+          0.05,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "output_min": [
+          -0.05,
+          -0.05,
+          -0.05,
+          -0.5,
+          -0.5,
+          -0.5
+        ],
+        "kp": 150,
+        "damping": 1,
+        "impedance_mode": "fixed",
+        "kp_limits": [
+          0,
+          300
+        ],
+        "damping_limits": [
+          0,
+          10
+        ],
+        "position_limits": null,
+        "orientation_limits": null,
+        "uncouple_pos_ori": true,
+        "control_delta": true,
+        "interpolation": null,
+        "ramp_ratio": 0.2
+      },
+      "robots": [
+        "Panda"
+      ],
+      "camera_depths": false,
+      "camera_heights": 84,
+      "camera_widths": 84,
+      "reward_shaping": false
+    }
+  },
+  "episode_boundary": "Only start<=episode_end-H; no cross-episode windows."
+}

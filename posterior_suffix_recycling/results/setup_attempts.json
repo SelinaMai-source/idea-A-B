@@ -1,0 +1,39 @@
+[
+  {
+    "attempt": 1,
+    "action": "Bootstrap pip install uv with Python 3.13 default CA",
+    "status": "FAILED",
+    "reason": "SSLCertVerificationError: unable to get local issuer certificate; no TLS verification bypass used"
+  },
+  {
+    "attempt": 2,
+    "action": "Bootstrap pip install uv with /etc/ssl/cert.pem",
+    "status": "SUCCEEDED",
+    "note": "Subsequent project Python is isolated 3.10.22 installed by uv"
+  },
+  {
+    "attempt": 3,
+    "action": "Initial uv sync of Robomimic dependencies on macOS arm64",
+    "status": "FAILED",
+    "reason": "Linux-specific egl-probe 1.0.2 build attempted; CMake/X11-dependent EGL probe unsupported in this macOS route"
+  },
+  {
+    "attempt": 4,
+    "action": "Pin egl-probe to sys_platform == linux using explicit uv override; uv sync --locked",
+    "status": "SUCCEEDED",
+    "note": "All robot stack direct versions pinned, no floating Git HEAD, no Kitchen/Furniture optional stack"
+  },
+  {
+    "attempt": 5,
+    "action": "Download exact DPPO MH Can and Square Google Drive folders with gdown5.2.0",
+    "status": "DOWNLOADED",
+    "note": "Python requests used combined system CA bundle in ignored cache; actual archive validation recorded separately"
+  },
+  {
+    "attempt": 6,
+    "action": "Install Robomimic official v0.4.0 commit-pinned source archive",
+    "status": "SUCCEEDED",
+    "commit": "7c66e7a41b5d9dcc905b1a68346bfee1b49b79c9",
+    "reason": "0.3 legacy mujoco_py import failed; 0.4 native MuJoCo version-aware wrapper selected instead of installing legacy simulator"
+  }
+]

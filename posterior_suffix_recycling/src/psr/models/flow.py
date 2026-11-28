@@ -1,0 +1,51 @@
+"""Shared lowdim conditional rectified-flow backbone (no stochastic layers)."""
+
+import math
+import torch
+from torch import nn
+
+
+class Actor(nn.Module):
+    def __init__(self, obs_dim=23, H=4, action_dim=7, hidden=256):
+        super().__init__()
+        self.H, self.action_dim = H, action_dim
+        self.time = nn.Sequential(nn.Linear(16, 32), nn.Mish(), nn.Linear(32, 16))
+        self.net = nn.Sequential(
+            nn.Linear(obs_dim + H * action_dim + 16, hidden),
+            nn.Mish(),
+            nn.Linear(hidden, hidden),
+            nn.Mish(),
+            nn.Linear(hidden, hidden),
+            nn.Mish(),
+            nn.Linear(hidden, H * action_dim),
+        )
+
+    def forward(self, z, t, obs):
+        t = torch.as_tensor(t, device=z.device, dtype=z.dtype).reshape(-1)
+        if t.numel() == 1:
+            t = t.expand(len(z))
+        freq = torch.exp(
+            torch.arange(8, device=z.device, dtype=z.dtype) * (-math.log(10000) / 7)
+        )
+        emb = t[:, None] * freq[None, :]
+        emb = self.time(torch.cat([emb.sin(), emb.cos()], -1))
+        return self.net(torch.cat([z.flatten(1), obs.flatten(1), emb], -1)).reshape_as(
+            z
+        )
+
+
+class Critic(nn.Module):
+    def __init__(self, obs_dim=23):
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.Linear(obs_dim, 256),
+            nn.Mish(),
+            nn.Linear(256, 256),
+            nn.Mish(),
+            nn.Linear(256, 256),
+            nn.Mish(),
+            nn.Linear(256, 1),
+        )
+
+    def forward(self, obs):
+        return self.net(obs.flatten(1)).squeeze(-1)

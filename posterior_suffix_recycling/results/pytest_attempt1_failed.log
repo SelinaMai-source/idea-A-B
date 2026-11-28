@@ -1,0 +1,384 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.10.22, pytest-8.3.3, pluggy-1.7.0
+rootdir: /Users/grantwright/Desktop/科研/10.30新课题/v0/11.28_v0/posterior_suffix_recycling
+configfile: pyproject.toml
+testpaths: tests
+plugins: hydra-core-1.3.2
+collected 15 items
+
+tests/test_strict.py FFFFFFFFF....FF                                     [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_rollout_density_and_normal_sum ______________________
+
+    def test_rollout_density_and_normal_sum():
+>       a, _, o, c, z, lp, _ = fixture()
+
+tests/test_strict.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_strict.py:20: in fixture
+    z, lp = c.sample(a, obs, g)
+.venv/lib/python3.10/site-packages/torch/utils/_contextlib.py:116: in decorate_context
+    return func(*args, **kwargs)
+src/psr/samplers/strict.py:43: in sample
+    lp = normal_logp(z, 0, 1).sum((-1, -2))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+x = tensor([[[ 1.5507e+00,  6.4882e-01,  2.7296e-02, -4.0791e-01,  6.8847e-01,
+           4.2692e-01, -9.4491e-01],
+      ...+00],
+         [-2.3569e-01,  1.3778e+00,  5.0265e-01, -5.1260e-01,  1.4332e+00,
+          -1.2988e+00,  5.0823e-01]]])
+mu = 0, sigma = 1
+
+    def normal_logp(x, mu, sigma):
+>       x, mu = x.double(), mu.double()
+E       AttributeError: 'int' object has no attribute 'double'
+
+src/psr/samplers/strict.py:13: AttributeError
+___________________ test_terminal_integral_only_final_suffix ___________________
+
+    def test_terminal_integral_only_final_suffix():
+>       a, _, o, c, z, _, _ = fixture()
+
+tests/test_strict.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_strict.py:20: in fixture
+    z, lp = c.sample(a, obs, g)
+.venv/lib/python3.10/site-packages/torch/utils/_contextlib.py:116: in decorate_context
+    return func(*args, **kwargs)
+src/psr/samplers/strict.py:43: in sample
+    lp = normal_logp(z, 0, 1).sum((-1, -2))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+x = tensor([[[ 1.5507e+00,  6.4882e-01,  2.7296e-02, -4.0791e-01,  6.8847e-01,
+           4.2692e-01, -9.4491e-01],
+      ...+00],
+         [-2.3569e-01,  1.3778e+00,  5.0265e-01, -5.1260e-01,  1.4332e+00,
+          -1.2988e+00,  5.0823e-01]]])
+mu = 0, sigma = 1
+
+    def normal_logp(x, mu, sigma):
+>       x, mu = x.double(), mu.double()
+E       AttributeError: 'int' object has no attribute 'double'
+
+src/psr/samplers/strict.py:13: AttributeError
+___________________ test_identity_m1_and_prefix_gradients[1] ___________________
+
+M = 1
+
+    @pytest.mark.parametrize("M", [1, 2, 4])
+    def test_identity_m1_and_prefix_gradients(M):
+>       a, old, o, c, z, _, g = fixture()
+
+tests/test_strict.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_strict.py:20: in fixture
+    z, lp = c.sample(a, obs, g)
+.venv/lib/python3.10/site-packages/torch/utils/_contextlib.py:116: in decorate_context
+    return func(*args, **kwargs)
+src/psr/samplers/strict.py:43: in sample
+    lp = normal_logp(z, 0, 1).sum((-1, -2))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+x = tensor([[[ 1.5507e+00,  6.4882e-01,  2.7296e-02, -4.0791e-01,  6.8847e-01,
+           4.2692e-01, -9.4491e-01],
+      ...+00],
+         [-2.3569e-01,  1.3778e+00,  5.0265e-01, -5.1260e-01,  1.4332e+00,
+          -1.2988e+00,  5.0823e-01]]])
+mu = 0, sigma = 1
+
+    def normal_logp(x, mu, sigma):
+>       x, mu = x.double(), mu.double()
+E       AttributeError: 'int' object has no attribute 'double'
+
+src/psr/samplers/strict.py:13: AttributeError
+___________________ test_identity_m1_and_prefix_gradients[2] ___________________
+
+M = 2
+
+    @pytest.mark.parametrize("M", [1, 2, 4])
+    def test_identity_m1_and_prefix_gradients(M):
+>       a, old, o, c, z, _, g = fixture()
+
+tests/test_strict.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_strict.py:20: in fixture
+    z, lp = c.sample(a, obs, g)
+.venv/lib/python3.10/site-packages/torch/utils/_contextlib.py:116: in decorate_context
+    return func(*args, **kwargs)
+src/psr/samplers/strict.py:43: in sample
+    lp = normal_logp(z, 0, 1).sum((-1, -2))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+x = tensor([[[ 1.5507e+00,  6.4882e-01,  2.7296e-02, -4.0791e-01,  6.8847e-01,
+           4.2692e-01, -9.4491e-01],
+      ...+00],
+         [-2.3569e-01,  1.3778e+00,  5.0265e-01, -5.1260e-01,  1.4332e+00,
+          -1.2988e+00,  5.0823e-01]]])
+mu = 0, sigma = 1
+
+    def normal_logp(x, mu, sigma):
+>       x, mu = x.double(), mu.double()
+E       AttributeError: 'int' object has no attribute 'double'
+
+src/psr/samplers/strict.py:13: AttributeError
+___________________ test_identity_m1_and_prefix_gradients[4] ___________________
+
+M = 4
+
+    @pytest.mark.parametrize("M", [1, 2, 4])
+    def test_identity_m1_and_prefix_gradients(M):
+>       a, old, o, c, z, _, g = fixture()
+
+tests/test_strict.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_strict.py:20: in fixture
+    z, lp = c.sample(a, obs, g)
+.venv/lib/python3.10/site-packages/torch/utils/_contextlib.py:116: in decorate_context
+    return func(*args, **kwargs)
+src/psr/samplers/strict.py:43: in sample
+    lp = normal_logp(z, 0, 1).sum((-1, -2))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+x = tensor([[[ 1.5507e+00,  6.4882e-01,  2.7296e-02, -4.0791e-01,  6.8847e-01,
+           4.2692e-01, -9.4491e-01],
+      ...+00],
+         [-2.3569e-01,  1.3778e+00,  5.0265e-01, -5.1260e-01,  1.4332e+00,
+          -1.2988e+00,  5.0823e-01]]])
+mu = 0, sigma = 1
+
+    def normal_logp(x, mu, sigma):
+>       x, mu = x.double(), mu.double()
+E       AttributeError: 'int' object has no attribute 'double'
+
+src/psr/samplers/strict.py:13: AttributeError
+____________________________ test_M1_gradient_exact ____________________________
+
+    def test_M1_gradient_exact():
+>       a, old, o, c, z, _, g = fixture()
+
+tests/test_strict.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_strict.py:20: in fixture
+    z, lp = c.sample(a, obs, g)
+.venv/lib/python3.10/site-packages/torch/utils/_contextlib.py:116: in decorate_context
+    return func(*args, **kwargs)
+src/psr/samplers/strict.py:43: in sample
+    lp = normal_logp(z, 0, 1).sum((-1, -2))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+x = tensor([[[ 1.5507e+00,  6.4882e-01,  2.7296e-02, -4.0791e-01,  6.8847e-01,
+           4.2692e-01, -9.4491e-01],
+      ...+00],
+         [-2.3569e-01,  1.3778e+00,  5.0265e-01, -5.1260e-01,  1.4332e+00,
+          -1.2988e+00,  5.0823e-01]]])
+mu = 0, sigma = 1
+
+    def normal_logp(x, mu, sigma):
+>       x, mu = x.double(), mu.double()
+E       AttributeError: 'int' object has no attribute 'double'
+
+src/psr/samplers/strict.py:13: AttributeError
+___________________ test_reconstruction_roundtrip_rejection ____________________
+
+    def test_reconstruction_roundtrip_rejection():
+>       a, old, o, c, z, _, g = fixture()
+
+tests/test_strict.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_strict.py:20: in fixture
+    z, lp = c.sample(a, obs, g)
+.venv/lib/python3.10/site-packages/torch/utils/_contextlib.py:116: in decorate_context
+    return func(*args, **kwargs)
+src/psr/samplers/strict.py:43: in sample
+    lp = normal_logp(z, 0, 1).sum((-1, -2))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+x = tensor([[[ 1.5507e+00,  6.4882e-01,  2.7296e-02, -4.0791e-01,  6.8847e-01,
+           4.2692e-01, -9.4491e-01],
+      ...+00],
+         [-2.3569e-01,  1.3778e+00,  5.0265e-01, -5.1260e-01,  1.4332e+00,
+          -1.2988e+00,  5.0823e-01]]])
+mu = 0, sigma = 1
+
+    def normal_logp(x, mu, sigma):
+>       x, mu = x.double(), mu.double()
+E       AttributeError: 'int' object has no attribute 'double'
+
+src/psr/samplers/strict.py:13: AttributeError
+________________________ test_KH_skip_and_L1_suffix[1] _________________________
+
+L = 1
+
+    @pytest.mark.parametrize("L", [1, 4])
+    def test_KH_skip_and_L1_suffix(L):
+>       a, old, o, c, z, _, g = fixture(K=4, L=L)
+
+tests/test_strict.py:119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_strict.py:20: in fixture
+    z, lp = c.sample(a, obs, g)
+.venv/lib/python3.10/site-packages/torch/utils/_contextlib.py:116: in decorate_context
+    return func(*args, **kwargs)
+src/psr/samplers/strict.py:43: in sample
+    lp = normal_logp(z, 0, 1).sum((-1, -2))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+x = tensor([[[ 1.5507e+00,  6.4882e-01,  2.7296e-02, -4.0791e-01,  6.8847e-01,
+           4.2692e-01, -9.4491e-01],
+      ...+00],
+         [-2.3569e-01,  1.3778e+00,  5.0265e-01, -5.1260e-01,  1.4332e+00,
+          -1.2988e+00,  5.0823e-01]]])
+mu = 0, sigma = 1
+
+    def normal_logp(x, mu, sigma):
+>       x, mu = x.double(), mu.double()
+E       AttributeError: 'int' object has no attribute 'double'
+
+src/psr/samplers/strict.py:13: AttributeError
+________________________ test_KH_skip_and_L1_suffix[4] _________________________
+
+L = 4
+
+    @pytest.mark.parametrize("L", [1, 4])
+    def test_KH_skip_and_L1_suffix(L):
+>       a, old, o, c, z, _, g = fixture(K=4, L=L)
+
+tests/test_strict.py:119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_strict.py:20: in fixture
+    z, lp = c.sample(a, obs, g)
+.venv/lib/python3.10/site-packages/torch/utils/_contextlib.py:116: in decorate_context
+    return func(*args, **kwargs)
+src/psr/samplers/strict.py:43: in sample
+    lp = normal_logp(z, 0, 1).sum((-1, -2))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+x = tensor([[[ 1.5507e+00,  6.4882e-01,  2.7296e-02, -4.0791e-01,  6.8847e-01,
+           4.2692e-01, -9.4491e-01],
+      ...+00],
+         [-2.3569e-01,  1.3778e+00,  5.0265e-01, -5.1260e-01,  1.4332e+00,
+          -1.2988e+00,  5.0823e-01]]])
+mu = 0, sigma = 1
+
+    def normal_logp(x, mu, sigma):
+>       x, mu = x.double(), mu.double()
+E       AttributeError: 'int' object has no attribute 'double'
+
+src/psr/samplers/strict.py:13: AttributeError
+____________ test_pcn_stationarity_linear_conditional_including_V0 _____________
+
+    def test_pcn_stationarity_linear_conditional_including_V0():
+        class Coupled(torch.nn.Module):
+            H = 2
+            action_dim = 1
+    
+            def forward(self, z, t, obs):
+                return 0.5 * z.flip(1)
+    
+        torch.manual_seed(71)
+        torch.set_num_threads(4)
+        B = 30000
+        actor = Coupled()
+        obs = torch.zeros(B, 1)
+        g = torch.Generator().manual_seed(99)
+        c = Chain(K=1, L=1, sigma=0.8)
+>       z, _ = c.sample(actor, obs, g)
+
+tests/test_strict.py:194: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.10/site-packages/torch/utils/_contextlib.py:116: in decorate_context
+    return func(*args, **kwargs)
+src/psr/samplers/strict.py:43: in sample
+    lp = normal_logp(z, 0, 1).sum((-1, -2))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+x = tensor([[[ 0.2995],
+         [-2.6429]],
+
+        [[ 0.7233],
+         [ 0.8391]],
+
+        [[ 0.3204],
+         [ 1.8...  [[ 0.9736],
+         [-1.5073]],
+
+        [[ 0.6364],
+         [-0.9230]],
+
+        [[-0.0538],
+         [-1.2167]]])
+mu = 0, sigma = 1
+
+    def normal_logp(x, mu, sigma):
+>       x, mu = x.double(), mu.double()
+E       AttributeError: 'int' object has no attribute 'double'
+
+src/psr/samplers/strict.py:13: AttributeError
+________________ test_fixed_physical_trace_directional_gradient ________________
+
+    def test_fixed_physical_trace_directional_gradient():
+        class Linear(torch.nn.Module):
+            H = 2
+            action_dim = 1
+    
+            def __init__(self):
+                super().__init__()
+                self.weight = torch.nn.Parameter(torch.tensor(0.13, dtype=torch.float64))
+    
+            def forward(self, z, t, obs):
+                return self.weight * z.flip(1)
+    
+        torch.manual_seed(91)
+        new = Linear()
+        old = copy.deepcopy(new).requires_grad_(False)
+        chain = Chain(L=2, K=1, sigma=0.8)
+        obs = torch.zeros(16, 1)
+        gen = torch.Generator().manual_seed(18)
+>       trace, _ = chain.sample(old, obs, gen)
+
+tests/test_strict.py:224: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.10/site-packages/torch/utils/_contextlib.py:116: in decorate_context
+    return func(*args, **kwargs)
+src/psr/samplers/strict.py:43: in sample
+    lp = normal_logp(z, 0, 1).sum((-1, -2))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+x = tensor([[[ 0.5530],
+         [ 0.2286]],
+
+        [[ 0.9802],
+         [ 1.5740]],
+
+        [[-2.2371],
+         [-0.2...  [[ 0.6666],
+         [-0.9302]],
+
+        [[-0.7067],
+         [-1.6470]],
+
+        [[ 2.1582],
+         [ 0.0691]]])
+mu = 0, sigma = 1
+
+    def normal_logp(x, mu, sigma):
+>       x, mu = x.double(), mu.double()
+E       AttributeError: 'int' object has no attribute 'double'
+
+src/psr/samplers/strict.py:13: AttributeError
+- generated xml file: /Users/grantwright/Desktop/科研/10.30新课题/v0/11.28_v0/posterior_suffix_recycling/results/pytest.xml -
+=========================== short test summary info ============================
+FAILED tests/test_strict.py::test_rollout_density_and_normal_sum - AttributeE...
+FAILED tests/test_strict.py::test_terminal_integral_only_final_suffix - Attri...
+FAILED tests/test_strict.py::test_identity_m1_and_prefix_gradients[1] - Attri...
+FAILED tests/test_strict.py::test_identity_m1_and_prefix_gradients[2] - Attri...
+FAILED tests/test_strict.py::test_identity_m1_and_prefix_gradients[4] - Attri...
+FAILED tests/test_strict.py::test_M1_gradient_exact - AttributeError: 'int' o...
+FAILED tests/test_strict.py::test_reconstruction_roundtrip_rejection - Attrib...
+FAILED tests/test_strict.py::test_KH_skip_and_L1_suffix[1] - AttributeError: ...
+FAILED tests/test_strict.py::test_KH_skip_and_L1_suffix[4] - AttributeError: ...
+FAILED tests/test_strict.py::test_pcn_stationarity_linear_conditional_including_V0
+FAILED tests/test_strict.py::test_fixed_physical_trace_directional_gradient
+========================= 11 failed, 4 passed in 9.82s =========================

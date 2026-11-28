@@ -1,0 +1,37 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.10.22, pytest-8.3.3, pluggy-1.7.0
+rootdir: /Users/grantwright/Desktop/科研/10.30新课题/v0/11.28_v0/posterior_suffix_recycling
+configfile: pyproject.toml
+testpaths: tests
+plugins: hydra-core-1.3.2
+collected 15 items
+
+tests/test_strict.py ......F........                                     [100%]
+
+=================================== FAILURES ===================================
+___________________ test_reconstruction_roundtrip_rejection ____________________
+
+    def test_reconstruction_roundtrip_rejection():
+        a, old, o, c, z, _, g = fixture()
+        xi = c.innovations(old, o, z)
+        zz, ll = c.reconstruct(old, o, z, xi)
+        torch.testing.assert_close(z, zz, rtol=1e-6, atol=2e-7)
+        s, d = c.posterior(old, o, z, 4, g, force_reject=True)
+        torch.testing.assert_close(s, z[:, None].expand_as(s))
+        assert d["acceptance_rate"] == 0 and d["suffix_movement"] == 0
+        with torch.no_grad():
+            next(a.parameters()).add_(0.001)
+        l, _ = log_ratio_average(c, a, old, o, s)
+        l1, _ = log_ratio_average(c, a, old, o, z[:, None])
+>       torch.testing.assert_close(l, l1)
+E       AssertionError: Tensor-likes are not close!
+E       
+E       Mismatched elements: 12 / 12 (100.0%)
+E       Greatest absolute difference: 7.430910812900038e-06 at index (6,) (up to 1e-07 allowed)
+E       Greatest relative difference: 0.01506195465505929 at index (6,) (up to 1e-07 allowed)
+
+tests/test_strict.py:114: AssertionError
+- generated xml file: /Users/grantwright/Desktop/科研/10.30新课题/v0/11.28_v0/posterior_suffix_recycling/results/pytest.xml -
+=========================== short test summary info ============================
+FAILED tests/test_strict.py::test_reconstruction_roundtrip_rejection - Assert...
+========================= 1 failed, 14 passed in 0.81s =========================

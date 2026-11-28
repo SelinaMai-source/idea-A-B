@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="15" time="0.807" timestamp="2026-11-28T20:48:20.011122+08:00" hostname="GrantdeMacBook-Air.local"><testcase classname="tests.test_strict" name="test_rollout_density_and_normal_sum" time="0.005" /><testcase classname="tests.test_strict" name="test_terminal_integral_only_final_suffix" time="0.004" /><testcase classname="tests.test_strict" name="test_identity_m1_and_prefix_gradients[1]" time="0.014" /><testcase classname="tests.test_strict" name="test_identity_m1_and_prefix_gradients[2]" time="0.005" /><testcase classname="tests.test_strict" name="test_identity_m1_and_prefix_gradients[4]" time="0.006" /><testcase classname="tests.test_strict" name="test_M1_gradient_exact" time="0.005" /><testcase classname="tests.test_strict" name="test_reconstruction_roundtrip_rejection" time="0.007"><failure message="AssertionError: Tensor-likes are not close!&#10;&#10;Mismatched elements: 12 / 12 (100.0%)&#10;Greatest absolute difference: 7.430910812900038e-06 at index (6,) (up to 1e-07 allowed)&#10;Greatest relative difference: 0.01506195465505929 at index (6,) (up to 1e-07 allowed)">def test_reconstruction_roundtrip_rejection():
+        a, old, o, c, z, _, g = fixture()
+        xi = c.innovations(old, o, z)
+        zz, ll = c.reconstruct(old, o, z, xi)
+        torch.testing.assert_close(z, zz, rtol=1e-6, atol=2e-7)
+        s, d = c.posterior(old, o, z, 4, g, force_reject=True)
+        torch.testing.assert_close(s, z[:, None].expand_as(s))
+        assert d["acceptance_rate"] == 0 and d["suffix_movement"] == 0
+        with torch.no_grad():
+            next(a.parameters()).add_(0.001)
+        l, _ = log_ratio_average(c, a, old, o, s)
+        l1, _ = log_ratio_average(c, a, old, o, z[:, None])
+&gt;       torch.testing.assert_close(l, l1)
+E       AssertionError: Tensor-likes are not close!
+E       
+E       Mismatched elements: 12 / 12 (100.0%)
+E       Greatest absolute difference: 7.430910812900038e-06 at index (6,) (up to 1e-07 allowed)
+E       Greatest relative difference: 0.01506195465505929 at index (6,) (up to 1e-07 allowed)
+
+tests/test_strict.py:114: AssertionError</failure></testcase><testcase classname="tests.test_strict" name="test_KH_skip_and_L1_suffix[1]" time="0.003" /><testcase classname="tests.test_strict" name="test_KH_skip_and_L1_suffix[4]" time="0.003" /><testcase classname="tests.test_strict" name="test_average_before_clip[-1]" time="0.000" /><testcase classname="tests.test_strict" name="test_average_before_clip[1]" time="0.000" /><testcase classname="tests.test_strict" name="test_chunk_and_gae[terminated]" time="0.000" /><testcase classname="tests.test_strict" name="test_chunk_and_gae[truncated]" time="0.000" /><testcase classname="tests.test_strict" name="test_pcn_stationarity_linear_conditional_including_V0" time="0.007" /><testcase classname="tests.test_strict" name="test_fixed_physical_trace_directional_gradient" time="0.002" /></testsuite></testsuites>

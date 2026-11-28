@@ -1,0 +1,60 @@
+{
+  "initialization": "random untrained shared 256x3 flow MLP",
+  "observations": "iid Gaussian development inputs; not Robomimic data or policy performance",
+  "batch": 512,
+  "M": 4,
+  "rho": 0.15,
+  "sigma": 0.05,
+  "posterior": {
+    "acceptance_rate": 0.97265625,
+    "suffix_movement": 0.18207378685474396,
+    "posterior_wall_seconds": 0.04466762486845255,
+    "effective_M": 4
+  },
+  "posterior_total_seconds": 0.04468370880931616,
+  "methods": [
+    {
+      "method": "full_joint_exact",
+      "loss": -4.5122790742578925e-05,
+      "density_loss_backward_seconds": 0.03523458261042833,
+      "log_ratio_quantiles": [
+        -0.014810552806210353,
+        -0.006403629091241214,
+        -7.399015375852969e-05,
+        0.007042528371677291,
+        0.012724331638366948
+      ],
+      "clip_fraction": 0.0,
+      "last_layer_gradient_norm": 1.1130889654159546
+    },
+    {
+      "method": "terminal_only_exact",
+      "loss": -1.976131587778235e-05,
+      "density_loss_backward_seconds": 0.027643082663416862,
+      "log_ratio_quantiles": [
+        -0.011622592572408053,
+        -0.005980286466776619,
+        -8.87722773228461e-05,
+        0.007037040820308956,
+        0.01398670233461985
+      ],
+      "clip_fraction": 0.0,
+      "last_layer_gradient_norm": 1.06863534450531
+    },
+    {
+      "method": "psr_m4",
+      "loss": -1.5770325139816133e-05,
+      "density_loss_backward_seconds": 0.11824954114854336,
+      "log_ratio_quantiles": [
+        -0.01212497507399779,
+        -0.006019451962383349,
+        -9.000261128522258e-05,
+        0.006931560377326691,
+        0.013877477258882331
+      ],
+      "clip_fraction": 0.0,
+      "last_layer_gradient_norm": 1.0602459907531738
+    }
+  ],
+  "gradient_projection_scope": "One fixed random unit projection of last actor layer weight; 64 independent random batches of 32, same batches paired across estimators. Reward probe=sum final raw prefix, no robot reward. Finite-M clipped estimator, no guaranteed variance improvement."
+}

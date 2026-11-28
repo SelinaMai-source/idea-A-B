@@ -1,0 +1,56 @@
+# Posterior Suffix Recycling (PSR) v0
+
+独立研究子项目。**尚未完成 baseline 优越性验证。** 当前机器无可访问CUDA GPU，Can/Square 36个主run按BLOCKED_COMPUTE记录。数学、真实环境、数据检查的实际状态见 [实验报告](reports/results.md) 和 [中文研究决策](reports/research_decision.md)。不要将toy或CPU smoke当作机器人训练成绩。
+
+父工作区保留，目标为独立Git worktree `11.28_v0`，基础commit `3ff57d08186b7568e1af485a5cbba984f7f02657`。仅本目录和根README入口属于本任务改动。
+
+从本目录运行。隔离Python3.10.22、Torch2.4.0；Robomimic0.4.0@7c66e7a、Robosuite1.4.1、Gym0.23.1、MuJoCo2.3.7；全部直接/传递依赖由uv.lock锁定，requirements.lock.txt为导出。macOS排除Linux-only egl-probe。未安装Kitchen/Furniture/D4RL。公开上游固定SHA见 [third_party.lock.json](third_party.lock.json)；大文件/下载缓存/环境/checkpoints均忽略。
+
+```bash
+# 新机器有uv时；本机uv位于 .bootstrap/bin/uv
+uv python install 3.10.22
+uv sync --locked
+# 所有以下命令使用本项目自己的Python，不继承父项目环境/pytest配置。
+.venv/bin/psr hardware
+.venv/bin/psr fetch-upstreams
+.venv/bin/psr fetch-data
+.venv/bin/python -m pytest -c pyproject.toml
+.venv/bin/psr math
+.venv/bin/psr parity
+.venv/bin/psr smoke-env
+.venv/bin/python scripts/frozen_diagnostics.py
+.venv/bin/psr pilot --record-blocked
+.venv/bin/psr matrix --record-blocked
+.venv/bin/psr summarize
+```
+
+上面是本机实际执行/验证的入口，详见results原始JSON/log。若系统使用企业CA，本机使用macOS系统证书导出到忽略的cache/cacert.pem，并设置REQUESTS_CA_BUNDLE后gdown正常工作；没有禁用TLS验证。初次系统pip证书失败、Linux EGL构建失败及后续修复保留在工程日志。新Linux GPU机应使用其系统CA。
+
+有一张已授权兼容CUDA GPU后，顺序执行：
+
+```bash
+PSR_GPU_ID=0 bash scripts/run_single_gpu.sh
+# 分步BC（每任务/家族100k steps）
+.venv/bin/psr bc --task can --family flow
+.venv/bin/psr bc --task can --family diffusion
+.venv/bin/psr bc --task square --family flow
+.venv/bin/psr bc --task square --family diffusion
+.venv/bin/psr pilot --resume
+# 依据六方法pilot，记录results/pilot_decision.json（全部候选、吞吐、成本、选择理由与主矩阵耗时估算）
+.venv/bin/psr freeze
+.venv/bin/psr matrix --resume
+.venv/bin/psr summarize
+```
+
+`psr freeze`在六pilot未完整结束时拒绝冻结；当前无FROZEN.json。48h预算保存在results/worker_budget.json，BC与队列共享单GPU worker锁，训练/评估成本均计入。SIGINT/SIGTERM在安全边界存盘；恢复用完全相同配置。不要把已启动进程写成已完成训练。其他单run入口：
+
+```bash
+.venv/bin/psr run --config path/to/config.yaml --resume
+.venv/bin/psr bc --task can --family flow --resume
+# CPU只能验证少量实际数据BC步骤，产物隔离为*_bc_smoke_*，不能用作主矩阵初始化
+.venv/bin/psr bc --task can --family flow --steps 2 --device cpu
+```
+
+`configs/main_queue.json`为固定task/seed完整六方法比较块，顺序预先平衡。每run config/manifest/environment/metrics/eval_episodes/diagnostics/status/train.log保留。核心三组共享Gaussian链，仅估计器不同；三篇论文方法始终命名adapted，有专属sampler和proxy。源文件与公式审计、core loss/gradient parity边界见 [BASELINE_AUDIT](docs/BASELINE_AUDIT.md)。方法细节见 [METHOD](docs/METHOD.md)，预算、数据划分、checkpoint选择和统计规则见 [EXPERIMENT_PROTOCOL](docs/EXPERIMENT_PROTOCOL.md)。
+
+所有机器人缺失结果为null/空值和明确状态；不会绘制伪造零成功率曲线。主结果只使用固定预算末尾checkpoint，完整训练seed为统计单位。固定BC不包含预训练不确定性；3个RL seeds仅探索性证据。当前是否优于terminal_only/ReinFlow/FPO/DPPO均未知。

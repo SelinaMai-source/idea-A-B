@@ -1,0 +1,6 @@
+[
+ {"check":"pytest attempt1","status":"FAILED_THEN_FIXED","issue":"normal_logp assumed mu was Tensor, but initial standard Gaussian uses scalar mu=0","fix":"Convert scalar/tensor means with torch.as_tensor on same device and FP64; regression suite rerun"},
+ {"check":"pytest attempt2 repeat-state identity","status":"FAILED_THEN_RESOLVED","issue":"FP32 network GEMM changes by batch size; FP64 density magnified a 7.43e-6 log-ratio discrepancy at sigma=.05","fix":"Exact repeat-state mathematical identity test uses FP64 networks and traces; FP32 is still allowed for deployed network and is not claimed bitwise invariant across GEMM batch sizes"},
+ {"check":"real environment attempt1","status":"FAILED_COMPATIBILITY","issue":"PyPI robomimic0.3.0 unconditionally imports legacy mujoco_py despite pinned native mujoco2.3.7/robosuite1.4.1","resolution":"Use official robomimic v0.4.0 fixed source archive SHA7c66e7a41b5d9dcc905b1a68346bfee1b49b79c9, whose environment wrapper handles native MuJoCo; do not install the obsolete extra simulator"},
+ {"check":"PyPI robomimic0.4.0 resolution","status":"FAILED_SOURCE_NOT_PUBLISHED","issue":"No PyPI robomimic==0.4.0 distribution","resolution":"Pin official source tarball by full Git commit, with hash in uv.lock"}
+]
