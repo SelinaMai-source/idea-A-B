@@ -6,6 +6,7 @@ checks uninterrupted versus resumed execution from a safe zero-step checkpoint.
 
 import json
 import time
+import os
 import torch
 from psr.utils import ROOT, json_write
 from psr.cli import configs
@@ -14,6 +15,7 @@ from psr.training.runner import train
 
 def main():
     rows = []
+    attempt = os.environ.get("PSR_SMOKE_ATTEMPT", "1")
     for base in configs("pilot"):
         c = {
             **base,
@@ -26,7 +28,7 @@ def main():
             "eval_interval": 8,
             "eval_episodes": 1,
             "initial_final_episodes": 1,
-            "run_id": "engineering_can_" + base["method"],
+            "run_id": "engineering_can_" + base["method"] + "_attempt" + attempt,
         }
         start = time.perf_counter()
         try:

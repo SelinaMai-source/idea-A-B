@@ -11,7 +11,7 @@ class RobotEnv:
         # Lowdim tasks never render. Native MuJoCo's default macOS CGL import
         # assumes a legacy framework file absent on this Apple Silicon host.
         if sys.platform == "darwin":
-            os.environ.setdefault("MUJOCO_GL", "disable")
+            os.environ["MUJOCO_GL"] = "disable"
         import robomimic.utils.obs_utils as ObsUtils
         import robomimic.utils.env_utils as EnvUtils
 

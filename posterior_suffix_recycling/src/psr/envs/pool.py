@@ -51,7 +51,11 @@ class Pool:
             b.close()
             self.pipes.append(a)
             self.processes.append(p)
-        self.obs = np.stack([self.read(p) for p in self.pipes])
+        try:
+            self.obs = np.stack([self.read(p) for p in self.pipes])
+        except BaseException:
+            self.close()
+            raise
 
     def read(self, p):
         if not p.poll(120):
