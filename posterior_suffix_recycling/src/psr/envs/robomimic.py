@@ -40,7 +40,8 @@ class RobotEnv:
         if seed is not None:
             np.random.seed(seed)
         self.steps = 0
-        return self.process(self.env.reset())
+        self.last_observation = self.process(self.env.reset())
+        return self.last_observation.copy()
 
     def step(self, action):
         a = np.clip(np.asarray(action), -1, 1)
@@ -54,17 +55,42 @@ class RobotEnv:
         # Match upstream fixed horizon sparse reward; success does not force termination.
         term = bool(done)
         trunc = self.steps >= self.limit and not term
-        return self.process(obs), float(r), term, trunc, info
+        self.last_observation = self.process(obs)
+        return self.last_observation.copy(), float(r), term, trunc, info
 
     def state_dict(self):
-        return {"state": self.env.get_state(), "steps": self.steps}
+        import mujoco
+        from psr.envs.state import capture_runtime
+
+        sim = self.env.env.sim
+        spec = mujoco.mjtState.mjSTATE_INTEGRATION
+        integration = np.empty(mujoco.mj_stateSize(sim.model._model, spec))
+        mujoco.mj_getState(sim.model._model, sim.data._data, integration, spec)
+        return {
+            "state": self.env.get_state(),
+            "steps": self.steps,
+            "integration": integration,
+            "integration_spec": int(spec),
+            "runtime": capture_runtime(self.env.env),
+            "observation": self.last_observation.copy(),
+        }
 
     def load_state_dict(self, s):
+        import mujoco
+        from psr.envs.state import restore_runtime
+
         self.env.reset_to(s["state"])
+        sim = self.env.env.sim
+        mujoco.mj_setState(
+            sim.model._model, sim.data._data, s["integration"], s["integration_spec"]
+        )
+        sim.forward()
+        restore_runtime(self.env.env, s["runtime"])
         self.steps = s["steps"]
+        self.last_observation = s["observation"].copy()
 
     def observation(self):
-        return self.process(self.env.get_observation())
+        return self.last_observation.copy()
 
     def close(self):
         if hasattr(self.env, "close"):

@@ -33,3 +33,9 @@ CCF目录显式采用2022版用于本次audit；NeurIPS A，ICLR在该版未列�
 `scripts/parity.py`从指定SHA文件提取原方法，固定输入比较loss和gradient：FPO.compute_cfm_loss与原proxy AST；DPPO.PPODiffusion.loss；ReinFlow.PPOFlow.loss及get_logprobs（含learned-noise梯度和entropy）。结果见results/parity.json。只比较网络无关核心时注入固定density/critic输出，logprob方法另外使用共享actor/noise head桥接；这不等于原runner全栈parity。端到端sampler/BC和GPU训练数值一致性尚未完整复现，当前不声称baseline完整重现。
 
 内部full_joint_exact、terminal_only_exact、PSR/all-step-mask不是论文baseline。主矩阵里的三论文方法始终写adapted。冻结random MLP与toy仅支持已测实现性质，不是Can/Square算法性能。
+
+## 真实兼容性修复（实际运行）
+
+PyPI Robomimic0.3.0硬导入mujoco_py，真实环境失败。改用官方v0.4.0固定commit `7c66e7a41b5d9dcc905b1a68346bfee1b49b79c9`源码archive（PyPI未发布0.4.0）；版本/hash已进入uv.lock/third_party.lock，保留许可。Mac的native MuJoCo CGL默认路径缺失，lowdim适配在import前默认MUJOCO_GL=disable；无图像任务不需要render。所有失败原始log/JSON保留。
+
+Robomimic标准demonstration state只含模型XML和部分sim state，并不足以无缝恢复训练。真实检查暴露控制器null-space reference/goal、观测采样时钟与solver warm start差异，已增加native mjSTATE_INTEGRATION及数值runtime状态保存。真实下一步状态重放检查见env_smoke.json；完整runner恢复与连续运行对照另见runner_smoke.json（若未完成则以其真实状态为准）。GPU栈未在本机验证。

@@ -32,6 +32,8 @@ for task in ["can", "square"]:
         x = env.step(a)[0]
         env.load_state_dict(saved)
         y = env.step(a)[0]
+        restore_error = float(np.max(np.abs(x - y)))
+        assert restore_error < 1e-6, f"Resume observation mismatch: {restore_error}"
         out.append(
             {
                 "task": task,
@@ -40,7 +42,7 @@ for task in ["can", "square"]:
                 "action_dim": env.env.action_dimension,
                 "primitive_steps": total + 2,
                 "chunks": states,
-                "restore_max_abs": float(np.max(np.abs(x - y))),
+                "restore_max_abs": restore_error,
                 "normalization_available": env.normalization is not None,
                 "wall_seconds": time.perf_counter() - t,
                 "note": "Zero-action real MuJoCo viability check; not trained-policy performance.",
