@@ -8,7 +8,10 @@ import torch
 from psr.utils import ROOT, json_write
 
 
-def main():
+def main(output_dir=None):
+    from pathlib import Path
+
+    output_dir = Path(output_dir) if output_dir else ROOT / "results"
     torch.set_num_threads(4)
     torch.manual_seed(20261128)
     N = 200000
@@ -189,8 +192,8 @@ def main():
             }
         )
     out["fixed_target_ratio_checks"] = conditional
-    json_write(ROOT / "results/toy.json", out)
-    with open(ROOT / "results/toy_gradients.csv", "w") as f:
+    json_write(output_dir / "toy.json", out)
+    with open(output_dir / "toy_gradients.csv", "w") as f:
         w = csv.DictWriter(
             f,
             fieldnames=["method", "mean", "variance", "target_mean", "target_variance"],
@@ -203,4 +206,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output-dir")
+    main(parser.parse_args().output_dir)

@@ -55,3 +55,13 @@ def seed_all(seed):
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
+
+
+def model_hash(model):
+    """Fingerprint all parameters and persistent buffers, with names and types."""
+    h = hashlib.sha256()
+    for name, value in model.state_dict().items():
+        array = value.detach().cpu().contiguous().numpy()
+        h.update(repr((name, array.shape, array.dtype.str)).encode())
+        h.update(array.tobytes())
+    return h.hexdigest()

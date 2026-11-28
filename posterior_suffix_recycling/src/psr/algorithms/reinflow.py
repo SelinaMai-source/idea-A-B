@@ -18,7 +18,7 @@ class ReinFlow(nn.Module):
         self.action_dim = policy.action_dim
         self.minimum, self.maximum = minimum, maximum
         self.noise = nn.Sequential(
-            nn.Linear(23 + 16, 64),
+            nn.Linear(policy.obs_dim + 16, 64),
             nn.Tanh(),
             nn.Linear(64, 64),
             nn.Tanh(),

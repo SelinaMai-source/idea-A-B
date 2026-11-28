@@ -1,0 +1,241 @@
+{
+  "run_id": "speed-T2-global_0.15-0.0001-31001",
+  "status": "COMPLETE",
+  "steps": 512,
+  "actions": 512,
+  "config_hash": "2140e889bfde211b247f3578d527c1eb5757d5a699e61da56a00c401ea934554",
+  "task": "T2",
+  "method": "global_0.15",
+  "stage": "speed",
+  "seed": 31001,
+  "lr": 0.0001,
+  "budget": 512,
+  "checkpoint": "/Users/grantwright/Desktop/科研/10.30新课题/v0/11.28_v0/posterior_suffix_recycling/checkpoints/cpu_gate_v1/speed-T2-global_0.15-0.0001-31001.pt",
+  "checkpoint_sha256": "9b181d2a7275847317ef6e4ce72c69ef7a82948d76ca95778b2af71cc1897a7d",
+  "config": {
+    "task": "T2",
+    "method": "global_0.15",
+    "kernel": {
+      "name": "global_0.15",
+      "rho": 0.15,
+      "block": "global",
+      "guide": "",
+      "fork": "",
+      "target": "partial",
+      "M": 4
+    },
+    "lr": 0.0001,
+    "seed": 31001,
+    "stage": "speed",
+    "budget": 512,
+    "protocol": {
+      "threads": 1,
+      "cpu_target_seconds": 14400,
+      "cpu_limit_seconds": 28800,
+      "development_seeds": [
+        31001,
+        31002,
+        31003
+      ],
+      "confirmation_seeds": [
+        91001,
+        91002,
+        91003,
+        91004,
+        91005,
+        91006,
+        91007,
+        91008,
+        91009,
+        91010
+      ],
+      "learning_rates": [
+        0.0001,
+        0.0003
+      ],
+      "clip": 0.2,
+      "budget_options": [
+        8192,
+        16384,
+        32768
+      ],
+      "preferred_budget": 8192,
+      "development_budget": 2048,
+      "rollout_decisions": 128,
+      "minibatch": 64,
+      "epochs": 2,
+      "eval_points": 8,
+      "T1_eval_contexts": 512,
+      "T2_eval_episodes": 32,
+      "H": 4,
+      "K": 2,
+      "L": 4,
+      "sigma": 0.05,
+      "hidden_dims": [
+        64,
+        64
+      ],
+      "bc_steps": 1000,
+      "bc_batch": 128,
+      "bc_seed": 41101,
+      "gamma": 0.99,
+      "lambda": 0.95,
+      "linear_outer_draws": 4096,
+      "nonlinear_outer_draws": 192,
+      "joint_kl_levels": [
+        0.02,
+        0.1,
+        0.5
+      ],
+      "D_gate": {
+        "minimum_settings": 2,
+        "Gp_max": 0.1,
+        "Gf_min": 0.25,
+        "gap_min": 0.15
+      },
+      "combination_min_relative_gain": 0.01,
+      "T1_practical_gain": 0.1,
+      "T2_noninferiority_absolute_auc": 2.0
+    },
+    "task_sha256": "258d11104602051d4c56284c20b39613cef2b5117da19854d01840a0577db384",
+    "model_structure": [
+      [
+        64,
+        64
+      ],
+      [
+        64,
+        64
+      ]
+    ],
+    "initial_policy_sha256": "76d568cd54beb4748db0ef80cc435c62142020c571ced4851c004febfbf4c2b7",
+    "initial_critic_sha256": "175d6c2789faf231ea91e52b25b5ab1ca72fd798acb4d59a7162a1b58fb79849",
+    "BC_sha256": null,
+    "BC_path": null,
+    "runner_code_sha256": "07334015020d97f422652e61a5546edbce53e59514d43159350f36a00efc38bb"
+  },
+  "curve": [
+    {
+      "step": 0,
+      "actions": 0,
+      "training_seconds": 0.0,
+      "eval_seconds": 1.968786707147956,
+      "eval_cache_hit": false,
+      "eval_cache_key": "4433fa2c9ab3f962127f6e80efaec7986eb40661f011e5006f793f3529187204",
+      "discounted_return": 9.247152638570846,
+      "success": 0.6875,
+      "goal_steps": 46.22727272727273,
+      "eval_count": 32
+    },
+    {
+      "step": 256,
+      "actions": 256,
+      "training_seconds": 0.04093004111200571,
+      "eval_seconds": 3.87430049944669,
+      "discounted_return": 7.904500168062551,
+      "success": 0.53125,
+      "goal_steps": 34.705882352941174,
+      "eval_count": 32
+    },
+    {
+      "step": 512,
+      "actions": 512,
+      "training_seconds": 0.10285724885761738,
+      "eval_seconds": 5.845802082680166,
+      "discounted_return": 8.798073178609902,
+      "success": 0.59375,
+      "goal_steps": 34.78947368421053,
+      "eval_count": 32
+    }
+  ],
+  "diagnostics": [
+    {
+      "step": 255,
+      "old_policy_sha256": "76d568cd54beb4748db0ef80cc435c62142020c571ced4851c004febfbf4c2b7",
+      "rollout_id": "speed-T2-global_0.15-0.0001-31001:0",
+      "acceptance": 0.9713541666666666,
+      "acceptance_probability": 0.954395006655195,
+      "movement": 0.13013967476728325,
+      "posterior_seconds": 0.0053739994764328,
+      "guide_seconds": 0.0,
+      "proposal_count": 384,
+      "reconstruction_forwards": 19,
+      "guide_forward_batches": 0,
+      "guide_reverse_directions": 0,
+      "old_density_seconds": 0.0035247504711151123,
+      "density_seconds": 0.01245016697794199,
+      "backward_seconds": 0.011077540926635265,
+      "optimizer_steps": 4,
+      "later_minibatch_max_abs_log_ratio": 0.1623509571523578
+    },
+    {
+      "step": 256,
+      "old_policy_sha256": "064069202858ea16c3bdd5479fa2b10a1311c679967f70d17623c8a4e361e65e",
+      "rollout_id": "speed-T2-global_0.15-0.0001-31001:1",
+      "acceptance": 0.6666666666666666,
+      "acceptance_probability": 0.9480958782860123,
+      "movement": 0.1421065051976889,
+      "posterior_seconds": 0.0014971662312746048,
+      "guide_seconds": 0.0,
+      "proposal_count": 3,
+      "reconstruction_forwards": 19,
+      "guide_forward_batches": 0,
+      "guide_reverse_directions": 0,
+      "old_density_seconds": 0.00035862531512975693,
+      "density_seconds": 0.00035862531512975693,
+      "backward_seconds": 0.0,
+      "optimizer_steps": 0,
+      "later_minibatch_max_abs_log_ratio": 0.0
+    },
+    {
+      "step": 508,
+      "old_policy_sha256": "064069202858ea16c3bdd5479fa2b10a1311c679967f70d17623c8a4e361e65e",
+      "rollout_id": "speed-T2-global_0.15-0.0001-31001:2",
+      "acceptance": 0.9244791666666666,
+      "acceptance_probability": 0.9510514171966865,
+      "movement": 0.12844255668723556,
+      "posterior_seconds": 0.005252624861896038,
+      "guide_seconds": 0.0,
+      "proposal_count": 384,
+      "reconstruction_forwards": 19,
+      "guide_forward_batches": 0,
+      "guide_reverse_directions": 0,
+      "old_density_seconds": 0.003428458236157894,
+      "density_seconds": 0.012453582137823105,
+      "backward_seconds": 0.010678625665605068,
+      "optimizer_steps": 4,
+      "later_minibatch_max_abs_log_ratio": 0.13629231151096732
+    },
+    {
+      "step": 512,
+      "old_policy_sha256": "77c408a0a995e9a48a5e434d732090a456db7f7b5d8d42d9aaecf1609fd11b51",
+      "rollout_id": "speed-T2-global_0.15-0.0001-31001:3",
+      "acceptance": 0.8333333333333334,
+      "acceptance_probability": 0.9600925854552892,
+      "movement": 0.16570051051536525,
+      "posterior_seconds": 0.0015869596973061562,
+      "guide_seconds": 0.0,
+      "proposal_count": 6,
+      "reconstruction_forwards": 19,
+      "guide_forward_batches": 0,
+      "guide_reverse_directions": 0,
+      "old_density_seconds": 0.0004440825432538986,
+      "density_seconds": 0.0015598731115460396,
+      "backward_seconds": 0.020514290779829025,
+      "optimizer_steps": 2,
+      "later_minibatch_max_abs_log_ratio": 0.015068091199209377
+    }
+  ],
+  "AUC": 8.463556538326461,
+  "initialization": 9.247152638570846,
+  "final": 8.798073178609902,
+  "improvement": -0.44907945996094334,
+  "train_seconds": 0.10285724885761738,
+  "eval_seconds": 5.845802082680166,
+  "measured_eval_seconds": 5.845802082680166,
+  "invocation_seconds": 6.916721832938492,
+  "peak_rss_mb": 276.078125,
+  "actor_parameters": 7480,
+  "critic_parameters": 4417,
+  "adaptation": "strict Gaussian policy"
+}

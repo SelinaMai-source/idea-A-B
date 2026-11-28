@@ -57,7 +57,7 @@ def compare(name, a, b, param, out):
     }
 
 
-def main():
+def main(output=None):
     torch.set_num_threads(4)
     torch.manual_seed(29)
     out = {}
@@ -282,9 +282,13 @@ def main():
             ROOT / "cache/fpo/gridworld/models/diffusion_policy.py",
         ]
     }
-    json_write(ROOT / "results/parity.json", out)
+    json_write(output or ROOT / "results/parity.json", out)
     print(json.dumps(out, indent=2))
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output")
+    main(parser.parse_args().output)

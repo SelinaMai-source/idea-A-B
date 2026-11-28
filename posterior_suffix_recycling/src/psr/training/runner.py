@@ -11,6 +11,7 @@ import torch
 import yaml
 from psr.utils import (
     ROOT,
+    model_hash,
     json_write,
     append,
     sha256,
@@ -20,7 +21,13 @@ from psr.utils import (
     set_rng,
 )
 from psr.models.flow import Actor, Critic
-from psr.samplers.strict import Chain, log_ratio_average, ppo_loss
+from psr.samplers.strict import (
+    Chain,
+    OldDensityCache,
+    candidate_log_density,
+    weighted_log_ratio,
+    ppo_loss,
+)
 from psr.algorithms import fpo, reinflow, dppo
 from psr.envs.pool import Pool
 from psr.evaluation.robot import generate, evaluate
@@ -121,6 +128,24 @@ def train(config, resume=False, device="cuda:0", max_wall_seconds=None):
         if method == "reinflow_adapted"
         else "strict unclipped Gaussian flow",
     }
+    resume_inputs = {
+        "normalization_sha256": sha256(ROOT / "data" / task / "normalization.npz")
+        if (ROOT / "data" / task / "normalization.npz").exists()
+        else None,
+        "env_metadata_sha256": sha256(ROOT / "configs" / f"{task}_env.json"),
+        "data_files": manifest["data_audit"].get("files")
+        if manifest["data_audit"]
+        else None,
+        "split_sha256": manifest["split_sha256"],
+    }
+    if resume and resume_inputs["data_files"]:
+        dataset_dir = ROOT / "data" / task
+        if any(
+            not (dataset_dir / name).is_file() or sha256(dataset_dir / name) != expected
+            for name, expected in resume_inputs["data_files"].items()
+        ):
+            raise ValueError("On-disk dataset differs from its recorded provenance")
+    manifest["resume_inputs"] = resume_inputs
     for name in [
         "metrics.jsonl",
         "eval_episodes.csv",
@@ -214,6 +239,7 @@ def train(config, resume=False, device="cuda:0", max_wall_seconds=None):
             "eval_index": eval_index,
             "config_sha256": config_hash,
             "BC_checkpoint_sha256": manifest["BC_checkpoint_sha256"],
+            "resume_inputs": resume_inputs,
         }
         torch.save(state, ckpt / "latest.tmp")
         (ckpt / "latest.tmp").replace(ckpt / "latest.pt")
@@ -246,6 +272,7 @@ def train(config, resume=False, device="cuda:0", max_wall_seconds=None):
             n,
             train_wall,
             device,
+            cache_initial=initial,
         )
         eval_wall += secs
         eval_index += 1
@@ -268,6 +295,8 @@ def train(config, resume=False, device="cuda:0", max_wall_seconds=None):
         if initial and not engineering_smoke:
             for K in [1, 2, 4]:
                 for det in [False, True]:
+                    if K == chain.K and not det:
+                        continue
                     s, secs = evaluate(
                         policy,
                         method,
@@ -279,6 +308,7 @@ def train(config, resume=False, device="cuda:0", max_wall_seconds=None):
                         train_wall,
                         device,
                         deterministic=det,
+                        cache_initial=True,
                     )
                     eval_wall += secs
         return success
@@ -292,8 +322,17 @@ def train(config, resume=False, device="cuda:0", max_wall_seconds=None):
             if (
                 state["config_sha256"] != config_hash
                 or state["BC_checkpoint_sha256"] != manifest["BC_checkpoint_sha256"]
+                or state.get("resume_inputs", resume_inputs) != resume_inputs
             ):
                 raise ValueError("Resume provenance mismatch")
+            if "resume_inputs" not in state:
+                # Existing checkpoints record data/split in their original manifest.
+                prior = json.loads((out / "manifest.json").read_text())
+                if (
+                    prior.get("data_audit") != manifest["data_audit"]
+                    or prior.get("split_sha256") != manifest["split_sha256"]
+                ):
+                    raise ValueError("Legacy checkpoint data/split provenance mismatch")
             policy.load_state_dict(state["policy"])
             critic.load_state_dict(state["critic"])
             opt.load_state_dict(state["optimizer"])
@@ -393,11 +432,7 @@ def train(config, resume=False, device="cuda:0", max_wall_seconds=None):
             adv = (adv - adv.mean()) / (adv.std(unbiased=False) + 1e-8)
             diag = {
                 "rollout_id": f'{c["run_id"]}:{n}',
-                "old_policy_sha256": hashlib.sha256(
-                    b"".join(
-                        p.detach().cpu().numpy().tobytes() for p in old.parameters()
-                    )
-                ).hexdigest(),
+                "old_policy_sha256": model_hash(old),
                 "primitive_env_steps": n,
             }
             with torch.no_grad():
@@ -419,6 +454,27 @@ def train(config, resume=False, device="cuda:0", max_wall_seconds=None):
                     old_lp = old.logprobs(obs, traces)
                 elif method == "fpo_adapted":
                     eps, ts, old_cfm = fpo.cache(old, obs, raw, gens["fpo"], 50)
+            if method in {
+                "full_joint_exact",
+                "terminal_only_exact",
+                "psr_m4",
+                "all_step_prefix_mask",
+            }:
+                mode = "terminal_only_exact" if method == "psr_m4" else method
+                binding = (
+                    diag["rollout_id"],
+                    diag["old_policy_sha256"],
+                    mode,
+                    config_hash,
+                    chain,
+                    c["M"],
+                    c["rho"],
+                )
+                cache_start = time.perf_counter()
+                old_cache = OldDensityCache.create(
+                    chain, old, obs, states, mode, binding
+                )
+                diag["old_density_seconds"] = time.perf_counter() - cache_start
             # Posterior states are local to exactly this old snapshot and discarded after PPO updates.
             logratios = []
             losses = []
@@ -443,10 +499,10 @@ def train(config, resume=False, device="cuda:0", max_wall_seconds=None):
                         "psr_m4",
                         "all_step_prefix_mask",
                     ]:
-                        mode = "terminal_only_exact" if method == "psr_m4" else method
-                        lr, _ = log_ratio_average(
-                            chain, policy, old, obs[idx], states[idx], mode
+                        new_lp = candidate_log_density(
+                            chain, policy, obs[idx], states[idx], mode
                         )
+                        lr = weighted_log_ratio(new_lp - old_cache.lookup(binding, idx))
                         actor_loss = ppo_loss(lr, adv[idx], c["clip"])
                         clipvalue = c["clip"]
                     elif method == "reinflow_adapted":

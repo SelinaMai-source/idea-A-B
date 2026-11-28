@@ -1,0 +1,320 @@
+{
+  "status": "FROZEN",
+  "base_commit": "bfec807897605c975327b846332dad1968024edc",
+  "frozen_utc": "2026-11-28T21:25:25.092140+00:00",
+  "config_sha256": "899a9b969e9409077a6faddd68da30bea7bc824e79a643a9c37f1b2653699433",
+  "theory_sha256": "d2e23628dc51daffc570d67d05abe2c771ee365b8b059f7dc93a94c95ca516e9",
+  "protocol_sha256": "bb101f841fb7aa236e02319404741dab297cfc715b3b300d207e1824b75642e0",
+  "code_sha256": {
+    "scripts/run_cpu_gate.sh": "9ce09772059024ccfb856724862d045c4badefe06586257943c7d7f9fa62c430",
+    "src/psr/algorithms/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/psr/algorithms/dppo.py": "fd7d08ab4345d0544502e5aab47b99935e862e17c16729b648226be7ba8377c1",
+    "src/psr/algorithms/fpo.py": "98f88398ebb42e350875bafd7b6cf935348f43b792de3cfbe2d458f653d2be2d",
+    "src/psr/algorithms/reinflow.py": "88bf02558bdc2a705d0da2ffed5e64e1a5218ddd438918508f8110b6911150f4",
+    "src/psr/cpu_gate/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/psr/cpu_gate/cli.py": "dd50fde996bc8da2c54fd5ab17e825d0c8cf08c206389f3974d73779503e4772",
+    "src/psr/cpu_gate/common.py": "30be2860b6bb467a324bca7c366ed3085b8c07bb1762488067fb0b7b8815d95c",
+    "src/psr/cpu_gate/learn.py": "162e5b160f9649a90a823254445064ce4501da8234863e2f25972e28ff6c0f2f",
+    "src/psr/cpu_gate/linear.py": "0256cc535899218b374f8b227e4803fab215e4bb5905bcbff16986fc7ca3433d",
+    "src/psr/cpu_gate/nonlinear.py": "04bc21a7c635c44e0329960de8abffdcda2b0a6bec16bdba179545e95f75390f",
+    "src/psr/cpu_gate/posterior.py": "98414aec85b02e8b7ecdb4a55dbeb14742785cc608152cec2260cac781b2e4bf",
+    "src/psr/cpu_gate/regression.py": "4261d6a87423f00a5650e55f16be47ba384c074bebf9928ce339fad6cf57e0b3",
+    "src/psr/cpu_gate/report.py": "d844fcd84c790bbda9a68bb7e8cfd52070f683f812c56c8572cf068660bdc8c2",
+    "src/psr/cpu_gate/tasks.py": "c9e02906fd70ffe7b0a40891eded037c6cb2f0c7607010ec45d8dd7dfeb130ba",
+    "src/psr/envs/chunk.py": "5f400e898bd455fa167ce69796ddaba9e0b91a8556da596852c9c9e9a0e6faf1",
+    "src/psr/evaluation/robot.py": "822997e1dbc2f3191dc586b758d564c4e314c64e33222b8ecd310b742578ddfb",
+    "src/psr/models/flow.py": "b56e8754fc1b1cef467c99db3d27cb4adcf1836fbfedc8da059e33b210f68718",
+    "src/psr/samplers/strict.py": "32efd40ab08a65d3dbf018c54aa64c914f2df5d22bc951b80f13b2c1c2b0b73d",
+    "src/psr/utils.py": "cb4f71dbb31e3c7a305ca8fc1f43e2680aefa8e9a22deb5306e560bfe5cf9b4f"
+  },
+  "settings": {
+    "threads": 1,
+    "cpu_target_seconds": 14400,
+    "cpu_limit_seconds": 28800,
+    "development_seeds": [
+      31001,
+      31002,
+      31003
+    ],
+    "confirmation_seeds": [
+      91001,
+      91002,
+      91003,
+      91004,
+      91005,
+      91006,
+      91007,
+      91008,
+      91009,
+      91010
+    ],
+    "learning_rates": [
+      0.0001,
+      0.0003
+    ],
+    "clip": 0.2,
+    "budget_options": [
+      8192,
+      16384,
+      32768
+    ],
+    "preferred_budget": 8192,
+    "development_budget": 2048,
+    "rollout_decisions": 128,
+    "minibatch": 64,
+    "epochs": 2,
+    "eval_points": 8,
+    "T1_eval_contexts": 512,
+    "T2_eval_episodes": 32,
+    "H": 4,
+    "K": 2,
+    "L": 4,
+    "sigma": 0.05,
+    "hidden_dims": [
+      64,
+      64
+    ],
+    "bc_steps": 1000,
+    "bc_batch": 128,
+    "bc_seed": 41101,
+    "gamma": 0.99,
+    "lambda": 0.95,
+    "linear_outer_draws": 4096,
+    "nonlinear_outer_draws": 192,
+    "joint_kl_levels": [
+      0.02,
+      0.1,
+      0.5
+    ],
+    "D_gate": {
+      "minimum_settings": 2,
+      "Gp_max": 0.1,
+      "Gf_min": 0.25,
+      "gap_min": 0.15
+    },
+    "combination_min_relative_gain": 0.01,
+    "T1_practical_gain": 0.1,
+    "T2_noninferiority_absolute_auc": 2.0
+  },
+  "selected_budget": 8192,
+  "frozen_methods": {
+    "T1": {
+      "terminal_only_exact": 0.0003,
+      "global_0.15": 0.0003,
+      "dppo_adapted": 0.0003,
+      "reinflow_adapted": 0.0003,
+      "fpo_adapted": 0.0003,
+      "guide_full": 0.0003,
+      "action_1": 0.0003
+    },
+    "T2": {
+      "terminal_only_exact": 0.0003,
+      "global_0.15": 0.0001,
+      "guide_full": 0.0003,
+      "fpo_adapted": 0.0003
+    }
+  },
+  "champions": [
+    "guide_full",
+    "action_1"
+  ],
+  "samplers": {
+    "global_0.15": {
+      "name": "global_0.15",
+      "rho": 0.15,
+      "block": "global",
+      "guide": "",
+      "fork": "",
+      "target": "partial",
+      "M": 4
+    },
+    "global_0.5": {
+      "name": "global_0.5",
+      "rho": 0.5,
+      "block": "global",
+      "guide": "",
+      "fork": "",
+      "target": "partial",
+      "M": 4
+    },
+    "global_0.8": {
+      "name": "global_0.8",
+      "rho": 0.8,
+      "block": "global",
+      "guide": "",
+      "fork": "",
+      "target": "partial",
+      "M": 4
+    },
+    "global_1": {
+      "name": "global_1",
+      "rho": 1.0,
+      "block": "global",
+      "guide": "",
+      "fork": "",
+      "target": "partial",
+      "M": 4
+    },
+    "time_0.5": {
+      "name": "time_0.5",
+      "rho": 0.5,
+      "block": "time",
+      "guide": "",
+      "fork": "",
+      "target": "partial",
+      "M": 4
+    },
+    "time_1": {
+      "name": "time_1",
+      "rho": 1.0,
+      "block": "time",
+      "guide": "",
+      "fork": "",
+      "target": "partial",
+      "M": 4
+    },
+    "action_0.5": {
+      "name": "action_0.5",
+      "rho": 0.5,
+      "block": "action",
+      "guide": "",
+      "fork": "",
+      "target": "partial",
+      "M": 4
+    },
+    "action_1": {
+      "name": "action_1",
+      "rho": 1.0,
+      "block": "action",
+      "guide": "",
+      "fork": "",
+      "target": "partial",
+      "M": 4
+    },
+    "guide_full": {
+      "name": "guide_full",
+      "rho": 0.15,
+      "block": "global",
+      "guide": "full",
+      "fork": "",
+      "target": "partial",
+      "M": 4
+    },
+    "guide_diag": {
+      "name": "guide_diag",
+      "rho": 0.15,
+      "block": "global",
+      "guide": "diag",
+      "fork": "",
+      "target": "partial",
+      "M": 4
+    },
+    "global_hard": {
+      "name": "global_hard",
+      "rho": 0.5,
+      "block": "global",
+      "guide": "",
+      "fork": "hard",
+      "target": "partial",
+      "M": 4
+    },
+    "global_soft": {
+      "name": "global_soft",
+      "rho": 0.5,
+      "block": "global",
+      "guide": "",
+      "fork": "soft",
+      "target": "partial",
+      "M": 4
+    },
+    "A_C_hard": {
+      "name": "A_C_hard",
+      "rho": 1.0,
+      "block": "action",
+      "guide": "",
+      "fork": "hard",
+      "target": "partial",
+      "M": 4
+    },
+    "A_C_soft": {
+      "name": "A_C_soft",
+      "rho": 1.0,
+      "block": "action",
+      "guide": "",
+      "fork": "soft",
+      "target": "partial",
+      "M": 4
+    },
+    "B_C_hard": {
+      "name": "B_C_hard",
+      "rho": 0.15,
+      "block": "global",
+      "guide": "full",
+      "fork": "hard",
+      "target": "partial",
+      "M": 4
+    },
+    "B_C_soft": {
+      "name": "B_C_soft",
+      "rho": 0.15,
+      "block": "global",
+      "guide": "full",
+      "fork": "soft",
+      "target": "partial",
+      "M": 4
+    }
+  },
+  "development_selected_lr": {
+    "terminal_only_exact": 0.0003,
+    "global_0.15": 0.0003,
+    "dppo_adapted": 0.0003,
+    "reinflow_adapted": 0.0003,
+    "fpo_adapted": 0.0003,
+    "full_joint_exact": 0.0003,
+    "action_1": 0.0003,
+    "guide_full": 0.0003,
+    "global_soft": 0.0003,
+    "global_hard": 0.0003,
+    "A_C_hard": 0.0003,
+    "A_C_soft": 0.0003,
+    "B_C_hard": 0.0003,
+    "B_C_soft": 0.0003
+  },
+  "development_AUC": {
+    "terminal_only_exact": 0.04448898796302577,
+    "global_0.15": 0.04464443998100857,
+    "dppo_adapted": 0.061035431222990155,
+    "reinflow_adapted": 0.05604204760553936,
+    "fpo_adapted": 0.04512257920578122,
+    "full_joint_exact": 0.04480545618571341,
+    "action_1": 0.044415517089267574,
+    "guide_full": 0.04277471328775088,
+    "global_soft": 0.04464260170546671,
+    "global_hard": 0.04451474314555526,
+    "A_C_hard": 0.04418917830723027,
+    "A_C_soft": 0.04443111573345959,
+    "B_C_hard": 0.043121036452551685,
+    "B_C_soft": 0.043117173636953034
+  },
+  "independent_seeds": [
+    91001,
+    91002,
+    91003,
+    91004,
+    91005,
+    91006,
+    91007,
+    91008,
+    91009,
+    91010
+  ],
+  "development_seeds": [
+    31001,
+    31002,
+    31003
+  ],
+  "bc_sha256": {
+    "flow": "0f5e0f7b00bfc90317ad6dbfc5246abbdf9d6c20200df9711c5b52f7438a1308",
+    "diffusion": "f29cda93420c6f1c87a98ecc5c8b55af065bbfad8ee5634b94ceb6229652c452"
+  }
+}

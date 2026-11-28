@@ -62,3 +62,18 @@ PSR_SMOKE_ATTEMPT=4 OMP_NUM_THREADS=4 .venv/bin/python scripts/smoke_runner.py
 ```
 
 恢复checkpoint包含native MuJoCo model、完整integration state和控制器/观测缓存，单份约325MB；保存在被Git忽略的checkpoints内，路径与SHA见各manifest。XML恢复曾导致细微偏差，现已保留精确native模型常量。正式机器人训练仍需要CUDA GPU，并应准备足够checkpoint磁盘；本机没有将这些大文件提交到普通Git对象。
+
+## CPU gate v1
+
+在子项目目录、已有锁定环境和 pinned upstream cache 下运行。GridWorld 额外依赖单独锁定，正式机器人入口不参与。
+
+```bash
+uv pip install --python .venv/bin/python -r configs/cpu_gate_v1/requirements.txt
+bash scripts/run_cpu_gate.sh all
+bash scripts/run_cpu_gate.sh confirm --task T1 --method guide_full --seed 91001
+bash scripts/run_cpu_gate.sh run --task T1 --method global_0.15 --seed 31001 --lr .0003
+bash scripts/run_cpu_gate.sh report
+.venv/bin/python scripts/cpu_gate_review.py
+```
+
+阶段也可分别调用 correctness、mechanism、speed、develop、confirm、report。确认只使用冻结清单中的任务、方法和种子。相同命令恢复完整 update 保存点，且校验配置、模型、数据和归一化定义。本地 checkpoint 索引位于逐种子结果。协议、结果和判断见 [CPU gate v1 审查报告](reports/cpu_gate_v1/REVIEW_SUMMARY.md)。

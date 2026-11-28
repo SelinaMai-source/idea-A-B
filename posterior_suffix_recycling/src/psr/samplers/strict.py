@@ -38,6 +38,7 @@ class Chain:
         z = torch.randn(
             (len(obs), actor.H, actor.action_dim),
             device=obs.device,
+            dtype=obs.dtype,
             generator=generator,
         )
         trace = [z]
@@ -45,7 +46,7 @@ class Chain:
         for l in range(self.L):
             mu = self.mean(actor, z, obs, l)
             z = mu + self.sigma * torch.randn(
-                z.shape, device=z.device, generator=generator
+                z.shape, device=z.device, dtype=z.dtype, generator=generator
             )
             lp = lp + normal_logp(z, mu, self.sigma).sum((-1, -2))
             trace.append(z)
@@ -154,3 +155,35 @@ def ppo_loss(log_ratio, advantage, epsilon=0.2):
         )
     a = advantage.detach().double()
     return -torch.minimum(r * a, r.clamp(1 - epsilon, 1 + epsilon) * a).mean()
+
+
+def candidate_log_density(chain, policy, obs, states, mode):
+    batch, candidates = states.shape[:2]
+    expanded = obs.repeat_interleave(candidates, dim=0)
+    return chain.log_density(policy, expanded, states.flatten(0, 1), mode).reshape(
+        batch, candidates
+    )
+
+
+@dataclass(frozen=True)
+class OldDensityCache:
+    binding: tuple
+    values: torch.Tensor
+
+    @classmethod
+    @torch.no_grad()
+    def create(cls, chain, old, obs, states, mode, binding):
+        return cls(binding, candidate_log_density(chain, old, obs, states, mode))
+
+    def lookup(self, binding, indices):
+        if binding != self.binding:
+            raise ValueError(
+                "Old density cache does not match rollout/policy/target/sampler"
+            )
+        return self.values[indices]
+
+
+def weighted_log_ratio(ell, weights=None):
+    if weights is None:
+        return torch.logsumexp(ell, -1) - math.log(ell.shape[-1])
+    return torch.logsumexp(ell + weights.detach().log(), -1)

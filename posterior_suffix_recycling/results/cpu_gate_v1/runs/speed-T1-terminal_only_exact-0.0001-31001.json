@@ -1,0 +1,199 @@
+{
+  "run_id": "speed-T1-terminal_only_exact-0.0001-31001",
+  "status": "COMPLETE",
+  "steps": 512,
+  "actions": 1024,
+  "config_hash": "c3bc34ef9ac0ed205023e4bda94f5b633a2ace20f2d41df2d6525e74bcc4a435",
+  "task": "T1",
+  "method": "terminal_only_exact",
+  "stage": "speed",
+  "seed": 31001,
+  "lr": 0.0001,
+  "budget": 512,
+  "checkpoint": "/Users/grantwright/Desktop/科研/10.30新课题/v0/11.28_v0/posterior_suffix_recycling/checkpoints/cpu_gate_v1/speed-T1-terminal_only_exact-0.0001-31001.pt",
+  "checkpoint_sha256": "e6f14d80bf798124eec6d3139fe7ac9ad5fd6cdd6982da5741b99ffc41a64f13",
+  "config": {
+    "task": "T1",
+    "method": "terminal_only_exact",
+    "kernel": null,
+    "lr": 0.0001,
+    "seed": 31001,
+    "stage": "speed",
+    "budget": 512,
+    "protocol": {
+      "threads": 1,
+      "cpu_target_seconds": 14400,
+      "cpu_limit_seconds": 28800,
+      "development_seeds": [
+        31001,
+        31002,
+        31003
+      ],
+      "confirmation_seeds": [
+        91001,
+        91002,
+        91003,
+        91004,
+        91005,
+        91006,
+        91007,
+        91008,
+        91009,
+        91010
+      ],
+      "learning_rates": [
+        0.0001,
+        0.0003
+      ],
+      "clip": 0.2,
+      "budget_options": [
+        8192,
+        16384,
+        32768
+      ],
+      "preferred_budget": 8192,
+      "development_budget": 2048,
+      "rollout_decisions": 128,
+      "minibatch": 64,
+      "epochs": 2,
+      "eval_points": 8,
+      "T1_eval_contexts": 512,
+      "T2_eval_episodes": 32,
+      "H": 4,
+      "K": 2,
+      "L": 4,
+      "sigma": 0.05,
+      "hidden_dims": [
+        64,
+        64
+      ],
+      "bc_steps": 1000,
+      "bc_batch": 128,
+      "bc_seed": 41101,
+      "gamma": 0.99,
+      "lambda": 0.95,
+      "linear_outer_draws": 4096,
+      "nonlinear_outer_draws": 192,
+      "joint_kl_levels": [
+        0.02,
+        0.1,
+        0.5
+      ],
+      "D_gate": {
+        "minimum_settings": 2,
+        "Gp_max": 0.1,
+        "Gf_min": 0.25,
+        "gap_min": 0.15
+      },
+      "combination_min_relative_gain": 0.01,
+      "T1_practical_gain": 0.1,
+      "T2_noninferiority_absolute_auc": 2.0
+    },
+    "task_sha256": "e925d7e360481b375b3ccadf2603114fce3b025f0d471bbd60fcc9575e3d9f3a",
+    "model_structure": [
+      [
+        64,
+        64
+      ],
+      [
+        64,
+        64
+      ]
+    ],
+    "initial_policy_sha256": "dfdf5c795ff115d99c491ac3d95156ae7cc7d922ee5c0dacd5d60c3673d3e0c5",
+    "initial_critic_sha256": "88ea013bf306b2810fc0f7b251f0749bc5cdb7adb590011dae54b070f8764efa",
+    "BC_sha256": "0f5e0f7b00bfc90317ad6dbfc5246abbdf9d6c20200df9711c5b52f7438a1308",
+    "BC_path": "/Users/grantwright/Desktop/科研/10.30新课题/v0/11.28_v0/posterior_suffix_recycling/checkpoints/cpu_gate_v1/bc_flow.pt",
+    "runner_code_sha256": "07334015020d97f422652e61a5546edbce53e59514d43159350f36a00efc38bb"
+  },
+  "curve": [
+    {
+      "step": 0,
+      "actions": 0,
+      "training_seconds": 0.0,
+      "eval_seconds": 0.003684917464852333,
+      "eval_cache_hit": false,
+      "eval_cache_key": "bc87e0aff6bdc38eaef882ffaf6dccb820cbda4eb1d0b7e4c764aa63bb55f48a",
+      "reward": -0.04718751832842827,
+      "eval_count": 512
+    },
+    {
+      "step": 256,
+      "actions": 512,
+      "training_seconds": 0.0339026665315032,
+      "eval_seconds": 0.007005958817899227,
+      "reward": -0.046294890344142914,
+      "eval_count": 512
+    },
+    {
+      "step": 512,
+      "actions": 1024,
+      "training_seconds": 0.05857783369719982,
+      "eval_seconds": 0.010471334680914879,
+      "reward": -0.0460004024207592,
+      "eval_count": 512
+    }
+  ],
+  "diagnostics": [
+    {
+      "step": 128,
+      "old_policy_sha256": "dfdf5c795ff115d99c491ac3d95156ae7cc7d922ee5c0dacd5d60c3673d3e0c5",
+      "rollout_id": "speed-T1-terminal_only_exact-0.0001-31001:0",
+      "guide_seconds": 0.0,
+      "posterior_seconds": 0.0,
+      "old_density_seconds": 0.0015670424327254295,
+      "density_seconds": 0.006866790354251862,
+      "backward_seconds": 0.008911125361919403,
+      "optimizer_steps": 4,
+      "later_minibatch_max_abs_log_ratio": 1.0262536012415104
+    },
+    {
+      "step": 256,
+      "old_policy_sha256": "a219890f60bff295a564d431012da8efd2ea0192eeebfa982165b917bffa80b1",
+      "rollout_id": "speed-T1-terminal_only_exact-0.0001-31001:1",
+      "guide_seconds": 0.0,
+      "posterior_seconds": 0.0,
+      "old_density_seconds": 0.0011236248537898064,
+      "density_seconds": 0.005574831739068031,
+      "backward_seconds": 0.006304207257926464,
+      "optimizer_steps": 4,
+      "later_minibatch_max_abs_log_ratio": 0.4698247303833476
+    },
+    {
+      "step": 384,
+      "old_policy_sha256": "8db236bef318abd6f320c30bfad36eb35650b75470961cc0578c58f73619cb0f",
+      "rollout_id": "speed-T1-terminal_only_exact-0.0001-31001:2",
+      "guide_seconds": 0.0,
+      "posterior_seconds": 0.0,
+      "old_density_seconds": 0.0011894172057509422,
+      "density_seconds": 0.004977249540388584,
+      "backward_seconds": 0.005193166434764862,
+      "optimizer_steps": 4,
+      "later_minibatch_max_abs_log_ratio": 0.4670244628124962
+    },
+    {
+      "step": 512,
+      "old_policy_sha256": "e94ffec3a0511930954ac0566d56ce065f3ab8091639e2afc80549bf484b5cba",
+      "rollout_id": "speed-T1-terminal_only_exact-0.0001-31001:3",
+      "guide_seconds": 0.0,
+      "posterior_seconds": 0.0,
+      "old_density_seconds": 0.0010887086391448975,
+      "density_seconds": 0.005069499835371971,
+      "backward_seconds": 0.005190498195588589,
+      "optimizer_steps": 4,
+      "later_minibatch_max_abs_log_ratio": 0.35428032359053674
+    }
+  ],
+  "AUC": 0.046444425359368324,
+  "initialization": -0.04718751832842827,
+  "final": -0.0460004024207592,
+  "improvement": 0.0011871159076690674,
+  "train_seconds": 0.05857783369719982,
+  "eval_seconds": 0.010471334680914879,
+  "measured_eval_seconds": 0.010471334680914879,
+  "invocation_seconds": 0.08195704221725464,
+  "peak_rss_mb": 255.703125,
+  "actor_parameters": 7608,
+  "critic_parameters": 4545,
+  "adaptation": "strict Gaussian policy"
+}

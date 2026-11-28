@@ -18,9 +18,12 @@ def proxy(old_loss, new_loss):
 
 
 @torch.no_grad()
-def sample(actor, obs, generator, steps=10):
-    z = torch.randn(
-        (len(obs), actor.H, actor.action_dim), device=obs.device, generator=generator
+def sample(actor, obs, generator, steps=10, *, zero_noise=False):
+    shape = (len(obs), actor.H, actor.action_dim)
+    z = (
+        torch.zeros(shape, device=obs.device)
+        if zero_noise
+        else torch.randn(shape, device=obs.device, generator=generator)
     )
     for l in range(steps):
         z = z + actor(z, l / steps, obs) / steps

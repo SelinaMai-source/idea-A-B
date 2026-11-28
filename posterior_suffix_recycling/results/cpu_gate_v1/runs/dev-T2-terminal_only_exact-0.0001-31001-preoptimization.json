@@ -1,0 +1,228 @@
+{
+  "run_id": "dev-T2-terminal_only_exact-0.0001-31001-preoptimization",
+  "status": "INTERRUPTED",
+  "steps": 768,
+  "actions": 768,
+  "config_hash": "3d6d12f80f38d6adc7fcef895f0bc0fb993d48230d98828895f0abe7cf9286b4",
+  "task": "T2",
+  "method": "terminal_only_exact",
+  "stage": "dev",
+  "seed": 31001,
+  "lr": 0.0001,
+  "budget": 2048,
+  "checkpoint": "/Users/grantwright/Desktop/\u79d1\u7814/10.30\u65b0\u8bfe\u9898/v0/11.28_v0/posterior_suffix_recycling/checkpoints/cpu_gate_v1/dev-T2-terminal_only_exact-0.0001-31001-preoptimization.pt",
+  "checkpoint_sha256": "acd46cc73a6ce68c338d9bd36254dc786e27690d9d0362e5ee7d683841abf724",
+  "config": {
+    "task": "T2",
+    "method": "terminal_only_exact",
+    "kernel": null,
+    "lr": 0.0001,
+    "seed": 31001,
+    "stage": "dev",
+    "budget": 2048,
+    "protocol": {
+      "threads": 1,
+      "cpu_target_seconds": 14400,
+      "cpu_limit_seconds": 28800,
+      "development_seeds": [
+        31001,
+        31002,
+        31003
+      ],
+      "confirmation_seeds": [
+        91001,
+        91002,
+        91003,
+        91004,
+        91005,
+        91006,
+        91007,
+        91008,
+        91009,
+        91010
+      ],
+      "learning_rates": [
+        0.0001,
+        0.0003
+      ],
+      "clip": 0.2,
+      "budget_options": [
+        8192,
+        16384,
+        32768
+      ],
+      "preferred_budget": 8192,
+      "development_budget": 2048,
+      "rollout_decisions": 128,
+      "minibatch": 64,
+      "epochs": 2,
+      "eval_points": 8,
+      "T1_eval_contexts": 512,
+      "T2_eval_episodes": 32,
+      "H": 4,
+      "K": 2,
+      "L": 4,
+      "sigma": 0.05,
+      "hidden_dims": [
+        64,
+        64
+      ],
+      "bc_steps": 1000,
+      "bc_batch": 128,
+      "bc_seed": 41101,
+      "gamma": 0.99,
+      "lambda": 0.95,
+      "linear_outer_draws": 4096,
+      "nonlinear_outer_draws": 192,
+      "joint_kl_levels": [
+        0.02,
+        0.1,
+        0.5
+      ],
+      "D_gate": {
+        "minimum_settings": 2,
+        "Gp_max": 0.1,
+        "Gf_min": 0.25,
+        "gap_min": 0.15
+      },
+      "combination_min_relative_gain": 0.01,
+      "T1_practical_gain": 0.1,
+      "T2_noninferiority_absolute_auc": 2.0
+    },
+    "task_sha256": "201294d33042b9880d6eb0e558eabd95162e25daa81786ac8430bb98bb13f7d7",
+    "model_structure": [
+      [
+        64,
+        64
+      ],
+      [
+        64,
+        64
+      ]
+    ],
+    "initial_policy_sha256": "76d568cd54beb4748db0ef80cc435c62142020c571ced4851c004febfbf4c2b7",
+    "initial_critic_sha256": "175d6c2789faf231ea91e52b25b5ab1ca72fd798acb4d59a7162a1b58fb79849",
+    "BC_sha256": null,
+    "BC_path": null,
+    "runner_code_sha256": "f68efbd2fcd645c2cdc58c6bef56c7a028b5b766406228bcb26f1985d6fbf345"
+  },
+  "curve": [
+    {
+      "step": 0,
+      "actions": 0,
+      "training_seconds": 0.0,
+      "eval_seconds": 1.9101585829630494,
+      "eval_cache_hit": false,
+      "eval_cache_key": "3e865f2e6e27d1336e834395f2cec99f17f9bc929eababa7bee42dd0af1d5dd2",
+      "discounted_return": 9.247152638570846,
+      "success": 0.6875,
+      "goal_steps": 46.22727272727273,
+      "eval_count": 32
+    },
+    {
+      "step": 256,
+      "actions": 256,
+      "training_seconds": 0.02097233384847641,
+      "eval_seconds": 3.8125629583373666,
+      "discounted_return": 7.904500168062551,
+      "success": 0.53125,
+      "goal_steps": 34.705882352941174,
+      "eval_count": 32
+    },
+    {
+      "step": 512,
+      "actions": 512,
+      "training_seconds": 0.045130250975489616,
+      "eval_seconds": 5.758183958940208,
+      "discounted_return": 8.175030596768753,
+      "success": 0.53125,
+      "goal_steps": 31.058823529411764,
+      "eval_count": 32
+    },
+    {
+      "step": 768,
+      "actions": 768,
+      "training_seconds": 0.06358883436769247,
+      "eval_seconds": 7.662753000855446,
+      "discounted_return": 8.175030596768753,
+      "success": 0.53125,
+      "goal_steps": 31.058823529411764,
+      "eval_count": 32
+    }
+  ],
+  "diagnostics": [
+    {
+      "step": 255,
+      "old_policy_sha256": "76d568cd54beb4748db0ef80cc435c62142020c571ced4851c004febfbf4c2b7",
+      "rollout_id": "dev-T2-terminal_only_exact-0.0001-31001:0",
+      "guide_seconds": 0.0,
+      "posterior_seconds": 0.0,
+      "old_density_seconds": 0.0011962922289967537,
+      "density_seconds": 0.005380458198487759,
+      "backward_seconds": 0.00598570890724659,
+      "optimizer_steps": 4,
+      "later_minibatch_max_abs_log_ratio": 0.1504645635003854
+    },
+    {
+      "step": 256,
+      "old_policy_sha256": "756f28e13afe479c22d08ef4e47475208aa0edbfd4d1dd9dc899488714561590",
+      "rollout_id": "dev-T2-terminal_only_exact-0.0001-31001:1",
+      "guide_seconds": 0.0,
+      "posterior_seconds": 0.0,
+      "old_density_seconds": 0.00034695863723754883,
+      "density_seconds": 0.00034695863723754883,
+      "backward_seconds": 0.0,
+      "optimizer_steps": 0,
+      "later_minibatch_max_abs_log_ratio": 0.0
+    },
+    {
+      "step": 508,
+      "old_policy_sha256": "756f28e13afe479c22d08ef4e47475208aa0edbfd4d1dd9dc899488714561590",
+      "rollout_id": "dev-T2-terminal_only_exact-0.0001-31001:2",
+      "guide_seconds": 0.0,
+      "posterior_seconds": 0.0,
+      "old_density_seconds": 0.0012002913281321526,
+      "density_seconds": 0.005390332080423832,
+      "backward_seconds": 0.005825459957122803,
+      "optimizer_steps": 4,
+      "later_minibatch_max_abs_log_ratio": 0.16072261075628091
+    },
+    {
+      "step": 512,
+      "old_policy_sha256": "74c9c60b2b1aeb1b1da9e009368cfd94e552c9eb2c8f351d81d589bd48555320",
+      "rollout_id": "dev-T2-terminal_only_exact-0.0001-31001:3",
+      "guide_seconds": 0.0,
+      "posterior_seconds": 0.0,
+      "old_density_seconds": 0.0003414582461118698,
+      "density_seconds": 0.001363249495625496,
+      "backward_seconds": 0.001957166939973831,
+      "optimizer_steps": 2,
+      "later_minibatch_max_abs_log_ratio": 0.015939303750190703
+    },
+    {
+      "step": 768,
+      "old_policy_sha256": "902bf729da1bbc53550da1fe41430e0b323109af4d6b5faf6852f2e2e336e5ee",
+      "rollout_id": "dev-T2-terminal_only_exact-0.0001-31001:4",
+      "guide_seconds": 0.0,
+      "posterior_seconds": 0.0,
+      "old_density_seconds": 0.0011326661333441734,
+      "density_seconds": 0.0051984163001179695,
+      "backward_seconds": 0.005782333202660084,
+      "optimizer_steps": 4,
+      "later_minibatch_max_abs_log_ratio": 0.09863478615823595
+    }
+  ],
+  "AUC": null,
+  "initialization": 9.247152638570846,
+  "final": null,
+  "improvement": null,
+  "train_seconds": 0.06358883436769247,
+  "eval_seconds": 7.662753000855446,
+  "measured_eval_seconds": 7.662753000855446,
+  "invocation_seconds": 8.689444333314896,
+  "peak_rss_mb": 237.734375,
+  "actor_parameters": 7480,
+  "critic_parameters": 4417,
+  "adaptation": "strict Gaussian policy",
+  "reason": "Intentional pause at update boundary to optimize immutable reward-map construction. Restarted the incomplete run under the exact same seed and protocol."
+}

@@ -1,0 +1,205 @@
+{
+  "run_id": "speed-T2-reinflow_adapted-0.0001-31001",
+  "status": "COMPLETE",
+  "steps": 512,
+  "actions": 512,
+  "config_hash": "68e8f75374e671603043e8b4ae4efc8542e0c03dd78218b89487fa441bc4f3f4",
+  "task": "T2",
+  "method": "reinflow_adapted",
+  "stage": "speed",
+  "seed": 31001,
+  "lr": 0.0001,
+  "budget": 512,
+  "checkpoint": "/Users/grantwright/Desktop/科研/10.30新课题/v0/11.28_v0/posterior_suffix_recycling/checkpoints/cpu_gate_v1/speed-T2-reinflow_adapted-0.0001-31001.pt",
+  "checkpoint_sha256": "03c4f620b7faba253a60fea2854a7eeaab0337c606aeb369c9e32e6668d6c8b4",
+  "config": {
+    "task": "T2",
+    "method": "reinflow_adapted",
+    "kernel": null,
+    "lr": 0.0001,
+    "seed": 31001,
+    "stage": "speed",
+    "budget": 512,
+    "protocol": {
+      "threads": 1,
+      "cpu_target_seconds": 14400,
+      "cpu_limit_seconds": 28800,
+      "development_seeds": [
+        31001,
+        31002,
+        31003
+      ],
+      "confirmation_seeds": [
+        91001,
+        91002,
+        91003,
+        91004,
+        91005,
+        91006,
+        91007,
+        91008,
+        91009,
+        91010
+      ],
+      "learning_rates": [
+        0.0001,
+        0.0003
+      ],
+      "clip": 0.2,
+      "budget_options": [
+        8192,
+        16384,
+        32768
+      ],
+      "preferred_budget": 8192,
+      "development_budget": 2048,
+      "rollout_decisions": 128,
+      "minibatch": 64,
+      "epochs": 2,
+      "eval_points": 8,
+      "T1_eval_contexts": 512,
+      "T2_eval_episodes": 32,
+      "H": 4,
+      "K": 2,
+      "L": 4,
+      "sigma": 0.05,
+      "hidden_dims": [
+        64,
+        64
+      ],
+      "bc_steps": 1000,
+      "bc_batch": 128,
+      "bc_seed": 41101,
+      "gamma": 0.99,
+      "lambda": 0.95,
+      "linear_outer_draws": 4096,
+      "nonlinear_outer_draws": 192,
+      "joint_kl_levels": [
+        0.02,
+        0.1,
+        0.5
+      ],
+      "D_gate": {
+        "minimum_settings": 2,
+        "Gp_max": 0.1,
+        "Gf_min": 0.25,
+        "gap_min": 0.15
+      },
+      "combination_min_relative_gain": 0.01,
+      "T1_practical_gain": 0.1,
+      "T2_noninferiority_absolute_auc": 2.0
+    },
+    "task_sha256": "258d11104602051d4c56284c20b39613cef2b5117da19854d01840a0577db384",
+    "model_structure": [
+      [
+        64,
+        64
+      ],
+      [
+        64,
+        64
+      ]
+    ],
+    "initial_policy_sha256": "120887893c5ddd14e32d5521ab47ad1c997cc79fbde85f66377fed511f3f8acd",
+    "initial_critic_sha256": "ddd87503a692030ed820d76830ae469bbe9b0ca3ea0a4780da3a4817ad8e8177",
+    "BC_sha256": null,
+    "BC_path": null,
+    "runner_code_sha256": "07334015020d97f422652e61a5546edbce53e59514d43159350f36a00efc38bb"
+  },
+  "curve": [
+    {
+      "step": 0,
+      "actions": 0,
+      "training_seconds": 0.0,
+      "eval_seconds": 1.9394480418413877,
+      "eval_cache_hit": false,
+      "eval_cache_key": "4c2bfc0f98c34a969642faf64f4daab1427b8e7d133d05a9a5ec9edf4c208876",
+      "discounted_return": 6.487336241898671,
+      "success": 0.4375,
+      "goal_steps": 34.57142857142857,
+      "eval_count": 32
+    },
+    {
+      "step": 256,
+      "actions": 256,
+      "training_seconds": 0.02932904101908207,
+      "eval_seconds": 4.037047042511404,
+      "discounted_return": 6.975918598808728,
+      "success": 0.5,
+      "goal_steps": 42.0625,
+      "eval_count": 32
+    },
+    {
+      "step": 512,
+      "actions": 512,
+      "training_seconds": 0.05965787451714277,
+      "eval_seconds": 6.001861501485109,
+      "discounted_return": 6.751003470836608,
+      "success": 0.46875,
+      "goal_steps": 38.13333333333333,
+      "eval_count": 32
+    }
+  ],
+  "diagnostics": [
+    {
+      "step": 255,
+      "old_policy_sha256": "120887893c5ddd14e32d5521ab47ad1c997cc79fbde85f66377fed511f3f8acd",
+      "rollout_id": "speed-T2-reinflow_adapted-0.0001-31001:0",
+      "guide_seconds": 0.0,
+      "posterior_seconds": 0.0,
+      "old_density_seconds": 0.002046540379524231,
+      "density_seconds": 0.009304290637373924,
+      "backward_seconds": 0.007484748959541321,
+      "optimizer_steps": 4,
+      "later_minibatch_max_abs_log_ratio": 0.0016289949417114258
+    },
+    {
+      "step": 256,
+      "old_policy_sha256": "72aa6b8e2860a93a790a0f21550045023c5dc5f2bf0b4654f7c3e5c6e6ec01e4",
+      "rollout_id": "speed-T2-reinflow_adapted-0.0001-31001:1",
+      "guide_seconds": 0.0,
+      "posterior_seconds": 0.0,
+      "old_density_seconds": 0.0007354170083999634,
+      "density_seconds": 0.0007354170083999634,
+      "backward_seconds": 0.0,
+      "optimizer_steps": 0,
+      "later_minibatch_max_abs_log_ratio": 0.0
+    },
+    {
+      "step": 510,
+      "old_policy_sha256": "72aa6b8e2860a93a790a0f21550045023c5dc5f2bf0b4654f7c3e5c6e6ec01e4",
+      "rollout_id": "speed-T2-reinflow_adapted-0.0001-31001:2",
+      "guide_seconds": 0.0,
+      "posterior_seconds": 0.0,
+      "old_density_seconds": 0.0021888744086027145,
+      "density_seconds": 0.009489040821790695,
+      "backward_seconds": 0.0075607094913721085,
+      "optimizer_steps": 4,
+      "later_minibatch_max_abs_log_ratio": 0.001378525048494339
+    },
+    {
+      "step": 512,
+      "old_policy_sha256": "d9f62b711f12018d0f4b3bebfe09f1c67d6d2f3871d9078bb5b5fc1c9bc1f69a",
+      "rollout_id": "speed-T2-reinflow_adapted-0.0001-31001:3",
+      "guide_seconds": 0.0,
+      "posterior_seconds": 0.0,
+      "old_density_seconds": 0.0007392913103103638,
+      "density_seconds": 0.0007392913103103638,
+      "backward_seconds": 0.0,
+      "optimizer_steps": 0,
+      "later_minibatch_max_abs_log_ratio": 0.0
+    }
+  ],
+  "AUC": 6.797544227588184,
+  "initialization": 6.487336241898671,
+  "final": 6.751003470836608,
+  "improvement": 0.2636672289379369,
+  "train_seconds": 0.05965787451714277,
+  "eval_seconds": 6.001861501485109,
+  "measured_eval_seconds": 6.001861501485109,
+  "invocation_seconds": 7.055137875489891,
+  "peak_rss_mb": 276.078125,
+  "actor_parameters": 13376,
+  "critic_parameters": 4417,
+  "adaptation": "official-code-adapted small-task comparison"
+}

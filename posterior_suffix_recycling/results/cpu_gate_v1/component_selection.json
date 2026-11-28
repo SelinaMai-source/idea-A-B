@@ -1,0 +1,90 @@
+{
+  "singletons": [
+    {
+      "name": "action_1",
+      "rho": 1.0,
+      "block": "action",
+      "guide": "",
+      "fork": "",
+      "target": "partial",
+      "M": 4
+    },
+    {
+      "name": "guide_full",
+      "rho": 0.15,
+      "block": "global",
+      "guide": "full",
+      "fork": "",
+      "target": "partial",
+      "M": 4
+    },
+    {
+      "name": "global_soft",
+      "rho": 0.5,
+      "block": "global",
+      "guide": "",
+      "fork": "soft",
+      "target": "partial",
+      "M": 4
+    }
+  ],
+  "combos": [
+    {
+      "name": "A_C_hard",
+      "rho": 1.0,
+      "block": "action",
+      "guide": "",
+      "fork": "hard",
+      "target": "partial",
+      "M": 4
+    },
+    {
+      "name": "A_C_soft",
+      "rho": 1.0,
+      "block": "action",
+      "guide": "",
+      "fork": "soft",
+      "target": "partial",
+      "M": 4
+    },
+    {
+      "name": "B_C_hard",
+      "rho": 0.15,
+      "block": "global",
+      "guide": "full",
+      "fork": "hard",
+      "target": "partial",
+      "M": 4
+    },
+    {
+      "name": "B_C_soft",
+      "rho": 0.15,
+      "block": "global",
+      "guide": "full",
+      "fork": "soft",
+      "target": "partial",
+      "M": 4
+    }
+  ],
+  "relative_trace_cov_reduction": {
+    "global_0.15": -0.0017071806035586778,
+    "global_0.5": 0.06950784897187756,
+    "global_0.8": 0.19066924056745382,
+    "global_1": 0.2923711031853286,
+    "time_0.5": 0.02799586511407587,
+    "time_1": 0.13730401151089267,
+    "action_0.5": 0.036926454560045785,
+    "action_1": 0.2074354168029542,
+    "guide_full": 0.34120094019189917,
+    "guide_diag": 0.3358847924548118,
+    "global_hard": 0.07281877293577083,
+    "global_soft": 0.07460073137039053
+  },
+  "prespecified_M_sweep": [
+    "guide_full",
+    "action_1"
+  ],
+  "seconds": 10.232945124618709,
+  "selection_rule": "mean relative full-gradient trace covariance reduction at old=new across random and BC; require nonzero acceptance for A/B. C soft is screened paired with hard.",
+  "long_reference": "48 correlated guide-MH states per fixed outer draw. Finite and noisy. Paired differences use independent outer draws; exact only for linear reference."
+}

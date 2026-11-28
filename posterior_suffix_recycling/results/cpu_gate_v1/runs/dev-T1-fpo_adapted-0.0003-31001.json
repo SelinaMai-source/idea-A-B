@@ -1,0 +1,391 @@
+{
+  "run_id": "dev-T1-fpo_adapted-0.0003-31001",
+  "status": "COMPLETE",
+  "steps": 2048,
+  "actions": 4096,
+  "config_hash": "9ef99d5b1ea926d95e81d91bd8e7f8d333bfab43cba8d72d6a41ca140a47d85e",
+  "task": "T1",
+  "method": "fpo_adapted",
+  "stage": "dev",
+  "seed": 31001,
+  "lr": 0.0003,
+  "budget": 2048,
+  "checkpoint": "/Users/grantwright/Desktop/科研/10.30新课题/v0/11.28_v0/posterior_suffix_recycling/checkpoints/cpu_gate_v1/dev-T1-fpo_adapted-0.0003-31001.pt",
+  "checkpoint_sha256": "886a02fcede5fb401a448453b11ccc0fae41a8b718034b236331873060f7daa6",
+  "config": {
+    "task": "T1",
+    "method": "fpo_adapted",
+    "kernel": null,
+    "lr": 0.0003,
+    "seed": 31001,
+    "stage": "dev",
+    "budget": 2048,
+    "protocol": {
+      "threads": 1,
+      "cpu_target_seconds": 14400,
+      "cpu_limit_seconds": 28800,
+      "development_seeds": [
+        31001,
+        31002,
+        31003
+      ],
+      "confirmation_seeds": [
+        91001,
+        91002,
+        91003,
+        91004,
+        91005,
+        91006,
+        91007,
+        91008,
+        91009,
+        91010
+      ],
+      "learning_rates": [
+        0.0001,
+        0.0003
+      ],
+      "clip": 0.2,
+      "budget_options": [
+        8192,
+        16384,
+        32768
+      ],
+      "preferred_budget": 8192,
+      "development_budget": 2048,
+      "rollout_decisions": 128,
+      "minibatch": 64,
+      "epochs": 2,
+      "eval_points": 8,
+      "T1_eval_contexts": 512,
+      "T2_eval_episodes": 32,
+      "H": 4,
+      "K": 2,
+      "L": 4,
+      "sigma": 0.05,
+      "hidden_dims": [
+        64,
+        64
+      ],
+      "bc_steps": 1000,
+      "bc_batch": 128,
+      "bc_seed": 41101,
+      "gamma": 0.99,
+      "lambda": 0.95,
+      "linear_outer_draws": 4096,
+      "nonlinear_outer_draws": 192,
+      "joint_kl_levels": [
+        0.02,
+        0.1,
+        0.5
+      ],
+      "D_gate": {
+        "minimum_settings": 2,
+        "Gp_max": 0.1,
+        "Gf_min": 0.25,
+        "gap_min": 0.15
+      },
+      "combination_min_relative_gain": 0.01,
+      "T1_practical_gain": 0.1,
+      "T2_noninferiority_absolute_auc": 2.0
+    },
+    "task_sha256": "99175127c7708feb1e84cc7caece74ee5779c138471095fb1bfa13137634dc45",
+    "model_structure": [
+      [
+        64,
+        64
+      ],
+      [
+        64,
+        64
+      ]
+    ],
+    "initial_policy_sha256": "dfdf5c795ff115d99c491ac3d95156ae7cc7d922ee5c0dacd5d60c3673d3e0c5",
+    "initial_critic_sha256": "88ea013bf306b2810fc0f7b251f0749bc5cdb7adb590011dae54b070f8764efa",
+    "BC_sha256": "0f5e0f7b00bfc90317ad6dbfc5246abbdf9d6c20200df9711c5b52f7438a1308",
+    "BC_path": "/Users/grantwright/Desktop/科研/10.30新课题/v0/11.28_v0/posterior_suffix_recycling/checkpoints/cpu_gate_v1/bc_flow.pt",
+    "runner_code_sha256": "f68efbd2fcd645c2cdc58c6bef56c7a028b5b766406228bcb26f1985d6fbf345"
+  },
+  "curve": [
+    {
+      "step": 0,
+      "actions": 0,
+      "training_seconds": 0.0,
+      "eval_seconds": 0.007527000270783901,
+      "eval_cache_hit": true,
+      "eval_cache_key": "d0d683578272b7d67c3010e3ca297fc404eb2cf0c2640dbee01edbcdd86fdc3a",
+      "reward": -0.05200790613889694,
+      "eval_count": 512
+    },
+    {
+      "step": 256,
+      "actions": 512,
+      "training_seconds": 0.12088004127144814,
+      "eval_seconds": 0.015429208986461163,
+      "reward": -0.054930444806814194,
+      "eval_count": 512
+    },
+    {
+      "step": 512,
+      "actions": 1024,
+      "training_seconds": 0.24232816603034735,
+      "eval_seconds": 0.02340820897370577,
+      "reward": -0.05576102435588837,
+      "eval_count": 512
+    },
+    {
+      "step": 768,
+      "actions": 1536,
+      "training_seconds": 0.3628378752619028,
+      "eval_seconds": 0.031290626153349876,
+      "reward": -0.04820454120635986,
+      "eval_count": 512
+    },
+    {
+      "step": 1024,
+      "actions": 2048,
+      "training_seconds": 0.4825122095644474,
+      "eval_seconds": 0.03910141717642546,
+      "reward": -0.045457176864147186,
+      "eval_count": 512
+    },
+    {
+      "step": 1280,
+      "actions": 2560,
+      "training_seconds": 0.6030680434778333,
+      "eval_seconds": 0.047082001343369484,
+      "reward": -0.04455992951989174,
+      "eval_count": 512
+    },
+    {
+      "step": 1536,
+      "actions": 3072,
+      "training_seconds": 0.7229988761246204,
+      "eval_seconds": 0.054715126752853394,
+      "reward": -0.04363052546977997,
+      "eval_count": 512
+    },
+    {
+      "step": 1792,
+      "actions": 3584,
+      "training_seconds": 0.8435704167932272,
+      "eval_seconds": 0.06272804364562035,
+      "reward": -0.04273086041212082,
+      "eval_count": 512
+    },
+    {
+      "step": 2048,
+      "actions": 4096,
+      "training_seconds": 0.9642770420759916,
+      "eval_seconds": 0.07081725168973207,
+      "reward": -0.04221227020025253,
+      "eval_count": 512
+    }
+  ],
+  "diagnostics": [
+    {
+      "step": 128,
+      "old_policy_sha256": "dfdf5c795ff115d99c491ac3d95156ae7cc7d922ee5c0dacd5d60c3673d3e0c5",
+      "rollout_id": "dev-T1-fpo_adapted-0.0003-31001:0",
+      "guide_seconds": 0.0,
+      "posterior_seconds": 0.0,
+      "old_density_seconds": 0.011139541864395142,
+      "density_seconds": 0.0322782089933753,
+      "backward_seconds": 0.02455216832458973,
+      "optimizer_steps": 4,
+      "later_minibatch_max_abs_log_ratio": 0.03137252852320671
+    },
+    {
+      "step": 256,
+      "old_policy_sha256": "c68463b77c8b45cccf95c384028b977ec599620e26d02936ef91c5a212eb81da",
+      "rollout_id": "dev-T1-fpo_adapted-0.0003-31001:1",
+      "guide_seconds": 0.0,
+      "posterior_seconds": 0.0,
+      "old_density_seconds": 0.011193499900400639,
+      "density_seconds": 0.032482958398759365,
+      "backward_seconds": 0.024577000178396702,
+      "optimizer_steps": 4,
+      "later_minibatch_max_abs_log_ratio": 0.060672495514154434
+    },
+    {
+      "step": 384,
+      "old_policy_sha256": "984acb8a0d3f1f4ae9e6a52bf6a2cffbf00fd72b04299705759b832d0080ec2a",
+      "rollout_id": "dev-T1-fpo_adapted-0.0003-31001:2",
+      "guide_seconds": 0.0,
+      "posterior_seconds": 0.0,
+      "old_density_seconds": 0.011898791417479515,
+      "density_seconds": 0.03313037473708391,
+      "backward_seconds": 0.02481779456138611,
+      "optimizer_steps": 4,
+      "later_minibatch_max_abs_log_ratio": 0.03230130672454834
+    },
+    {
+      "step": 512,
+      "old_policy_sha256": "90a9eeba486fba3d66e05711531700eebd0b5727aa9c0e6cc8af587ecad22e17",
+      "rollout_id": "dev-T1-fpo_adapted-0.0003-31001:3",
+      "guide_seconds": 0.0,
+      "posterior_seconds": 0.0,
+      "old_density_seconds": 0.011126541532576084,
+      "density_seconds": 0.032178458757698536,
+      "backward_seconds": 0.024612916633486748,
+      "optimizer_steps": 4,
+      "later_minibatch_max_abs_log_ratio": 0.015218799002468586
+    },
+    {
+      "step": 640,
+      "old_policy_sha256": "d28496a7a19aabd8d556ad5f85448692f6298aa021bb37923d824d7d77c7316c",
+      "rollout_id": "dev-T1-fpo_adapted-0.0003-31001:4",
+      "guide_seconds": 0.0,
+      "posterior_seconds": 0.0,
+      "old_density_seconds": 0.011321291327476501,
+      "density_seconds": 0.03225441463291645,
+      "backward_seconds": 0.024451750330626965,
+      "optimizer_steps": 4,
+      "later_minibatch_max_abs_log_ratio": 0.01425780076533556
+    },
+    {
+      "step": 768,
+      "old_policy_sha256": "c5e5788ceeaee0b39324385154efd13afdb4ac44f7e956f0940295378d254f41",
+      "rollout_id": "dev-T1-fpo_adapted-0.0003-31001:5",
+      "guide_seconds": 0.0,
+      "posterior_seconds": 0.0,
+      "old_density_seconds": 0.01111658290028572,
+      "density_seconds": 0.03233079053461552,
+      "backward_seconds": 0.024664334021508694,
+      "optimizer_steps": 4,
+      "later_minibatch_max_abs_log_ratio": 0.01667739450931549
+    },
+    {
+      "step": 896,
+      "old_policy_sha256": "fa3aa9e38aceda8b7a51617f499554a8e2ab9e6bbd4869b872a63cc5b5f07818",
+      "rollout_id": "dev-T1-fpo_adapted-0.0003-31001:6",
+      "guide_seconds": 0.0,
+      "posterior_seconds": 0.0,
+      "old_density_seconds": 0.01144254207611084,
+      "density_seconds": 0.03220633324235678,
+      "backward_seconds": 0.02415095828473568,
+      "optimizer_steps": 4,
+      "later_minibatch_max_abs_log_ratio": 0.013910152018070221
+    },
+    {
+      "step": 1024,
+      "old_policy_sha256": "38d296d12f5ba2bea62ec645b9acfc81bba5a4370b49a37b431a5f258abad6b0",
+      "rollout_id": "dev-T1-fpo_adapted-0.0003-31001:7",
+      "guide_seconds": 0.0,
+      "posterior_seconds": 0.0,
+      "old_density_seconds": 0.011014209128916264,
+      "density_seconds": 0.032130291685462,
+      "backward_seconds": 0.02455150056630373,
+      "optimizer_steps": 4,
+      "later_minibatch_max_abs_log_ratio": 0.01130672637373209
+    },
+    {
+      "step": 1152,
+      "old_policy_sha256": "afdb57d20ff0b42dbfea42373cb347ae5ee49ddd98275e4feb6cd40764595c67",
+      "rollout_id": "dev-T1-fpo_adapted-0.0003-31001:8",
+      "guide_seconds": 0.0,
+      "posterior_seconds": 0.0,
+      "old_density_seconds": 0.011483917012810707,
+      "density_seconds": 0.03249933198094368,
+      "backward_seconds": 0.02447504084557295,
+      "optimizer_steps": 4,
+      "later_minibatch_max_abs_log_ratio": 0.01705773174762726
+    },
+    {
+      "step": 1280,
+      "old_policy_sha256": "ae81c236941a2d26993425827f7fc76b8cbe29936666bbecb7270906c979c766",
+      "rollout_id": "dev-T1-fpo_adapted-0.0003-31001:9",
+      "guide_seconds": 0.0,
+      "posterior_seconds": 0.0,
+      "old_density_seconds": 0.011222499422729015,
+      "density_seconds": 0.03229724708944559,
+      "backward_seconds": 0.024613583460450172,
+      "optimizer_steps": 4,
+      "later_minibatch_max_abs_log_ratio": 0.00858757458627224
+    },
+    {
+      "step": 1408,
+      "old_policy_sha256": "6530100903f49bb2f265acb7e1c5add8055ac3f7ab7ecf614933deb5144517dd",
+      "rollout_id": "dev-T1-fpo_adapted-0.0003-31001:10",
+      "guide_seconds": 0.0,
+      "posterior_seconds": 0.0,
+      "old_density_seconds": 0.01126749999821186,
+      "density_seconds": 0.03230645880103111,
+      "backward_seconds": 0.024473082274198532,
+      "optimizer_steps": 4,
+      "later_minibatch_max_abs_log_ratio": 0.005589460954070091
+    },
+    {
+      "step": 1536,
+      "old_policy_sha256": "fd7f9aeb3c6fa584f15dc16baab9f70cebf3d45a3a7a0b97bfc5c2ca807e0d18",
+      "rollout_id": "dev-T1-fpo_adapted-0.0003-31001:11",
+      "guide_seconds": 0.0,
+      "posterior_seconds": 0.0,
+      "old_density_seconds": 0.011242874898016453,
+      "density_seconds": 0.03226958308368921,
+      "backward_seconds": 0.024174125865101814,
+      "optimizer_steps": 4,
+      "later_minibatch_max_abs_log_ratio": 0.005635445937514305
+    },
+    {
+      "step": 1664,
+      "old_policy_sha256": "d36192895940747ee6e8c90a5322cc8dd5e7a7e225b95fb860e9b3e51279789f",
+      "rollout_id": "dev-T1-fpo_adapted-0.0003-31001:12",
+      "guide_seconds": 0.0,
+      "posterior_seconds": 0.0,
+      "old_density_seconds": 0.011361625045537949,
+      "density_seconds": 0.03245262522250414,
+      "backward_seconds": 0.024678874760866165,
+      "optimizer_steps": 4,
+      "later_minibatch_max_abs_log_ratio": 0.0038342576008290052
+    },
+    {
+      "step": 1792,
+      "old_policy_sha256": "9d6fca5327f7cbea10dcbaf9e08440adcc7a3a625f08128cf5af4d8c67e31db1",
+      "rollout_id": "dev-T1-fpo_adapted-0.0003-31001:13",
+      "guide_seconds": 0.0,
+      "posterior_seconds": 0.0,
+      "old_density_seconds": 0.011135334149003029,
+      "density_seconds": 0.032388792373239994,
+      "backward_seconds": 0.02430624794214964,
+      "optimizer_steps": 4,
+      "later_minibatch_max_abs_log_ratio": 0.0027019204571843147
+    },
+    {
+      "step": 1920,
+      "old_policy_sha256": "58c2e3cf62e84ed4e0166192890e45a943dab1dade7508523bd00450cb07aca1",
+      "rollout_id": "dev-T1-fpo_adapted-0.0003-31001:14",
+      "guide_seconds": 0.0,
+      "posterior_seconds": 0.0,
+      "old_density_seconds": 0.011684750206768513,
+      "density_seconds": 0.03284674882888794,
+      "backward_seconds": 0.024542875587940216,
+      "optimizer_steps": 4,
+      "later_minibatch_max_abs_log_ratio": 0.002715157577767968
+    },
+    {
+      "step": 2048,
+      "old_policy_sha256": "0bd1e8447f4046e8cfedc491de18a1556b795d438ded589b5afb539092b180f5",
+      "rollout_id": "dev-T1-fpo_adapted-0.0003-31001:15",
+      "guide_seconds": 0.0,
+      "posterior_seconds": 0.0,
+      "old_density_seconds": 0.011211000382900238,
+      "density_seconds": 0.03224237356334925,
+      "backward_seconds": 0.02431508246809244,
+      "optimizer_steps": 4,
+      "later_minibatch_max_abs_log_ratio": 0.0012976002180948853
+    }
+  ],
+  "AUC": 0.04779807385057211,
+  "initialization": -0.05200790613889694,
+  "final": -0.04221227020025253,
+  "improvement": 0.00979563593864441,
+  "train_seconds": 0.9642770420759916,
+  "eval_seconds": 0.07081725168973207,
+  "measured_eval_seconds": 0.06329025141894817,
+  "invocation_seconds": 1.0698086246848106,
+  "peak_rss_mb": 237.6875,
+  "actor_parameters": 7608,
+  "critic_parameters": 4545,
+  "adaptation": "official-code-adapted small-task comparison"
+}
