@@ -103,9 +103,9 @@ class Grid:
             dict(info, success=reward == self.env.config.goal_threshold),
         )
 
-    def chunk(self, actions, remaining=None):
+    def chunk(self, actions, remaining=None, K=2):
         result = execute_chunk(
-            self, actions, K=2, gamma=C["gamma"], remaining=remaining
+            self, actions, K=K, gamma=C["gamma"], remaining=remaining
         )
         self.obs = (
             self.env.reset()[0]

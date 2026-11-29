@@ -1,0 +1,326 @@
+{
+  "id": "develop-T2-B-guide_full-K2-32003-f8168c24f979b3d001a7",
+  "fingerprint": "f8168c24f979b3d001a7899b0c2791ecdb3ad34caec184f047fb8033f7a2fa2c",
+  "metadata": {
+    "run": {
+      "task": "T2",
+      "method": "guide_full",
+      "seed": 32003,
+      "lr": 0.001,
+      "schedule": "linear",
+      "stage": "develop",
+      "protocol": "B",
+      "budget": 8192,
+      "K": 2,
+      "time_budget": 0.0,
+      "eval_seed": 62001,
+      "component": null
+    },
+    "component": {
+      "name": "guide_full",
+      "rho": 0.15,
+      "block": "global",
+      "guide": "full",
+      "fork": "",
+      "target": "partial",
+      "M": 4
+    },
+    "source_sha256": "eab256833cc5ba98aa334047a3f3c35d8c9b5a2ef8e64eda4a45cf07db2afe6c",
+    "protocol_sha256": "e1f04444be42d51521f897f27c8cb25b7c885d56709dce881a7a72206bee9547",
+    "settings": {
+      "development_seeds": [
+        32001,
+        32002,
+        32003,
+        32004,
+        32005
+      ],
+      "confirmation_seeds": [
+        92001,
+        92002,
+        92003,
+        92004,
+        92005,
+        92006,
+        92007,
+        92008,
+        92009,
+        92010
+      ],
+      "learning_rates": [
+        0.0001,
+        0.0003,
+        0.001
+      ],
+      "development_budget": 8192,
+      "confirmation_budget": 32768,
+      "rollout_decisions": 128,
+      "minibatch": 64,
+      "epochs": 2,
+      "clip": 0.2,
+      "fpo_samples": 50,
+      "fpo_microbatch": 1024,
+      "hidden_dims": [
+        64,
+        64
+      ],
+      "H": 4,
+      "K": 2,
+      "L": 4,
+      "sigma": 0.05,
+      "threads": 1,
+      "gamma": 0.99,
+      "lambda": 0.95,
+      "grid_max_steps": 100,
+      "grid_parallel_envs": 16,
+      "critic_lr": 0.001,
+      "adam_betas": [
+        0.9,
+        0.999
+      ],
+      "eval_points": 8,
+      "T1_eval_contexts": 1024,
+      "T2_eval_episodes": 64,
+      "T2_final_episodes": 128,
+      "T1_target_reward": -0.02,
+      "T2_target_success": 0.7,
+      "development_eval_seed": 62001,
+      "confirmation_eval_seed": 98001,
+      "mechanism_seed": 620051,
+      "mechanism_draws": 1024,
+      "combination_min_relative_gain": 0.01,
+      "T1_practical_gain": 0.1,
+      "T2_noninferiority_absolute_auc": 0.5,
+      "T2_noninferiority_success": 0.05,
+      "cpu_target_seconds": 14400,
+      "cpu_limit_seconds": 28800
+    },
+    "machine": {
+      "cpu": "Apple M3",
+      "arch": "arm64",
+      "os": "macOS-14.5-arm64-arm-64bit",
+      "python": "3.10.22",
+      "torch": "2.4.0",
+      "numpy": "1.26.4",
+      "threads": 1,
+      "interop_threads": 1
+    },
+    "dataset_sha256": null,
+    "bc_sha256": null,
+    "environment_sha256": "a5c31cd49ad696ae773eebec40aaac7885200a5536132c527cf61db73e3e6dbb",
+    "upstream_lock_sha256": "6adc2ecba60983d79a43db3aafd8114e98edf6478b795f41b23ff8e731bd322d",
+    "initial_actor_sha256": "1e9f0eb68d5b928827a180b969e7150260acbc410a4d45066604420c23c59c71",
+    "initial_critic_sha256": "1c39a392eefd0f58f62e69b25a8816d9cca6bf1dcdd4df779582dfd877095e49",
+    "optimizer": "Adam",
+    "critic_schedule": "fixed",
+    "seed_offsets": {
+      "environment": 1,
+      "rollout": 2,
+      "optimization": 3,
+      "posterior": 4,
+      "calibration": 5,
+      "eval_policy": 10000
+    },
+    "sampler": {
+      "kind": "strict Gaussian",
+      "L": 4,
+      "sigma": 0.05
+    }
+  },
+  "run": {
+    "task": "T2",
+    "method": "guide_full",
+    "seed": 32003,
+    "lr": 0.001,
+    "schedule": "linear",
+    "stage": "develop",
+    "protocol": "B",
+    "budget": 8192,
+    "K": 2,
+    "time_budget": 0.0,
+    "eval_seed": 62001,
+    "component": null
+  },
+  "status": "COMPLETE",
+  "failure": null,
+  "curve": [
+    {
+      "step": 0,
+      "context_queries": 0,
+      "primitive_steps": 0,
+      "training_seconds": 0.0,
+      "evaluation_seconds": 0.046373333781957626,
+      "discounted_return": 8.413768921518198,
+      "success": 0.59375,
+      "goal_steps": 39.55263157894737,
+      "eval_count": 64
+    },
+    {
+      "step": 1024,
+      "context_queries": 514,
+      "primitive_steps": 1024,
+      "training_seconds": 0.5565411252900958,
+      "evaluation_seconds": 0.04326966591179371,
+      "discounted_return": 8.736369155407733,
+      "success": 0.609375,
+      "goal_steps": 38.05128205128205,
+      "eval_count": 64
+    },
+    {
+      "step": 2048,
+      "context_queries": 1027,
+      "primitive_steps": 2048,
+      "training_seconds": 1.0906055392697453,
+      "evaluation_seconds": 0.045576125383377075,
+      "discounted_return": 8.676094408753965,
+      "success": 0.609375,
+      "goal_steps": 39.794871794871796,
+      "eval_count": 64
+    },
+    {
+      "step": 3072,
+      "context_queries": 1540,
+      "primitive_steps": 3072,
+      "training_seconds": 1.6259609153494239,
+      "evaluation_seconds": 0.05027770809829235,
+      "discounted_return": 7.2033880429818735,
+      "success": 0.5,
+      "goal_steps": 37.0,
+      "eval_count": 64
+    },
+    {
+      "step": 4096,
+      "context_queries": 2055,
+      "primitive_steps": 4096,
+      "training_seconds": 2.1768800830468535,
+      "evaluation_seconds": 0.04608704149723053,
+      "discounted_return": 7.044829138557633,
+      "success": 0.5,
+      "goal_steps": 40.15625,
+      "eval_count": 64
+    },
+    {
+      "step": 5120,
+      "context_queries": 2570,
+      "primitive_steps": 5120,
+      "training_seconds": 2.7824490005150437,
+      "evaluation_seconds": 0.046520959585905075,
+      "discounted_return": 9.620489077334577,
+      "success": 0.65625,
+      "goal_steps": 36.19047619047619,
+      "eval_count": 64
+    },
+    {
+      "step": 6144,
+      "context_queries": 3083,
+      "primitive_steps": 6144,
+      "training_seconds": 3.3234609169885516,
+      "evaluation_seconds": 0.043226582929492,
+      "discounted_return": 9.83362181514541,
+      "success": 0.671875,
+      "goal_steps": 35.95348837209303,
+      "eval_count": 64
+    },
+    {
+      "step": 7168,
+      "context_queries": 3597,
+      "primitive_steps": 7168,
+      "training_seconds": 3.870870458893478,
+      "evaluation_seconds": 0.04334687441587448,
+      "discounted_return": 10.602500837294052,
+      "success": 0.734375,
+      "goal_steps": 36.8936170212766,
+      "eval_count": 64
+    },
+    {
+      "step": 8192,
+      "context_queries": 4112,
+      "primitive_steps": 8192,
+      "training_seconds": 4.415769542567432,
+      "evaluation_seconds": 0.06151795946061611,
+      "discounted_return": 9.60821984901836,
+      "success": 0.6484375,
+      "goal_steps": 35.373493975903614,
+      "eval_count": 128
+    }
+  ],
+  "interactions": 8192,
+  "primitive_steps": 8192,
+  "context_queries": 4112,
+  "updates": 40,
+  "training_seconds": 4.415769542567432,
+  "evaluation_seconds": 0.42619625106453896,
+  "rollout_seconds": 0.42861120868474245,
+  "end_to_end_seconds": 4.88020595908165,
+  "peak_rss_mb": 276.1875,
+  "diagnostics": {
+    "acceptance": [
+      37.66145833333333,
+      40
+    ],
+    "acceptance_probability": [
+      37.8701409579697,
+      40
+    ],
+    "movement": [
+      33.42249258350754,
+      40
+    ],
+    "posterior_seconds": [
+      2.8688181657344103,
+      40
+    ],
+    "guide_seconds": [
+      2.5821078745648265,
+      40
+    ],
+    "proposal_count": [
+      12336,
+      40
+    ],
+    "reconstruction_forwards": [
+      760,
+      40
+    ],
+    "guide_forward_batches": [
+      320,
+      40
+    ],
+    "guide_reverse_directions": [
+      65792,
+      40
+    ],
+    "effective_M": [
+      160,
+      40
+    ],
+    "old_density_seconds": [
+      0.1623631725087762,
+      40
+    ],
+    "density_seconds": [
+      0.5731280026957393,
+      40
+    ],
+    "backward_seconds": [
+      0.5210425043478608,
+      40
+    ],
+    "optimizer_steps": [
+      138,
+      40
+    ],
+    "later_minibatch_max_abs_log_ratio": [
+      10.415273909082556,
+      40
+    ],
+    "update_seconds": [
+      4.415769542567432,
+      40
+    ]
+  },
+  "optimizer_steps": 138,
+  "time_overshoot": null,
+  "git_commit": "a195714bd7e038a81cad394eaeddd1dd484cddef",
+  "benchmark": "official-code-adapted small-task comparison"
+}

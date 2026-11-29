@@ -1,0 +1,402 @@
+{
+  "protocol_sha256": "9d9bf6e3f87f2450dc6e6b5eafb30b67152587f9c5c117073779900c14dc3d78",
+  "source_sha256": "eab256833cc5ba98aa334047a3f3c35d8c9b5a2ef8e64eda4a45cf07db2afe6c",
+  "selection_code_sha256": "d45e55a957cf773c460bdd3d78da1471acb7c78a47c14ae8aa395dcdd99d5f24",
+  "benchmark": "official-code-adapted small-task comparison",
+  "settings": {
+    "development_seeds": [
+      32001,
+      32002,
+      32003,
+      32004,
+      32005
+    ],
+    "confirmation_seeds": [
+      92001,
+      92002,
+      92003,
+      92004,
+      92005,
+      92006,
+      92007,
+      92008,
+      92009,
+      92010
+    ],
+    "learning_rates": [
+      0.0001,
+      0.0003,
+      0.001
+    ],
+    "development_budget": 8192,
+    "confirmation_budget": 32768,
+    "rollout_decisions": 128,
+    "minibatch": 64,
+    "epochs": 2,
+    "clip": 0.2,
+    "fpo_samples": 50,
+    "fpo_microbatch": 1024,
+    "hidden_dims": [
+      64,
+      64
+    ],
+    "H": 4,
+    "K": 2,
+    "L": 4,
+    "sigma": 0.05,
+    "threads": 1,
+    "gamma": 0.99,
+    "lambda": 0.95,
+    "grid_max_steps": 100,
+    "grid_parallel_envs": 16,
+    "critic_lr": 0.001,
+    "adam_betas": [
+      0.9,
+      0.999
+    ],
+    "eval_points": 8,
+    "T1_eval_contexts": 1024,
+    "T2_eval_episodes": 64,
+    "T2_final_episodes": 128,
+    "T1_target_reward": -0.02,
+    "T2_target_success": 0.7,
+    "development_eval_seed": 62001,
+    "confirmation_eval_seed": 98001,
+    "mechanism_seed": 620051,
+    "mechanism_draws": 1024,
+    "combination_min_relative_gain": 0.01,
+    "T1_practical_gain": 0.1,
+    "T2_noninferiority_absolute_auc": 0.5,
+    "T2_noninferiority_success": 0.05,
+    "cpu_target_seconds": 14400,
+    "cpu_limit_seconds": 28800
+  },
+  "held_out_seeds": [
+    92001,
+    92002,
+    92003,
+    92004,
+    92005,
+    92006,
+    92007,
+    92008,
+    92009,
+    92010
+  ],
+  "eval_seed": 98001,
+  "eval_pool_seed_scheme": "base + episode index; policy base + 10000",
+  "primary_metrics": {
+    "T1": "regret-AUC ↓",
+    "T2": "discounted return-AUC ↑"
+  },
+  "expected_budget_seconds": 1045.017836689949,
+  "choice_rule": "One highest development AUC per task among PSR estimators, maximum two distinct champions",
+  "protocol_B_schedule": "linear across core and selected E/F/G; fixed during development",
+  "time_schedule_basis": "elapsed training seconds; linear reaches zero at common cutoff",
+  "time_budget_rule": "ceil FPO development 8192-equivalent train seconds, minimum two; true training",
+  "fixed_interaction_workers": 3,
+  "time_and_throughput_workers": 1,
+  "time_budget_seconds": {
+    "T1": 5,
+    "T2": 3
+  },
+  "time_methods": {
+    "T1": [
+      "terminal_only_exact",
+      "global_1",
+      "guide_full",
+      "fpo_adapted",
+      "shared_rank8"
+    ],
+    "T2": [
+      "terminal_only_exact",
+      "global_1",
+      "guide_full",
+      "fpo_adapted",
+      "shared_rank8"
+    ]
+  },
+  "champions": [
+    "shared_rank8",
+    "guide_full"
+  ],
+  "task_champions": {
+    "T1": "shared_rank8",
+    "T2": "guide_full"
+  },
+  "methods": {
+    "T1": {
+      "A": {
+        "terminal_only_exact": {
+          "schedule": "constant",
+          "lr": 0.001,
+          "auc": 0.022496865049470217,
+          "seconds": 0.8199379563331604,
+          "component": null
+        },
+        "global_0.15": {
+          "schedule": "constant",
+          "lr": 0.0003,
+          "auc": 0.0313181129982695,
+          "seconds": 2.7555620428174734,
+          "component": null
+        },
+        "global_1": {
+          "schedule": "constant",
+          "lr": 0.001,
+          "auc": 0.021458829264156522,
+          "seconds": 1.9550725476816297,
+          "component": null
+        },
+        "action_1": {
+          "schedule": "constant",
+          "lr": 0.001,
+          "auc": 0.02225672759814188,
+          "seconds": 2.865034530684352,
+          "component": null
+        },
+        "guide_full": {
+          "schedule": "constant",
+          "lr": 0.001,
+          "auc": 0.02128846364794299,
+          "seconds": 6.297427155449986,
+          "component": null
+        },
+        "dppo_adapted": {
+          "schedule": "constant",
+          "lr": 0.001,
+          "auc": 0.03562381633091718,
+          "seconds": 3.642255519889295,
+          "component": null
+        },
+        "reinflow_adapted": {
+          "schedule": "constant",
+          "lr": 0.001,
+          "auc": 0.025478392490185797,
+          "seconds": 1.885966562665999,
+          "component": null
+        },
+        "fpo_adapted": {
+          "schedule": "linear",
+          "lr": 0.0003,
+          "auc": 0.030819717259146274,
+          "seconds": 5.511957160942257,
+          "component": null
+        },
+        "shared_rank8": {
+          "schedule": "constant",
+          "lr": 0.001,
+          "auc": 0.021161583042703568,
+          "seconds": 3.9487904155626894,
+          "component": null
+        }
+      },
+      "B": {
+        "terminal_only_exact": {
+          "schedule": "linear",
+          "lr": 0.001,
+          "auc": 0.02464364724000916,
+          "seconds": 0.8146211910992861,
+          "component": null
+        },
+        "global_1": {
+          "schedule": "linear",
+          "lr": 0.001,
+          "auc": 0.022928610106464475,
+          "seconds": 2.1059631001204253,
+          "component": null
+        },
+        "guide_full": {
+          "schedule": "linear",
+          "lr": 0.001,
+          "auc": 0.022818021359853446,
+          "seconds": 6.721210157126189,
+          "component": null
+        },
+        "fpo_adapted": {
+          "schedule": "linear",
+          "lr": 0.0003,
+          "auc": 0.030260811862535774,
+          "seconds": 5.595059423521161,
+          "component": null
+        },
+        "terminal_effect_M1": {
+          "schedule": "linear",
+          "lr": 0.001,
+          "auc": 0.02464364724000916,
+          "seconds": 1.37202024217695,
+          "component": null
+        },
+        "shared_rank8": {
+          "schedule": "linear",
+          "lr": 0.001,
+          "auc": 0.02275786278769374,
+          "seconds": 4.593685023859143,
+          "component": null
+        }
+      }
+    },
+    "T2": {
+      "A": {
+        "terminal_only_exact": {
+          "schedule": "linear",
+          "lr": 0.0003,
+          "auc": 8.79027389555217,
+          "seconds": 0.9963931601494551,
+          "component": null
+        },
+        "global_0.15": {
+          "schedule": "constant",
+          "lr": 0.0003,
+          "auc": 8.774610135563835,
+          "seconds": 1.7677356567233802,
+          "component": null
+        },
+        "global_1": {
+          "schedule": "constant",
+          "lr": 0.001,
+          "auc": 9.051244007849858,
+          "seconds": 1.791362400352955,
+          "component": null
+        },
+        "guide_full": {
+          "schedule": "constant",
+          "lr": 0.001,
+          "auc": 9.246959791629635,
+          "seconds": 5.110011992789805,
+          "component": null
+        },
+        "fpo_adapted": {
+          "schedule": "linear",
+          "lr": 0.001,
+          "auc": 12.697591088264772,
+          "seconds": 3.2976555259898306,
+          "component": null
+        },
+        "terminal_effect_M1": {
+          "schedule": "constant",
+          "lr": 0.001,
+          "auc": 9.123215011644573,
+          "seconds": 1.0132749330252409,
+          "component": null
+        },
+        "shared_rank8": {
+          "schedule": "linear",
+          "lr": 0.0003,
+          "auc": 8.90745701478613,
+          "seconds": 2.5781947685405613,
+          "component": null
+        }
+      },
+      "B": {
+        "terminal_only_exact": {
+          "schedule": "linear",
+          "lr": 0.0003,
+          "auc": 8.79027389555217,
+          "seconds": 0.9963931601494551,
+          "component": null
+        },
+        "global_1": {
+          "schedule": "linear",
+          "lr": 0.0003,
+          "auc": 8.765011879000534,
+          "seconds": 1.8011731268838047,
+          "component": null
+        },
+        "guide_full": {
+          "schedule": "linear",
+          "lr": 0.0003,
+          "auc": 8.960767902331582,
+          "seconds": 4.773664924316108,
+          "component": null
+        },
+        "fpo_adapted": {
+          "schedule": "linear",
+          "lr": 0.001,
+          "auc": 13.535507241244025,
+          "seconds": 3.372780590876937,
+          "component": null
+        },
+        "terminal_effect_M1": {
+          "schedule": "linear",
+          "lr": 0.0003,
+          "auc": 8.912756977107525,
+          "seconds": 1.1816273992881179,
+          "component": null
+        },
+        "shared_rank8": {
+          "schedule": "linear",
+          "lr": 0.0003,
+          "auc": 8.90745701478613,
+          "seconds": 2.5781947685405613,
+          "component": null
+        }
+      }
+    }
+  },
+  "combination_decisions": [
+    {
+      "task": "T1",
+      "combination": "EF",
+      "constituent_a": "shared_full",
+      "constituent_b": "prior_pool_M4",
+      "M": 4,
+      "best_singleton": "shared_full",
+      "best_singleton_auc": 0.022890312504023312,
+      "combination_auc": 0.022799847030546515,
+      "relative_gain": 0.003952129245107365,
+      "train_time_ratio": 1.1641722274841617,
+      "paired_wins": 2,
+      "status": "REJECTED"
+    },
+    {
+      "task": "T1",
+      "combination": "GF",
+      "constituent_a": "terminal_effect_M1",
+      "constituent_b": "prior_pool_M8",
+      "M": 8,
+      "status": "GATED",
+      "reason": "Independent mechanism or learning gate unmet"
+    },
+    {
+      "task": "T2",
+      "combination": "EF",
+      "constituent_a": "shared_full",
+      "constituent_b": "prior_pool_M4",
+      "M": 4,
+      "best_singleton": "shared_full",
+      "best_singleton_auc": 8.90745701478613,
+      "combination_auc": 8.956856599850132,
+      "relative_gain": 0.005545868476491135,
+      "train_time_ratio": 1.155714952998399,
+      "paired_wins": 2,
+      "status": "REJECTED"
+    },
+    {
+      "task": "T2",
+      "combination": "GF",
+      "constituent_a": "terminal_effect_M1",
+      "constituent_b": "prior_pool_M8",
+      "M": 8,
+      "best_singleton": "prior_pool_M8",
+      "best_singleton_auc": 8.995998090135513,
+      "combination_auc": 8.760128621118342,
+      "relative_gain": -0.02621937740024771,
+      "train_time_ratio": 1.084269313945186,
+      "paired_wins": 2,
+      "status": "REJECTED"
+    }
+  ],
+  "machine": {
+    "cpu": "Apple M3",
+    "arch": "arm64",
+    "os": "macOS-14.5-arm64-arm-64bit",
+    "python": "3.10.22",
+    "torch": "2.4.0",
+    "numpy": "1.26.4",
+    "threads": 1,
+    "interop_threads": 1
+  },
+  "frozen_unix": 1795947222.64767,
+  "lock_sha256": "29813623746521430d835011b8a720d8e08206343202d4bb0011af9ed639bdb6"
+}

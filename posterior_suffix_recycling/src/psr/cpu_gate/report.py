@@ -250,7 +250,7 @@ def execute():
     code = (
         "SMALL_TASK_BASELINE_WIN"
         if winners and complete
-        else "MECHANISM_SUPPORTED"
+        else "INCONCLUSIVE"
         if complete
         else "INCONCLUSIVE"
     )

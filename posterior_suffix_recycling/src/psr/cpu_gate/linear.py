@@ -6,7 +6,8 @@ import time
 import torch
 from torch import nn
 from psr.samplers.strict import Chain
-from .common import C, OUT, write, write_csv, rss_mb
+from .common import C, OUT, write_csv, rss_mb
+from psr.utils import json_write
 from .posterior import INITIAL, BRIDGES, candidates, coordinates, physical
 
 
@@ -26,9 +27,9 @@ def laws(matrix, direction, chain):
     basis = torch.eye((chain.L + 1) * D, dtype=direction.dtype)
     blocks = [basis[:D]]
     drift = [torch.zeros_like(direction)]
-    for l in range(chain.L):
+    for layer in range(chain.L):
         blocks.append(
-            matrix @ blocks[-1] + chain.sigma * basis[(l + 1) * D : (l + 2) * D]
+            matrix @ blocks[-1] + chain.sigma * basis[(layer + 1) * D : (layer + 2) * D]
         )
         drift.append(matrix @ drift[-1] + direction)
     jac = torch.cat(blocks)
@@ -51,7 +52,7 @@ def metrics(score, information, weights, reward, delta):
     )
 
 
-def execute():
+def execute(output=OUT):
     start = time.perf_counter()
     g = torch.Generator().manual_seed(22319)
     dt = torch.float64
@@ -85,7 +86,7 @@ def execute():
                 "full_joint": torch.arange(140),
                 "terminal_only": torch.arange(126),
                 "partial_oracle": torch.cat(
-                    [torch.arange(28 * l, 28 * l + 14) for l in range(5)]
+                    [torch.arange(28 * layer, 28 * layer + 14) for layer in range(5)]
                 ),
                 "final_oracle": torch.arange(112, 126),
             }
@@ -307,10 +308,10 @@ def execute():
         max_score_error < 1e-8 and max_conditional_error < 1e-8 and max_kl_error < 1e-7
     )
     assert max_variance_identity_error < 0.05 and max_guide_error < 1e-9
-    write_csv(OUT / "oracle_headroom.csv", headroom)
-    write_csv(OUT / "linear_components.csv", summary)
-    write(
-        "linear_correctness.json",
+    write_csv(output / "oracle_headroom.csv", headroom)
+    write_csv(output / "linear_components.csv", summary)
+    json_write(
+        output / "linear_correctness.json",
         dict(
             status="PASS",
             max_score_error=max_score_error,

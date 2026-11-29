@@ -21,9 +21,9 @@ from psr.samplers.strict import (
     ppo_loss,
 )
 from psr.utils import model_hash, sha256, json_write
-from .common import C, CKPT, OUT, FULL, TERMINAL, digest, rss_mb, write
+from .common import C, CKPT, OUT, FULL, TERMINAL, digest, rss_mb
 from .posterior import candidates
-from .tasks import demonstrations, contexts, T1_reward, Grid, task_hash
+from .tasks import demonstrations, contexts, T1_reward, Grid, task_hash, target
 
 
 def actor(task):
@@ -49,7 +49,7 @@ def data_hash(data):
     return h.hexdigest()
 
 
-def train_bc():
+def train_bc(output=OUT):
     data = demonstrations()
     x, a, vx, va = data
     results = {}
@@ -103,7 +103,7 @@ def train_bc():
         atomic_save(result, final)
         results[family] = {k: v for k, v in result.items() if k != "actor"}
         results[family].update(path=str(final), sha256=sha256(final))
-    write("bc.json", results)
+    json_write(output / "bc.json", results)
     return results
 
 
@@ -201,23 +201,29 @@ def initial_metrics(net, task, method, stage, chain, cache=True):
     return row, took, False, key
 
 
-def collect(old, critic, task, method, chain, gen, envs, remaining):
-    size = min(remaining, C["rollout_decisions"])
+def collect(old, critic, task, method, chain, gen, envs, remaining, rollout_size=None):
+    size = min(remaining, rollout_size or C["rollout_decisions"])
     if task == "T1":
         obs = contexts(size, gen["environment"])
         raw, path = generate(old, method, obs, gen["rollout"], chain)
-        ret = T1_reward(obs, raw)
-        return obs, raw, path, ret - critic(obs), ret, size, 2 * size
+        ret = (
+            -(raw[:, : chain.K].clamp(-1, 1) - target(obs)[:, None])
+            .square()
+            .mean((1, 2))
+        )
+        return obs, raw, path, ret - critic(obs), ret, size, chain.K * size
     rows = []
     queries, n = 0, 0
     while queries < size and n < remaining:
-        active = min(len(envs), size - queries, (remaining - n + 1) // 2)
+        active = min(
+            len(envs), size - queries, (remaining - n + chain.K - 1) // chain.K
+        )
         obs = torch.tensor(np.stack([env.obs for env in envs[:active]]))
         raw, path = generate(old, method, obs, gen["rollout"], chain)
         obs_values = critic(obs)
         results = []
         for i in range(active):
-            r = envs[i].chunk(raw[i].numpy(), remaining - n)
+            r = envs[i].chunk(raw[i].numpy(), remaining - n, K=chain.K)
             n += r.kappa
             queries += 1
             results.append(r)
@@ -292,7 +298,13 @@ def update(
     gen,
     rollout_id,
     config_hash,
+    *,
+    proposal=None,
+    density=None,
+    settings=None,
 ):
+    settings = C if settings is None else settings
+    scorer = chain if density is None else density
     obs, raw, trace, adv, ret, _, _ = batch
     adv = (adv - adv.mean()) / (adv.std(unbiased=False) + 1e-8)
     mode = FULL if method == FULL else TERMINAL
@@ -302,7 +314,9 @@ def update(
     density_start = time.perf_counter()
     with torch.no_grad():
         if method == "fpo_adapted":
-            eps, t, old_cfm = fpo.cache(old, obs, raw, gen["posterior"], N=50)
+            eps, t, old_cfm = fpo.cache(
+                old, obs, raw, gen["posterior"], N=settings.get("fpo_samples", 50)
+            )
         elif method == "dppo_adapted":
             old_lp = old.logprobs(obs, trace)
         elif method == "reinflow_adapted":
@@ -312,30 +326,36 @@ def update(
                 trace[:, None],
                 torch.ones(len(obs), 1, dtype=torch.float64),
             )
-            if kernel:
+            if proposal is not None:
+                states, weights, diagnostics_p = proposal(
+                    chain, old, obs, trace, kernel, gen
+                )
+                diagnostics.update(diagnostics_p)
+            elif kernel:
                 states, weights, diagnostics_p = candidates(
                     chain, old, obs, trace, kernel, gen["posterior"]
                 )
                 diagnostics.update(diagnostics_p)
-                posterior = diagnostics_p["posterior_seconds"]
-                guide = diagnostics_p["guide_seconds"]
-            if kernel and kernel.fork == "hard":
+            posterior = diagnostics.get("posterior_seconds", 0.0)
+            guide = diagnostics.get("guide_seconds", 0.0)
+            diagnostics["effective_M"] = states.shape[1]
+            if getattr(kernel, "fork", "") == "hard":
                 old_cache = OldDensityCache(
                     binding, score_weighted(chain, old, obs, states, mode, weights)
                 )
             else:
                 old_cache = OldDensityCache.create(
-                    chain, old, obs, states, mode, binding
+                    scorer, old, obs, states, mode, binding
                 )
     density_seconds = max(0.0, time.perf_counter() - density_start - posterior)
     old_density_seconds = density_seconds
     backward_seconds = 0.0
     max_ratio_shift = 0.0
     steps = 0
-    for epoch in range(C["epochs"]):
+    for epoch in range(settings["epochs"]):
         repeats = net.ft if method == "dppo_adapted" else 1
         order = torch.randperm(len(obs) * repeats, generator=gen["optimization"])
-        for flat in order.split(C["minibatch"] * repeats):
+        for flat in order.split(settings["minibatch"] * repeats):
             idx, inds = flat // repeats, flat % repeats
             if len(idx) < 2:
                 continue
@@ -346,10 +366,15 @@ def update(
                 lr = fpo.proxy(
                     old_cfm[idx],
                     fpo.loss_samples(
-                        net, obs[idx], raw[idx], eps[idx], t[idx], microbatch=1024
+                        net,
+                        obs[idx],
+                        raw[idx],
+                        eps[idx],
+                        t[idx],
+                        microbatch=settings.get("fpo_microbatch", 1024),
                     ),
                 ).log()
-                loss = ppo_loss(lr, adv[idx], C["clip"])
+                loss = ppo_loss(lr, adv[idx], settings["clip"])
             elif method == "dppo_adapted":
                 mu, std = net.mean_std(trace[idx, inds], net.ft - 1 - inds, obs[idx])
                 loss, lr = dppo.loss(
@@ -366,17 +391,17 @@ def update(
                 loss = loss - 0.03 * entropy.mean()
             else:
                 den = old_cache.lookup(binding, idx)
-                if kernel and kernel.fork == "hard":
+                if getattr(kernel, "fork", "") == "hard":
                     lr = score_weighted(
                         chain, net, obs[idx], states[idx], mode, weights[idx], den
                     )
                 else:
                     ell = (
-                        candidate_log_density(chain, net, obs[idx], states[idx], mode)
+                        candidate_log_density(scorer, net, obs[idx], states[idx], mode)
                         - den
                     )
                     lr = weighted_log_ratio(ell, weights[idx])
-                loss = ppo_loss(lr, adv[idx], C["clip"])
+                loss = ppo_loss(lr, adv[idx], settings["clip"])
             value = (critic(obs[idx]) - ret[idx]).square().mean()
             density_seconds += time.perf_counter() - start
             start = time.perf_counter()
@@ -421,11 +446,6 @@ def run(
     run_id = f"{stage}-{task}-{method}-{lr:g}-{seed}{tag}"
     save = CKPT / f"{run_id}.pt"
     durable = OUT / "runs" / f"{run_id}.json"
-    if durable.exists():
-        done = json.loads(durable.read_text())
-        if done["status"] == "COMPLETE":
-            assert done["budget"] == budget
-            return done
     start_wall = time.perf_counter()
     net, critic, bc = build(task, method, seed)
     config = dict(
@@ -451,6 +471,12 @@ def run(
         ),
     )
     key = digest(config)
+    if durable.exists():
+        done = json.loads(durable.read_text())
+        if done["status"] == "COMPLETE":
+            if done["config_hash"] != key:
+                raise ValueError(f"{run_id}: completed provenance differs")
+            return done
     opt = torch.optim.Adam(net.parameters(), lr=lr)
     vopt = torch.optim.Adam(critic.parameters(), lr=1e-3)
     gen = {

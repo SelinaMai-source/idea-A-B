@@ -77,3 +77,22 @@ bash scripts/run_cpu_gate.sh report
 ```
 
 阶段也可分别调用 correctness、mechanism、speed、develop、confirm、report。确认只使用冻结清单中的任务、方法和种子。相同命令恢复完整 update 保存点，且校验配置、模型、数据和归一化定义。本地 checkpoint 索引位于逐种子结果。协议、结果和判断见 [CPU gate v1 审查报告](reports/cpu_gate_v1/REVIEW_SUMMARY.md)。
+
+## CPU gate v2
+
+第二轮筛选和比较限定 CPU。复用锁定的 Python 环境和已校验的 v1 示教及上游缓存。缺失的两个 CPU BC 权重用同一固定数据、种子和预算生成。冻结设置、两套 baseline 协议和实际计时见 [v2 审查摘要](reports/cpu_gate_v2/REVIEW_SUMMARY.md)。
+
+```bash
+# 在 posterior_suffix_recycling 子项目目录运行
+bash scripts/run_cpu_gate_v2.sh all
+bash scripts/run_cpu_gate_v2.sh resume
+bash scripts/run_cpu_gate_v2.sh correctness
+bash scripts/run_cpu_gate_v2.sh component shared_full
+bash scripts/run_cpu_gate_v2.sh run --task T1 --method global_1 --seed 32001 --lr .0003 --budget 8192
+bash scripts/run_cpu_gate_v2.sh report
+bash scripts/run_cpu_gate_v2.sh figures
+```
+
+相同的单次运行命令重复执行可续跑未完成 checkpoint。省略 `component` 子命令的组件名可重跑整组机制。使用 `develop` 可仅运行开发筛选、有限组合、吞吐与冻结。单次诊断使用独立的 `single` run ID。正式队列以 [冻结清单](results/cpu_gate_v2/protocol_lock.json) 为准。正式运行在评估边界和安全中止时保存状态，锁内比较按指纹复用结果。
+
+[数学定义](docs/CPU_GATE_V2_THEORY.md) · [实验协议](docs/CPU_GATE_V2_PROTOCOL.md) · [基线审计](docs/CPU_GATE_V2_BASELINES.md) · [正式结果](reports/cpu_gate_v2/RESULTS.md)
