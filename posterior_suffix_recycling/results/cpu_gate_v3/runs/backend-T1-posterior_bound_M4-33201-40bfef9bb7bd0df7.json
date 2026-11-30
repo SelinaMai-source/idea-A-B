@@ -1,0 +1,592 @@
+{
+  "id": "backend-T1-posterior_bound_M4-33201-40bfef9bb7bd0df7",
+  "fingerprint": "40bfef9bb7bd0df77f04f905b12b5fa20337db23b42ad4453005962dffba34ae",
+  "metadata": {
+    "run": {
+      "stage": "backend",
+      "task": "T1",
+      "method": "posterior_bound_M4",
+      "seed": 33201,
+      "eval_seed": 65301,
+      "budget": 1024,
+      "lr": 0.001,
+      "radius": 0.02,
+      "backend": "shared_rank8",
+      "head_steps": 0,
+      "seconds": 0.0,
+      "schedule": "constant"
+    },
+    "source_sha256": "c6689416b9a991aded243f55948cc3ba4695a2dcca2853f39192d049c6e84420",
+    "config_sha256": "bdcb3e3fb53f7f4cc339681491765d51f3bbd9d82031685b4cb94c9bd1d843d6",
+    "data_and_evaluation": {
+      "dataset_sha256": "37c3b9c16c253a5f0d21c23d09fddaa6c83fed3ff43807c1a5ebc66fb5fe68c3",
+      "bc_sha256": "5b4a05484220cdc94204d29bb38bba8452fc942fa7f28cc3318f1679c9d34ca3",
+      "bc_seconds": 0.7430339176207781,
+      "BC_seed": 433201,
+      "eval_pool": {
+        "seed": 65301,
+        "sha256": "e66a5a6e65e5254dcf3d7c15ad7ccd541596a4e11055fce8f80a0daa44314a00",
+        "sampler_seed": 75301,
+        "observations": 1024
+      },
+      "environment": "46eae03ccdb1c5c8631910ca4566d7d014f0bc1524f2698ad33659b21b80695e",
+      "sampler": "strict H4 K2 L4 sigma=.05",
+      "actor_parameters": 7608
+    },
+    "actor_init_sha256": "edfb6d201e7f479419cce9da3dee5873bff2b5decb64bb179d39688429d002e1",
+    "critic_init_sha256": "bd7cfb4e48714941135848c5cc9fe7082941ec2254dbd134925e301cef55872c",
+    "machine": {
+      "cpu": "Apple M3",
+      "arch": "arm64",
+      "os": "macOS-14.5-arm64-arm-64bit",
+      "python": "3.10.22",
+      "torch": "2.4.0",
+      "numpy": "1.26.4",
+      "threads": 1,
+      "interop_threads": 1
+    },
+    "dependencies": {
+      "torch": "2.4.0",
+      "numpy": "1.26.4",
+      "scipy": "1.14.1",
+      "gymnasium": "0.29.1",
+      "gym": "0.23.1",
+      "mujoco": "2.3.7"
+    }
+  },
+  "config": {
+    "stage": "backend",
+    "task": "T1",
+    "method": "posterior_bound_M4",
+    "seed": 33201,
+    "eval_seed": 65301,
+    "budget": 1024,
+    "lr": 0.001,
+    "radius": 0.02,
+    "backend": "shared_rank8",
+    "head_steps": 0,
+    "seconds": 0.0,
+    "schedule": "constant"
+  },
+  "status": "COMPLETE",
+  "error": null,
+  "interactions": 1024,
+  "curve": [
+    {
+      "interactions": 0,
+      "train_seconds": 0.0,
+      "return": -0.0438978374004364
+    },
+    {
+      "interactions": 128,
+      "train_seconds": 0.1918680425733328,
+      "return": -0.043868422508239746
+    },
+    {
+      "interactions": 256,
+      "train_seconds": 0.3844782514497638,
+      "return": -0.04381588101387024
+    },
+    {
+      "interactions": 384,
+      "train_seconds": 0.575810126028955,
+      "return": -0.043818388134241104
+    },
+    {
+      "interactions": 512,
+      "train_seconds": 0.7811566675081849,
+      "return": -0.043686460703611374
+    },
+    {
+      "interactions": 640,
+      "train_seconds": 0.9680191269144416,
+      "return": -0.043497394770383835
+    },
+    {
+      "interactions": 768,
+      "train_seconds": 1.1553321685642004,
+      "return": -0.043195150792598724
+    },
+    {
+      "interactions": 896,
+      "train_seconds": 1.342592584900558,
+      "return": -0.043285079300403595
+    },
+    {
+      "interactions": 1024,
+      "train_seconds": 1.5651866691187024,
+      "return": -0.043165020644664764
+    }
+  ],
+  "auc": -0.0435872757807374,
+  "initial_return": -0.0438978374004364,
+  "final_return": -0.043165020644664764,
+  "final_success": null,
+  "training_seconds": 1.5651866691187024,
+  "evaluation_seconds": 0.060661666095256805,
+  "initialization_seconds": 0.0026173749938607216,
+  "warmup_seconds": 0.0,
+  "end_to_end_seconds": 1.6419386668130755,
+  "time_overshoot": null,
+  "updates": 8,
+  "diagnostics": {
+    "calibration_seconds": [
+      0.0034290412440896034,
+      8
+    ],
+    "jacobian_seconds": [
+      0.07578304037451744,
+      8
+    ],
+    "factorization_seconds": [
+      0.0013062059879302979,
+      8
+    ],
+    "calibration_reverse_directions": [
+      2048.0,
+      8
+    ],
+    "mean_vjp_seconds": [
+      0.017619917169213295,
+      8
+    ],
+    "mean_reverse_passes": [
+      8.0,
+      8
+    ],
+    "posterior_seconds": [
+      0.14174920972436666,
+      8
+    ],
+    "guide_seconds": [
+      0.0982010392472148,
+      8
+    ],
+    "draw_seconds": [
+      0.0007246639579534531,
+      8
+    ],
+    "proposal_score_seconds": [
+      0.026553289964795113,
+      8
+    ],
+    "proposal_seconds": [
+      0.0005459217354655266,
+      8
+    ],
+    "reconstruction_forward_batches": [
+      128.0,
+      8
+    ],
+    "proposal_count": [
+      3072.0,
+      8
+    ],
+    "acceptance": [
+      5.156250000000001,
+      8
+    ],
+    "movement": [
+      3.3015279843246423,
+      8
+    ],
+    "max_weight": [
+      2.0,
+      8
+    ],
+    "anchor_weight": [
+      2.0,
+      8
+    ],
+    "weight_concentration": [
+      2.0,
+      8
+    ],
+    "weight_sum_error": [
+      0.0,
+      8
+    ],
+    "setup_and_posterior_seconds": [
+      0.14284991566091776,
+      8
+    ],
+    "metric_seconds": [
+      1.2616376662626863,
+      8
+    ],
+    "cg_iterations": [
+      80.0,
+      8
+    ],
+    "line_search_seconds": [
+      0.0588192492723465,
+      8
+    ],
+    "line_search_accepted": [
+      8.0,
+      8
+    ],
+    "line_search_probes": [
+      16.0,
+      8
+    ],
+    "step_scale": [
+      4.0,
+      8
+    ],
+    "surrogate_gain": [
+      0.7151192722814333,
+      8
+    ],
+    "empirical_bound": [
+      0.07749112085687546,
+      8
+    ],
+    "empirical_mean_log_constraint": [
+      0.10704947837170053,
+      8
+    ],
+    "empirical_tightening": [
+      0.029558357514825065,
+      8
+    ],
+    "directional_fisher_tightening": [
+      3.387798385724717,
+      8
+    ],
+    "adjacent_projected_score_correlation": [
+      4.250424835086633,
+      8
+    ],
+    "projection_seconds": [
+      0.07980925031006336,
+      8
+    ],
+    "critic_seconds": [
+      0.006509499624371529,
+      8
+    ],
+    "optimizer_steps": [
+      8.0,
+      8
+    ],
+    "sampling_seconds": [
+      0.014044123701751232,
+      8
+    ]
+  },
+  "update_diagnostics": [
+    {
+      "interactions": 128,
+      "calibration_seconds": 0.0004275832325220108,
+      "jacobian_seconds": 0.01094941608607769,
+      "factorization_seconds": 0.00030508264899253845,
+      "calibration_reverse_directions": 256,
+      "mean_vjp_seconds": 0.002340833656489849,
+      "mean_reverse_passes": 1,
+      "posterior_seconds": 0.019717542454600334,
+      "guide_seconds": 0.014034832827746868,
+      "draw_seconds": 9.65828076004982e-05,
+      "proposal_score_seconds": 0.003437124192714691,
+      "proposal_seconds": 7.275119423866272e-05,
+      "reconstruction_forward_batches": 16,
+      "proposal_count": 384,
+      "acceptance": 0.65625,
+      "movement": 0.42609246569772385,
+      "max_weight": 0.25,
+      "anchor_weight": 0.25,
+      "weight_concentration": 0.25,
+      "weight_sum_error": 0.0,
+      "setup_and_posterior_seconds": 0.019892790354788303,
+      "metric_seconds": 0.15240220725536346,
+      "cg_iterations": 10,
+      "line_search_seconds": 0.007310250774025917,
+      "line_search_accepted": 1,
+      "line_search_probes": 2,
+      "step_scale": 0.5,
+      "surrogate_gain": 0.09146928509079738,
+      "empirical_bound": 0.005537706113679245,
+      "empirical_mean_log_constraint": 0.009272022442919726,
+      "empirical_tightening": 0.0037343163292404818,
+      "directional_fisher_tightening": 0.42769940465342726,
+      "adjacent_projected_score_correlation": 0.48674617642115786,
+      "projection_seconds": 0.009518666192889214,
+      "critic_seconds": 0.0007813330739736557,
+      "optimizer_steps": 1,
+      "sampling_seconds": 0.0017841672524809837
+    },
+    {
+      "interactions": 256,
+      "calibration_seconds": 0.0004402501508593559,
+      "jacobian_seconds": 0.009029999375343323,
+      "factorization_seconds": 0.0001415405422449112,
+      "calibration_reverse_directions": 256,
+      "mean_vjp_seconds": 0.002253917045891285,
+      "mean_reverse_passes": 1,
+      "posterior_seconds": 0.017199750058352947,
+      "guide_seconds": 0.011873708106577396,
+      "draw_seconds": 8.762534707784653e-05,
+      "proposal_score_seconds": 0.003197750076651573,
+      "proposal_seconds": 6.795674562454224e-05,
+      "reconstruction_forward_batches": 16,
+      "proposal_count": 384,
+      "acceptance": 0.625,
+      "movement": 0.39307025018924047,
+      "max_weight": 0.25,
+      "anchor_weight": 0.25,
+      "weight_concentration": 0.25,
+      "weight_sum_error": 0.0,
+      "setup_and_posterior_seconds": 0.01733387541025877,
+      "metric_seconds": 0.15465916693210602,
+      "cg_iterations": 10,
+      "line_search_seconds": 0.00746604148298502,
+      "line_search_accepted": 1,
+      "line_search_probes": 2,
+      "step_scale": 0.5,
+      "surrogate_gain": 0.08914396992713974,
+      "empirical_bound": 0.01356719166977175,
+      "empirical_mean_log_constraint": 0.01722072113340401,
+      "empirical_tightening": 0.003653529463632262,
+      "directional_fisher_tightening": 0.4237220328649711,
+      "adjacent_projected_score_correlation": 0.5099401335373469,
+      "projection_seconds": 0.010427250526845455,
+      "critic_seconds": 0.0007721250876784325,
+      "optimizer_steps": 1,
+      "sampling_seconds": 0.0017706248909235
+    },
+    {
+      "interactions": 384,
+      "calibration_seconds": 0.00041554123163223267,
+      "jacobian_seconds": 0.009284083731472492,
+      "factorization_seconds": 0.00014454219490289688,
+      "calibration_reverse_directions": 256,
+      "mean_vjp_seconds": 0.002142125740647316,
+      "mean_reverse_passes": 1,
+      "posterior_seconds": 0.01735833380371332,
+      "guide_seconds": 0.011994125321507454,
+      "draw_seconds": 8.945818990468979e-05,
+      "proposal_score_seconds": 0.0033016251400113106,
+      "proposal_seconds": 6.679072976112366e-05,
+      "reconstruction_forward_batches": 16,
+      "proposal_count": 384,
+      "acceptance": 0.6354166666666666,
+      "movement": 0.4124965605975239,
+      "max_weight": 0.25,
+      "anchor_weight": 0.25,
+      "weight_concentration": 0.25,
+      "weight_sum_error": 0.0,
+      "setup_and_posterior_seconds": 0.017491541802883148,
+      "metric_seconds": 0.15413558296859264,
+      "cg_iterations": 10,
+      "line_search_seconds": 0.007203167304396629,
+      "line_search_accepted": 1,
+      "line_search_probes": 2,
+      "step_scale": 0.5,
+      "surrogate_gain": 0.09328796502393326,
+      "empirical_bound": 0.010375750917192473,
+      "empirical_mean_log_constraint": 0.015193622541466598,
+      "empirical_tightening": 0.004817871624274125,
+      "directional_fisher_tightening": 0.4936362714516237,
+      "adjacent_projected_score_correlation": 0.47383531359076875,
+      "projection_seconds": 0.009801540523767471,
+      "critic_seconds": 0.000794542022049427,
+      "optimizer_steps": 1,
+      "sampling_seconds": 0.0016934992745518684
+    },
+    {
+      "interactions": 512,
+      "calibration_seconds": 0.0004376256838440895,
+      "jacobian_seconds": 0.009236499667167664,
+      "factorization_seconds": 0.0001549171283841133,
+      "calibration_reverse_directions": 256,
+      "mean_vjp_seconds": 0.0022069578990340233,
+      "mean_reverse_passes": 1,
+      "posterior_seconds": 0.017588958144187927,
+      "guide_seconds": 0.012043667025864124,
+      "draw_seconds": 9.39592719078064e-05,
+      "proposal_score_seconds": 0.0033770836889743805,
+      "proposal_seconds": 7.050298154354095e-05,
+      "reconstruction_forward_batches": 16,
+      "proposal_count": 384,
+      "acceptance": 0.6380208333333334,
+      "movement": 0.4153136622868099,
+      "max_weight": 0.25,
+      "anchor_weight": 0.25,
+      "weight_concentration": 0.25,
+      "weight_sum_error": 0.0,
+      "setup_and_posterior_seconds": 0.017726542428135872,
+      "metric_seconds": 0.1680281674489379,
+      "cg_iterations": 10,
+      "line_search_seconds": 0.007333624176681042,
+      "line_search_accepted": 1,
+      "line_search_probes": 2,
+      "step_scale": 0.5,
+      "surrogate_gain": 0.08923031214346286,
+      "empirical_bound": 0.01497350757729103,
+      "empirical_mean_log_constraint": 0.018393451551504514,
+      "empirical_tightening": 0.003419943974213484,
+      "directional_fisher_tightening": 0.4086316188870629,
+      "adjacent_projected_score_correlation": 0.5803999025241455,
+      "projection_seconds": 0.009549625217914581,
+      "critic_seconds": 0.0007802499458193779,
+      "optimizer_steps": 1,
+      "sampling_seconds": 0.001718916930258274
+    },
+    {
+      "interactions": 640,
+      "calibration_seconds": 0.0004298752173781395,
+      "jacobian_seconds": 0.009417000226676464,
+      "factorization_seconds": 0.000138208270072937,
+      "calibration_reverse_directions": 256,
+      "mean_vjp_seconds": 0.0021351249888539314,
+      "mean_reverse_passes": 1,
+      "posterior_seconds": 0.017605207860469818,
+      "guide_seconds": 0.01212695799767971,
+      "draw_seconds": 8.987542241811752e-05,
+      "proposal_score_seconds": 0.0033952072262763977,
+      "proposal_seconds": 7.062405347824097e-05,
+      "reconstruction_forward_batches": 16,
+      "proposal_count": 384,
+      "acceptance": 0.6328125,
+      "movement": 0.40980600859491356,
+      "max_weight": 0.25,
+      "anchor_weight": 0.25,
+      "weight_concentration": 0.25,
+      "weight_sum_error": 0.0,
+      "setup_and_posterior_seconds": 0.017732791602611542,
+      "metric_seconds": 0.14964862447232008,
+      "cg_iterations": 10,
+      "line_search_seconds": 0.00710245780646801,
+      "line_search_accepted": 1,
+      "line_search_probes": 2,
+      "step_scale": 0.5,
+      "surrogate_gain": 0.08867059449215098,
+      "empirical_bound": 0.00668276486929871,
+      "empirical_mean_log_constraint": 0.010751972516912359,
+      "empirical_tightening": 0.0040692076476136485,
+      "directional_fisher_tightening": 0.4512716593781997,
+      "adjacent_projected_score_correlation": 0.4971512042854686,
+      "projection_seconds": 0.009665708057582378,
+      "critic_seconds": 0.0007924167439341545,
+      "optimizer_steps": 1,
+      "sampling_seconds": 0.0017543751746416092
+    },
+    {
+      "interactions": 768,
+      "calibration_seconds": 0.00040950067341327667,
+      "jacobian_seconds": 0.009268040768802166,
+      "factorization_seconds": 0.00013570766896009445,
+      "calibration_reverse_directions": 256,
+      "mean_vjp_seconds": 0.0022143330425024033,
+      "mean_reverse_passes": 1,
+      "posterior_seconds": 0.017414333298802376,
+      "guide_seconds": 0.012033999897539616,
+      "draw_seconds": 9.129103273153305e-05,
+      "proposal_score_seconds": 0.0032530399039387703,
+      "proposal_seconds": 6.675254553556442e-05,
+      "reconstruction_forward_batches": 16,
+      "proposal_count": 384,
+      "acceptance": 0.6848958333333334,
+      "movement": 0.41913319456263265,
+      "max_weight": 0.25,
+      "anchor_weight": 0.25,
+      "weight_concentration": 0.25,
+      "weight_sum_error": 0.0,
+      "setup_and_posterior_seconds": 0.017544874921441078,
+      "metric_seconds": 0.15050650015473366,
+      "cg_iterations": 10,
+      "line_search_seconds": 0.007340415380895138,
+      "line_search_accepted": 1,
+      "line_search_probes": 2,
+      "step_scale": 0.5,
+      "surrogate_gain": 0.08685691582232186,
+      "empirical_bound": 0.010383608892767023,
+      "empirical_mean_log_constraint": 0.013293069965503813,
+      "empirical_tightening": 0.002909461072736791,
+      "directional_fisher_tightening": 0.36427499943471164,
+      "adjacent_projected_score_correlation": 0.5966691037761634,
+      "projection_seconds": 0.00929754227399826,
+      "critic_seconds": 0.0007411660626530647,
+      "optimizer_steps": 1,
+      "sampling_seconds": 0.0017072493210434914
+    },
+    {
+      "interactions": 896,
+      "calibration_seconds": 0.00045108236372470856,
+      "jacobian_seconds": 0.009122958406805992,
+      "factorization_seconds": 0.00014024972915649414,
+      "calibration_reverse_directions": 256,
+      "mean_vjp_seconds": 0.002087666653096676,
+      "mean_reverse_passes": 1,
+      "posterior_seconds": 0.017225250601768494,
+      "guide_seconds": 0.011808707378804684,
+      "draw_seconds": 8.616596460342407e-05,
+      "proposal_score_seconds": 0.003331501968204975,
+      "proposal_seconds": 6.324984133243561e-05,
+      "reconstruction_forward_batches": 16,
+      "proposal_count": 384,
+      "acceptance": 0.640625,
+      "movement": 0.4229297067529787,
+      "max_weight": 0.25,
+      "anchor_weight": 0.25,
+      "weight_concentration": 0.25,
+      "weight_sum_error": 0.0,
+      "setup_and_posterior_seconds": 0.017353874631226063,
+      "metric_seconds": 0.15039754193276167,
+      "cg_iterations": 10,
+      "line_search_seconds": 0.00736645795404911,
+      "line_search_accepted": 1,
+      "line_search_probes": 2,
+      "step_scale": 0.5,
+      "surrogate_gain": 0.08886769229128309,
+      "empirical_bound": 0.009815318966747087,
+      "empirical_mean_log_constraint": 0.013024324790080921,
+      "empirical_tightening": 0.0032090058233338343,
+      "directional_fisher_tightening": 0.3891503003709289,
+      "adjacent_projected_score_correlation": 0.5790925821593348,
+      "projection_seconds": 0.009418000467121601,
+      "critic_seconds": 0.0007558753713965416,
+      "optimizer_steps": 1,
+      "sampling_seconds": 0.0018077082931995392
+    },
+    {
+      "interactions": 1024,
+      "calibration_seconds": 0.0004175826907157898,
+      "jacobian_seconds": 0.00947504211217165,
+      "factorization_seconds": 0.0001459578052163124,
+      "calibration_reverse_directions": 256,
+      "mean_vjp_seconds": 0.002238958142697811,
+      "mean_reverse_passes": 1,
+      "posterior_seconds": 0.017639833502471447,
+      "guide_seconds": 0.012285040691494942,
+      "draw_seconds": 8.97059217095375e-05,
+      "proposal_score_seconds": 0.003259957768023014,
+      "proposal_seconds": 6.729364395141602e-05,
+      "reconstruction_forward_batches": 16,
+      "proposal_count": 384,
+      "acceptance": 0.6432291666666666,
+      "movement": 0.40268613564281946,
+      "max_weight": 0.25,
+      "anchor_weight": 0.25,
+      "weight_concentration": 0.25,
+      "weight_sum_error": 0.0,
+      "setup_and_posterior_seconds": 0.017773624509572983,
+      "metric_seconds": 0.18185987509787083,
+      "cg_iterations": 10,
+      "line_search_seconds": 0.007696834392845631,
+      "line_search_accepted": 1,
+      "line_search_probes": 2,
+      "step_scale": 0.5,
+      "surrogate_gain": 0.08759253749034408,
+      "empirical_bound": 0.006155271850128138,
+      "empirical_mean_log_constraint": 0.009900293429908578,
+      "empirical_tightening": 0.00374502157978044,
+      "directional_fisher_tightening": 0.42941209868379215,
+      "adjacent_projected_score_correlation": 0.5265904187922475,
+      "projection_seconds": 0.0121309170499444,
+      "critic_seconds": 0.0010917913168668747,
+      "optimizer_steps": 1,
+      "sampling_seconds": 0.001807582564651966
+    }
+  ]
+}

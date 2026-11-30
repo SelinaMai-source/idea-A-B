@@ -96,3 +96,23 @@ bash scripts/run_cpu_gate_v2.sh figures
 相同的单次运行命令重复执行可续跑未完成 checkpoint。省略 `component` 子命令的组件名可重跑整组机制。使用 `develop` 可仅运行开发筛选、有限组合、吞吐与冻结。单次诊断使用独立的 `single` run ID。正式队列以 [冻结清单](results/cpu_gate_v2/protocol_lock.json) 为准。正式运行在评估边界和安全中止时保存状态，锁内比较按指纹复用结果。
 
 [数学定义](docs/CPU_GATE_V2_THEORY.md) · [实验协议](docs/CPU_GATE_V2_PROTOCOL.md) · [基线审计](docs/CPU_GATE_V2_BASELINES.md) · [正式结果](reports/cpu_gate_v2/RESULTS.md)
+
+## CPU gate v3
+
+v3 在独立的结果和 checkpoint 路径中运行。P0 校验 KL、Fisher、oracle gate 与执行选择。P1 用新的 contextual Gaussian 和短时序任务做解析目标学习。P2 保留 T1 与 T2 并加入 Gymnasium Pendulum-v1。T1 的各训练 seed 有独立 BC 数据和 checkpoint，同 seed 的同家族方法共享该 checkpoint。
+
+```bash
+# 从 posterior_suffix_recycling 子项目目录运行
+uv sync --locked
+uv pip install --python .venv/bin/python -r configs/cpu_gate_v1/requirements.txt
+.venv/bin/psr fetch-upstreams
+.venv/bin/python scripts/fetch_cpu_gate_v3_upstreams.py
+bash scripts/run_cpu_gate_v3.sh verify
+bash scripts/run_cpu_gate_v3.sh develop
+bash scripts/run_cpu_gate_v3.sh confirm
+bash scripts/run_cpu_gate_v3.sh report
+```
+
+`verify` 执行解析检查、上游 parity 与测试。继承的 Gymnasium 0.29.1 依赖位于 `configs/cpu_gate_v1/requirements.txt`。`develop` 运行筛选和吞吐探针，生成正式 `protocol_lock.json`。`confirm` 核对冻结内容后运行等交互和真实等时间实验。中止后以相同命令在原机器恢复完整 update checkpoint。最后执行 `report`，从保存的逐运行数据重建统计、曲线、独立结论及失败清单。
+
+[审查摘要](reports/cpu_gate_v3/REVIEW_SUMMARY.md) · [理论与假设](reports/cpu_gate_v3/THEORY_AND_ASSUMPTIONS.md) · [完整结果](reports/cpu_gate_v3/RESULTS.md) · [条件性机器人计划](reports/cpu_gate_v3/GPU_PILOT_PLAN.md)

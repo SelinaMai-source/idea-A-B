@@ -1,0 +1,678 @@
+{
+  "settings": {
+    "development_seeds": [
+      33001,
+      33002,
+      33003
+    ],
+    "confirmation_seeds": [
+      93001,
+      93002,
+      93003,
+      93004,
+      93005,
+      93006,
+      93007,
+      93008,
+      93009,
+      93010
+    ],
+    "p1_seeds": [
+      33101,
+      33102,
+      33103
+    ],
+    "development_eval_seed": 65101,
+    "confirmation_eval_seed": 99101,
+    "p1_eval_seed": 65201,
+    "bc_seed_offset": 400000,
+    "bc_steps": 1000,
+    "bc_batch": 128,
+    "bc_lr": 0.001,
+    "rollout": 128,
+    "minibatch": 64,
+    "epochs": 2,
+    "clip": 0.2,
+    "gamma": 0.99,
+    "lambda": 0.95,
+    "baseline_lrs": [
+      0.0003,
+      0.001
+    ],
+    "radii": [
+      0.005,
+      0.01,
+      0.02
+    ],
+    "damping": 0.05,
+    "cg_steps": 10,
+    "backtracks": 10,
+    "backtrack_ratio": 0.5,
+    "head_steps": [
+      5,
+      20
+    ],
+    "head_lr": 0.003,
+    "p1_budget": 4096,
+    "develop_budget": 8192,
+    "confirm_budget": 32768,
+    "eval_points": 8,
+    "T1_eval_contexts": 1024,
+    "T2_eval_episodes": 64,
+    "T2_final_episodes": 128,
+    "pendulum_eval_episodes": 32,
+    "pendulum_final_episodes": 64,
+    "time_minimum_seconds": 30,
+    "time_warmup_interactions": 256,
+    "threads": 1,
+    "workers": 3,
+    "cpu_target_seconds": 14400,
+    "p1_practical_gain_fraction": 0.02,
+    "p2_practical_return_gain": {
+      "T1": 0.00025,
+      "T2": 0.5,
+      "Pendulum-v1": 25.0
+    },
+    "pendulum_basic_learning_return_gain": 50.0
+  },
+  "prior_commit": "12483cd8064b567d6b8124ba42d2519ca479ce2c",
+  "config_sha256": "bdcb3e3fb53f7f4cc339681491765d51f3bbd9d82031685b4cb94c9bd1d843d6",
+  "source_sha256": {
+    "LinearContext": "031287540a18420d1df59e6e8604136f40ab9ad3419ac2aa05006171385f8dc9",
+    "LinearSequence": "031287540a18420d1df59e6e8604136f40ab9ad3419ac2aa05006171385f8dc9",
+    "T1": "ccf285080ca9bab7e8263c647031aa6670ebb36d5a43c1705a9408300e327731",
+    "T2": "ccf285080ca9bab7e8263c647031aa6670ebb36d5a43c1705a9408300e327731",
+    "Pendulum-v1": "ccf285080ca9bab7e8263c647031aa6670ebb36d5a43c1705a9408300e327731"
+  },
+  "selection_sha256": "700b72addbeede2fa1389df568a483457b59cd9d91255c2c248db36c74b8fefe",
+  "machine": {
+    "cpu": "Apple M3",
+    "arch": "arm64",
+    "os": "macOS-14.5-arm64-arm-64bit",
+    "python": "3.10.22",
+    "torch": "2.4.0",
+    "numpy": "1.26.4",
+    "threads": 1,
+    "interop_threads": 1
+  },
+  "frozen_unix": 1796065631.10096,
+  "P1": {
+    "tasks": {
+      "LinearContext": {
+        "auc": {
+          "terminal": -0.7366061190594073,
+          "global_1": -0.7023165338370574,
+          "exact_U": -0.6555062297474565,
+          "exact_Y": -0.6488754364976693,
+          "oracle_gate": -0.6760470296148391,
+          "unclipped": -0.6624575371722851,
+          "joint_KL_M1": -1.0094903560402644,
+          "joint_KL_M4": -0.9743047212091497,
+          "posterior_bound_M4": -0.863265516290596
+        },
+        "chosen": {
+          "terminal": {
+            "lr": 0.012,
+            "radius": 0.01,
+            "backend": "global_1",
+            "head_steps": 0,
+            "schedule": "constant"
+          },
+          "global_1": {
+            "lr": 0.012,
+            "radius": 0.01,
+            "backend": "global_1",
+            "head_steps": 0,
+            "schedule": "constant"
+          },
+          "exact_U": {
+            "lr": 0.012,
+            "radius": 0.01,
+            "backend": "global_1",
+            "head_steps": 0,
+            "schedule": "constant"
+          },
+          "exact_Y": {
+            "lr": 0.012,
+            "radius": 0.01,
+            "backend": "global_1",
+            "head_steps": 0,
+            "schedule": "constant"
+          },
+          "oracle_gate": {
+            "lr": 0.012,
+            "radius": 0.01,
+            "backend": "global_1",
+            "head_steps": 0,
+            "schedule": "constant"
+          },
+          "unclipped": {
+            "lr": 0.012,
+            "radius": 0.01,
+            "backend": "global_1",
+            "head_steps": 0,
+            "schedule": "constant"
+          },
+          "joint_KL_M1": {
+            "lr": 0.004,
+            "radius": 0.02,
+            "backend": "global_1",
+            "head_steps": 0,
+            "schedule": "constant"
+          },
+          "joint_KL_M4": {
+            "lr": 0.004,
+            "radius": 0.02,
+            "backend": "exact_iid_U",
+            "head_steps": 0,
+            "schedule": "constant"
+          },
+          "posterior_bound_M4": {
+            "lr": 0.004,
+            "radius": 0.02,
+            "backend": "exact_iid_U",
+            "head_steps": 0,
+            "schedule": "constant"
+          }
+        },
+        "bound_vs_constraint": {
+          "gain": 0.11103920491855375,
+          "wins": 3,
+          "n": 3,
+          "per_seed": [
+            0.07801242914067141,
+            0.06194688300394269,
+            0.19315830261104716
+          ]
+        },
+        "bound_control": "joint_KL_M4",
+        "exact_Y_vs_terminal": {
+          "gain": 0.08773068256173792,
+          "wins": 3,
+          "n": 3,
+          "per_seed": [
+            0.07977935265053793,
+            0.07320417265189283,
+            0.110208522382783
+          ]
+        },
+        "exact_U_vs_terminal": {
+          "gain": 0.08109988931195071,
+          "wins": 3,
+          "n": 3,
+          "per_seed": [
+            0.07349914855781614,
+            0.06365049320586602,
+            0.10615002617216995
+          ]
+        },
+        "oracle_vs_best_cheap": {
+          "gain": -0.01358949244255403,
+          "wins": 0,
+          "n": 3,
+          "per_seed": [
+            -0.006704185406669172,
+            -0.007605919789003601,
+            -0.026458372131989316
+          ]
+        },
+        "gate_control": "unclipped",
+        "target_insufficient": false,
+        "exact_Y_practical": true,
+        "advance_A": true,
+        "advance_B": false
+      },
+      "LinearSequence": {
+        "auc": {
+          "terminal": -8.429963930862758,
+          "global_1": -8.202081294867329,
+          "exact_U": -7.907600906259874,
+          "exact_Y": -7.89400183682819,
+          "oracle_gate": -8.729605796378982,
+          "unclipped": -8.791979278657958,
+          "joint_KL_M1": -8.04556619965516,
+          "joint_KL_M4": -7.597116335995234,
+          "posterior_bound_M4": -7.4210514216573324
+        },
+        "chosen": {
+          "terminal": {
+            "lr": 0.012,
+            "radius": 0.01,
+            "backend": "global_1",
+            "head_steps": 0,
+            "schedule": "constant"
+          },
+          "global_1": {
+            "lr": 0.012,
+            "radius": 0.01,
+            "backend": "global_1",
+            "head_steps": 0,
+            "schedule": "constant"
+          },
+          "exact_U": {
+            "lr": 0.012,
+            "radius": 0.01,
+            "backend": "global_1",
+            "head_steps": 0,
+            "schedule": "constant"
+          },
+          "exact_Y": {
+            "lr": 0.012,
+            "radius": 0.01,
+            "backend": "global_1",
+            "head_steps": 0,
+            "schedule": "constant"
+          },
+          "oracle_gate": {
+            "lr": 0.012,
+            "radius": 0.01,
+            "backend": "global_1",
+            "head_steps": 0,
+            "schedule": "constant"
+          },
+          "unclipped": {
+            "lr": 0.012,
+            "radius": 0.01,
+            "backend": "global_1",
+            "head_steps": 0,
+            "schedule": "constant"
+          },
+          "joint_KL_M1": {
+            "lr": 0.004,
+            "radius": 0.02,
+            "backend": "global_1",
+            "head_steps": 0,
+            "schedule": "constant"
+          },
+          "joint_KL_M4": {
+            "lr": 0.004,
+            "radius": 0.02,
+            "backend": "exact_iid_U",
+            "head_steps": 0,
+            "schedule": "constant"
+          },
+          "posterior_bound_M4": {
+            "lr": 0.004,
+            "radius": 0.02,
+            "backend": "exact_iid_U",
+            "head_steps": 0,
+            "schedule": "constant"
+          }
+        },
+        "bound_vs_constraint": {
+          "gain": 0.17606491433790192,
+          "wins": 3,
+          "n": 3,
+          "per_seed": [
+            0.21788127481792863,
+            0.17829459643109757,
+            0.13201887176467952
+          ]
+        },
+        "bound_control": "joint_KL_M4",
+        "exact_Y_vs_terminal": {
+          "gain": 0.5359620940345694,
+          "wins": 2,
+          "n": 3,
+          "per_seed": [
+            0.724388864221825,
+            0.9019006637656393,
+            -0.018403245883756192
+          ]
+        },
+        "exact_U_vs_terminal": {
+          "gain": 0.5223630246028851,
+          "wins": 3,
+          "n": 3,
+          "per_seed": [
+            0.5479290812577435,
+            0.9854817358813825,
+            0.03367825666952928
+          ]
+        },
+        "oracle_vs_best_cheap": {
+          "gain": -0.5275245015116538,
+          "wins": 1,
+          "n": 3,
+          "per_seed": [
+            -0.20202450046179088,
+            -1.4236771571626772,
+            0.04312815308950668
+          ]
+        },
+        "gate_control": "global_1",
+        "target_insufficient": false,
+        "exact_Y_practical": true,
+        "advance_A": true,
+        "advance_B": false
+      }
+    },
+    "advance_A": true,
+    "advance_B": false,
+    "radius": 0.02,
+    "m1_radius": 0.02
+  },
+  "development_admission": {
+    "T1": {
+      "posterior_bound_M4": {
+        "control": "joint_KL_M4",
+        "required_gain": 0.00025,
+        "gain": 0.0006711658400793871,
+        "wins": 2,
+        "n": 3,
+        "per_seed": [
+          0.0013243085704743862,
+          0.0007001811172813177,
+          -1.0992167517542839e-05
+        ],
+        "eligible": true
+      }
+    },
+    "T2": {
+      "posterior_bound_M4": {
+        "control": "joint_KL_M4",
+        "required_gain": 0.5,
+        "gain": 0.15493890457273127,
+        "wins": 1,
+        "n": 3,
+        "per_seed": [
+          -0.1748699696874727,
+          -0.5957149884919675,
+          1.235401671897634
+        ],
+        "eligible": false
+      }
+    },
+    "Pendulum-v1": {
+      "posterior_bound_M4": {
+        "control": "joint_KL_M4",
+        "required_gain": 25.0,
+        "gain": 1.1010891580457003,
+        "wins": 2,
+        "n": 3,
+        "per_seed": [
+          3.267772923151824,
+          -1.3731142050833114,
+          1.4086087560685883
+        ],
+        "eligible": false
+      }
+    }
+  },
+  "admitted_routes": [
+    "posterior_bound_M4"
+  ],
+  "confirmation_methods": {
+    "T1": {
+      "terminal_only_exact": {
+        "lr": 0.001,
+        "radius": 0.01,
+        "backend": "global_1",
+        "head_steps": 0,
+        "schedule": "constant"
+      },
+      "global_1": {
+        "lr": 0.001,
+        "radius": 0.01,
+        "backend": "global_1",
+        "head_steps": 0,
+        "schedule": "constant"
+      },
+      "shared_rank8": {
+        "lr": 0.001,
+        "radius": 0.01,
+        "backend": "global_1",
+        "head_steps": 0,
+        "schedule": "constant"
+      },
+      "fpo_adapted": {
+        "lr": 0.0003,
+        "radius": 0.01,
+        "backend": "global_1",
+        "head_steps": 0,
+        "schedule": "linear"
+      },
+      "flowdppo_adapted": {
+        "lr": 0.001,
+        "radius": 0.01,
+        "backend": "global_1",
+        "head_steps": 0,
+        "schedule": "constant"
+      },
+      "dppo_adapted": {
+        "lr": 0.001,
+        "radius": 0.01,
+        "backend": "global_1",
+        "head_steps": 0,
+        "schedule": "constant"
+      },
+      "reinflow_adapted": {
+        "lr": 0.001,
+        "radius": 0.01,
+        "backend": "global_1",
+        "head_steps": 0,
+        "schedule": "constant"
+      },
+      "policyflow_adapted": {
+        "lr": 0.001,
+        "radius": 0.01,
+        "backend": "global_1",
+        "head_steps": 0,
+        "schedule": "constant"
+      },
+      "joint_KL_M1": {
+        "lr": 0.001,
+        "radius": 0.02,
+        "backend": "shared_rank8",
+        "head_steps": 0,
+        "schedule": "constant"
+      },
+      "joint_KL_M4": {
+        "lr": 0.001,
+        "radius": 0.02,
+        "backend": "shared_rank8",
+        "head_steps": 0,
+        "schedule": "constant"
+      },
+      "posterior_bound_M4": {
+        "lr": 0.001,
+        "radius": 0.02,
+        "backend": "shared_rank8",
+        "head_steps": 0,
+        "schedule": "constant"
+      }
+    },
+    "T2": {
+      "terminal_only_exact": {
+        "lr": 0.001,
+        "radius": 0.01,
+        "backend": "global_1",
+        "head_steps": 0,
+        "schedule": "constant"
+      },
+      "global_1": {
+        "lr": 0.001,
+        "radius": 0.01,
+        "backend": "global_1",
+        "head_steps": 0,
+        "schedule": "constant"
+      },
+      "shared_rank8": {
+        "lr": 0.001,
+        "radius": 0.01,
+        "backend": "global_1",
+        "head_steps": 0,
+        "schedule": "constant"
+      },
+      "fpo_adapted": {
+        "lr": 0.001,
+        "radius": 0.01,
+        "backend": "global_1",
+        "head_steps": 0,
+        "schedule": "linear"
+      },
+      "joint_KL_M1": {
+        "lr": 0.001,
+        "radius": 0.02,
+        "backend": "shared_rank8",
+        "head_steps": 0,
+        "schedule": "constant"
+      },
+      "joint_KL_M4": {
+        "lr": 0.001,
+        "radius": 0.02,
+        "backend": "shared_rank8",
+        "head_steps": 0,
+        "schedule": "constant"
+      },
+      "posterior_bound_M4": {
+        "lr": 0.001,
+        "radius": 0.02,
+        "backend": "shared_rank8",
+        "head_steps": 0,
+        "schedule": "constant"
+      }
+    },
+    "Pendulum-v1": {
+      "terminal_only_exact": {
+        "lr": 0.001,
+        "radius": 0.01,
+        "backend": "global_1",
+        "head_steps": 0,
+        "schedule": "constant"
+      },
+      "global_1": {
+        "lr": 0.001,
+        "radius": 0.01,
+        "backend": "global_1",
+        "head_steps": 0,
+        "schedule": "constant"
+      },
+      "shared_rank8": {
+        "lr": 0.001,
+        "radius": 0.01,
+        "backend": "global_1",
+        "head_steps": 0,
+        "schedule": "constant"
+      },
+      "fpo_adapted": {
+        "lr": 0.0003,
+        "radius": 0.01,
+        "backend": "global_1",
+        "head_steps": 0,
+        "schedule": "linear"
+      },
+      "policyflow_adapted": {
+        "lr": 0.0003,
+        "radius": 0.01,
+        "backend": "global_1",
+        "head_steps": 0,
+        "schedule": "constant"
+      },
+      "joint_KL_M1": {
+        "lr": 0.001,
+        "radius": 0.02,
+        "backend": "shared_rank8",
+        "head_steps": 0,
+        "schedule": "constant"
+      },
+      "joint_KL_M4": {
+        "lr": 0.001,
+        "radius": 0.02,
+        "backend": "shared_rank8",
+        "head_steps": 0,
+        "schedule": "constant"
+      },
+      "posterior_bound_M4": {
+        "lr": 0.001,
+        "radius": 0.02,
+        "backend": "shared_rank8",
+        "head_steps": 0,
+        "schedule": "constant"
+      }
+    }
+  },
+  "confirmation_eval_seed": 99101,
+  "evaluation_pools": {
+    "T1": {
+      "seed": 99101,
+      "sha256": "f9d89e6d1fcade09f108dd96818fbf655245a04fc8129ecb60dc39328954af52",
+      "sampler_seed": 109101,
+      "observations": 1024
+    },
+    "T2": {
+      "seed": 99101,
+      "sha256": "44cd9466e2582fcdebc798749cbe6e9dad24ea15f52f990eb522a76b370d1dfd",
+      "sampler_seed": 109101,
+      "observations": 128
+    },
+    "Pendulum-v1": {
+      "seed": 99101,
+      "sha256": "aa27bc11f7e82f481b99274689ae042f370eb8af67e9222c271f381ba5d56aad",
+      "sampler_seed": 109101,
+      "observations": 64
+    }
+  },
+  "BC": {
+    "scheme": "train_seed+400000 for data; offsets +1 initialization +2 batch order +3 perturbation +4 validation",
+    "T1_split": [
+      4096,
+      1024
+    ],
+    "updates": 1000
+  },
+  "confirm_budget": 32768,
+  "confirm_seeds": [
+    93001,
+    93002,
+    93003,
+    93004,
+    93005,
+    93006,
+    93007,
+    93008,
+    93009,
+    93010
+  ],
+  "timed": {
+    "task": "T1",
+    "methods": [
+      "terminal_only_exact",
+      "global_1",
+      "fpo_adapted",
+      "posterior_bound_M4"
+    ],
+    "seconds": 30,
+    "seeds": [
+      93001,
+      93002,
+      93003,
+      93004,
+      93005,
+      93006,
+      93007,
+      93008,
+      93009,
+      93010
+    ],
+    "schedule": "seed-shuffled; warm-up 256 interactions then restore; FPO elapsed-time decay",
+    "throughput_probe_ids": [
+      "throughput-T1-terminal_only_exact-33201-bdc7a0bb1c627e16",
+      "throughput-T1-global_1-33201-7d462f0d7bf5d26b",
+      "throughput-T1-fpo_adapted-33201-6ebfe32001865c97",
+      "throughput-T1-posterior_bound_M4-33201-582c23df02df9647"
+    ],
+    "throughput_seconds": {
+      "terminal_only_exact": 0.21783458348363638,
+      "global_1": 0.5515271695330739,
+      "fpo_adapted": 1.127850627526641,
+      "posterior_bound_M4": 3.471156418323517
+    }
+  },
+  "pendulum_develop_best_improvement": 32.9889022958364,
+  "pendulum_budget_rule": "The prespecified 4x confirmation budget is a common extension of development.",
+  "estimated_confirmation_wall_seconds": 2192.7569333339734,
+  "estimated_timing_wall_seconds": 1200,
+  "primary": "Within-task return AUC; larger is better; paired seed-level t intervals; Holm within task+budget",
+  "lock_sha256": "31c0e1d217e5d08cc24b1fd14d9459c9dd2ef47dcf60f70ee0305a7e5306564e"
+}

@@ -1,0 +1,472 @@
+{
+  "id": "backend-T1-posterior_bound_M4-33201-19b1de51969fc76d",
+  "fingerprint": "19b1de51969fc76d6207b314a66798bb86d21d5bdb46062ce38f87980cac2eaf",
+  "metadata": {
+    "run": {
+      "stage": "backend",
+      "task": "T1",
+      "method": "posterior_bound_M4",
+      "seed": 33201,
+      "eval_seed": 65301,
+      "budget": 1024,
+      "lr": 0.001,
+      "radius": 0.02,
+      "backend": "global_1",
+      "head_steps": 0,
+      "seconds": 0.0,
+      "schedule": "constant"
+    },
+    "source_sha256": "96259b1e16bfbb2b54d3eef629e906fb99ee1da82ed388e0e50e11f8eead6e93",
+    "config_sha256": "bdcb3e3fb53f7f4cc339681491765d51f3bbd9d82031685b4cb94c9bd1d843d6",
+    "data_and_evaluation": {
+      "dataset_sha256": "37c3b9c16c253a5f0d21c23d09fddaa6c83fed3ff43807c1a5ebc66fb5fe68c3",
+      "bc_sha256": "0ecbc72c93a2585473deff8c530c3b089acace531f18c848388a9643d6b382dd",
+      "bc_seconds": 0.7424897914752364,
+      "BC_seed": 433201,
+      "eval_pool": {
+        "seed": 65301,
+        "sha256": "e66a5a6e65e5254dcf3d7c15ad7ccd541596a4e11055fce8f80a0daa44314a00",
+        "sampler_seed": 75301,
+        "observations": 1024
+      },
+      "environment": "46eae03ccdb1c5c8631910ca4566d7d014f0bc1524f2698ad33659b21b80695e",
+      "sampler": "strict H4 K2 L4 sigma=.05",
+      "actor_parameters": 7608
+    },
+    "actor_init_sha256": "edfb6d201e7f479419cce9da3dee5873bff2b5decb64bb179d39688429d002e1",
+    "critic_init_sha256": "bd7cfb4e48714941135848c5cc9fe7082941ec2254dbd134925e301cef55872c",
+    "machine": {
+      "cpu": "Apple M3",
+      "arch": "arm64",
+      "os": "macOS-14.5-arm64-arm-64bit",
+      "python": "3.10.22",
+      "torch": "2.4.0",
+      "numpy": "1.26.4",
+      "threads": 1,
+      "interop_threads": 1
+    },
+    "dependencies": {
+      "torch": "2.4.0",
+      "numpy": "1.26.4",
+      "scipy": "1.14.1",
+      "gymnasium": "0.29.1",
+      "gym": "0.23.1",
+      "mujoco": "2.3.7"
+    }
+  },
+  "config": {
+    "stage": "backend",
+    "task": "T1",
+    "method": "posterior_bound_M4",
+    "seed": 33201,
+    "eval_seed": 65301,
+    "budget": 1024,
+    "lr": 0.001,
+    "radius": 0.02,
+    "backend": "global_1",
+    "head_steps": 0,
+    "seconds": 0.0,
+    "schedule": "constant"
+  },
+  "status": "COMPLETE",
+  "error": null,
+  "interactions": 1024,
+  "curve": [
+    {
+      "interactions": 0,
+      "train_seconds": 0.0,
+      "return": -0.0438978374004364
+    },
+    {
+      "interactions": 128,
+      "train_seconds": 0.26711404230445623,
+      "return": -0.04388681799173355
+    },
+    {
+      "interactions": 256,
+      "train_seconds": 0.4515945417806506,
+      "return": -0.04386941343545914
+    },
+    {
+      "interactions": 384,
+      "train_seconds": 0.6328713744878769,
+      "return": -0.043813034892082214
+    },
+    {
+      "interactions": 512,
+      "train_seconds": 0.81866420712322,
+      "return": -0.04374981299042702
+    },
+    {
+      "interactions": 640,
+      "train_seconds": 1.0521478736773133,
+      "return": -0.0434916615486145
+    },
+    {
+      "interactions": 768,
+      "train_seconds": 1.2340714149177074,
+      "return": -0.04321645572781563
+    },
+    {
+      "interactions": 896,
+      "train_seconds": 1.4171724151819944,
+      "return": -0.043235987424850464
+    },
+    {
+      "interactions": 1024,
+      "train_seconds": 1.6248607067391276,
+      "return": -0.04331478103995323
+    }
+  ],
+  "auc": -0.043608686653897166,
+  "initial_return": -0.0438978374004364,
+  "final_return": -0.04331478103995323,
+  "final_success": null,
+  "training_seconds": 1.6248607067391276,
+  "evaluation_seconds": 0.0664044190198183,
+  "initialization_seconds": 0.7674893755465746,
+  "warmup_seconds": 0.0,
+  "end_to_end_seconds": 2.481893541291356,
+  "time_overshoot": null,
+  "updates": 8,
+  "diagnostics": {
+    "acceptance": [
+      3.885416666666667,
+      8
+    ],
+    "acceptance_probability": [
+      3.95520312276817,
+      8
+    ],
+    "movement": [
+      3.6548913433247154,
+      8
+    ],
+    "posterior_seconds": [
+      0.06982095912098885,
+      8
+    ],
+    "guide_seconds": [
+      0.0,
+      8
+    ],
+    "proposal_count": [
+      3072.0,
+      8
+    ],
+    "reconstruction_forwards": [
+      152.0,
+      8
+    ],
+    "guide_forward_batches": [
+      0.0,
+      8
+    ],
+    "guide_reverse_directions": [
+      0.0,
+      8
+    ],
+    "setup_and_posterior_seconds": [
+      0.07152229081839323,
+      8
+    ],
+    "metric_seconds": [
+      1.3720379583537579,
+      8
+    ],
+    "cg_iterations": [
+      80.0,
+      8
+    ],
+    "line_search_seconds": [
+      0.05739753972738981,
+      8
+    ],
+    "line_search_accepted": [
+      8.0,
+      8
+    ],
+    "line_search_probes": [
+      15.0,
+      8
+    ],
+    "step_scale": [
+      4.5,
+      8
+    ],
+    "surrogate_gain": [
+      0.7984895761823765,
+      8
+    ],
+    "empirical_bound": [
+      0.07533945907487771,
+      8
+    ],
+    "empirical_mean_log_constraint": [
+      0.10349728155565237,
+      8
+    ],
+    "empirical_tightening": [
+      0.028157822480774638,
+      8
+    ],
+    "directional_fisher_tightening": [
+      2.594389935431982,
+      8
+    ],
+    "adjacent_projected_score_correlation": [
+      5.194937866133896,
+      8
+    ],
+    "projection_seconds": [
+      0.08053003996610641,
+      8
+    ],
+    "critic_seconds": [
+      0.010094624944031239,
+      8
+    ],
+    "optimizer_steps": [
+      8.0,
+      8
+    ],
+    "sampling_seconds": [
+      0.031147915869951248,
+      8
+    ]
+  },
+  "update_diagnostics": [
+    {
+      "interactions": 128,
+      "acceptance": 0.4609375,
+      "acceptance_probability": 0.4807930505964246,
+      "movement": 0.4198540466242466,
+      "posterior_seconds": 0.006421541795134544,
+      "guide_seconds": 0.0,
+      "proposal_count": 384,
+      "reconstruction_forwards": 19,
+      "guide_forward_batches": 0,
+      "guide_reverse_directions": 0,
+      "setup_and_posterior_seconds": 0.006698000244796276,
+      "metric_seconds": 0.2336822496727109,
+      "cg_iterations": 10,
+      "line_search_seconds": 0.009501666761934757,
+      "line_search_accepted": 1,
+      "line_search_probes": 2,
+      "step_scale": 0.5,
+      "surrogate_gain": 0.09095326978898086,
+      "empirical_bound": 0.007957594208543613,
+      "empirical_mean_log_constraint": 0.010256549979744206,
+      "empirical_tightening": 0.002298955771200593,
+      "directional_fisher_tightening": 0.2975982793404254,
+      "adjacent_projected_score_correlation": 0.670251991388609,
+      "projection_seconds": 0.009192666970193386,
+      "critic_seconds": 0.004025000147521496,
+      "optimizer_steps": 1,
+      "sampling_seconds": 0.0038092080503702164
+    },
+    {
+      "interactions": 256,
+      "acceptance": 0.453125,
+      "acceptance_probability": 0.4674657108465761,
+      "movement": 0.4541142306817658,
+      "posterior_seconds": 0.005124207586050034,
+      "guide_seconds": 0.0,
+      "proposal_count": 384,
+      "reconstruction_forwards": 19,
+      "guide_forward_batches": 0,
+      "guide_reverse_directions": 0,
+      "setup_and_posterior_seconds": 0.005188249982893467,
+      "metric_seconds": 0.1590737495571375,
+      "cg_iterations": 10,
+      "line_search_seconds": 0.007290000095963478,
+      "line_search_accepted": 1,
+      "line_search_probes": 2,
+      "step_scale": 0.5,
+      "surrogate_gain": 0.09201628677943537,
+      "empirical_bound": 0.006886581108330507,
+      "empirical_mean_log_constraint": 0.009081303638902534,
+      "empirical_tightening": 0.002194722530572027,
+      "directional_fisher_tightening": 0.2959954321722089,
+      "adjacent_projected_score_correlation": 0.6867787076698,
+      "projection_seconds": 0.010228458791971207,
+      "critic_seconds": 0.0007981657981872559,
+      "optimizer_steps": 1,
+      "sampling_seconds": 0.0017026253044605255
+    },
+    {
+      "interactions": 384,
+      "acceptance": 0.4765625,
+      "acceptance_probability": 0.4881927677396735,
+      "movement": 0.476153063051934,
+      "posterior_seconds": 0.005166750401258469,
+      "guide_seconds": 0.0,
+      "proposal_count": 384,
+      "reconstruction_forwards": 19,
+      "guide_forward_batches": 0,
+      "guide_reverse_directions": 0,
+      "setup_and_posterior_seconds": 0.005238541401922703,
+      "metric_seconds": 0.15578791592270136,
+      "cg_iterations": 10,
+      "line_search_seconds": 0.007511790841817856,
+      "line_search_accepted": 1,
+      "line_search_probes": 2,
+      "step_scale": 0.5,
+      "surrogate_gain": 0.09221943036693021,
+      "empirical_bound": 0.00501165596243746,
+      "empirical_mean_log_constraint": 0.008696294001889614,
+      "empirical_tightening": 0.003684638039452154,
+      "directional_fisher_tightening": 0.41317203609119557,
+      "adjacent_projected_score_correlation": 0.5884909603254864,
+      "projection_seconds": 0.00998529139906168,
+      "critic_seconds": 0.0007852083072066307,
+      "optimizer_steps": 1,
+      "sampling_seconds": 0.0017453748732805252
+    },
+    {
+      "interactions": 512,
+      "acceptance": 0.4635416666666667,
+      "acceptance_probability": 0.48531502374719215,
+      "movement": 0.46346514628726254,
+      "posterior_seconds": 0.00516520906239748,
+      "guide_seconds": 0.0,
+      "proposal_count": 384,
+      "reconstruction_forwards": 19,
+      "guide_forward_batches": 0,
+      "guide_reverse_directions": 0,
+      "setup_and_posterior_seconds": 0.0052359579131007195,
+      "metric_seconds": 0.1581672914326191,
+      "cg_iterations": 10,
+      "line_search_seconds": 0.007284750230610371,
+      "line_search_accepted": 1,
+      "line_search_probes": 2,
+      "step_scale": 0.5,
+      "surrogate_gain": 0.09046019323534418,
+      "empirical_bound": 0.010912181949839953,
+      "empirical_mean_log_constraint": 0.01421285879648665,
+      "empirical_tightening": 0.003300676846646696,
+      "directional_fisher_tightening": 0.36763353458659964,
+      "adjacent_projected_score_correlation": 0.5929366914315518,
+      "projection_seconds": 0.011410040780901909,
+      "critic_seconds": 0.0012995414435863495,
+      "optimizer_steps": 1,
+      "sampling_seconds": 0.0017241248860955238
+    },
+    {
+      "interactions": 640,
+      "acceptance": 0.4895833333333333,
+      "acceptance_probability": 0.5164966396336812,
+      "movement": 0.4611027894819284,
+      "posterior_seconds": 0.032278249971568584,
+      "guide_seconds": 0.0,
+      "proposal_count": 384,
+      "reconstruction_forwards": 19,
+      "guide_forward_batches": 0,
+      "guide_reverse_directions": 0,
+      "setup_and_posterior_seconds": 0.033274332992732525,
+      "metric_seconds": 0.16518429201096296,
+      "cg_iterations": 10,
+      "line_search_seconds": 0.00728599913418293,
+      "line_search_accepted": 1,
+      "line_search_probes": 2,
+      "step_scale": 0.5,
+      "surrogate_gain": 0.09039746510699528,
+      "empirical_bound": 0.008075821391918024,
+      "empirical_mean_log_constraint": 0.009793459144227933,
+      "empirical_tightening": 0.001717637752309908,
+      "directional_fisher_tightening": 0.2436851668659762,
+      "adjacent_projected_score_correlation": 0.7287955828621108,
+      "projection_seconds": 0.009912082925438881,
+      "critic_seconds": 0.0007972922176122665,
+      "optimizer_steps": 1,
+      "sampling_seconds": 0.01679687574505806
+    },
+    {
+      "interactions": 768,
+      "acceptance": 0.5442708333333334,
+      "acceptance_probability": 0.5478809825970612,
+      "movement": 0.4586998885705391,
+      "posterior_seconds": 0.005131875164806843,
+      "guide_seconds": 0.0,
+      "proposal_count": 384,
+      "reconstruction_forwards": 19,
+      "guide_forward_batches": 0,
+      "guide_reverse_directions": 0,
+      "setup_and_posterior_seconds": 0.005202583968639374,
+      "metric_seconds": 0.15685783419758081,
+      "cg_iterations": 10,
+      "line_search_seconds": 0.007389875128865242,
+      "line_search_accepted": 1,
+      "line_search_probes": 2,
+      "step_scale": 0.5,
+      "surrogate_gain": 0.09077925801291814,
+      "empirical_bound": 0.0070692640309336936,
+      "empirical_mean_log_constraint": 0.010897481284158739,
+      "empirical_tightening": 0.003828217253225045,
+      "directional_fisher_tightening": 0.41075489487158234,
+      "adjacent_projected_score_correlation": 0.5565764098405942,
+      "projection_seconds": 0.009744291193783283,
+      "critic_seconds": 0.0007712505757808685,
+      "optimizer_steps": 1,
+      "sampling_seconds": 0.0017839577049016953
+    },
+    {
+      "interactions": 896,
+      "acceptance": 0.5052083333333334,
+      "acceptance_probability": 0.47890077593416874,
+      "movement": 0.48284782695334194,
+      "posterior_seconds": 0.005348999984562397,
+      "guide_seconds": 0.0,
+      "proposal_count": 384,
+      "reconstruction_forwards": 19,
+      "guide_forward_batches": 0,
+      "guide_reverse_directions": 0,
+      "setup_and_posterior_seconds": 0.005425833165645599,
+      "metric_seconds": 0.15762812551110983,
+      "cg_iterations": 10,
+      "line_search_seconds": 0.007238457910716534,
+      "line_search_accepted": 1,
+      "line_search_probes": 2,
+      "step_scale": 0.5,
+      "surrogate_gain": 0.08951210546302098,
+      "empirical_bound": 0.010143457338949734,
+      "empirical_mean_log_constraint": 0.012425664264493513,
+      "empirical_tightening": 0.002282206925543779,
+      "directional_fisher_tightening": 0.2968041488992199,
+      "adjacent_projected_score_correlation": 0.7069855814674043,
+      "projection_seconds": 0.01003208290785551,
+      "critic_seconds": 0.0008393330499529839,
+      "optimizer_steps": 1,
+      "sampling_seconds": 0.001753583550453186
+    },
+    {
+      "interactions": 1024,
+      "acceptance": 0.4921875,
+      "acceptance_probability": 0.4901581716733927,
+      "movement": 0.43865435167369715,
+      "posterior_seconds": 0.005184125155210495,
+      "guide_seconds": 0.0,
+      "proposal_count": 384,
+      "reconstruction_forwards": 19,
+      "guide_forward_batches": 0,
+      "guide_reverse_directions": 0,
+      "setup_and_posterior_seconds": 0.005258791148662567,
+      "metric_seconds": 0.1856565000489354,
+      "cg_iterations": 10,
+      "line_search_seconds": 0.003894999623298645,
+      "line_search_accepted": 1,
+      "line_search_probes": 1,
+      "step_scale": 1.0,
+      "surrogate_gain": 0.16215156742875142,
+      "empirical_bound": 0.01928290308392474,
+      "empirical_mean_log_constraint": 0.028133670445749173,
+      "empirical_tightening": 0.008850767361824434,
+      "directional_fisher_tightening": 0.26874644260477376,
+      "adjacent_projected_score_correlation": 0.6641219411483397,
+      "projection_seconds": 0.010025124996900558,
+      "critic_seconds": 0.0007788334041833878,
+      "optimizer_steps": 1,
+      "sampling_seconds": 0.0018321657553315163
+    }
+  ]
+}

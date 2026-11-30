@@ -1,0 +1,151 @@
+{
+  "id": "develop-T1-flowdppo_adapted-33003-ddf0050784410b90",
+  "fingerprint": "ddf0050784410b90609fdd0b94b2d2d311fe56fb03d325163b74189bc52849ae",
+  "metadata": {
+    "run": {
+      "stage": "develop",
+      "task": "T1",
+      "method": "flowdppo_adapted",
+      "seed": 33003,
+      "eval_seed": 65101,
+      "budget": 8192,
+      "lr": 0.001,
+      "radius": 0.01,
+      "backend": "global_1",
+      "head_steps": 0,
+      "seconds": 0.0,
+      "schedule": "constant"
+    },
+    "source_sha256": "ccf285080ca9bab7e8263c647031aa6670ebb36d5a43c1705a9408300e327731",
+    "config_sha256": "bdcb3e3fb53f7f4cc339681491765d51f3bbd9d82031685b4cb94c9bd1d843d6",
+    "data_and_evaluation": {
+      "dataset_sha256": "2e44d22ebec770d74dad4dd8a7bcb5919d878d0491298ea41dbab0fa95f70456",
+      "bc_sha256": "32cf00a6e150e010baefcc150e05e2a2af90d4227b1f3cd673bb8a91686afae5",
+      "bc_seconds": 0.7600912908092141,
+      "BC_seed": 433003,
+      "eval_pool": {
+        "seed": 65101,
+        "sha256": "c307ed2bb0ef3721061240242baf48270fc77981bd74ffdbaa6fb8381d4a540d",
+        "sampler_seed": 75101,
+        "observations": 1024
+      },
+      "environment": "46eae03ccdb1c5c8631910ca4566d7d014f0bc1524f2698ad33659b21b80695e",
+      "sampler": "method-specific v2 and pinned adapters",
+      "actor_parameters": 7608
+    },
+    "actor_init_sha256": "0531655173db9e5d5e6427610f552430f177dae2896cb098f16d042b2e326732",
+    "critic_init_sha256": "5c4a6fa05f8263a478f8e797fac30bc002ee3a9db27ce188eb5ae2dbca7266d3",
+    "machine": {
+      "cpu": "Apple M3",
+      "arch": "arm64",
+      "os": "macOS-14.5-arm64-arm-64bit",
+      "python": "3.10.22",
+      "torch": "2.4.0",
+      "numpy": "1.26.4",
+      "threads": 1,
+      "interop_threads": 1
+    },
+    "dependencies": {
+      "torch": "2.4.0",
+      "numpy": "1.26.4",
+      "scipy": "1.14.1",
+      "gymnasium": "0.29.1",
+      "gym": "0.23.1",
+      "mujoco": "2.3.7"
+    }
+  },
+  "config": {
+    "stage": "develop",
+    "task": "T1",
+    "method": "flowdppo_adapted",
+    "seed": 33003,
+    "eval_seed": 65101,
+    "budget": 8192,
+    "lr": 0.001,
+    "radius": 0.01,
+    "backend": "global_1",
+    "head_steps": 0,
+    "seconds": 0.0,
+    "schedule": "constant"
+  },
+  "status": "COMPLETE",
+  "error": null,
+  "interactions": 8192,
+  "curve": [
+    {
+      "interactions": 0,
+      "train_seconds": 0.0,
+      "return": -0.045242685824632645
+    },
+    {
+      "interactions": 1024,
+      "train_seconds": 0.1277200821787119,
+      "return": -0.04097803682088852
+    },
+    {
+      "interactions": 2048,
+      "train_seconds": 0.25323424860835075,
+      "return": -0.029389236122369766
+    },
+    {
+      "interactions": 3072,
+      "train_seconds": 0.3828274570405483,
+      "return": -0.023442355915904045
+    },
+    {
+      "interactions": 4096,
+      "train_seconds": 0.5160627076402307,
+      "return": -0.0177043117582798
+    },
+    {
+      "interactions": 5120,
+      "train_seconds": 0.6469351230189204,
+      "return": -0.013350064866244793
+    },
+    {
+      "interactions": 6144,
+      "train_seconds": 0.7862167898565531,
+      "return": -0.013596790842711926
+    },
+    {
+      "interactions": 7168,
+      "train_seconds": 0.9277152912691236,
+      "return": -0.011524487286806107
+    },
+    {
+      "interactions": 8192,
+      "train_seconds": 1.0766780832782388,
+      "return": -0.011849637143313885
+    }
+  ],
+  "auc": -0.022316430637147278,
+  "initial_return": -0.045242685824632645,
+  "final_return": -0.011849637143313885,
+  "final_success": null,
+  "training_seconds": 1.0766780832782388,
+  "evaluation_seconds": 0.08266908302903175,
+  "initialization_seconds": 0.0022764159366488457,
+  "warmup_seconds": 0.0,
+  "end_to_end_seconds": 1.187566458247602,
+  "time_overshoot": null,
+  "updates": 64,
+  "diagnostics": {
+    "optimizer_steps": [
+      256.0,
+      64
+    ],
+    "optimization_seconds": [
+      0.9150132052600384,
+      64
+    ],
+    "flowdppo_mask_fraction": [
+      9.060546875,
+      64
+    ],
+    "sampling_seconds": [
+      0.1546024540439248,
+      64
+    ]
+  },
+  "update_diagnostics": []
+}

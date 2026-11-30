@@ -1,0 +1,14 @@
+{
+  "status": "CONDITIONAL_ON_CPU_GATE",
+  "tasks": {"can": {"order": 1, "horizon": 300}, "square": {"order": 2, "horizon": 400}},
+  "environment": {"robomimic_commit": "7c66e7a41b5d9dcc905b1a68346bfee1b49b79c9", "robosuite": "1.4.1", "mujoco": "2.3.7", "state_dim": 23, "action_dim": 7},
+  "architecture": {"H": 4, "K": 2, "L": 4, "sigma": 0.05, "widths": [32, 64], "time_embedding": 16},
+  "BC": {"seed": 42, "updates": 20000, "batch": 256, "lr": 0.0001, "family": "flow", "normalization": "DPPO MH lowdim archive normalization.npz"},
+  "controls": ["terminal_only_exact", "global_1", "fpo_adapted", "joint_KL_M1", "joint_KL_M4"],
+  "candidate": {"method": "posterior_bound_M4", "condition": "U", "M": 4, "backend": "shared_rank8", "radius": 0.02},
+  "confirmation_seeds": [94001, 94002, 94003],
+  "evaluation_seeds": {"first": 101001, "initial_final_episodes": 128, "intermediate_episodes": 50},
+  "budgets": {"primitive_steps_each": 131072, "exclusive_training_seconds_each": 1800, "rollout_decisions": 512, "warmup_updates": 2},
+  "memory": {"planning_envelope_GiB": [2, 8], "status": "UNVERIFIED", "includes": "Parameters and optimizer are small. Activation, JVP/VJP and environment-process peaks require the CUDA probe."},
+  "native_doobpo": {"commit": "0aad6d872c4b3787d7e067467751108825743c44", "directory": "robomimic_exp", "paper_form": "DoobPPO diffusion", "configuration": "cfg/robomimic/finetune/{task}/ft_doobpo_diffusion_mlp.yaml", "comparison": "separate native environment and BC; align seeds and metrics when practical"}
+}

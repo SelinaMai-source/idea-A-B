@@ -1,0 +1,8 @@
+# PSR 实验进展
+
+每次新增调查追加一行，历史条目引用对应版本的冻结结果。
+
+| 版本 | 假设 | 文献依据 | 代码变化 | 任务 | Baseline | 指标 | 结果 | 下一步 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| v2 | 重用未执行 suffix 可减少 path score 噪声并提高学习效率 | marginal policy gradients、likelihood-informed MCMC、BR-SNIS | 共享 guide、posterior anchor pool、执行效果密度 | T1、T2 | terminal、global_1、DPPO、ReinFlow、FPO | AUC、末尾成功率、固定时间 AUC | 独立确认支持 T1 的有限收益，计算和跨任务门槛未过 | 检验精确目标与代价更低的可归因更新 |
+| v3 | 多候选执行前缀 KL 界能改善相同候选 score 的更新，边缘 gate 可能改善 terminal PPO | IWAE、TruDi、边缘策略梯度、ROLR/RASCAL、PPO hinge | 精确 U/Y 评分、CG 与回退、cross-fitted head、执行记录枚举、两个 pinned adapter | LinearContext、LinearSequence、T1、T2、Pendulum-v1 | terminal、global_1、A1/A2、shared rank8、DPPO、ReinFlow、FPO、PolicyFlow、Flow-DPPO | 固定交互和 30 秒学习 AUC、末值、执行 KL、计时 | T1 A3 对 A2 的 AUC 差 +0.00159，30 秒 A3 对 terminal 差 −0.01813。B 的 oracle 门槛未过。C 的精确执行记录比率均值为 1。 [正式结果](cpu_gate_v3/RESULTS.md) | 暂停机器人晋级和 learned gate，保留精确校准与选择诊断 |
