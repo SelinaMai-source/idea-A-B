@@ -1,0 +1,38 @@
+{
+  "reviewed_v3_1": "4d9118845d3dff7da16949c41ee2d71e33f70924",
+  "wall_limit_seconds": 21600,
+  "workers": 3,
+  "development_seeds": [35001, 35002, 35003],
+  "confirmation_seeds": [95001, 95002, 95003, 95004, 95005, 95006, 95007, 95008, 95009, 95010],
+  "profile_seed": 35201,
+  "phase_offsets": {"profile": 1910000, "develop": 2100000, "confirm": 2440000, "timed": 2440000},
+  "route_offsets": {"transport_ratio": 100000, "interruption_probe": 200000, "bundle_replay": 300000},
+  "evaluation_offsets": {"profile": 7600000, "develop": 7700000, "confirm": 7800000, "timed": 7800000},
+  "budget": {
+    "transport_ratio": {"profile": 512, "develop": 4096, "confirm": 8192, "seconds": 5, "warm": 128},
+    "interruption_probe": {"profile": 576, "develop": 2304, "confirm": 4608, "seconds": 3, "warm": 192},
+    "bundle_replay": {"profile": 512, "develop": 2200, "confirm": 4350, "seconds": 3, "warm": 700}
+  },
+  "evaluation_bins": 6,
+  "R1": {
+    "train_scenes": ["T1", "T2", "weak_coupling"],
+    "confirm_scene": "heldout_coupling",
+    "alpha": {"identity": 0, "partial": 0.5, "full": 1},
+    "lr": 0.001, "critic_lr": 0.001, "epochs": 2, "batch": 64,
+    "independent_clipping_diagnostic_pairs": 256
+  },
+  "R2": {
+    "train_scenes": ["contact8", "no_disturbance8", "shift8", "contact16"],
+    "confirm_scene": "unseen_contact16",
+    "episode_steps": 24, "episodes_per_update": 8, "gamma": 0.97,
+    "lambda_cost": 40000, "eta_floor": 0.15, "q_floor": 0.1,
+    "calibration_episodes": 32, "evaluation_episodes": 64
+  },
+  "R3": {
+    "train_scenes": ["heterogeneous", "independent", "no_complement", "transfer", "interference", "group_error"],
+    "confirm_scenes": ["unseen_shift", "unseen_recovery"], "clones_points": [0, 2, 4, 6],
+    "stage_probe_replicates": 6, "evaluation_episodes": 256,
+    "round_updates": 6, "replay_pool_size": 48
+  },
+  "statistics": {"primary": ["auc", "final_return"], "test": "Two-sided paired t, marginal 95% CI, Holm across controls and endpoints within route and stage. Positive lower bound and Holm p<.05 required for advantage.", "gate": "Fix strongest simple controls by development, never by confirmation. A GPU gate requires an advantage at both interaction and actual time on a held-out setting, secondary method costs included."}
+}

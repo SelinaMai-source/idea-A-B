@@ -1,0 +1,3749 @@
+{
+  "source": "88c22c71696082895e8c42f44a05146ac29147efc26fb57d63eaae6dc10bb6f9",
+  "base": "4d9118845d3dff7da16949c41ee2d71e33f70924",
+  "reviewed_v3_1": "4d9118845d3dff7da16949c41ee2d71e33f70924",
+  "machine": {
+    "platform": "macOS-14.5-arm64-arm-64bit",
+    "cpu_threads": 1,
+    "versions": {
+      "torch": "2.4.0",
+      "numpy": "1.26.4",
+      "scipy": "1.14.1",
+      "gymnasium": "0.29.1"
+    }
+  },
+  "frozen_unix": 1796154918.6441212,
+  "settings": {
+    "reviewed_v3_1": "4d9118845d3dff7da16949c41ee2d71e33f70924",
+    "wall_limit_seconds": 21600,
+    "workers": 3,
+    "development_seeds": [
+      35001,
+      35002,
+      35003
+    ],
+    "confirmation_seeds": [
+      95001,
+      95002,
+      95003,
+      95004,
+      95005,
+      95006,
+      95007,
+      95008,
+      95009,
+      95010
+    ],
+    "profile_seed": 35201,
+    "phase_offsets": {
+      "profile": 1910000,
+      "develop": 2100000,
+      "confirm": 2440000,
+      "timed": 2440000
+    },
+    "route_offsets": {
+      "transport_ratio": 100000,
+      "interruption_probe": 200000,
+      "bundle_replay": 300000
+    },
+    "evaluation_offsets": {
+      "profile": 7600000,
+      "develop": 7700000,
+      "confirm": 7800000,
+      "timed": 7800000
+    },
+    "budget": {
+      "transport_ratio": {
+        "profile": 512,
+        "develop": 4096,
+        "confirm": 8192,
+        "seconds": 5,
+        "warm": 128
+      },
+      "interruption_probe": {
+        "profile": 576,
+        "develop": 2304,
+        "confirm": 4608,
+        "seconds": 3,
+        "warm": 192
+      },
+      "bundle_replay": {
+        "profile": 512,
+        "develop": 2200,
+        "confirm": 4350,
+        "seconds": 3,
+        "warm": 700
+      }
+    },
+    "evaluation_bins": 6,
+    "R1": {
+      "train_scenes": [
+        "T1",
+        "T2",
+        "weak_coupling"
+      ],
+      "confirm_scene": "heldout_coupling",
+      "alpha": {
+        "identity": 0,
+        "partial": 0.5,
+        "full": 1
+      },
+      "lr": 0.001,
+      "critic_lr": 0.001,
+      "epochs": 2,
+      "batch": 64,
+      "independent_clipping_diagnostic_pairs": 256
+    },
+    "R2": {
+      "train_scenes": [
+        "contact8",
+        "no_disturbance8",
+        "shift8",
+        "contact16"
+      ],
+      "confirm_scene": "unseen_contact16",
+      "episode_steps": 24,
+      "episodes_per_update": 8,
+      "gamma": 0.97,
+      "lambda_cost": 40000,
+      "eta_floor": 0.15,
+      "q_floor": 0.1,
+      "calibration_episodes": 32,
+      "evaluation_episodes": 64
+    },
+    "R3": {
+      "train_scenes": [
+        "heterogeneous",
+        "independent",
+        "no_complement",
+        "transfer",
+        "interference",
+        "group_error"
+      ],
+      "confirm_scenes": [
+        "unseen_shift",
+        "unseen_recovery"
+      ],
+      "clones_points": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "stage_probe_replicates": 6,
+      "evaluation_episodes": 256,
+      "round_updates": 6,
+      "replay_pool_size": 48
+    },
+    "statistics": {
+      "primary": [
+        "auc",
+        "final_return"
+      ],
+      "test": "Two-sided paired t, marginal 95% CI, Holm across controls and endpoints within route and stage. Positive lower bound and Holm p<.05 required for advantage.",
+      "gate": "Fix strongest simple controls by development, never by confirmation. A GPU gate requires an advantage at both interaction and actual time on a held-out setting, secondary method costs included."
+    }
+  },
+  "calibration": "8a0bdac29007337b28a05cf0aa7347a83b80062f36b479de39b3fd58a2f4c86d",
+  "profile": [
+    {
+      "route": "transport_ratio",
+      "phase": "profile",
+      "scene": "T1",
+      "method": "terminal_only_exact",
+      "seed": 35201,
+      "budget": 512,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "profile",
+      "scene": "T1",
+      "method": "full",
+      "seed": 35201,
+      "budget": 512,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "profile",
+      "scene": "T1",
+      "method": "fpo_adapted",
+      "seed": 35201,
+      "budget": 512,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "profile",
+      "scene": "T2",
+      "method": "terminal_only_exact",
+      "seed": 35201,
+      "budget": 512,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "profile",
+      "scene": "T2",
+      "method": "full",
+      "seed": 35201,
+      "budget": 512,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "profile",
+      "scene": "T2",
+      "method": "fpo_adapted",
+      "seed": 35201,
+      "budget": 512,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "profile",
+      "scene": "heldout_coupling",
+      "method": "terminal_only_exact",
+      "seed": 35201,
+      "budget": 512,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "profile",
+      "scene": "heldout_coupling",
+      "method": "full",
+      "seed": 35201,
+      "budget": 512,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "profile",
+      "scene": "heldout_coupling",
+      "method": "fpo_adapted",
+      "seed": 35201,
+      "budget": 512,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "profile",
+      "scene": "unseen_contact16",
+      "method": "one_step",
+      "seed": 35201,
+      "budget": 576,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "profile",
+      "scene": "unseen_contact16",
+      "method": "optimized_dr",
+      "seed": 35201,
+      "budget": 576,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "profile",
+      "scene": "unseen_shift",
+      "method": "uniform",
+      "seed": 35201,
+      "budget": 512,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "profile",
+      "scene": "unseen_shift",
+      "method": "bundle",
+      "seed": 35201,
+      "budget": 512,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "profile",
+      "scene": "unseen_shift",
+      "method": "one_step_terminal",
+      "seed": 35201,
+      "budget": 512,
+      "seconds": 0.0,
+      "fixed_k": 0
+    }
+  ],
+  "development": [
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T1",
+      "method": "terminal_only_exact",
+      "seed": 35001,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T1",
+      "method": "global_1",
+      "seed": 35001,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T1",
+      "method": "identity",
+      "seed": 35001,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T1",
+      "method": "partial",
+      "seed": 35001,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T1",
+      "method": "full",
+      "seed": 35001,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T1",
+      "method": "fpo_adapted",
+      "seed": 35001,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T1",
+      "method": "shared_rank8",
+      "seed": 35001,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T1",
+      "method": "posterior_bound_M4",
+      "seed": 35001,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T1",
+      "method": "terminal_only_exact",
+      "seed": 35002,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T1",
+      "method": "global_1",
+      "seed": 35002,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T1",
+      "method": "identity",
+      "seed": 35002,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T1",
+      "method": "partial",
+      "seed": 35002,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T1",
+      "method": "full",
+      "seed": 35002,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T1",
+      "method": "fpo_adapted",
+      "seed": 35002,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T1",
+      "method": "shared_rank8",
+      "seed": 35002,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T1",
+      "method": "posterior_bound_M4",
+      "seed": 35002,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T1",
+      "method": "terminal_only_exact",
+      "seed": 35003,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T1",
+      "method": "global_1",
+      "seed": 35003,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T1",
+      "method": "identity",
+      "seed": 35003,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T1",
+      "method": "partial",
+      "seed": 35003,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T1",
+      "method": "full",
+      "seed": 35003,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T1",
+      "method": "fpo_adapted",
+      "seed": 35003,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T1",
+      "method": "shared_rank8",
+      "seed": 35003,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T1",
+      "method": "posterior_bound_M4",
+      "seed": 35003,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T2",
+      "method": "terminal_only_exact",
+      "seed": 35001,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T2",
+      "method": "global_1",
+      "seed": 35001,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T2",
+      "method": "identity",
+      "seed": 35001,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T2",
+      "method": "partial",
+      "seed": 35001,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T2",
+      "method": "full",
+      "seed": 35001,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T2",
+      "method": "fpo_adapted",
+      "seed": 35001,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T2",
+      "method": "shared_rank8",
+      "seed": 35001,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T2",
+      "method": "posterior_bound_M4",
+      "seed": 35001,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T2",
+      "method": "terminal_only_exact",
+      "seed": 35002,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T2",
+      "method": "global_1",
+      "seed": 35002,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T2",
+      "method": "identity",
+      "seed": 35002,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T2",
+      "method": "partial",
+      "seed": 35002,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T2",
+      "method": "full",
+      "seed": 35002,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T2",
+      "method": "fpo_adapted",
+      "seed": 35002,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T2",
+      "method": "shared_rank8",
+      "seed": 35002,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T2",
+      "method": "posterior_bound_M4",
+      "seed": 35002,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T2",
+      "method": "terminal_only_exact",
+      "seed": 35003,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T2",
+      "method": "global_1",
+      "seed": 35003,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T2",
+      "method": "identity",
+      "seed": 35003,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T2",
+      "method": "partial",
+      "seed": 35003,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T2",
+      "method": "full",
+      "seed": 35003,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T2",
+      "method": "fpo_adapted",
+      "seed": 35003,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T2",
+      "method": "shared_rank8",
+      "seed": 35003,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "T2",
+      "method": "posterior_bound_M4",
+      "seed": 35003,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "weak_coupling",
+      "method": "terminal_only_exact",
+      "seed": 35001,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "weak_coupling",
+      "method": "global_1",
+      "seed": 35001,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "weak_coupling",
+      "method": "identity",
+      "seed": 35001,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "weak_coupling",
+      "method": "partial",
+      "seed": 35001,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "weak_coupling",
+      "method": "full",
+      "seed": 35001,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "weak_coupling",
+      "method": "fpo_adapted",
+      "seed": 35001,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "weak_coupling",
+      "method": "terminal_only_exact",
+      "seed": 35002,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "weak_coupling",
+      "method": "global_1",
+      "seed": 35002,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "weak_coupling",
+      "method": "identity",
+      "seed": 35002,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "weak_coupling",
+      "method": "partial",
+      "seed": 35002,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "weak_coupling",
+      "method": "full",
+      "seed": 35002,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "weak_coupling",
+      "method": "fpo_adapted",
+      "seed": 35002,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "weak_coupling",
+      "method": "terminal_only_exact",
+      "seed": 35003,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "weak_coupling",
+      "method": "global_1",
+      "seed": 35003,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "weak_coupling",
+      "method": "identity",
+      "seed": 35003,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "weak_coupling",
+      "method": "partial",
+      "seed": 35003,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "weak_coupling",
+      "method": "full",
+      "seed": 35003,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "transport_ratio",
+      "phase": "develop",
+      "scene": "weak_coupling",
+      "method": "fpo_adapted",
+      "seed": 35003,
+      "budget": 4096,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact8",
+      "method": "random_prefix",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact8",
+      "method": "one_step",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact8",
+      "method": "retrace",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact8",
+      "method": "coin_dr",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact8",
+      "method": "uniform_commit_dr",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact8",
+      "method": "optimized_q",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact8",
+      "method": "optimized_dr",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact8",
+      "method": "fixed_1",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 1
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact8",
+      "method": "fixed_2",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 2
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact8",
+      "method": "fixed_4",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 4
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact8",
+      "method": "fixed_8",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 8
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact8",
+      "method": "random_prefix",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact8",
+      "method": "one_step",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact8",
+      "method": "retrace",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact8",
+      "method": "coin_dr",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact8",
+      "method": "uniform_commit_dr",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact8",
+      "method": "optimized_q",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact8",
+      "method": "optimized_dr",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact8",
+      "method": "fixed_1",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 1
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact8",
+      "method": "fixed_2",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 2
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact8",
+      "method": "fixed_4",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 4
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact8",
+      "method": "fixed_8",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 8
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact8",
+      "method": "random_prefix",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact8",
+      "method": "one_step",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact8",
+      "method": "retrace",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact8",
+      "method": "coin_dr",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact8",
+      "method": "uniform_commit_dr",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact8",
+      "method": "optimized_q",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact8",
+      "method": "optimized_dr",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact8",
+      "method": "fixed_1",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 1
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact8",
+      "method": "fixed_2",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 2
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact8",
+      "method": "fixed_4",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 4
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact8",
+      "method": "fixed_8",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 8
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "no_disturbance8",
+      "method": "random_prefix",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "no_disturbance8",
+      "method": "one_step",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "no_disturbance8",
+      "method": "retrace",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "no_disturbance8",
+      "method": "coin_dr",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "no_disturbance8",
+      "method": "uniform_commit_dr",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "no_disturbance8",
+      "method": "optimized_q",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "no_disturbance8",
+      "method": "optimized_dr",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "no_disturbance8",
+      "method": "fixed_1",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 1
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "no_disturbance8",
+      "method": "fixed_2",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 2
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "no_disturbance8",
+      "method": "fixed_4",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 4
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "no_disturbance8",
+      "method": "fixed_8",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 8
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "no_disturbance8",
+      "method": "random_prefix",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "no_disturbance8",
+      "method": "one_step",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "no_disturbance8",
+      "method": "retrace",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "no_disturbance8",
+      "method": "coin_dr",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "no_disturbance8",
+      "method": "uniform_commit_dr",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "no_disturbance8",
+      "method": "optimized_q",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "no_disturbance8",
+      "method": "optimized_dr",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "no_disturbance8",
+      "method": "fixed_1",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 1
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "no_disturbance8",
+      "method": "fixed_2",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 2
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "no_disturbance8",
+      "method": "fixed_4",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 4
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "no_disturbance8",
+      "method": "fixed_8",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 8
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "no_disturbance8",
+      "method": "random_prefix",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "no_disturbance8",
+      "method": "one_step",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "no_disturbance8",
+      "method": "retrace",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "no_disturbance8",
+      "method": "coin_dr",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "no_disturbance8",
+      "method": "uniform_commit_dr",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "no_disturbance8",
+      "method": "optimized_q",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "no_disturbance8",
+      "method": "optimized_dr",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "no_disturbance8",
+      "method": "fixed_1",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 1
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "no_disturbance8",
+      "method": "fixed_2",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 2
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "no_disturbance8",
+      "method": "fixed_4",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 4
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "no_disturbance8",
+      "method": "fixed_8",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 8
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "shift8",
+      "method": "random_prefix",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "shift8",
+      "method": "one_step",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "shift8",
+      "method": "retrace",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "shift8",
+      "method": "coin_dr",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "shift8",
+      "method": "uniform_commit_dr",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "shift8",
+      "method": "optimized_q",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "shift8",
+      "method": "optimized_dr",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "shift8",
+      "method": "fixed_1",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 1
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "shift8",
+      "method": "fixed_2",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 2
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "shift8",
+      "method": "fixed_4",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 4
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "shift8",
+      "method": "fixed_8",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 8
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "shift8",
+      "method": "random_prefix",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "shift8",
+      "method": "one_step",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "shift8",
+      "method": "retrace",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "shift8",
+      "method": "coin_dr",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "shift8",
+      "method": "uniform_commit_dr",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "shift8",
+      "method": "optimized_q",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "shift8",
+      "method": "optimized_dr",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "shift8",
+      "method": "fixed_1",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 1
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "shift8",
+      "method": "fixed_2",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 2
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "shift8",
+      "method": "fixed_4",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 4
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "shift8",
+      "method": "fixed_8",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 8
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "shift8",
+      "method": "random_prefix",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "shift8",
+      "method": "one_step",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "shift8",
+      "method": "retrace",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "shift8",
+      "method": "coin_dr",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "shift8",
+      "method": "uniform_commit_dr",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "shift8",
+      "method": "optimized_q",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "shift8",
+      "method": "optimized_dr",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "shift8",
+      "method": "fixed_1",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 1
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "shift8",
+      "method": "fixed_2",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 2
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "shift8",
+      "method": "fixed_4",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 4
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "shift8",
+      "method": "fixed_8",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 8
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact16",
+      "method": "random_prefix",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact16",
+      "method": "one_step",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact16",
+      "method": "retrace",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact16",
+      "method": "coin_dr",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact16",
+      "method": "uniform_commit_dr",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact16",
+      "method": "optimized_q",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact16",
+      "method": "optimized_dr",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact16",
+      "method": "fixed_1",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 1
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact16",
+      "method": "fixed_2",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 2
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact16",
+      "method": "fixed_4",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 4
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact16",
+      "method": "fixed_8",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 8
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact16",
+      "method": "fixed_16",
+      "seed": 35001,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 16
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact16",
+      "method": "random_prefix",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact16",
+      "method": "one_step",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact16",
+      "method": "retrace",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact16",
+      "method": "coin_dr",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact16",
+      "method": "uniform_commit_dr",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact16",
+      "method": "optimized_q",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact16",
+      "method": "optimized_dr",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact16",
+      "method": "fixed_1",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 1
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact16",
+      "method": "fixed_2",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 2
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact16",
+      "method": "fixed_4",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 4
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact16",
+      "method": "fixed_8",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 8
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact16",
+      "method": "fixed_16",
+      "seed": 35002,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 16
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact16",
+      "method": "random_prefix",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact16",
+      "method": "one_step",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact16",
+      "method": "retrace",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact16",
+      "method": "coin_dr",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact16",
+      "method": "uniform_commit_dr",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact16",
+      "method": "optimized_q",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact16",
+      "method": "optimized_dr",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact16",
+      "method": "fixed_1",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 1
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact16",
+      "method": "fixed_2",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 2
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact16",
+      "method": "fixed_4",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 4
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact16",
+      "method": "fixed_8",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 8
+    },
+    {
+      "route": "interruption_probe",
+      "phase": "develop",
+      "scene": "contact16",
+      "method": "fixed_16",
+      "seed": 35003,
+      "budget": 2304,
+      "seconds": 0.0,
+      "fixed_k": 16
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "heterogeneous",
+      "method": "uniform",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "heterogeneous",
+      "method": "bc_loss",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "heterogeneous",
+      "method": "local_progress",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "heterogeneous",
+      "method": "one_step_terminal",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "heterogeneous",
+      "method": "structural_coverage",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "heterogeneous",
+      "method": "lowest_success",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "heterogeneous",
+      "method": "probe_balanced",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "heterogeneous",
+      "method": "bundle",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "heterogeneous",
+      "method": "uniform",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "heterogeneous",
+      "method": "bc_loss",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "heterogeneous",
+      "method": "local_progress",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "heterogeneous",
+      "method": "one_step_terminal",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "heterogeneous",
+      "method": "structural_coverage",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "heterogeneous",
+      "method": "lowest_success",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "heterogeneous",
+      "method": "probe_balanced",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "heterogeneous",
+      "method": "bundle",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "heterogeneous",
+      "method": "uniform",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "heterogeneous",
+      "method": "bc_loss",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "heterogeneous",
+      "method": "local_progress",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "heterogeneous",
+      "method": "one_step_terminal",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "heterogeneous",
+      "method": "structural_coverage",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "heterogeneous",
+      "method": "lowest_success",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "heterogeneous",
+      "method": "probe_balanced",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "heterogeneous",
+      "method": "bundle",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "independent",
+      "method": "uniform",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "independent",
+      "method": "bc_loss",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "independent",
+      "method": "local_progress",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "independent",
+      "method": "one_step_terminal",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "independent",
+      "method": "structural_coverage",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "independent",
+      "method": "lowest_success",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "independent",
+      "method": "probe_balanced",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "independent",
+      "method": "bundle",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "independent",
+      "method": "uniform",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "independent",
+      "method": "bc_loss",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "independent",
+      "method": "local_progress",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "independent",
+      "method": "one_step_terminal",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "independent",
+      "method": "structural_coverage",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "independent",
+      "method": "lowest_success",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "independent",
+      "method": "probe_balanced",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "independent",
+      "method": "bundle",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "independent",
+      "method": "uniform",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "independent",
+      "method": "bc_loss",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "independent",
+      "method": "local_progress",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "independent",
+      "method": "one_step_terminal",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "independent",
+      "method": "structural_coverage",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "independent",
+      "method": "lowest_success",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "independent",
+      "method": "probe_balanced",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "independent",
+      "method": "bundle",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "no_complement",
+      "method": "uniform",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "no_complement",
+      "method": "bc_loss",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "no_complement",
+      "method": "local_progress",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "no_complement",
+      "method": "one_step_terminal",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "no_complement",
+      "method": "structural_coverage",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "no_complement",
+      "method": "lowest_success",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "no_complement",
+      "method": "probe_balanced",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "no_complement",
+      "method": "bundle",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "no_complement",
+      "method": "uniform",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "no_complement",
+      "method": "bc_loss",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "no_complement",
+      "method": "local_progress",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "no_complement",
+      "method": "one_step_terminal",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "no_complement",
+      "method": "structural_coverage",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "no_complement",
+      "method": "lowest_success",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "no_complement",
+      "method": "probe_balanced",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "no_complement",
+      "method": "bundle",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "no_complement",
+      "method": "uniform",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "no_complement",
+      "method": "bc_loss",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "no_complement",
+      "method": "local_progress",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "no_complement",
+      "method": "one_step_terminal",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "no_complement",
+      "method": "structural_coverage",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "no_complement",
+      "method": "lowest_success",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "no_complement",
+      "method": "probe_balanced",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "no_complement",
+      "method": "bundle",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "transfer",
+      "method": "uniform",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "transfer",
+      "method": "bc_loss",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "transfer",
+      "method": "local_progress",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "transfer",
+      "method": "one_step_terminal",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "transfer",
+      "method": "structural_coverage",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "transfer",
+      "method": "lowest_success",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "transfer",
+      "method": "probe_balanced",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "transfer",
+      "method": "bundle",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "transfer",
+      "method": "uniform",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "transfer",
+      "method": "bc_loss",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "transfer",
+      "method": "local_progress",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "transfer",
+      "method": "one_step_terminal",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "transfer",
+      "method": "structural_coverage",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "transfer",
+      "method": "lowest_success",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "transfer",
+      "method": "probe_balanced",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "transfer",
+      "method": "bundle",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "transfer",
+      "method": "uniform",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "transfer",
+      "method": "bc_loss",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "transfer",
+      "method": "local_progress",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "transfer",
+      "method": "one_step_terminal",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "transfer",
+      "method": "structural_coverage",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "transfer",
+      "method": "lowest_success",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "transfer",
+      "method": "probe_balanced",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "transfer",
+      "method": "bundle",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "interference",
+      "method": "uniform",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "interference",
+      "method": "bc_loss",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "interference",
+      "method": "local_progress",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "interference",
+      "method": "one_step_terminal",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "interference",
+      "method": "structural_coverage",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "interference",
+      "method": "lowest_success",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "interference",
+      "method": "probe_balanced",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "interference",
+      "method": "bundle",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "interference",
+      "method": "uniform",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "interference",
+      "method": "bc_loss",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "interference",
+      "method": "local_progress",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "interference",
+      "method": "one_step_terminal",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "interference",
+      "method": "structural_coverage",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "interference",
+      "method": "lowest_success",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "interference",
+      "method": "probe_balanced",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "interference",
+      "method": "bundle",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "interference",
+      "method": "uniform",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "interference",
+      "method": "bc_loss",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "interference",
+      "method": "local_progress",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "interference",
+      "method": "one_step_terminal",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "interference",
+      "method": "structural_coverage",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "interference",
+      "method": "lowest_success",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "interference",
+      "method": "probe_balanced",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "interference",
+      "method": "bundle",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "group_error",
+      "method": "uniform",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "group_error",
+      "method": "bc_loss",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "group_error",
+      "method": "local_progress",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "group_error",
+      "method": "one_step_terminal",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "group_error",
+      "method": "structural_coverage",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "group_error",
+      "method": "lowest_success",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "group_error",
+      "method": "probe_balanced",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "group_error",
+      "method": "bundle",
+      "seed": 35001,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "group_error",
+      "method": "uniform",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "group_error",
+      "method": "bc_loss",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "group_error",
+      "method": "local_progress",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "group_error",
+      "method": "one_step_terminal",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "group_error",
+      "method": "structural_coverage",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "group_error",
+      "method": "lowest_success",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "group_error",
+      "method": "probe_balanced",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "group_error",
+      "method": "bundle",
+      "seed": 35002,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "group_error",
+      "method": "uniform",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "group_error",
+      "method": "bc_loss",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "group_error",
+      "method": "local_progress",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "group_error",
+      "method": "one_step_terminal",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "group_error",
+      "method": "structural_coverage",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "group_error",
+      "method": "lowest_success",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "group_error",
+      "method": "probe_balanced",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    },
+    {
+      "route": "bundle_replay",
+      "phase": "develop",
+      "scene": "group_error",
+      "method": "bundle",
+      "seed": 35003,
+      "budget": 2200,
+      "seconds": 0.0,
+      "fixed_k": 0
+    }
+  ],
+  "selection": {
+    "transport_ratio": "Choose one of partial/full by the mean weak_coupling selection AUC. Terminal, global, identity and FPO remain.",
+    "interruption_probe": "Both optimized objectives stay. Fixed K by compatible-H development mean. Keep all simple learning controls.",
+    "bundle_replay": "Choose strongest cheap control across development scenes. Keep weakest first, same-probe balanced and local progress in confirmation."
+  },
+  "timed": "Each held-out seed shuffles arms. Full update snapshot common; no post-cutoff policy in the primary step-held AUC.",
+  "sha256": "e761fb41ed3a6744a8e35d56a02c8f11def42e51a6256aff3b524ba9fba7bdae"
+}

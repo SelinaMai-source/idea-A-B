@@ -135,3 +135,22 @@ bash scripts/run_cpu_gate_v3_1.sh report
 `develop` 复用指纹一致的吞吐探针，运行原因分离与 A/Pendulum 开发，随后冻结 E 与可能晋级的 A 配置。`confirm` 核对冻结指纹，再用独立种子运行等交互矩阵，固定 60 秒的队列由一个 worker 独占。T1/T2 运行可从完整更新状态恢复。SB3 正对照按完整 seed 复用结果。或可从已有逐运行数据重建报告。
 
 [审查摘要](reports/cpu_gate_v3_1/REVIEW_SUMMARY.md) · [机制分离](reports/cpu_gate_v3_1/MECHANISM_SEPARATION.md) · [研究决策](reports/cpu_gate_v3_1/RESEARCH_DECISION.md) · [实验进展](reports/EXPERIMENT_PROGRESS.md)
+
+## Core v4
+
+独立复核保留在 v3.1。本轮分别实现固定执行前缀搬运、reactive interruption 和付费多组 replay 选择。三者有各自的随机数、任务、预算与原始轨迹。T1/T2 只作开发证据。留出确认按完整训练种子配对，固定时间独占 worker。
+
+```bash
+bash scripts/run_core_v4.sh verify
+bash scripts/run_core_v4.sh develop
+bash scripts/run_core_v4.sh confirm
+.venv/bin/python scripts/audit_core_v4_sources.py
+bash scripts/run_core_v4.sh report
+.venv/bin/python scripts/verify_core_v4_results.py
+```
+
+`develop` 先执行已注册 profile。也可先单独运行 `bash scripts/run_core_v4.sh profile`。已完成指纹配置复用。正式确认重新训练缺失的完整配置。在另一个环境复验时，可用独立工作副本避免复用原机器结果。每条 raw run 保留方法、训练与评估种子、计时和结果。R2/R3 的详细事件以 gzip JSON 保存。
+
+[研究叙事](reports/RESEARCH_STORYLINE.md) · [决策](reports/core_v4/CORE_V4_DECISION.md) · [实测结果](reports/core_v4/RESULTS.md) · [假设登记](reports/core_v4/hypothesis_registry.md)
+
+R2 固定 K 标签修正及原始失败记录见 [执行记录](results/core_v4/EXECUTION_NOTES.md)。全体逐 seed 结果在仓库内。超出发布规模的逐事件时间数据保留在本地归档，并有完整的 [SHA-256 文件索引](results/core_v4/trace_storage.json)。
