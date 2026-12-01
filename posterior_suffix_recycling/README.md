@@ -116,3 +116,22 @@ bash scripts/run_cpu_gate_v3.sh report
 `verify` 执行解析检查、上游 parity 与测试。继承的 Gymnasium 0.29.1 依赖位于 `configs/cpu_gate_v1/requirements.txt`。`develop` 运行筛选和吞吐探针，生成正式 `protocol_lock.json`。`confirm` 核对冻结内容后运行等交互和真实等时间实验。中止后以相同命令在原机器恢复完整 update checkpoint。最后执行 `report`，从保存的逐运行数据重建统计、曲线、独立结论及失败清单。
 
 [审查摘要](reports/cpu_gate_v3/REVIEW_SUMMARY.md) · [理论与假设](reports/cpu_gate_v3/THEORY_AND_ASSUMPTIONS.md) · [完整结果](reports/cpu_gate_v3/RESULTS.md) · [条件性机器人计划](reports/cpu_gate_v3/GPU_PILOT_PLAN.md)
+
+## CPU gate v3.1
+
+v3.1 在固定旧策略下分离 A 的 Fisher、约束和实际步长。A 的神经校准只改 critic 协议和预先列出的半径。E 沿用固定 T2 对照，独立重训等交互与 60 秒矩阵。Pendulum 先由标准 Gaussian PPO 检查最低学习门槛。
+
+从本目录运行，先按本 README 安装项目和 CPU 环境依赖。SB3 的额外依赖仅安装到 v3.1 的本地缓存。
+
+```bash
+uv pip install --python .venv/bin/python --target cache/cpu_gate_v3_1/dependencies --no-deps -r configs/cpu_gate_v3_1/pendulum_requirements.txt
+bash scripts/run_cpu_gate_v3_1.sh verify
+bash scripts/run_cpu_gate_v3_1.sh profile
+bash scripts/run_cpu_gate_v3_1.sh develop
+bash scripts/run_cpu_gate_v3_1.sh confirm
+bash scripts/run_cpu_gate_v3_1.sh report
+```
+
+`develop` 复用指纹一致的吞吐探针，运行原因分离与 A/Pendulum 开发，随后冻结 E 与可能晋级的 A 配置。`confirm` 核对冻结指纹，再用独立种子运行等交互矩阵，固定 60 秒的队列由一个 worker 独占。T1/T2 运行可从完整更新状态恢复。SB3 正对照按完整 seed 复用结果。或可从已有逐运行数据重建报告。
+
+[审查摘要](reports/cpu_gate_v3_1/REVIEW_SUMMARY.md) · [机制分离](reports/cpu_gate_v3_1/MECHANISM_SEPARATION.md) · [研究决策](reports/cpu_gate_v3_1/RESEARCH_DECISION.md) · [实验进展](reports/EXPERIMENT_PROGRESS.md)

@@ -1,0 +1,20 @@
+{
+  "config": {
+    "stage": "profile",
+    "task": "T1",
+    "method": "joint_KL_M4",
+    "seed": 34201,
+    "eval_seed": 75601,
+    "budget": 2048,
+    "lr": 0.001,
+    "radius": 0.02,
+    "backend": "shared_rank8",
+    "head_steps": 0,
+    "seconds": 0.0,
+    "schedule": "constant",
+    "critic_protocol": "ppo_aligned"
+  },
+  "status": "FAILED",
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/grantwright/Desktop/\u79d1\u7814/10.30\u65b0\u8bfe\u9898/v0/11.28_v0/posterior_suffix_recycling/checkpoints/cpu_gate_v3_1/bc/34201-cb4560491bbce035.tmp' -> '/Users/grantwright/Desktop/\u79d1\u7814/10.30\u65b0\u8bfe\u9898/v0/11.28_v0/posterior_suffix_recycling/checkpoints/cpu_gate_v3_1/bc/34201-cb4560491bbce035.pt'",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/grantwright/Desktop/\u79d1\u7814/10.30\u65b0\u8bfe\u9898/v0/11.28_v0/posterior_suffix_recycling/src/psr/cpu_gate_v3_1/workflow.py\", line 160, in item\n    out = run(trial, deadline)\n  File \"/Users/grantwright/Desktop/\u79d1\u7814/10.30\u65b0\u8bfe\u9898/v0/11.28_v0/posterior_suffix_recycling/src/psr/cpu_gate_v3_1/runner.py\", line 42, in run\n    problem = Problem(spec)\n  File \"/Users/grantwright/Desktop/\u79d1\u7814/10.30\u65b0\u8bfe\u9898/v0/11.28_v0/posterior_suffix_recycling/src/psr/cpu_gate_v3_1/neural.py\", line 113, in __init__\n    bc = bc_checkpoint(config.seed) if config.task == \"T1\" else None\n  File \"/Users/grantwright/Desktop/\u79d1\u7814/10.30\u65b0\u8bfe\u9898/v0/11.28_v0/posterior_suffix_recycling/src/psr/cpu_gate_v3_1/neural.py\", line 77, in bc_checkpoint\n    atomic_save(result, path)\n  File \"/Users/grantwright/Desktop/\u79d1\u7814/10.30\u65b0\u8bfe\u9898/v0/11.28_v0/posterior_suffix_recycling/src/psr/cpu_gate/learn.py\", line 42, in atomic_save\n    tmp.replace(path)\n  File \"/Users/grantwright/Desktop/\u79d1\u7814/10.30\u65b0\u8bfe\u9898/v0/11.28_v0/posterior_suffix_recycling/cache/python/cpython-3.10.22-macos-aarch64-none/lib/python3.10/pathlib.py\", line 1247, in replace\n    self._accessor.replace(self, target)\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/grantwright/Desktop/\u79d1\u7814/10.30\u65b0\u8bfe\u9898/v0/11.28_v0/posterior_suffix_recycling/checkpoints/cpu_gate_v3_1/bc/34201-cb4560491bbce035.tmp' -> '/Users/grantwright/Desktop/\u79d1\u7814/10.30\u65b0\u8bfe\u9898/v0/11.28_v0/posterior_suffix_recycling/checkpoints/cpu_gate_v3_1/bc/34201-cb4560491bbce035.pt'\n"
+}
