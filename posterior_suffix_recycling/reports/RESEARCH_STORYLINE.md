@@ -18,3 +18,7 @@ R1 直接改变比率估计中的 nuisance 路径坐标。R2 学习何时停止�
 ## Core v5 的独立检验
 
 历史 R3 在相同探测与费用下保留组筛选，将 DP 改为均匀交错后，恢复与偏移两场景在既见种子上的 AUC 都提高。新原型在 LIBERO-Goal 三任务训练一个共享 BC-RNN，先检验局部排序，再检验选择后成功和等总时间净收益。CPU 起点有部分闭环成功。该阶段只支持环境与训练管线及单 seed 的机制描述。 [历史审查](core_v5/AUDIT_087e417.md) · [文献边界](core_v5/NOVELTY_BOUNDARIES.md) · [研究决策](core_v5/DECISION.md)
+
+## Core v6 的独立决策
+
+官方 LIBERO 数据的执行前状态可重建因果本体感觉和场景输入。三个任务上，加入 privileged 物体位姿的共享滚动模型在 1,500 步达到 11/12，继续普通训练后闭环表现会回落。三种子真实等时比较中，均匀训练的时间 AUC 领先，DataMIL 适配终值与冻结起点相同。修正的有限更新 selector 绝大多数训练块回退均匀。Oracle 中 M-IS 的方差降低未带来稳定收益，M 分组在近不稳定条件的等时信号未通过 Euclidean 对照门槛。两条固定目标采样原型分开保存，当前均未推进到机器人。 [实验决策](core_v6/DECISION.md) · [文献边界](core_v6/NOVELTY_MATRIX.md)

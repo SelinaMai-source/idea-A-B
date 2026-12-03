@@ -1,0 +1,176 @@
+{
+  "id": "cpu_1796328924152484000",
+  "stage": "cpu",
+  "resource_limit_s": 7200,
+  "command": [
+    "/Users/grantwright/Desktop/\u79d1\u7814/10.30\u65b0\u8bfe\u9898/v0/11.28_v0/posterior_suffix_recycling/.venv/bin/python",
+    "-m",
+    "psr.core_v6.cli",
+    "cpu"
+  ],
+  "cwd": "posterior_suffix_recycling",
+  "head": "857443a851ea7e1cca891cf5f5c070e7238ece59",
+  "config": {
+    "base_commit": "857443a851ea7e1cca891cf5f5c070e7238ece59",
+    "cpu_cap_s": 7200,
+    "gpu_cap_s": 14400,
+    "calibration_seeds": [
+      661031,
+      661032
+    ],
+    "comparison_seeds": [
+      661031,
+      661032,
+      661033
+    ],
+    "calibration_steps": [
+      1500,
+      4500,
+      9000
+    ],
+    "calibration_resets": [
+      2,
+      5
+    ],
+    "comparison_resets_after_calibration": [
+      8,
+      11
+    ],
+    "selector_resets": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30,
+      33,
+      36,
+      39,
+      42
+    ],
+    "r0_methods": [
+      "uniform",
+      "uniform_ema",
+      "aioli_success_adapted",
+      "datamil_group_meta_adapted",
+      "finite_update"
+    ],
+    "r0_method_budget_s": 90,
+    "r0_grid_fractions": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "r0_response_resets_per_task": 1,
+    "r0_candidate_looks": [
+      1,
+      1
+    ],
+    "ema_decay": 0.99,
+    "oracle_n": 256,
+    "oracle_batch": 16,
+    "oracle_horizon": 32,
+    "oracle_refresh_every": 32,
+    "oracle_equal_updates": 256,
+    "oracle_eval_every": 16,
+    "oracle_seconds": 0.1,
+    "oracle_training_data_seed": 662005,
+    "oracle_dev_seeds": [
+      662021,
+      662022
+    ],
+    "oracle_screen_seeds": [
+      662101,
+      662102,
+      662103,
+      662104,
+      662105,
+      662106,
+      662107,
+      662108,
+      662109,
+      662110,
+      662111,
+      662112
+    ],
+    "oracle_lr_candidates": [
+      0.04,
+      0.1,
+      0.2
+    ],
+    "is_floor": 0.1,
+    "oracle_min_practical_relative": 0.005,
+    "oracle_negative_control_tolerance": 0.05
+  },
+  "inputs_sha256": {
+    "data/core_v5/libero_goal/put_the_bowl_on_the_stove_demo.hdf5": "ff77d3bf0f89a147d423840ecbd842cd63c3c55aeead91f88dbc0917be473e99",
+    "data/core_v5/libero_goal/put_the_bowl_on_the_plate_demo.hdf5": "e69528b0cf10dfc59b20698e12ec2affc03f3887309034d3eb74cac3ec929406",
+    "data/core_v5/libero_goal/put_the_bowl_on_top_of_the_cabinet_demo.hdf5": "e14c84ebc820a13ef9a92ca82a7f04bb299f0ee96dfe9cc907bab71aeb2683b2",
+    "cache/core_v5/libero/libero/libero/init_files/libero_goal/put_the_bowl_on_the_stove.pruned_init": "7c1819725af8d08988078d6efb98ddb6dbefadb2e6d20df4ed23a2074f4d9ed1",
+    "cache/core_v5/libero/libero/libero/bddl_files/libero_goal/put_the_bowl_on_the_stove.bddl": "c6812d6c988be830412aa6fc4801af04d60f8c4565d2625763b6a0f2b843a87f",
+    "cache/core_v5/libero/libero/libero/init_files/libero_goal/put_the_bowl_on_the_plate.pruned_init": "ef3466ffad734754dc40eba1f6f5712e37aa46b9692c595e0da34f16d3a0c668",
+    "cache/core_v5/libero/libero/libero/bddl_files/libero_goal/put_the_bowl_on_the_plate.bddl": "358b7781437e412c67d6a7648c1c28796b6b1bf117a25e61316cb8dfeb940e5b",
+    "cache/core_v5/libero/libero/libero/init_files/libero_goal/put_the_bowl_on_top_of_the_cabinet.pruned_init": "c0b7baf82f36f5304488bac91d788800a1c93d0a9fd19a73f448992d5366e145",
+    "cache/core_v5/libero/libero/libero/bddl_files/libero_goal/put_the_bowl_on_top_of_the_cabinet.bddl": "2ffba859a154f50c3c99ffb3420743fa5aa65c70bf7d4cd26f5bc81d07be5713"
+  },
+  "runtime": {
+    "platform": "macOS-14.5-arm64-arm-64bit",
+    "python": "3.10.22",
+    "cpu_count": 8,
+    "packages": {
+      "torch": "2.4.0",
+      "numpy": "1.26.4",
+      "scipy": "1.14.1",
+      "mujoco": "2.3.7",
+      "robosuite": "1.4.1",
+      "h5py": "3.12.1",
+      "gym": "0.23.1",
+      "robomimic": "0.4.0"
+    },
+    "cuda": false,
+    "torch_cuda_version": null,
+    "mps": true,
+    "cuda_device": null
+  },
+  "snapshot": "results/core_v6/provenance/source_f20922e0e60f72babc22abe56aa19a033ec7f6009cbad969e5d781e68310b2c0.tar.gz",
+  "snapshot_sha256": "b4a2cd260914f204558b57fd6258456b53c8146b050a3369a7e0cb7c6d4a8564",
+  "source_sha256": {
+    "configs/core_v5/libero_data_sha256.json": "b3437556b2371e045ff9a1e5da6a3ce1f7125f40a14e71920f64e865ee11f959",
+    "configs/core_v5/libero_requirements.txt": "0c23d78eb961950feb274fcee784fd6546b7e8799b136d2df80da46b50796600",
+    "configs/core_v5/protocol.json": "c7791abf547a94ba8b8921a2cc8f945668985dec486fa1145543cb732bf6cbb8",
+    "configs/core_v5/upstreams.json": "e17d05d159bc0be42af38d3a9ce7611d0befc94f78d6e6d84c6c08efd7f788c5",
+    "configs/core_v6/protocol.json": "5f2829f29212bfefb03a5a3e5ad0aab9ddd7ad63d326f60325e0c74c1b57f606",
+    "pyproject.toml": "3ac65f5a18ce32005a107e0f6b0c3be489d8b12929a2faaed611339988c741f3",
+    "scripts/run_core_v6_cpu.sh": "b0a84d04cbcdaeef7365783f60cdc7a4728bca3b22ff69bfdcf6f119707a4c3c",
+    "scripts/run_core_v6_single_gpu.sh": "c7b0ed569bcbe77c146378fbfa567390110a3c8bca09b592fe0282485654124a",
+    "src/psr/core_v5/__init__.py": "628484b1a2222be0f9f38203ada5e0fa990373cbfcb97068dd524b0c25d35987",
+    "src/psr/core_v5/attribution.py": "3921f64352bf14f3a9ac882a4ac886d9f71161e513e59c30259c6352bfd7d49d",
+    "src/psr/core_v5/bc.py": "c29ed7a95bc323b86ee328d2414ec5bd4c1790d24ffd91f2bc288d45d12efc6a",
+    "src/psr/core_v5/cli.py": "f19944cade09623acecd55d206468bcf35dacaf0402e6bd247ec616bcc4a3be3",
+    "src/psr/core_v5/common.py": "b7815bc1d22b9bad642bba7df4f57498ae91cb77ebd1a85ec6c191a1547503a4",
+    "src/psr/core_v5/experiment.py": "9e59f190d4a5ea205a1575720c94e53a51f0749803c72d0845bbe49ac41ef314",
+    "src/psr/core_v5/pilot.py": "ca923fd2838d999033ff2ffb6e4def1854e059c5161a5fedb3d8ffe02a045c1d",
+    "src/psr/core_v5/prepare.py": "e112b01da3c2b91c8c2ace45b8ed06743868cf9a656ecf137fc3f8ae3129f90b",
+    "src/psr/core_v5/robot.py": "2291dee3abf23cd888582d7950c882f50f7df022358e8a53b96df668cb1e65f7",
+    "src/psr/core_v5/selection.py": "2acd466cac3d9f61384fa25c1024068b0bfbf7fbcf5e45301ecdf4d058aa32e1",
+    "src/psr/core_v5/summarize.py": "a52039a94f1c07bbd49387938692ead9ad2926c1c86be15d3dc31f9583c9e392",
+    "src/psr/core_v5/verification.py": "08a2ca17a236dac06e0ce189db91746003ac65fc75de86c18951f4161bf95ef0",
+    "src/psr/core_v6/__init__.py": "9b2daac3a0f64ab0efbbecb29ade071d0e693f71025acc527597ed8aaef238f6",
+    "src/psr/core_v6/calibration.py": "dcdd4ff56dc595d9332e629304fb8b57a595c297749e128c5fd0e98df301f314",
+    "src/psr/core_v6/cli.py": "2ebbc5fe2b17b341c25eb0fea5a5daa2d74d525c377269e0526dc20fe99dcc8f",
+    "src/psr/core_v6/common.py": "50869638cb4e205e265de0280f7cccf591cbb044446eb7d664b9530854b57923",
+    "src/psr/core_v6/compare.py": "09363678e3756dcebebab143af4720fc27f445636f76c47a1aa231da7284ed67",
+    "src/psr/core_v6/decision.py": "9851a197f5809a85bf8255581777cbbd666a99d2d80c71dc066d86d7b023a71c",
+    "src/psr/core_v6/libero.py": "bc08916fd85fff215dad98023fac9d6e08e83d1d6a64872597dd59d56371b2ee",
+    "src/psr/core_v6/oracle.py": "9591fbbc629357d4195736b742826a110246b7b72a6555fcdd350dacf7b2d220",
+    "src/psr/core_v6/sampling.py": "a43db6cf42e9a99dfc7547cc37ef211084c625a5d34183bc6a964628648a823c",
+    "src/psr/core_v6/workflow.py": "fb92db960e78730cf152ca3cd1551528bce68678ee41c351e897843eaee5a008",
+    "src/psr/utils.py": "cb4f71dbb31e3c7a305ca8fc1f43e2680aefa8e9a22deb5306e560bfe5cf9b4f",
+    "uv.lock": "c01c847a44b6f990a39633e170148ab20019807680be23ade30654db0de03b9c"
+  }
+}

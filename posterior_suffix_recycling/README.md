@@ -167,3 +167,16 @@ bash scripts/run_core_v5_single_gpu.sh --profile-only
 ```
 
 首次使用需先安装锁定依赖和下载三份示教。 [准备与运行协议](reports/core_v5/PROTOCOL.md) · [研究决策](reports/core_v5/DECISION.md) · [结果指纹](results/core_v5/DELIVERY_MANIFEST.json)
+
+## Core v6
+
+在原 core_v5 结果旁加入独立的 R0 机器人比较、R1 重要性采样和 R2 平衡 minibatch 筛查。CPU runner 依次执行 profile、决策与数学检查、LIBERO 学习器校准、Oracle 和付费 R0 开发比较。默认总预算 2 小时。单卡 runner 以 Oracle 与 CUDA 为前置条件。沿用 core_v5 已锁定的官方数据及隔离环境。
+
+```bash
+bash scripts/run_core_v6_cpu.sh cpu
+.venv/bin/python -m psr.core_v6.audit
+bash scripts/run_core_v6_single_gpu.sh
+bash scripts/run_core_v6_cpu.sh summarize
+```
+
+[协议](reports/core_v6/PROTOCOL.md) · [决定](reports/core_v6/DECISION.md) · [证据与运行源码索引](results/core_v6/DELIVERY_INDEX.json)
