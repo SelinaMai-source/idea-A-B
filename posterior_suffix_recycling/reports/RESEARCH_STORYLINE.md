@@ -14,3 +14,7 @@ R1 直接改变比率估计中的 nuisance 路径坐标。R2 学习何时停止�
 - **R2** 的边际 propensity 恒等式和两步 DR 反例通过。真实 H16 learner 的优化承诺与 DR 组合在等交互和 3 秒两种预算都落后于一步 TD 和固定 K=1。保留序列估计校验，用成本更低的一步学习作为后续诊断基线。
 - **R3** 的恢复支路在固定总成本下有真实学习信号，bundle 对同探针预算的局部进步 AUC 差 +0.092。3 秒时相对局部进步的优势未获支持，入口偏移场景的等成本 AUC 比最弱阶段优先低 0.168。可研究何时局部组合代理足够准确，当前版本停止扩展。
 - **下一步** GPU 仍为 NO_GO。只有跨结构并且在等成本和实际时间上超过强简单对照的假设才需要接入机器人。OHR/GenPO++、off-policy termination/SEAR/DQC 和 DataMIL/SIEVE 仍约束广义 novelty 主张。 [独立决策](core_v4/CORE_V4_DECISION.md) · [近邻与代码](core_v4/literature_and_code_audit.md)
+
+## Core v5 的独立检验
+
+历史 R3 在相同探测与费用下保留组筛选，将 DP 改为均匀交错后，恢复与偏移两场景在既见种子上的 AUC 都提高。新原型在 LIBERO-Goal 三任务训练一个共享 BC-RNN，先检验局部排序，再检验选择后成功和等总时间净收益。CPU 起点有部分闭环成功。该阶段只支持环境与训练管线及单 seed 的机制描述。 [历史审查](core_v5/AUDIT_087e417.md) · [文献边界](core_v5/NOVELTY_BOUNDARIES.md) · [研究决策](core_v5/DECISION.md)

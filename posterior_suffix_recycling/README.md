@@ -154,3 +154,16 @@ bash scripts/run_core_v4.sh report
 [研究叙事](reports/RESEARCH_STORYLINE.md) · [决策](reports/core_v4/CORE_V4_DECISION.md) · [实测结果](reports/core_v4/RESULTS.md) · [假设登记](reports/core_v4/hypothesis_registry.md)
 
 R2 固定 K 标签修正及原始失败记录见 [执行记录](results/core_v4/EXECUTION_NOTES.md)。全体逐 seed 结果在仓库内。超出发布规模的逐事件时间数据保留在本地归档，并有完整的 [SHA-256 文件索引](results/core_v4/trace_storage.json)。
+
+## Core v5
+
+在 `11.28_v0` 的 `087e417` 基准上独立实现付费有限更新数据选择。CPU 运行覆盖三个官方 LIBERO-Goal 任务的共享 BC-RNN、真实闭环 reset 与成本诊断。新增结果含历史归因、单训练 seed 的机器人开发结果和运行指纹。
+
+```bash
+bash scripts/run_core_v5_cpu.sh cpu
+bash scripts/run_core_v5_cpu.sh verify
+bash scripts/run_core_v5_cpu.sh cpu-mechanism
+bash scripts/run_core_v5_single_gpu.sh --profile-only
+```
+
+首次使用需先安装锁定依赖和下载三份示教。 [准备与运行协议](reports/core_v5/PROTOCOL.md) · [研究决策](reports/core_v5/DECISION.md) · [结果指纹](results/core_v5/DELIVERY_MANIFEST.json)

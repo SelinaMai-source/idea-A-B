@@ -1,0 +1,746 @@
+{
+  "status": "INCONCLUSIVE",
+  "scope": "one development seed",
+  "seed": 510311,
+  "device": "cpu",
+  "backend": "libero_goal",
+  "runtime": {
+    "python": "3.10.22",
+    "platform": "macOS-14.5-arm64-arm-64bit",
+    "architecture": "arm64",
+    "packages": {
+      "torch": "2.4.0",
+      "numpy": "1.26.4",
+      "h5py": "3.12.1",
+      "robosuite": "1.4.1",
+      "robomimic": "0.4.0",
+      "mujoco": "2.3.7",
+      "gym": "0.23.1",
+      "PyYAML": "6.0.2"
+    },
+    "cuda_available": false,
+    "torch_cuda_build": null,
+    "mps_available": true,
+    "cuda_device": null
+  },
+  "source_sha256": {
+    "src/psr/core_v5/__init__.py": "628484b1a2222be0f9f38203ada5e0fa990373cbfcb97068dd524b0c25d35987",
+    "src/psr/core_v5/attribution.py": "05185ef4d137c437d67b9cc9e83c11c33096dbe966fc1b5c275adcbe68501389",
+    "src/psr/core_v5/bc.py": "29d3d689a46e7da51b0e7b25da998460af68671a11be4f539eb022814b90f58c",
+    "src/psr/core_v5/cli.py": "17712c628272a41884de893e8eb06aff5619cc870a252ea83878dfac6797b6f1",
+    "src/psr/core_v5/common.py": "b7815bc1d22b9bad642bba7df4f57498ae91cb77ebd1a85ec6c191a1547503a4",
+    "src/psr/core_v5/experiment.py": "b4bc0ea1976ebeb69173a507cc2b57eabc80fc329d1e520e6df2be79e8753ef1",
+    "src/psr/core_v5/pilot.py": "410f81859535470a29d977084611b16699c546cc2533a5a973e49e86422c07d0",
+    "src/psr/core_v5/prepare.py": "d4b8a6155e55c1071207ec5e4c554f82ceb70dce73bdb0d26463101ed6216cbc",
+    "src/psr/core_v5/robot.py": "2948039fce1b1fbddc49d203832735c08671fb6fd418c4b6635153005d6e2fc6",
+    "src/psr/core_v5/selection.py": "066dc8f2f24832fc514bca16b5ca955802bde8f83cc0c0648f4c5b555bcfde24",
+    "src/psr/core_v5/verification.py": "b2f9c0abdbc0412dfcea19477bd9a1eb270229dbb8bfa63c05b29894cf717dec",
+    "configs/core_v5/libero_data_sha256.json": "b3437556b2371e045ff9a1e5da6a3ce1f7125f40a14e71920f64e865ee11f959",
+    "configs/core_v5/libero_requirements.txt": "0c23d78eb961950feb274fcee784fd6546b7e8799b136d2df80da46b50796600",
+    "configs/core_v5/protocol.json": "c7791abf547a94ba8b8921a2cc8f945668985dec486fa1145543cb732bf6cbb8",
+    "configs/core_v5/upstreams.json": "e17d05d159bc0be42af38d3a9ce7611d0befc94f78d6e6d84c6c08efd7f788c5",
+    "uv.lock": "c01c847a44b6f990a39633e170148ab20019807680be23ade30654db0de03b9c",
+    "scripts/run_core_v5_cpu.sh": "28626b79e8a039e52c167f5b161bcaac331474d80ab7daa22c58475a4099db87",
+    "scripts/run_core_v5_single_gpu.sh": "deaba133e17cd8f23b542bda8ff80f105593c0a26b28e5dada20d9f82bbc9772",
+    "src/psr/core_v4/bundle_replay.py": "e2a1ed2c99a62eca50e7398401d972423075657b0c9bbd2677c878a84d9a5706"
+  },
+  "mechanism": {
+    "arms": [
+      {
+        "mixture": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "aioli_linear_score": -0.16666666666666666,
+        "datamil_linear_score": -0.0011275791459613416,
+        "one_step_bc_score": -0.02778261403242747,
+        "success_rate": 0.3333333333333333,
+        "episodes": [
+          {
+            "task": "put_the_bowl_on_the_stove",
+            "reset_id": 6,
+            "success": 1,
+            "steps": 129,
+            "seconds": 1.8071220824494958,
+            "reset_seconds": 0.05802929028868675
+          },
+          {
+            "task": "put_the_bowl_on_the_stove",
+            "reset_id": 9,
+            "success": 1,
+            "steps": 133,
+            "seconds": 1.4924936657771468,
+            "reset_seconds": 0.04604833293706179
+          },
+          {
+            "task": "put_the_bowl_on_the_plate",
+            "reset_id": 6,
+            "success": 0,
+            "steps": 280,
+            "seconds": 3.366351124830544,
+            "reset_seconds": 0.04877308290451765
+          },
+          {
+            "task": "put_the_bowl_on_the_plate",
+            "reset_id": 9,
+            "success": 0,
+            "steps": 280,
+            "seconds": 3.611669166944921,
+            "reset_seconds": 0.05557537544518709
+          },
+          {
+            "task": "put_the_bowl_on_top_of_the_cabinet",
+            "reset_id": 6,
+            "success": 0,
+            "steps": 280,
+            "seconds": 3.1431870004162192,
+            "reset_seconds": 0.044717082753777504
+          },
+          {
+            "task": "put_the_bowl_on_top_of_the_cabinet",
+            "reset_id": 9,
+            "success": 0,
+            "steps": 280,
+            "seconds": 2.9237284576520324,
+            "reset_seconds": 0.04660433251410723
+          }
+        ]
+      },
+      {
+        "mixture": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "aioli_linear_score": 0.16666666666666666,
+        "datamil_linear_score": 0.0019346736371517181,
+        "one_step_bc_score": -0.027895846714576084,
+        "success_rate": 0.16666666666666666,
+        "episodes": [
+          {
+            "task": "put_the_bowl_on_the_stove",
+            "reset_id": 6,
+            "success": 0,
+            "steps": 280,
+            "seconds": 2.8831232925876975,
+            "reset_seconds": 0.04571154247969389
+          },
+          {
+            "task": "put_the_bowl_on_the_stove",
+            "reset_id": 9,
+            "success": 0,
+            "steps": 280,
+            "seconds": 3.0391790000721812,
+            "reset_seconds": 0.04522141721099615
+          },
+          {
+            "task": "put_the_bowl_on_the_plate",
+            "reset_id": 6,
+            "success": 0,
+            "steps": 280,
+            "seconds": 3.774967124685645,
+            "reset_seconds": 0.08581970818340778
+          },
+          {
+            "task": "put_the_bowl_on_the_plate",
+            "reset_id": 9,
+            "success": 0,
+            "steps": 280,
+            "seconds": 3.0820500403642654,
+            "reset_seconds": 0.04562137462198734
+          },
+          {
+            "task": "put_the_bowl_on_top_of_the_cabinet",
+            "reset_id": 6,
+            "success": 0,
+            "steps": 280,
+            "seconds": 2.715348375029862,
+            "reset_seconds": 0.04473891668021679
+          },
+          {
+            "task": "put_the_bowl_on_top_of_the_cabinet",
+            "reset_id": 9,
+            "success": 1,
+            "steps": 98,
+            "seconds": 1.1251305425539613,
+            "reset_seconds": 0.04618808347731829
+          }
+        ]
+      },
+      {
+        "mixture": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "aioli_linear_score": 0.0,
+        "datamil_linear_score": -0.0009822721282641094,
+        "one_step_bc_score": -0.028008324404557545,
+        "success_rate": 0.5,
+        "episodes": [
+          {
+            "task": "put_the_bowl_on_the_stove",
+            "reset_id": 6,
+            "success": 0,
+            "steps": 280,
+            "seconds": 3.5834553744643927,
+            "reset_seconds": 0.04470145795494318
+          },
+          {
+            "task": "put_the_bowl_on_the_stove",
+            "reset_id": 9,
+            "success": 0,
+            "steps": 280,
+            "seconds": 2.6708466252312064,
+            "reset_seconds": 0.04862616676837206
+          },
+          {
+            "task": "put_the_bowl_on_the_plate",
+            "reset_id": 6,
+            "success": 1,
+            "steps": 254,
+            "seconds": 2.7087198747321963,
+            "reset_seconds": 0.05137004144489765
+          },
+          {
+            "task": "put_the_bowl_on_the_plate",
+            "reset_id": 9,
+            "success": 0,
+            "steps": 280,
+            "seconds": 3.2167259585112333,
+            "reset_seconds": 0.04506499972194433
+          },
+          {
+            "task": "put_the_bowl_on_top_of_the_cabinet",
+            "reset_id": 6,
+            "success": 1,
+            "steps": 140,
+            "seconds": 1.5941420421004295,
+            "reset_seconds": 0.04593987576663494
+          },
+          {
+            "task": "put_the_bowl_on_top_of_the_cabinet",
+            "reset_id": 9,
+            "success": 1,
+            "steps": 132,
+            "seconds": 1.5383841255679727,
+            "reset_seconds": 0.04429387487471104
+          }
+        ]
+      },
+      {
+        "mixture": [
+          0.5,
+          0.5,
+          0.0
+        ],
+        "aioli_linear_score": 0.0,
+        "datamil_linear_score": 0.00040354724559518826,
+        "one_step_bc_score": -0.027933844675620396,
+        "success_rate": 0.0,
+        "episodes": [
+          {
+            "task": "put_the_bowl_on_the_stove",
+            "reset_id": 6,
+            "success": 0,
+            "steps": 280,
+            "seconds": 2.8258205419406295,
+            "reset_seconds": 0.04495779238641262
+          },
+          {
+            "task": "put_the_bowl_on_the_stove",
+            "reset_id": 9,
+            "success": 0,
+            "steps": 280,
+            "seconds": 2.683409166522324,
+            "reset_seconds": 0.04436279088258743
+          },
+          {
+            "task": "put_the_bowl_on_the_plate",
+            "reset_id": 6,
+            "success": 0,
+            "steps": 280,
+            "seconds": 2.874485833570361,
+            "reset_seconds": 0.04915487486869097
+          },
+          {
+            "task": "put_the_bowl_on_the_plate",
+            "reset_id": 9,
+            "success": 0,
+            "steps": 280,
+            "seconds": 3.5819231662899256,
+            "reset_seconds": 0.04750704113394022
+          },
+          {
+            "task": "put_the_bowl_on_top_of_the_cabinet",
+            "reset_id": 6,
+            "success": 0,
+            "steps": 280,
+            "seconds": 3.654077583923936,
+            "reset_seconds": 0.059225333854556084
+          },
+          {
+            "task": "put_the_bowl_on_top_of_the_cabinet",
+            "reset_id": 9,
+            "success": 0,
+            "steps": 280,
+            "seconds": 2.779597707092762,
+            "reset_seconds": 0.04474641662091017
+          }
+        ]
+      },
+      {
+        "mixture": [
+          0.5,
+          0.0,
+          0.5
+        ],
+        "aioli_linear_score": -0.08333333333333333,
+        "datamil_linear_score": -0.0010549256371127254,
+        "one_step_bc_score": -0.027938923488060634,
+        "success_rate": 0.0,
+        "episodes": [
+          {
+            "task": "put_the_bowl_on_the_stove",
+            "reset_id": 6,
+            "success": 0,
+            "steps": 280,
+            "seconds": 2.8296781657263637,
+            "reset_seconds": 0.049793791025877
+          },
+          {
+            "task": "put_the_bowl_on_the_stove",
+            "reset_id": 9,
+            "success": 0,
+            "steps": 280,
+            "seconds": 2.675519458949566,
+            "reset_seconds": 0.044522291980683804
+          },
+          {
+            "task": "put_the_bowl_on_the_plate",
+            "reset_id": 6,
+            "success": 0,
+            "steps": 280,
+            "seconds": 2.9038150403648615,
+            "reset_seconds": 0.04834912437945604
+          },
+          {
+            "task": "put_the_bowl_on_the_plate",
+            "reset_id": 9,
+            "success": 0,
+            "steps": 280,
+            "seconds": 3.051931207999587,
+            "reset_seconds": 0.04624754097312689
+          },
+          {
+            "task": "put_the_bowl_on_top_of_the_cabinet",
+            "reset_id": 6,
+            "success": 0,
+            "steps": 280,
+            "seconds": 2.753412375226617,
+            "reset_seconds": 0.05233029183000326
+          },
+          {
+            "task": "put_the_bowl_on_top_of_the_cabinet",
+            "reset_id": 9,
+            "success": 0,
+            "steps": 280,
+            "seconds": 2.8939959164708853,
+            "reset_seconds": 0.04584341682493687
+          }
+        ]
+      },
+      {
+        "mixture": [
+          0.0,
+          0.5,
+          0.5
+        ],
+        "aioli_linear_score": 0.08333333333333333,
+        "datamil_linear_score": 0.0004762007544438044,
+        "one_step_bc_score": -0.027992638448874157,
+        "success_rate": 0.5,
+        "episodes": [
+          {
+            "task": "put_the_bowl_on_the_stove",
+            "reset_id": 6,
+            "success": 0,
+            "steps": 280,
+            "seconds": 2.8440455002710223,
+            "reset_seconds": 0.04483395908027887
+          },
+          {
+            "task": "put_the_bowl_on_the_stove",
+            "reset_id": 9,
+            "success": 1,
+            "steps": 142,
+            "seconds": 1.6051635425537825,
+            "reset_seconds": 0.044637249782681465
+          },
+          {
+            "task": "put_the_bowl_on_the_plate",
+            "reset_id": 6,
+            "success": 1,
+            "steps": 103,
+            "seconds": 1.215645040385425,
+            "reset_seconds": 0.049030957743525505
+          },
+          {
+            "task": "put_the_bowl_on_the_plate",
+            "reset_id": 9,
+            "success": 0,
+            "steps": 280,
+            "seconds": 2.8589840000495315,
+            "reset_seconds": 0.04486995842307806
+          },
+          {
+            "task": "put_the_bowl_on_top_of_the_cabinet",
+            "reset_id": 6,
+            "success": 0,
+            "steps": 280,
+            "seconds": 2.9762373343110085,
+            "reset_seconds": 0.04423145949840546
+          },
+          {
+            "task": "put_the_bowl_on_top_of_the_cabinet",
+            "reset_id": 9,
+            "success": 1,
+            "steps": 128,
+            "seconds": 1.64340674970299,
+            "reset_seconds": 0.04704562481492758
+          }
+        ]
+      },
+      {
+        "mixture": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "aioli_linear_score": -3.0839528461809902e-18,
+        "datamil_linear_score": -5.8392545691244266e-05,
+        "one_step_bc_score": -0.02792648846904437,
+        "success_rate": 0.16666666666666666,
+        "episodes": [
+          {
+            "task": "put_the_bowl_on_the_stove",
+            "reset_id": 6,
+            "success": 1,
+            "steps": 123,
+            "seconds": 1.4400954591110349,
+            "reset_seconds": 0.046406667679548264
+          },
+          {
+            "task": "put_the_bowl_on_the_stove",
+            "reset_id": 9,
+            "success": 0,
+            "steps": 280,
+            "seconds": 3.1119937924668193,
+            "reset_seconds": 0.04722750000655651
+          },
+          {
+            "task": "put_the_bowl_on_the_plate",
+            "reset_id": 6,
+            "success": 0,
+            "steps": 280,
+            "seconds": 3.630342290736735,
+            "reset_seconds": 0.05038083251565695
+          },
+          {
+            "task": "put_the_bowl_on_the_plate",
+            "reset_id": 9,
+            "success": 0,
+            "steps": 280,
+            "seconds": 3.1127427499741316,
+            "reset_seconds": 0.045370583422482014
+          },
+          {
+            "task": "put_the_bowl_on_top_of_the_cabinet",
+            "reset_id": 6,
+            "success": 0,
+            "steps": 280,
+            "seconds": 3.3771675005555153,
+            "reset_seconds": 0.046349833719432354
+          },
+          {
+            "task": "put_the_bowl_on_top_of_the_cabinet",
+            "reset_id": 9,
+            "success": 0,
+            "steps": 280,
+            "seconds": 2.943049041554332,
+            "reset_seconds": 0.04553175065666437
+          }
+        ]
+      }
+    ],
+    "calibration_ids": [
+      0,
+      3
+    ],
+    "audit_ids": [
+      6,
+      9
+    ],
+    "aioli": {
+      "response": [
+        [
+          0.0,
+          0.0,
+          0.5
+        ],
+        [
+          0.0,
+          0.5,
+          0.0
+        ],
+        [
+          -0.5,
+          0.0,
+          -0.5
+        ]
+      ],
+      "base": [
+        0.0,
+        0.0,
+        0.5
+      ],
+      "ids": [
+        0,
+        3
+      ],
+      "base_episodes": [
+        {
+          "task": "put_the_bowl_on_the_stove",
+          "reset_id": 0,
+          "success": 0,
+          "steps": 280,
+          "seconds": 2.6480477917939425,
+          "reset_seconds": 0.06209745816886425
+        },
+        {
+          "task": "put_the_bowl_on_the_stove",
+          "reset_id": 3,
+          "success": 0,
+          "steps": 280,
+          "seconds": 2.592188375070691,
+          "reset_seconds": 0.039603374898433685
+        },
+        {
+          "task": "put_the_bowl_on_the_plate",
+          "reset_id": 0,
+          "success": 0,
+          "steps": 280,
+          "seconds": 2.8816395420581102,
+          "reset_seconds": 0.04679675027728081
+        },
+        {
+          "task": "put_the_bowl_on_the_plate",
+          "reset_id": 3,
+          "success": 0,
+          "steps": 280,
+          "seconds": 3.1255485843867064,
+          "reset_seconds": 0.049860334023833275
+        },
+        {
+          "task": "put_the_bowl_on_top_of_the_cabinet",
+          "reset_id": 0,
+          "success": 1,
+          "steps": 134,
+          "seconds": 1.6630589170381427,
+          "reset_seconds": 0.04336862452328205
+        },
+        {
+          "task": "put_the_bowl_on_top_of_the_cabinet",
+          "reset_id": 3,
+          "success": 0,
+          "steps": 280,
+          "seconds": 4.179487208835781,
+          "reset_seconds": 0.0439542094245553
+        }
+      ],
+      "pure_group_episodes": [
+        [
+          {
+            "task": "put_the_bowl_on_the_stove",
+            "reset_id": 0,
+            "success": 0,
+            "steps": 280,
+            "seconds": 2.994586625136435,
+            "reset_seconds": 0.04700895771384239
+          },
+          {
+            "task": "put_the_bowl_on_the_stove",
+            "reset_id": 3,
+            "success": 0,
+            "steps": 280,
+            "seconds": 2.7164096664637327,
+            "reset_seconds": 0.04642549995332956
+          },
+          {
+            "task": "put_the_bowl_on_the_plate",
+            "reset_id": 0,
+            "success": 0,
+            "steps": 280,
+            "seconds": 2.6726962504908442,
+            "reset_seconds": 0.046368541195988655
+          },
+          {
+            "task": "put_the_bowl_on_the_plate",
+            "reset_id": 3,
+            "success": 0,
+            "steps": 280,
+            "seconds": 2.9733856674283743,
+            "reset_seconds": 0.04572075046598911
+          },
+          {
+            "task": "put_the_bowl_on_top_of_the_cabinet",
+            "reset_id": 0,
+            "success": 0,
+            "steps": 280,
+            "seconds": 2.836427791044116,
+            "reset_seconds": 0.04649416543543339
+          },
+          {
+            "task": "put_the_bowl_on_top_of_the_cabinet",
+            "reset_id": 3,
+            "success": 0,
+            "steps": 280,
+            "seconds": 2.840600749477744,
+            "reset_seconds": 0.04975995793938637
+          }
+        ],
+        [
+          {
+            "task": "put_the_bowl_on_the_stove",
+            "reset_id": 0,
+            "success": 0,
+            "steps": 280,
+            "seconds": 2.7839846666902304,
+            "reset_seconds": 0.04634566605091095
+          },
+          {
+            "task": "put_the_bowl_on_the_stove",
+            "reset_id": 3,
+            "success": 0,
+            "steps": 280,
+            "seconds": 3.7612256659194827,
+            "reset_seconds": 0.04679808299988508
+          },
+          {
+            "task": "put_the_bowl_on_the_plate",
+            "reset_id": 0,
+            "success": 0,
+            "steps": 280,
+            "seconds": 3.6468165004625916,
+            "reset_seconds": 0.06609045807272196
+          },
+          {
+            "task": "put_the_bowl_on_the_plate",
+            "reset_id": 3,
+            "success": 1,
+            "steps": 183,
+            "seconds": 2.3250157507136464,
+            "reset_seconds": 0.04682049993425608
+          },
+          {
+            "task": "put_the_bowl_on_top_of_the_cabinet",
+            "reset_id": 0,
+            "success": 0,
+            "steps": 280,
+            "seconds": 2.7080008750781417,
+            "reset_seconds": 0.04787958413362503
+          },
+          {
+            "task": "put_the_bowl_on_top_of_the_cabinet",
+            "reset_id": 3,
+            "success": 1,
+            "steps": 108,
+            "seconds": 1.2233044998720288,
+            "reset_seconds": 0.04739929269999266
+          }
+        ],
+        [
+          {
+            "task": "put_the_bowl_on_the_stove",
+            "reset_id": 0,
+            "success": 1,
+            "steps": 254,
+            "seconds": 2.655035249888897,
+            "reset_seconds": 0.04713345970958471
+          },
+          {
+            "task": "put_the_bowl_on_the_stove",
+            "reset_id": 3,
+            "success": 0,
+            "steps": 280,
+            "seconds": 2.8606340838596225,
+            "reset_seconds": 0.04676158353686333
+          },
+          {
+            "task": "put_the_bowl_on_the_plate",
+            "reset_id": 0,
+            "success": 0,
+            "steps": 280,
+            "seconds": 3.130133291706443,
+            "reset_seconds": 0.047190417535603046
+          },
+          {
+            "task": "put_the_bowl_on_the_plate",
+            "reset_id": 3,
+            "success": 0,
+            "steps": 280,
+            "seconds": 2.9932174161076546,
+            "reset_seconds": 0.045836624689400196
+          },
+          {
+            "task": "put_the_bowl_on_top_of_the_cabinet",
+            "reset_id": 0,
+            "success": 0,
+            "steps": 280,
+            "seconds": 2.927695916965604,
+            "reset_seconds": 0.04509250074625015
+          },
+          {
+            "task": "put_the_bowl_on_top_of_the_cabinet",
+            "reset_id": 3,
+            "success": 0,
+            "steps": 280,
+            "seconds": 2.7737102499231696,
+            "reset_seconds": 0.04597529210150242
+          }
+        ]
+      ]
+    },
+    "datamil": {
+      "validation_group_loss_derivative": [
+        0.0011275791459613416,
+        -0.0019346736371517181,
+        0.0009822721282641094
+      ],
+      "selected_groups": [
+        1,
+        2
+      ]
+    },
+    "seconds": 186.5533767081797,
+    "charged_seconds": {
+      "clone_restore": 0.30415679328143597,
+      "clone_updates": 3.675046417862177,
+      "clone_snapshot": 0.002205374650657177,
+      "probe_reset_subset_seconds": 3.1727841263636947,
+      "probe_rollout_including_reset": 182.45759345870465,
+      "response_scoring": 0.00013075023889541626,
+      "validation_scoring": 0.09998067002743483
+    },
+    "operations": {
+      "restores": 25,
+      "clone_updates": 1300,
+      "probe_episodes_completed": 66,
+      "one_step_proxy_updates": 7
+    }
+  },
+  "methods": [],
+  "anchor_sha256": "d585305af65d809a3321a5a61fe3917406f3654e6f958ee2a0b41d39bf900ce4",
+  "end_to_end_seconds": 192.55699758324772
+}
