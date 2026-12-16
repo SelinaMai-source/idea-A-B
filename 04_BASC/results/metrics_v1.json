@@ -1,6 +1,68 @@
 {
-  "direction": "04",
   "stage": "controlled",
+  "status": "MEASURED",
+  "direction": "04_BASC",
+  "lock": {
+    "design": {
+      "protocol": "controlled-v1",
+      "direction": "04",
+      "folder": "04_BASC",
+      "seeds": [
+        42,
+        123,
+        2026,
+        777,
+        999
+      ],
+      "metric": "return",
+      "sign": 1,
+      "method": "BASC",
+      "baselines": [
+        "FCP",
+        "MEP",
+        "COLE",
+        "Myopic-PPO",
+        "LOLA-Ex",
+        "FCP-Lag",
+        "MEP-Lag",
+        "COLE-Lag",
+        "Myopic-PPO-Lag",
+        "LOLA-Ex-Lag"
+      ],
+      "fair": [
+        "FCP-Lag",
+        "MEP-Lag",
+        "COLE-Lag",
+        "Myopic-PPO-Lag",
+        "LOLA-Ex-Lag"
+      ],
+      "ablations": [
+        "No-Inertia",
+        "No-Response",
+        "No-Dual"
+      ],
+      "budget": "每个布局与代理 40 轮，每轮 32 次伙伴选择。约束上限 0.23。统一二元策略和观测通道。",
+      "algorithm_code": {
+        "base.py": "134e9bd79a2f721d75509ee449e934c04939e8aef72b927cb987c30da29cc47d",
+        "language.py": "e09dfce2d9a672b0f59b538266ea95cb57bf58d3c89c2c9db6ff7777903906ff",
+        "state.py": "110611f0959972071716db5fba538947e321530eaa92c8da0409b11542aa4cb7",
+        "protocol.py": "f95629167593c808b12f8682c0408df9ef0657c139b8ce80189beb07ae37e222",
+        "grids.py": "4197671fd7296a959579a592cf13ab8b2a7edec402a18b8367ba22b973169463",
+        "prepare.py": "2656be8da1955075e2a5acf22575e13033ac7d7e83ef651f3eb60f958a2cb568",
+        "alfred.py": "53e725553b7205e604e0acc7da63a7e93a229cfbc84047ea49cff41986a6a8fc",
+        "d04.py": "4c86c0823a5727d172db613eb929ad25a914315ff9a2c05940a0f7397aa29fec",
+        "encoder": "999d42a23a875a06f9e592ec3b90c71dfa30f08fd51fe816d4701603f32b78c7"
+      },
+      "inputs": {
+        "repos/overcooked_ai/src/overcooked_ai_py/mdp/overcooked_mdp.py": "1c4e6c520384acd4e3c18ffb38732430644762dab7a6b165b5e58a5f05f83fed"
+      },
+      "qwen_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+    },
+    "dev_digest": "afd1381da82cbc66a5d53ace2da572f5090e632dd94e6caa8a6b82bd3bc5b06e",
+    "selected": "LOLA-Ex-Lag",
+    "locked_at": "2026-12-16T09:12:50.602005+00:00"
+  },
+  "lock_digest": "c08ab8b957898f99fa0b6134151f1a86cf3e93b7ef0f30020ffb0865c1bd77bc",
   "seeds": [
     42,
     123,
@@ -8,7 +70,6 @@
     777,
     999
   ],
-  "method": "BASC",
   "baselines": [
     "FCP",
     "MEP",
@@ -21,14 +82,3685 @@
     "Myopic-PPO-Lag",
     "LOLA-Ex-Lag"
   ],
-  "ablations": [
-    "No-Inertia",
-    "No-Response",
-    "No-Dual"
-  ],
-  "metric": "return",
-  "budget": "每个布局与代理 40 轮，每轮 32 次伙伴选择。约束上限 0.23。统一二元策略和观测通道。",
-  "status": "QUEUED",
-  "dev": null,
-  "test": null
+  "dev": {
+    "raw": {
+      "42": {
+        "FCP": {
+          "return": 0.8707651858859593,
+          "burden": 0.133984375,
+          "rho_hat": 0.5119284147803433,
+          "truncation_error": 0.0065526837091883835,
+          "violation": 0.010531249999999999,
+          "interactions": 1280.0
+        },
+        "MEP": {
+          "return": 0.7536635148790148,
+          "burden": 0.2630859375,
+          "rho_hat": 0.4841648651704836,
+          "truncation_error": 0.00619731027418218,
+          "violation": 0.06332812499999999,
+          "interactions": 1280.0
+        },
+        "COLE": {
+          "return": 1.025873199462891,
+          "burden": 0.05265625,
+          "rho_hat": 0.5196539763505006,
+          "truncation_error": 0.006651570897286398,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "Myopic-PPO": {
+          "return": 0.8922052595350479,
+          "burden": 0.20886718750000002,
+          "rho_hat": 0.521215403321021,
+          "truncation_error": 0.006671557162509061,
+          "violation": 0.09992187500000001,
+          "interactions": 1280.0
+        },
+        "LOLA-Ex": {
+          "return": 0.9152818739149307,
+          "burden": 0.179765625,
+          "rho_hat": 0.52186045473905,
+          "truncation_error": 0.006679813820659827,
+          "violation": 0.08196875,
+          "interactions": 1280.0
+        },
+        "FCP-Lag": {
+          "return": 0.889318591647678,
+          "burden": 0.1131640625,
+          "rho_hat": 0.5121951728688534,
+          "truncation_error": 0.0065560982127213134,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "MEP-Lag": {
+          "return": 0.7952421518961589,
+          "burden": 0.1926953125,
+          "rho_hat": 0.48718386700349275,
+          "truncation_error": 0.006235953497644697,
+          "violation": 0.005554687499999997,
+          "interactions": 1280.0
+        },
+        "COLE-Lag": {
+          "return": 1.0303839348687067,
+          "burden": 0.050937500000000004,
+          "rho_hat": 0.5203778741015767,
+          "truncation_error": 0.006660836788500173,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "Myopic-PPO-Lag": {
+          "return": 0.9407394968668619,
+          "burden": 0.09425781250000001,
+          "rho_hat": 0.5197312259426735,
+          "truncation_error": 0.006652559692066212,
+          "violation": 2.34374999999995e-05,
+          "interactions": 1280.0
+        },
+        "LOLA-Ex-Lag": {
+          "return": 0.9665123731825087,
+          "burden": 0.07960937500000001,
+          "rho_hat": 0.5204904438207665,
+          "truncation_error": 0.0066622776809058,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "BASC": {
+          "return": 1.035782945421007,
+          "burden": 0.0541796875,
+          "rho_hat": 0.5141745255593715,
+          "truncation_error": 0.006581433927159944,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "No-Inertia": {
+          "return": 1.0817794681125215,
+          "burden": 0.0394140625,
+          "rho_hat": 0.5120638346091295,
+          "truncation_error": 0.006554417082996845,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "No-Response": {
+          "return": 0.9407394968668619,
+          "burden": 0.09425781250000001,
+          "rho_hat": 0.5197312259426735,
+          "truncation_error": 0.006652559692066212,
+          "violation": 2.34374999999995e-05,
+          "interactions": 1280.0
+        },
+        "No-Dual": {
+          "return": 1.0027508375379774,
+          "burden": 0.08988281249999999,
+          "rho_hat": 0.5160151696628432,
+          "truncation_error": 0.006604994171684381,
+          "violation": 0.021609375000000004,
+          "interactions": 1280.0
+        },
+        "K=0": {
+          "return": 1.009579111735026,
+          "burden": 0.063046875,
+          "rho_hat": 0.5179150658429662,
+          "truncation_error": 0.10358301316859324,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=1": {
+          "return": 1.0265755208333334,
+          "burden": 0.0569921875,
+          "rho_hat": 0.5158300221666164,
+          "truncation_error": 0.04126640177332931,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=2": {
+          "return": 1.033225667317708,
+          "burden": 0.054960937499999994,
+          "rho_hat": 0.5146980695854411,
+          "truncation_error": 0.016470338226734126,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=3": {
+          "return": 1.035782945421007,
+          "burden": 0.0541796875,
+          "rho_hat": 0.5141745255593715,
+          "truncation_error": 0.006581433927159944,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=5": {
+          "return": 1.0368452165391706,
+          "burden": 0.053671875,
+          "rho_hat": 0.5148885469674424,
+          "truncation_error": 0.0010544917441893185,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "dual=.1": {
+          "return": 1.020386279635959,
+          "burden": 0.06343750000000001,
+          "rho_hat": 0.5161229801531112,
+          "truncation_error": 0.006606374145959814,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "dual=1": {
+          "return": 1.0459149475097658,
+          "burden": 0.05015624999999999,
+          "rho_hat": 0.5154851609044606,
+          "truncation_error": 0.006598210059577084,
+          "violation": 0.0,
+          "interactions": 1280.0
+        }
+      },
+      "123": {
+        "FCP": {
+          "return": 0.8944427931043837,
+          "burden": 0.12683593750000002,
+          "rho_hat": 0.5040311364321639,
+          "truncation_error": 0.006451598546331686,
+          "violation": 0.016218749999999997,
+          "interactions": 1280.0
+        },
+        "MEP": {
+          "return": 0.8253633321126304,
+          "burden": 0.19957031249999999,
+          "rho_hat": 0.499265529763135,
+          "truncation_error": 0.0063905987809681165,
+          "violation": 0.047835937499999995,
+          "interactions": 1280.0
+        },
+        "COLE": {
+          "return": 0.9496541019015841,
+          "burden": 0.0915625,
+          "rho_hat": 0.5104815116339423,
+          "truncation_error": 0.00653416334891445,
+          "violation": 0.001999999999999999,
+          "interactions": 1280.0
+        },
+        "Myopic-PPO": {
+          "return": 0.9114542711046008,
+          "burden": 0.22859375,
+          "rho_hat": 0.5203029598647578,
+          "truncation_error": 0.006659877886268888,
+          "violation": 0.12687500000000002,
+          "interactions": 1280.0
+        },
+        "LOLA-Ex": {
+          "return": 0.9257332119411892,
+          "burden": 0.21886718750000003,
+          "rho_hat": 0.5207205949045726,
+          "truncation_error": 0.006665223614778518,
+          "violation": 0.123046875,
+          "interactions": 1280.0
+        },
+        "FCP-Lag": {
+          "return": 0.9291397738986547,
+          "burden": 0.096171875,
+          "rho_hat": 0.5005631203206544,
+          "truncation_error": 0.006407207940104365,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "MEP-Lag": {
+          "return": 0.8770073276095921,
+          "burden": 0.13132812500000007,
+          "rho_hat": 0.4957485969768145,
+          "truncation_error": 0.006345582041303215,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "COLE-Lag": {
+          "return": 0.9730030178493921,
+          "burden": 0.07574218749999999,
+          "rho_hat": 0.5068154585061072,
+          "truncation_error": 0.006487237868878161,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "Myopic-PPO-Lag": {
+          "return": 0.9636081220838758,
+          "burden": 0.08929687499999998,
+          "rho_hat": 0.5099577910935754,
+          "truncation_error": 0.006527459725997754,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "LOLA-Ex-Lag": {
+          "return": 0.9782254672580294,
+          "burden": 0.0816015625,
+          "rho_hat": 0.51028539572051,
+          "truncation_error": 0.006531653065222518,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "BASC": {
+          "return": 1.0330693918863934,
+          "burden": 0.059375,
+          "rho_hat": 0.508680056138002,
+          "truncation_error": 0.006511104718566413,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "No-Inertia": {
+          "return": 1.0741232910156249,
+          "burden": 0.04351562500000001,
+          "rho_hat": 0.5039870124517625,
+          "truncation_error": 0.006451033759382547,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "No-Response": {
+          "return": 0.9636081220838758,
+          "burden": 0.08929687499999998,
+          "rho_hat": 0.5099577910935754,
+          "truncation_error": 0.006527459725997754,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "No-Dual": {
+          "return": 0.9718203667534724,
+          "burden": 0.16824218750000003,
+          "rho_hat": 0.515740759501748,
+          "truncation_error": 0.006601481721622363,
+          "violation": 0.08798437500000002,
+          "interactions": 1280.0
+        },
+        "K=0": {
+          "return": 1.0091413285997177,
+          "burden": 0.06828125,
+          "rho_hat": 0.5099813194112984,
+          "truncation_error": 0.10199626388225973,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=1": {
+          "return": 1.0240248836941188,
+          "burden": 0.0630078125,
+          "rho_hat": 0.508768364346312,
+          "truncation_error": 0.04070146914770498,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=2": {
+          "return": 1.031172637939453,
+          "burden": 0.06003906249999998,
+          "rho_hat": 0.5090631686808689,
+          "truncation_error": 0.01629002139778781,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=3": {
+          "return": 1.0330693918863934,
+          "burden": 0.059375,
+          "rho_hat": 0.508680056138002,
+          "truncation_error": 0.006511104718566413,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=5": {
+          "return": 1.03493037753635,
+          "burden": 0.058984375,
+          "rho_hat": 0.5091990146293257,
+          "truncation_error": 0.0010428395819608554,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "dual=.1": {
+          "return": 0.991251422458225,
+          "burden": 0.0901171875,
+          "rho_hat": 0.5098600697419801,
+          "truncation_error": 0.006526208892697333,
+          "violation": 0.011476562499999999,
+          "interactions": 1280.0
+        },
+        "dual=1": {
+          "return": 1.045706709120009,
+          "burden": 0.05234375,
+          "rho_hat": 0.5063994298534149,
+          "truncation_error": 0.006481912702123701,
+          "violation": 0.0,
+          "interactions": 1280.0
+        }
+      },
+      "2026": {
+        "FCP": {
+          "return": 0.8015730607774524,
+          "burden": 0.20718750000000002,
+          "rho_hat": 0.5156439610059292,
+          "truncation_error": 0.006600242700875883,
+          "violation": 0.0448671875,
+          "interactions": 1280.0
+        },
+        "MEP": {
+          "return": 0.714185002644857,
+          "burden": 0.370390625,
+          "rho_hat": 0.48546176012917225,
+          "truncation_error": 0.0062139105296533945,
+          "violation": 0.15318749999999998,
+          "interactions": 1280.0
+        },
+        "COLE": {
+          "return": 0.9492784559461805,
+          "burden": 0.08453125,
+          "rho_hat": 0.5290250018696406,
+          "truncation_error": 0.006771520023931388,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "Myopic-PPO": {
+          "return": 0.8664659372965497,
+          "burden": 0.2191796875,
+          "rho_hat": 0.5344014875589165,
+          "truncation_error": 0.006840339040754119,
+          "violation": 0.09567187499999999,
+          "interactions": 1280.0
+        },
+        "LOLA-Ex": {
+          "return": 0.9114462381998699,
+          "burden": 0.16765625000000003,
+          "rho_hat": 0.5313388505048343,
+          "truncation_error": 0.006801137286461869,
+          "violation": 0.0677890625,
+          "interactions": 1280.0
+        },
+        "FCP-Lag": {
+          "return": 0.8408935580783423,
+          "burden": 0.14621093749999997,
+          "rho_hat": 0.5154877462971457,
+          "truncation_error": 0.006598243152603454,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "MEP-Lag": {
+          "return": 0.7704525129530164,
+          "burden": 0.21515625,
+          "rho_hat": 0.48627344681050155,
+          "truncation_error": 0.006224300119174409,
+          "violation": 0.009421874999999996,
+          "interactions": 1280.0
+        },
+        "COLE-Lag": {
+          "return": 0.9612958916558159,
+          "burden": 0.07749999999999999,
+          "rho_hat": 0.529682897963524,
+          "truncation_error": 0.006779941093933093,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "Myopic-PPO-Lag": {
+          "return": 0.9173333095974391,
+          "burden": 0.10468749999999998,
+          "rho_hat": 0.5312150050405793,
+          "truncation_error": 0.006799552064519404,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "LOLA-Ex-Lag": {
+          "return": 0.9609961463080511,
+          "burden": 0.08261718750000001,
+          "rho_hat": 0.529934670605709,
+          "truncation_error": 0.0067831637837530625,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "BASC": {
+          "return": 1.0437954898410373,
+          "burden": 0.04875,
+          "rho_hat": 0.5220676124453709,
+          "truncation_error": 0.006682465439300738,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "No-Inertia": {
+          "return": 1.0853376990424262,
+          "burden": 0.034648437500000004,
+          "rho_hat": 0.5193556392005536,
+          "truncation_error": 0.006647752181767076,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "No-Response": {
+          "return": 0.9173333095974391,
+          "burden": 0.10468749999999998,
+          "rho_hat": 0.5312150050405793,
+          "truncation_error": 0.006799552064519404,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "No-Dual": {
+          "return": 1.0299864790174695,
+          "burden": 0.05457031250000001,
+          "rho_hat": 0.523387420517719,
+          "truncation_error": 0.006699358982626793,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=0": {
+          "return": 1.0088531629774307,
+          "burden": 0.060585937500000006,
+          "rho_hat": 0.525358529238832,
+          "truncation_error": 0.10507170584776637,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=1": {
+          "return": 1.03205640496148,
+          "burden": 0.052460937500000006,
+          "rho_hat": 0.5225058472080184,
+          "truncation_error": 0.041800467776641474,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=2": {
+          "return": 1.0400006290011936,
+          "burden": 0.049921875,
+          "rho_hat": 0.5222087044783056,
+          "truncation_error": 0.016710678543305792,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=3": {
+          "return": 1.0437954898410373,
+          "burden": 0.04875,
+          "rho_hat": 0.5220676124453709,
+          "truncation_error": 0.006682465439300738,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=5": {
+          "return": 1.0453301154242625,
+          "burden": 0.04828125,
+          "rho_hat": 0.521487230553684,
+          "truncation_error": 0.0010680058481739422,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "dual=.1": {
+          "return": 1.0338845163981119,
+          "burden": 0.052851562500000004,
+          "rho_hat": 0.522488429497699,
+          "truncation_error": 0.006687851897570536,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "dual=1": {
+          "return": 1.0501700320773657,
+          "burden": 0.04675781250000001,
+          "rho_hat": 0.521968465371533,
+          "truncation_error": 0.00668119635675561,
+          "violation": 0.0,
+          "interactions": 1280.0
+        }
+      },
+      "777": {
+        "FCP": {
+          "return": 0.7845653110080295,
+          "burden": 0.25324218750000005,
+          "rho_hat": 0.49724196866419473,
+          "truncation_error": 0.00636469719890168,
+          "violation": 0.08071875,
+          "interactions": 1280.0
+        },
+        "MEP": {
+          "return": 0.7200954267713758,
+          "burden": 0.39437500000000003,
+          "rho_hat": 0.4752247825387865,
+          "truncation_error": 0.006082877216496458,
+          "violation": 0.18271874999999999,
+          "interactions": 1280.0
+        },
+        "COLE": {
+          "return": 0.957496609157986,
+          "burden": 0.10671875,
+          "rho_hat": 0.5239111085878634,
+          "truncation_error": 0.00670606218992464,
+          "violation": 0.0210859375,
+          "interactions": 1280.0
+        },
+        "Myopic-PPO": {
+          "return": 0.8539388834635417,
+          "burden": 0.2749218749999999,
+          "rho_hat": 0.52696383805828,
+          "truncation_error": 0.006745137127145973,
+          "violation": 0.1441328125,
+          "interactions": 1280.0
+        },
+        "LOLA-Ex": {
+          "return": 0.8898451588948568,
+          "burden": 0.225,
+          "rho_hat": 0.5272810499888271,
+          "truncation_error": 0.006749197439856977,
+          "violation": 0.1093359375,
+          "interactions": 1280.0
+        },
+        "FCP-Lag": {
+          "return": 0.8356638471815321,
+          "burden": 0.1579296875,
+          "rho_hat": 0.4962770330578545,
+          "truncation_error": 0.006352346023140526,
+          "violation": 0.0010468749999999998,
+          "interactions": 1280.0
+        },
+        "MEP-Lag": {
+          "return": 0.7875867055257162,
+          "burden": 0.2124609375,
+          "rho_hat": 0.4764974644446715,
+          "truncation_error": 0.006099167544891785,
+          "violation": 0.011125,
+          "interactions": 1280.0
+        },
+        "COLE-Lag": {
+          "return": 0.9755961456298825,
+          "burden": 0.07921875,
+          "rho_hat": 0.52214217331756,
+          "truncation_error": 0.006683419818464757,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "Myopic-PPO-Lag": {
+          "return": 0.9333211144341362,
+          "burden": 0.10371093750000002,
+          "rho_hat": 0.5200649616831188,
+          "truncation_error": 0.006656831509543907,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "LOLA-Ex-Lag": {
+          "return": 0.9572724711100262,
+          "burden": 0.0912890625,
+          "rho_hat": 0.520150794059019,
+          "truncation_error": 0.00665793016395543,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "BASC": {
+          "return": 1.023386169433594,
+          "burden": 0.0627734375,
+          "rho_hat": 0.5188805917318081,
+          "truncation_error": 0.006641671574167132,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "No-Inertia": {
+          "return": 1.0719354654947917,
+          "burden": 0.04515625000000001,
+          "rho_hat": 0.5201017511406637,
+          "truncation_error": 0.0066573024146004845,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "No-Response": {
+          "return": 0.9333211144341362,
+          "burden": 0.10371093750000002,
+          "rho_hat": 0.5200649616831188,
+          "truncation_error": 0.006656831509543907,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "No-Dual": {
+          "return": 0.9683754865858291,
+          "burden": 0.14515625000000004,
+          "rho_hat": 0.5249000424801521,
+          "truncation_error": 0.006718720543745935,
+          "violation": 0.060304687499999995,
+          "interactions": 1280.0
+        },
+        "K=0": {
+          "return": 0.9963132731119793,
+          "burden": 0.07476562500000002,
+          "rho_hat": 0.5201338779698905,
+          "truncation_error": 0.1040267755939781,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=1": {
+          "return": 1.0134473300509983,
+          "burden": 0.06644531249999999,
+          "rho_hat": 0.518945868144056,
+          "truncation_error": 0.04151566945152448,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=2": {
+          "return": 1.0211988237169052,
+          "burden": 0.06375,
+          "rho_hat": 0.5189805884350986,
+          "truncation_error": 0.01660737882992317,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=3": {
+          "return": 1.023386169433594,
+          "burden": 0.0627734375,
+          "rho_hat": 0.5188805917318081,
+          "truncation_error": 0.006641671574167132,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=5": {
+          "return": 1.0251998714870876,
+          "burden": 0.062265625000000005,
+          "rho_hat": 0.5189598467645118,
+          "truncation_error": 0.001062829766173717,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "dual=.1": {
+          "return": 0.9911552802191839,
+          "burden": 0.083671875,
+          "rho_hat": 0.5218992700944024,
+          "truncation_error": 0.00668031065720834,
+          "violation": 0.004968749999999999,
+          "interactions": 1280.0
+        },
+        "dual=1": {
+          "return": 1.0369571736653647,
+          "burden": 0.05589843750000001,
+          "rho_hat": 0.5187789153230614,
+          "truncation_error": 0.006640370116135176,
+          "violation": 0.0,
+          "interactions": 1280.0
+        }
+      },
+      "999": {
+        "FCP": {
+          "return": 0.8076070132785373,
+          "burden": 0.25652343749999995,
+          "rho_hat": 0.48959717559327876,
+          "truncation_error": 0.006266843847593959,
+          "violation": 0.09715625,
+          "interactions": 1280.0
+        },
+        "MEP": {
+          "return": 0.735025370279948,
+          "burden": 0.35984375,
+          "rho_hat": 0.46940806852287176,
+          "truncation_error": 0.0060084232770927495,
+          "violation": 0.1495078125,
+          "interactions": 1280.0
+        },
+        "COLE": {
+          "return": 0.871276601155599,
+          "burden": 0.16351562499999997,
+          "rho_hat": 0.506076258138065,
+          "truncation_error": 0.006477776104167223,
+          "violation": 0.035640624999999995,
+          "interactions": 1280.0
+        },
+        "Myopic-PPO": {
+          "return": 0.9018001861572266,
+          "burden": 0.2293359375,
+          "rho_hat": 0.5247380984617434,
+          "truncation_error": 0.006716647660310304,
+          "violation": 0.12250000000000001,
+          "interactions": 1280.0
+        },
+        "LOLA-Ex": {
+          "return": 0.9257084977891712,
+          "burden": 0.21617187499999999,
+          "rho_hat": 0.5244871513627447,
+          "truncation_error": 0.00671343553744312,
+          "violation": 0.11949218749999999,
+          "interactions": 1280.0
+        },
+        "FCP-Lag": {
+          "return": 0.847754126654731,
+          "burden": 0.1565234375,
+          "rho_hat": 0.4926931597658939,
+          "truncation_error": 0.006306472445003432,
+          "violation": 0.006968749999999996,
+          "interactions": 1280.0
+        },
+        "MEP-Lag": {
+          "return": 0.7829226481119792,
+          "burden": 0.2156640625,
+          "rho_hat": 0.4671817378198841,
+          "truncation_error": 0.005979926244094507,
+          "violation": 0.016640624999999996,
+          "interactions": 1280.0
+        },
+        "COLE-Lag": {
+          "return": 0.9023624860975479,
+          "burden": 0.11542968749999998,
+          "rho_hat": 0.5051706692215368,
+          "truncation_error": 0.00646618456603566,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "Myopic-PPO-Lag": {
+          "return": 0.9545529768202041,
+          "burden": 0.0915234375,
+          "rho_hat": 0.5155505849669835,
+          "truncation_error": 0.006599047487577376,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "LOLA-Ex-Lag": {
+          "return": 0.9816370493570965,
+          "burden": 0.0799609375,
+          "rho_hat": 0.5163525601916861,
+          "truncation_error": 0.00660931277045357,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "BASC": {
+          "return": 1.0354984046088322,
+          "burden": 0.05882812500000001,
+          "rho_hat": 0.51320588132889,
+          "truncation_error": 0.0065690352810097805,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "No-Inertia": {
+          "return": 1.0736849365234375,
+          "burden": 0.043359375000000006,
+          "rho_hat": 0.506390622042973,
+          "truncation_error": 0.006481799962150045,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "No-Response": {
+          "return": 0.9545529768202041,
+          "burden": 0.0915234375,
+          "rho_hat": 0.5155505849669835,
+          "truncation_error": 0.006599047487577376,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "No-Dual": {
+          "return": 0.9737748718261718,
+          "burden": 0.15441406249999998,
+          "rho_hat": 0.5190751858076362,
+          "truncation_error": 0.006644162378337731,
+          "violation": 0.07415625,
+          "interactions": 1280.0
+        },
+        "K=0": {
+          "return": 1.0149294620090061,
+          "burden": 0.06707031249999999,
+          "rho_hat": 0.5144750758256778,
+          "truncation_error": 0.10289501516513558,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=1": {
+          "return": 1.0291507042778862,
+          "burden": 0.061171875,
+          "rho_hat": 0.5135704897462411,
+          "truncation_error": 0.0410856391796993,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=2": {
+          "return": 1.0338507876925997,
+          "burden": 0.059609375,
+          "rho_hat": 0.5132052844607933,
+          "truncation_error": 0.016422569102745397,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=3": {
+          "return": 1.0354984046088322,
+          "burden": 0.05882812500000001,
+          "rho_hat": 0.51320588132889,
+          "truncation_error": 0.0065690352810097805,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=5": {
+          "return": 1.0367402801513672,
+          "burden": 0.05820312500000001,
+          "rho_hat": 0.5129203252834043,
+          "truncation_error": 0.0010504608261804088,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "dual=.1": {
+          "return": 0.9947297854953341,
+          "burden": 0.0865625,
+          "rho_hat": 0.5138309448669178,
+          "truncation_error": 0.006577036094296535,
+          "violation": 0.010226562499999998,
+          "interactions": 1280.0
+        },
+        "dual=1": {
+          "return": 1.0476541629367406,
+          "burden": 0.051171875,
+          "rho_hat": 0.5124744645758005,
+          "truncation_error": 0.006559673146570235,
+          "violation": 0.0,
+          "interactions": 1280.0
+        }
+      }
+    },
+    "statistics": {
+      "FCP": {
+        "return": {
+          "mean": 0.8317906728108724,
+          "std": 0.04788655633238919
+        },
+        "burden": {
+          "mean": 0.19555468750000002,
+          "std": 0.0626369069366911
+        },
+        "rho_hat": {
+          "mean": 0.5036885312951821,
+          "std": 0.01061920233551397
+        },
+        "truncation_error": {
+          "mean": 0.006447213200578318,
+          "std": 0.00013592578989457825
+        },
+        "violation": {
+          "mean": 0.049898437500000004,
+          "std": 0.03838164529825137
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "MEP": {
+        "return": {
+          "mean": 0.7496665293375651,
+          "std": 0.04498259170435151
+        },
+        "burden": {
+          "mean": 0.317453125,
+          "std": 0.08271708923678735
+        },
+        "rho_hat": {
+          "mean": 0.48270500122488985,
+          "std": 0.011366003241420706
+        },
+        "truncation_error": {
+          "mean": 0.00617862401567858,
+          "std": 0.0001454848414901841
+        },
+        "violation": {
+          "mean": 0.119315625,
+          "std": 0.05983889672103769
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "COLE": {
+        "return": {
+          "mean": 0.950715793524848,
+          "std": 0.05479140795025001
+        },
+        "burden": {
+          "mean": 0.09979687499999998,
+          "std": 0.040715704030355404
+        },
+        "rho_hat": {
+          "mean": 0.5178295713160024,
+          "std": 0.009457610247177499
+        },
+        "truncation_error": {
+          "mean": 0.00662821851284482,
+          "std": 0.00012105741116387105
+        },
+        "violation": {
+          "mean": 0.011745312499999999,
+          "std": 0.01603986504019945
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "Myopic-PPO": {
+        "return": {
+          "mean": 0.8851729075113933,
+          "std": 0.024197858558713235
+        },
+        "burden": {
+          "mean": 0.2321796875,
+          "std": 0.025299768330715774
+        },
+        "rho_hat": {
+          "mean": 0.5255243574529437,
+          "std": 0.005641892967295589
+        },
+        "truncation_error": {
+          "mean": 0.006726711775397669,
+          "std": 7.221622998138287e-05
+        },
+        "violation": {
+          "mean": 0.1178203125,
+          "std": 0.020044586835995935
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "LOLA-Ex": {
+        "return": {
+          "mean": 0.9136029961480036,
+          "std": 0.014710458622385713
+        },
+        "burden": {
+          "mean": 0.20149218750000003,
+          "std": 0.025917731783487167
+        },
+        "rho_hat": {
+          "mean": 0.5251376203000058,
+          "std": 0.004293092829777755
+        },
+        "truncation_error": {
+          "mean": 0.006721761539840063,
+          "std": 5.495158822115599e-05
+        },
+        "violation": {
+          "mean": 0.10032656249999998,
+          "std": 0.02429197812892181
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "FCP-Lag": {
+        "return": {
+          "mean": 0.8685539794921876,
+          "std": 0.039941523494023176
+        },
+        "burden": {
+          "mean": 0.13399999999999998,
+          "std": 0.027812521945216058
+        },
+        "rho_hat": {
+          "mean": 0.5034432464620804,
+          "std": 0.009960927381868325
+        },
+        "truncation_error": {
+          "mean": 0.006444073554714618,
+          "std": 0.00012749987048791474
+        },
+        "violation": {
+          "mean": 0.001603124999999999,
+          "std": 0.003033536508763326
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "MEP-Lag": {
+        "return": {
+          "mean": 0.8026422692192925,
+          "std": 0.04253421419580477
+        },
+        "burden": {
+          "mean": 0.1934609375,
+          "std": 0.036006033921549364
+        },
+        "rho_hat": {
+          "mean": 0.4825770226110729,
+          "std": 0.010981265406259206
+        },
+        "truncation_error": {
+          "mean": 0.006176985889421722,
+          "std": 0.00014056019720011742
+        },
+        "violation": {
+          "mean": 0.008548437499999997,
+          "std": 0.0062234112163642805
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "COLE-Lag": {
+        "return": {
+          "mean": 0.9685282952202691,
+          "std": 0.04562433497192348
+        },
+        "burden": {
+          "mean": 0.07976562499999999,
+          "std": 0.023046726032357533
+        },
+        "rho_hat": {
+          "mean": 0.5168378146220609,
+          "std": 0.01051468392594523
+        },
+        "truncation_error": {
+          "mean": 0.00661552402716237,
+          "std": 0.0001345879542520984
+        },
+        "violation": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "Myopic-PPO-Lag": {
+        "return": {
+          "mean": 0.9419110039605034,
+          "std": 0.018095621734240255
+        },
+        "burden": {
+          "mean": 0.0966953125,
+          "std": 0.007080265353127885
+        },
+        "rho_hat": {
+          "mean": 0.5193039137453861,
+          "std": 0.007811423862865505
+        },
+        "truncation_error": {
+          "mean": 0.006647090095940932,
+          "std": 9.998622544467871e-05
+        },
+        "violation": {
+          "mean": 4.6874999999999e-06,
+          "std": 1.048156864453004e-05
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "LOLA-Ex-Lag": {
+        "return": {
+          "mean": 0.9689287014431424,
+          "std": 0.010636772773402787
+        },
+        "burden": {
+          "mean": 0.08301562500000001,
+          "std": 0.004783872595682159
+        },
+        "rho_hat": {
+          "mean": 0.5194427728795381,
+          "std": 0.0071604084586175745
+        },
+        "truncation_error": {
+          "mean": 0.0066488674928580765,
+          "std": 9.165322827030434e-05
+        },
+        "violation": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "BASC": {
+        "return": {
+          "mean": 1.0343064802381727,
+          "std": 0.007321637659080422
+        },
+        "burden": {
+          "mean": 0.056781250000000005,
+          "std": 0.00543352213962517
+        },
+        "rho_hat": {
+          "mean": 0.5154017334406885,
+          "std": 0.005197238433944136
+        },
+        "truncation_error": {
+          "mean": 0.006597142188040801,
+          "std": 6.652465195448609e-05
+        },
+        "violation": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "No-Inertia": {
+        "return": {
+          "mean": 1.0773721720377603,
+          "std": 0.005843427735950422
+        },
+        "burden": {
+          "mean": 0.04121875000000001,
+          "std": 0.004236381702778994
+        },
+        "rho_hat": {
+          "mean": 0.5123797718890165,
+          "std": 0.007326319531760872
+        },
+        "truncation_error": {
+          "mean": 0.006558461080179399,
+          "std": 9.377689000653945e-05
+        },
+        "violation": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "No-Response": {
+        "return": {
+          "mean": 0.9419110039605034,
+          "std": 0.018095621734240255
+        },
+        "burden": {
+          "mean": 0.0966953125,
+          "std": 0.007080265353127885
+        },
+        "rho_hat": {
+          "mean": 0.5193039137453861,
+          "std": 0.007811423862865505
+        },
+        "truncation_error": {
+          "mean": 0.006647090095940932,
+          "std": 9.998622544467871e-05
+        },
+        "violation": {
+          "mean": 4.6874999999999e-06,
+          "std": 1.048156864453004e-05
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "No-Dual": {
+        "return": {
+          "mean": 0.989341608344184,
+          "std": 0.026555170842546136
+        },
+        "burden": {
+          "mean": 0.12245312500000001,
+          "std": 0.04822466470731355
+        },
+        "rho_hat": {
+          "mean": 0.5198237155940197,
+          "std": 0.004189419316578135
+        },
+        "truncation_error": {
+          "mean": 0.006653743559603441,
+          "std": 5.362456725220058e-05
+        },
+        "violation": {
+          "mean": 0.0488109375,
+          "std": 0.03684929437052315
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "K=0": {
+        "return": {
+          "mean": 1.007763267686632,
+          "std": 0.00687097027461864
+        },
+        "burden": {
+          "mean": 0.06675,
+          "std": 0.005440734602751559
+        },
+        "rho_hat": {
+          "mean": 0.517572773657733,
+          "std": 0.005799144735236107
+        },
+        "truncation_error": {
+          "mean": 0.10351455473154661,
+          "std": 0.0011598289470471966
+        },
+        "violation": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "K=1": {
+        "return": {
+          "mean": 1.0250509687635634,
+          "std": 0.007139774306051217
+        },
+        "burden": {
+          "mean": 0.060015624999999996,
+          "std": 0.005427832416913192
+        },
+        "rho_hat": {
+          "mean": 0.5159241183222487,
+          "std": 0.005225020661102827
+        },
+        "truncation_error": {
+          "mean": 0.04127392946577991,
+          "std": 0.00041800165288822074
+        },
+        "violation": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "K=2": {
+        "return": {
+          "mean": 1.0318897091335721,
+          "std": 0.006823248064029915
+        },
+        "burden": {
+          "mean": 0.05765625,
+          "std": 0.0053317808434790925
+        },
+        "rho_hat": {
+          "mean": 0.5156311631281014,
+          "std": 0.0051082482816404845
+        },
+        "truncation_error": {
+          "mean": 0.01650019722009926,
+          "std": 0.00016346394501249786
+        },
+        "violation": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "K=3": {
+        "return": {
+          "mean": 1.0343064802381727,
+          "std": 0.007321637659080422
+        },
+        "burden": {
+          "mean": 0.056781250000000005,
+          "std": 0.00543352213962517
+        },
+        "rho_hat": {
+          "mean": 0.5154017334406885,
+          "std": 0.005197238433944136
+        },
+        "truncation_error": {
+          "mean": 0.006597142188040801,
+          "std": 6.652465195448609e-05
+        },
+        "violation": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "K=5": {
+        "return": {
+          "mean": 1.0358091722276477,
+          "std": 0.007174925983021003
+        },
+        "burden": {
+          "mean": 0.056281250000000005,
+          "std": 0.0054226854581586265
+        },
+        "rho_hat": {
+          "mean": 0.5154909928396736,
+          "std": 0.004861791768167946
+        },
+        "truncation_error": {
+          "mean": 0.0010557255533356481,
+          "std": 9.956949541208319e-06
+        },
+        "violation": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "dual=.1": {
+        "return": {
+          "mean": 1.006281456841363,
+          "std": 0.01967879052819759
+        },
+        "burden": {
+          "mean": 0.075328125,
+          "std": 0.016287483998757006
+        },
+        "rho_hat": {
+          "mean": 0.516840338870822,
+          "std": 0.005380263138685846
+        },
+        "truncation_error": {
+          "mean": 0.0066155563375465114,
+          "std": 6.886736817517927e-05
+        },
+        "violation": {
+          "mean": 0.005334374999999999,
+          "std": 0.005447585720807601
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "dual=1": {
+        "return": {
+          "mean": 1.045280605061849,
+          "std": 0.004985071181716347
+        },
+        "burden": {
+          "mean": 0.051265625,
+          "std": 0.0033235967213270066
+        },
+        "rho_hat": {
+          "mean": 0.5150212872056541,
+          "std": 0.005987924558140618
+        },
+        "truncation_error": {
+          "mean": 0.006592272476232362,
+          "std": 7.664543434419934e-05
+        },
+        "violation": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      }
+    },
+    "paired": {
+      "FCP": {
+        "paired": [
+          0.16501775953504771,
+          0.13862659878200967,
+          0.24222242906358493,
+          0.23882085842556444,
+          0.2278913913302949
+        ],
+        "delta": 0.2025158074273003,
+        "std": 0.047504019212122175,
+        "ci95": [
+          0.14353177700162825,
+          0.26149983785297237
+        ],
+        "p": 0.0006762211704675427,
+        "holm": 0.004498897619224366
+      },
+      "MEP": {
+        "paired": [
+          0.2821194305419922,
+          0.207706059773763,
+          0.32961048719618036,
+          0.3032907426622181,
+          0.3004730343288843
+        ],
+        "delta": 0.2846399509006076,
+        "std": 0.046222462952790956,
+        "ci95": [
+          0.22724718274381983,
+          0.3420327190573954
+        ],
+        "p": 0.00016118419889778069,
+        "holm": 0.001611841988977807
+      },
+      "COLE": {
+        "paired": [
+          0.009909745958116112,
+          0.0834152899848093,
+          0.09451703389485677,
+          0.065889560275608,
+          0.16422180345323323
+        ],
+        "delta": 0.08359068671332467,
+        "std": 0.055594522484695146,
+        "ci95": [
+          0.014560969646749036,
+          0.15262040377990033
+        ],
+        "p": 0.02824971752727059,
+        "holm": 0.05649943505454118
+      },
+      "Myopic-PPO": {
+        "paired": [
+          0.1435776858859591,
+          0.1216151207817926,
+          0.17732955254448757,
+          0.1694472859700522,
+          0.13369821845160568
+        ],
+        "delta": 0.14913357272677943,
+        "std": 0.023632834474768338,
+        "ci95": [
+          0.11978953298395083,
+          0.17847761246960803
+        ],
+        "p": 0.00014640963290789806,
+        "holm": 0.0016105059619868788
+      },
+      "LOLA-Ex": {
+        "paired": [
+          0.12050107150607636,
+          0.10733617994520417,
+          0.1323492516411674,
+          0.13354101053873713,
+          0.10978990681966105
+        ],
+        "delta": 0.12070348409016922,
+        "std": 0.012229656035301179,
+        "ci95": [
+          0.10551836048072036,
+          0.13588860769961808
+        ],
+        "p": 2.4949842098005474e-05,
+        "holm": 0.0002993981051760657
+      },
+      "FCP-Lag": {
+        "paired": [
+          0.146464353773329,
+          0.1039296179877387,
+          0.202901931762695,
+          0.18772232225206187,
+          0.1877442779541012
+        ],
+        "delta": 0.16575250074598516,
+        "std": 0.04043665723333297,
+        "ci95": [
+          0.11554375925164978,
+          0.21596124224032054
+        ],
+        "p": 0.0007866317015124961,
+        "holm": 0.004498897619224366
+      },
+      "MEP-Lag": {
+        "paired": [
+          0.24054079352484814,
+          0.15606206427680125,
+          0.2733429768880209,
+          0.23579946390787776,
+          0.25257575649685304
+        ],
+        "delta": 0.23166421101888018,
+        "std": 0.04468218572346263,
+        "ci95": [
+          0.17618394964500245,
+          0.2871444723927579
+        ],
+        "p": 0.0003162809441928175,
+        "holm": 0.00253024755354254
+      },
+      "COLE-Lag": {
+        "paired": [
+          0.0053990105523002985,
+          0.06006637403700121,
+          0.08249959818522146,
+          0.047790023803711446,
+          0.13313591851128437
+        ],
+        "delta": 0.06577818501790375,
+        "std": 0.04695346993933075,
+        "ci95": [
+          0.0074777518034940815,
+          0.12407861823231342
+        ],
+        "p": 0.03509853586250453,
+        "holm": 0.05649943505454118
+      },
+      "Myopic-PPO-Lag": {
+        "paired": [
+          0.09504344855414515,
+          0.06946126980251754,
+          0.12646218024359823,
+          0.09006505499945772,
+          0.08094542778862812
+        ],
+        "delta": 0.09239547627766935,
+        "std": 0.02138962585378395,
+        "ci95": [
+          0.06583674791997737,
+          0.11895420463536133
+        ],
+        "p": 0.0006426996598891952,
+        "holm": 0.004498897619224366
+      },
+      "LOLA-Ex-Lag": {
+        "paired": [
+          0.0692705722384983,
+          0.05484392462836396,
+          0.08279934353298624,
+          0.06611369832356773,
+          0.05386135525173574
+        ],
+        "delta": 0.0653777787950304,
+        "std": 0.011861665472204175,
+        "ci95": [
+          0.05064957581945782,
+          0.08010598177060298
+        ],
+        "p": 0.0002490281125120873,
+        "holm": 0.002241253012608786
+      },
+      "No-Inertia": {
+        "paired": [
+          -0.04599652269151444,
+          -0.04105389912923152,
+          -0.04154220920138885,
+          -0.04854929606119773,
+          -0.038186531914605304
+        ],
+        "delta": -0.043065691799587566,
+        "std": 0.004148318803254965,
+        "ci95": [
+          -0.04821650991066098,
+          -0.03791487368851415
+        ],
+        "p": 2.040892834773278e-05,
+        "holm": 0.0002653160685205261
+      },
+      "No-Response": {
+        "paired": [
+          0.09504344855414515,
+          0.06946126980251754,
+          0.12646218024359823,
+          0.09006505499945772,
+          0.08094542778862812
+        ],
+        "delta": 0.09239547627766935,
+        "std": 0.02138962585378395,
+        "ci95": [
+          0.06583674791997737,
+          0.11895420463536133
+        ],
+        "p": 0.0006426996598891952,
+        "holm": 0.004498897619224366
+      },
+      "No-Dual": {
+        "paired": [
+          0.03303210788302957,
+          0.061249025132920965,
+          0.01380901082356778,
+          0.05501068284776489,
+          0.061723532782660406
+        ],
+        "delta": 0.04496487189398872,
+        "std": 0.020976315305542486,
+        "ci95": [
+          0.018919336364126026,
+          0.07101040742385141
+        ],
+        "p": 0.008690957752341582,
+        "holm": 0.026072873257024745
+      }
+    },
+    "samples": {
+      "42": {
+        "primary_conditions": [
+          "cramped_room/proximal",
+          "cramped_room/Q-learning",
+          "cramped_room/fictitious-play",
+          "cramped_room/Qwen",
+          "asymmetric_advantages/proximal",
+          "asymmetric_advantages/Q-learning",
+          "asymmetric_advantages/fictitious-play",
+          "asymmetric_advantages/Qwen",
+          "coordination_ring/proximal",
+          "coordination_ring/Q-learning",
+          "coordination_ring/fictitious-play",
+          "coordination_ring/Qwen",
+          "counter_circuit/proximal",
+          "counter_circuit/Q-learning",
+          "counter_circuit/fictitious-play",
+          "counter_circuit/Qwen",
+          "forced_coordination/proximal",
+          "forced_coordination/Q-learning",
+          "forced_coordination/fictitious-play",
+          "forced_coordination/Qwen"
+        ],
+        "n": 25600,
+        "sample_digest": "695b59cc29226404a86869455c8294ba697355a842f8909bcaf9dfbfec1b0f13",
+        "diagnostics": {
+          "layouts": [
+            "cramped_room",
+            "asymmetric_advantages",
+            "coordination_ring",
+            "counter_circuit",
+            "forced_coordination"
+          ],
+          "proxies": [
+            "proximal",
+            "Q-learning",
+            "fictitious-play",
+            "Qwen"
+          ]
+        }
+      },
+      "123": {
+        "primary_conditions": [
+          "cramped_room/proximal",
+          "cramped_room/Q-learning",
+          "cramped_room/fictitious-play",
+          "cramped_room/Qwen",
+          "asymmetric_advantages/proximal",
+          "asymmetric_advantages/Q-learning",
+          "asymmetric_advantages/fictitious-play",
+          "asymmetric_advantages/Qwen",
+          "coordination_ring/proximal",
+          "coordination_ring/Q-learning",
+          "coordination_ring/fictitious-play",
+          "coordination_ring/Qwen",
+          "counter_circuit/proximal",
+          "counter_circuit/Q-learning",
+          "counter_circuit/fictitious-play",
+          "counter_circuit/Qwen",
+          "forced_coordination/proximal",
+          "forced_coordination/Q-learning",
+          "forced_coordination/fictitious-play",
+          "forced_coordination/Qwen"
+        ],
+        "n": 25600,
+        "sample_digest": "8ba1ef9e22fdce7d803a59c90001eda45057753f9b015ca38004e7993f56a144",
+        "diagnostics": {
+          "layouts": [
+            "cramped_room",
+            "asymmetric_advantages",
+            "coordination_ring",
+            "counter_circuit",
+            "forced_coordination"
+          ],
+          "proxies": [
+            "proximal",
+            "Q-learning",
+            "fictitious-play",
+            "Qwen"
+          ]
+        }
+      },
+      "2026": {
+        "primary_conditions": [
+          "cramped_room/proximal",
+          "cramped_room/Q-learning",
+          "cramped_room/fictitious-play",
+          "cramped_room/Qwen",
+          "asymmetric_advantages/proximal",
+          "asymmetric_advantages/Q-learning",
+          "asymmetric_advantages/fictitious-play",
+          "asymmetric_advantages/Qwen",
+          "coordination_ring/proximal",
+          "coordination_ring/Q-learning",
+          "coordination_ring/fictitious-play",
+          "coordination_ring/Qwen",
+          "counter_circuit/proximal",
+          "counter_circuit/Q-learning",
+          "counter_circuit/fictitious-play",
+          "counter_circuit/Qwen",
+          "forced_coordination/proximal",
+          "forced_coordination/Q-learning",
+          "forced_coordination/fictitious-play",
+          "forced_coordination/Qwen"
+        ],
+        "n": 25600,
+        "sample_digest": "89cc3f12dac4554ab5851be86bb41e28b23d2240f716becb6b9cfaa5bd44e7ae",
+        "diagnostics": {
+          "layouts": [
+            "cramped_room",
+            "asymmetric_advantages",
+            "coordination_ring",
+            "counter_circuit",
+            "forced_coordination"
+          ],
+          "proxies": [
+            "proximal",
+            "Q-learning",
+            "fictitious-play",
+            "Qwen"
+          ]
+        }
+      },
+      "777": {
+        "primary_conditions": [
+          "cramped_room/proximal",
+          "cramped_room/Q-learning",
+          "cramped_room/fictitious-play",
+          "cramped_room/Qwen",
+          "asymmetric_advantages/proximal",
+          "asymmetric_advantages/Q-learning",
+          "asymmetric_advantages/fictitious-play",
+          "asymmetric_advantages/Qwen",
+          "coordination_ring/proximal",
+          "coordination_ring/Q-learning",
+          "coordination_ring/fictitious-play",
+          "coordination_ring/Qwen",
+          "counter_circuit/proximal",
+          "counter_circuit/Q-learning",
+          "counter_circuit/fictitious-play",
+          "counter_circuit/Qwen",
+          "forced_coordination/proximal",
+          "forced_coordination/Q-learning",
+          "forced_coordination/fictitious-play",
+          "forced_coordination/Qwen"
+        ],
+        "n": 25600,
+        "sample_digest": "59ce9fa26bfeed4f38794a4c087ac9fd414d01726e925b4a40e6552ce592ee7e",
+        "diagnostics": {
+          "layouts": [
+            "cramped_room",
+            "asymmetric_advantages",
+            "coordination_ring",
+            "counter_circuit",
+            "forced_coordination"
+          ],
+          "proxies": [
+            "proximal",
+            "Q-learning",
+            "fictitious-play",
+            "Qwen"
+          ]
+        }
+      },
+      "999": {
+        "primary_conditions": [
+          "cramped_room/proximal",
+          "cramped_room/Q-learning",
+          "cramped_room/fictitious-play",
+          "cramped_room/Qwen",
+          "asymmetric_advantages/proximal",
+          "asymmetric_advantages/Q-learning",
+          "asymmetric_advantages/fictitious-play",
+          "asymmetric_advantages/Qwen",
+          "coordination_ring/proximal",
+          "coordination_ring/Q-learning",
+          "coordination_ring/fictitious-play",
+          "coordination_ring/Qwen",
+          "counter_circuit/proximal",
+          "counter_circuit/Q-learning",
+          "counter_circuit/fictitious-play",
+          "counter_circuit/Qwen",
+          "forced_coordination/proximal",
+          "forced_coordination/Q-learning",
+          "forced_coordination/fictitious-play",
+          "forced_coordination/Qwen"
+        ],
+        "n": 25600,
+        "sample_digest": "dcd4ea640a994a69575cdddd2068322f38c8ededabf4b22217717ad2007043f1",
+        "diagnostics": {
+          "layouts": [
+            "cramped_room",
+            "asymmetric_advantages",
+            "coordination_ring",
+            "counter_circuit",
+            "forced_coordination"
+          ],
+          "proxies": [
+            "proximal",
+            "Q-learning",
+            "fictitious-play",
+            "Qwen"
+          ]
+        }
+      }
+    }
+  },
+  "test": {
+    "raw": {
+      "42": {
+        "FCP": {
+          "return": 0.7593622623019749,
+          "burden": 0.29074218749999997,
+          "rho_hat": 0.48916985521292167,
+          "truncation_error": 0.006261374146725387,
+          "violation": 0.10884374999999999,
+          "interactions": 1280.0
+        },
+        "MEP": {
+          "return": 0.6939785783555774,
+          "burden": 0.43195312500000005,
+          "rho_hat": 0.46668138498825035,
+          "truncation_error": 0.005973521727849593,
+          "violation": 0.2078984375,
+          "interactions": 1280.0
+        },
+        "COLE": {
+          "return": 0.827957039727105,
+          "burden": 0.2633984375000001,
+          "rho_hat": 0.4974974209795531,
+          "truncation_error": 0.006367966988538268,
+          "violation": 0.11802343750000002,
+          "interactions": 1280.0
+        },
+        "Myopic-PPO": {
+          "return": 0.9110588768853083,
+          "burden": 0.21105468750000003,
+          "rho_hat": 0.5250664113183838,
+          "truncation_error": 0.006720850064875302,
+          "violation": 0.1115234375,
+          "interactions": 1280.0
+        },
+        "LOLA-Ex": {
+          "return": 0.9289093780517579,
+          "burden": 0.19519531250000002,
+          "rho_hat": 0.522769296621642,
+          "truncation_error": 0.006691446996757007,
+          "violation": 0.102265625,
+          "interactions": 1280.0
+        },
+        "FCP-Lag": {
+          "return": 0.8132959069146051,
+          "burden": 0.172421875,
+          "rho_hat": 0.48445456320675173,
+          "truncation_error": 0.006201018409046411,
+          "violation": 0.002843749999999999,
+          "interactions": 1280.0
+        },
+        "MEP-Lag": {
+          "return": 0.7554535708957248,
+          "burden": 0.23402343750000004,
+          "rho_hat": 0.4592721293086545,
+          "truncation_error": 0.005878683255150767,
+          "violation": 0.017343749999999998,
+          "interactions": 1280.0
+        },
+        "COLE-Lag": {
+          "return": 0.8738483055962456,
+          "burden": 0.14499999999999996,
+          "rho_hat": 0.49232824675845155,
+          "truncation_error": 0.006301801558508169,
+          "violation": 0.008140624999999997,
+          "interactions": 1280.0
+        },
+        "Myopic-PPO-Lag": {
+          "return": 0.958434592352973,
+          "burden": 0.08867187499999998,
+          "rho_hat": 0.5135996854140452,
+          "truncation_error": 0.0065740759732997684,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "LOLA-Ex-Lag": {
+          "return": 0.9728188035753037,
+          "burden": 0.082734375,
+          "rho_hat": 0.5126529095784653,
+          "truncation_error": 0.006561957242604344,
+          "violation": 0.0006484375,
+          "interactions": 1280.0
+        },
+        "BASC": {
+          "return": 1.0391265360514323,
+          "burden": 0.05335937500000001,
+          "rho_hat": 0.5108899337655087,
+          "truncation_error": 0.006539391152198501,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "No-Inertia": {
+          "return": 1.0821122690836589,
+          "burden": 0.037929687499999996,
+          "rho_hat": 0.5100143826431395,
+          "truncation_error": 0.006528184097832174,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "No-Response": {
+          "return": 0.958434592352973,
+          "burden": 0.08867187499999998,
+          "rho_hat": 0.5135996854140452,
+          "truncation_error": 0.0065740759732997684,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "No-Dual": {
+          "return": 0.9967872365315754,
+          "burden": 0.1130078125,
+          "rho_hat": 0.516406070174588,
+          "truncation_error": 0.006609997698234714,
+          "violation": 0.043679687499999995,
+          "interactions": 1280.0
+        },
+        "K=0": {
+          "return": 1.0133992513020833,
+          "burden": 0.0626171875,
+          "rho_hat": 0.5116714207405713,
+          "truncation_error": 0.10233428414811432,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=1": {
+          "return": 1.0317262403700087,
+          "burden": 0.056406250000000005,
+          "rho_hat": 0.5105701512250497,
+          "truncation_error": 0.04084561209800398,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=2": {
+          "return": 1.0372149217393667,
+          "burden": 0.05437500000000001,
+          "rho_hat": 0.5104919483542394,
+          "truncation_error": 0.016335742347335674,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=3": {
+          "return": 1.0391265360514323,
+          "burden": 0.05335937500000001,
+          "rho_hat": 0.5108899337655087,
+          "truncation_error": 0.006539391152198501,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=5": {
+          "return": 1.0404856533474391,
+          "burden": 0.05257812500000001,
+          "rho_hat": 0.5115621021547192,
+          "truncation_error": 0.0010476791852128613,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "dual=.1": {
+          "return": 1.0133417087131078,
+          "burden": 0.07125000000000001,
+          "rho_hat": 0.5134324698826853,
+          "truncation_error": 0.006571935614498358,
+          "violation": 0.006078124999999999,
+          "interactions": 1280.0
+        },
+        "dual=1": {
+          "return": 1.0488003590901693,
+          "burden": 0.047578125,
+          "rho_hat": 0.5125113894139917,
+          "truncation_error": 0.00656014578449908,
+          "violation": 0.0,
+          "interactions": 1280.0
+        }
+      },
+      "123": {
+        "FCP": {
+          "return": 0.8018022986518011,
+          "burden": 0.23257812500000002,
+          "rho_hat": 0.49142588039208557,
+          "truncation_error": 0.006290251269018683,
+          "violation": 0.06965625,
+          "interactions": 1280.0
+        },
+        "MEP": {
+          "return": 0.734280532836914,
+          "burden": 0.3263671875,
+          "rho_hat": 0.4733968565182245,
+          "truncation_error": 0.006059479763433263,
+          "violation": 0.12716406249999998,
+          "interactions": 1280.0
+        },
+        "COLE": {
+          "return": 0.7582712758382162,
+          "burden": 0.305703125,
+          "rho_hat": 0.48106055535210823,
+          "truncation_error": 0.0061575751085069744,
+          "violation": 0.11795312499999999,
+          "interactions": 1280.0
+        },
+        "Myopic-PPO": {
+          "return": 0.8681058620876737,
+          "burden": 0.2541015625,
+          "rho_hat": 0.5240168908894095,
+          "truncation_error": 0.006707416203384431,
+          "violation": 0.12867968749999997,
+          "interactions": 1280.0
+        },
+        "LOLA-Ex": {
+          "return": 0.8926002451578776,
+          "burden": 0.21625,
+          "rho_hat": 0.5251181761679773,
+          "truncation_error": 0.0067215126549501,
+          "violation": 0.1004921875,
+          "interactions": 1280.0
+        },
+        "FCP-Lag": {
+          "return": 0.8461043412950303,
+          "burden": 0.15328125,
+          "rho_hat": 0.4908436213537767,
+          "truncation_error": 0.006282798353328331,
+          "violation": 0.004328124999999997,
+          "interactions": 1280.0
+        },
+        "MEP-Lag": {
+          "return": 0.7841992814805773,
+          "burden": 0.20390625,
+          "rho_hat": 0.478096591333914,
+          "truncation_error": 0.00611963636907409,
+          "violation": 0.017226562499999994,
+          "interactions": 1280.0
+        },
+        "COLE-Lag": {
+          "return": 0.8102286427815756,
+          "burden": 0.18441406249999998,
+          "rho_hat": 0.480801758280813,
+          "truncation_error": 0.006154262505994398,
+          "violation": 0.008617187499999996,
+          "interactions": 1280.0
+        },
+        "Myopic-PPO-Lag": {
+          "return": 0.9256542036268444,
+          "burden": 0.10871093750000001,
+          "rho_hat": 0.5129865160155539,
+          "truncation_error": 0.006566227404999079,
+          "violation": 0.0009218749999999997,
+          "interactions": 1280.0
+        },
+        "LOLA-Ex-Lag": {
+          "return": 0.9516870812310112,
+          "burden": 0.09441406249999999,
+          "rho_hat": 0.5147884939120873,
+          "truncation_error": 0.006589292722074704,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "BASC": {
+          "return": 1.0281168924967445,
+          "burden": 0.060312500000000005,
+          "rho_hat": 0.5134469302866955,
+          "truncation_error": 0.006572120707669693,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "No-Inertia": {
+          "return": 1.070571724785699,
+          "burden": 0.045234375,
+          "rho_hat": 0.5101761888938128,
+          "truncation_error": 0.006530255217840795,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "No-Response": {
+          "return": 0.9256542036268444,
+          "burden": 0.10871093750000001,
+          "rho_hat": 0.5129865160155539,
+          "truncation_error": 0.006566227404999079,
+          "violation": 0.0009218749999999997,
+          "interactions": 1280.0
+        },
+        "No-Dual": {
+          "return": 0.9920294596354164,
+          "burden": 0.12265625000000002,
+          "rho_hat": 0.51845266706012,
+          "truncation_error": 0.0066361941383695265,
+          "violation": 0.0495390625,
+          "interactions": 1280.0
+        },
+        "K=0": {
+          "return": 0.9957230343288848,
+          "burden": 0.073125,
+          "rho_hat": 0.5155373293537546,
+          "truncation_error": 0.10310746587075093,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=1": {
+          "return": 1.0171827070448134,
+          "burden": 0.0637890625,
+          "rho_hat": 0.5143394779440601,
+          "truncation_error": 0.041147158235524804,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=2": {
+          "return": 1.0251528642442491,
+          "burden": 0.06140625000000001,
+          "rho_hat": 0.5143729963350853,
+          "truncation_error": 0.016459935882722748,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=3": {
+          "return": 1.0281168924967445,
+          "burden": 0.060312500000000005,
+          "rho_hat": 0.5134469302866955,
+          "truncation_error": 0.006572120707669693,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=5": {
+          "return": 1.0293308088514541,
+          "burden": 0.05988281249999999,
+          "rho_hat": 0.5135902191016306,
+          "truncation_error": 0.001051832768720136,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "dual=.1": {
+          "return": 1.001872280544705,
+          "burden": 0.0801171875,
+          "rho_hat": 0.5133659194463901,
+          "truncation_error": 0.006571083768913783,
+          "violation": 0.008289062499999996,
+          "interactions": 1280.0
+        },
+        "dual=1": {
+          "return": 1.038716598510742,
+          "burden": 0.05535156249999999,
+          "rho_hat": 0.5133269600798477,
+          "truncation_error": 0.006570585089022041,
+          "violation": 0.0,
+          "interactions": 1280.0
+        }
+      },
+      "2026": {
+        "FCP": {
+          "return": 0.7499498748779296,
+          "burden": 0.3047265625000001,
+          "rho_hat": 0.4910789888025543,
+          "truncation_error": 0.006285811056672684,
+          "violation": 0.11660937499999999,
+          "interactions": 1280.0
+        },
+        "MEP": {
+          "return": 0.7184231872558594,
+          "burden": 0.40660156249999996,
+          "rho_hat": 0.4803829604955697,
+          "truncation_error": 0.006148901894343283,
+          "violation": 0.19714843750000002,
+          "interactions": 1280.0
+        },
+        "COLE": {
+          "return": 0.8633367173936632,
+          "burden": 0.203125,
+          "rho_hat": 0.5090682557305913,
+          "truncation_error": 0.006516073673351557,
+          "violation": 0.0756875,
+          "interactions": 1280.0
+        },
+        "Myopic-PPO": {
+          "return": 0.8797025316026476,
+          "burden": 0.25265624999999997,
+          "rho_hat": 0.527661123903802,
+          "truncation_error": 0.006754062385968653,
+          "violation": 0.13496875,
+          "interactions": 1280.0
+        },
+        "LOLA-Ex": {
+          "return": 0.915736824883355,
+          "burden": 0.197421875,
+          "rho_hat": 0.5262680437660742,
+          "truncation_error": 0.006736230960205739,
+          "violation": 0.09544531249999999,
+          "interactions": 1280.0
+        },
+        "FCP-Lag": {
+          "return": 0.8253722551133897,
+          "burden": 0.17386718750000002,
+          "rho_hat": 0.4917930313411505,
+          "truncation_error": 0.006294950801166715,
+          "violation": 0.0024140624999999987,
+          "interactions": 1280.0
+        },
+        "MEP-Lag": {
+          "return": 0.7808735571967231,
+          "burden": 0.2165625,
+          "rho_hat": 0.4820717185199378,
+          "truncation_error": 0.006170517997055192,
+          "violation": 0.017531249999999995,
+          "interactions": 1280.0
+        },
+        "COLE-Lag": {
+          "return": 0.9056907484266494,
+          "burden": 0.12312500000000001,
+          "rho_hat": 0.511167688991798,
+          "truncation_error": 0.006542946419095003,
+          "violation": 0.0052265624999999994,
+          "interactions": 1280.0
+        },
+        "Myopic-PPO-Lag": {
+          "return": 0.9386114908854166,
+          "burden": 0.10296875000000001,
+          "rho_hat": 0.5214575716303566,
+          "truncation_error": 0.006674656916868554,
+          "violation": 0.0007656249999999989,
+          "interactions": 1280.0
+        },
+        "LOLA-Ex-Lag": {
+          "return": 0.9654686160617402,
+          "burden": 0.0860546875,
+          "rho_hat": 0.5217005849318992,
+          "truncation_error": 0.0066777674871283,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "BASC": {
+          "return": 1.036317403157552,
+          "burden": 0.05824218749999999,
+          "rho_hat": 0.5172862075587747,
+          "truncation_error": 0.006621263456752307,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "No-Inertia": {
+          "return": 1.0833264465332033,
+          "burden": 0.042031250000000006,
+          "rho_hat": 0.5166281959757737,
+          "truncation_error": 0.006612840908489892,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "No-Response": {
+          "return": 0.9386114908854166,
+          "burden": 0.10296875000000001,
+          "rho_hat": 0.5214575716303566,
+          "truncation_error": 0.006674656916868554,
+          "violation": 0.0007656249999999989,
+          "interactions": 1280.0
+        },
+        "No-Dual": {
+          "return": 0.9881138170030381,
+          "burden": 0.1410546875,
+          "rho_hat": 0.5222120977298073,
+          "truncation_error": 0.006684314850941522,
+          "violation": 0.066125,
+          "interactions": 1280.0
+        },
+        "K=0": {
+          "return": 1.007133585611979,
+          "burden": 0.069453125,
+          "rho_hat": 0.5206617936630914,
+          "truncation_error": 0.10413235873261825,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=1": {
+          "return": 1.0264899427625869,
+          "burden": 0.06210937500000001,
+          "rho_hat": 0.518374276572875,
+          "truncation_error": 0.04146994212583,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=2": {
+          "return": 1.0337330746120876,
+          "burden": 0.05933593749999999,
+          "rho_hat": 0.5179126602006351,
+          "truncation_error": 0.01657320512642034,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=3": {
+          "return": 1.036317403157552,
+          "burden": 0.05824218749999999,
+          "rho_hat": 0.5172862075587747,
+          "truncation_error": 0.006621263456752307,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=5": {
+          "return": 1.0377780965169272,
+          "burden": 0.057773437500000004,
+          "rho_hat": 0.5172999389451924,
+          "truncation_error": 0.0010594302749597508,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "dual=.1": {
+          "return": 1.0027859090169269,
+          "burden": 0.0805078125,
+          "rho_hat": 0.5178341228942764,
+          "truncation_error": 0.006628276773046726,
+          "violation": 0.005890624999999998,
+          "interactions": 1280.0
+        },
+        "dual=1": {
+          "return": 1.0489142574734156,
+          "burden": 0.052890625000000004,
+          "rho_hat": 0.5188323132875887,
+          "truncation_error": 0.006641053610081124,
+          "violation": 0.0,
+          "interactions": 1280.0
+        }
+      },
+      "777": {
+        "FCP": {
+          "return": 0.860280283610026,
+          "burden": 0.1809765625,
+          "rho_hat": 0.5113411781504065,
+          "truncation_error": 0.006545167080325191,
+          "violation": 0.057578125,
+          "interactions": 1280.0
+        },
+        "MEP": {
+          "return": 0.7562022433810764,
+          "burden": 0.31078124999999995,
+          "rho_hat": 0.4795782236048171,
+          "truncation_error": 0.006138601262141647,
+          "violation": 0.12678125,
+          "interactions": 1280.0
+        },
+        "COLE": {
+          "return": 1.03248065355089,
+          "burden": 0.0486328125,
+          "rho_hat": 0.518692295741635,
+          "truncation_error": 0.006639261385492914,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "Myopic-PPO": {
+          "return": 0.8505624169243708,
+          "burden": 0.2872265625,
+          "rho_hat": 0.5216859328302949,
+          "truncation_error": 0.006677579940227762,
+          "violation": 0.15866406250000004,
+          "interactions": 1280.0
+        },
+        "LOLA-Ex": {
+          "return": 0.8676028578016494,
+          "burden": 0.24417968749999996,
+          "rho_hat": 0.5234104445013262,
+          "truncation_error": 0.006699653689616965,
+          "violation": 0.12344531249999999,
+          "interactions": 1280.0
+        },
+        "FCP-Lag": {
+          "return": 0.8988436381022135,
+          "burden": 0.114453125,
+          "rho_hat": 0.5133818291613576,
+          "truncation_error": 0.006571287413265366,
+          "violation": 0.0009062500000000002,
+          "interactions": 1280.0
+        },
+        "MEP-Lag": {
+          "return": 0.8137207522922092,
+          "burden": 0.18039062499999997,
+          "rho_hat": 0.47983225242077676,
+          "truncation_error": 0.006141852830985933,
+          "violation": 0.009765624999999997,
+          "interactions": 1280.0
+        },
+        "COLE-Lag": {
+          "return": 1.034299057006836,
+          "burden": 0.0479296875,
+          "rho_hat": 0.5188525077877494,
+          "truncation_error": 0.00664131209968318,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "Myopic-PPO-Lag": {
+          "return": 0.921691882663303,
+          "burden": 0.10902343749999999,
+          "rho_hat": 0.515500980812526,
+          "truncation_error": 0.0065984125544003205,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "LOLA-Ex-Lag": {
+          "return": 0.9362401004367404,
+          "burden": 0.09894531250000002,
+          "rho_hat": 0.5170071092800578,
+          "truncation_error": 0.006617690998784728,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "BASC": {
+          "return": 1.0134462822808161,
+          "burden": 0.062890625,
+          "rho_hat": 0.5193309108867076,
+          "truncation_error": 0.0066474356593498474,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "No-Inertia": {
+          "return": 1.0668998379177517,
+          "burden": 0.0427734375,
+          "rho_hat": 0.5120790625340079,
+          "truncation_error": 0.00655461200043529,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "No-Response": {
+          "return": 0.921691882663303,
+          "burden": 0.10902343749999999,
+          "rho_hat": 0.515500980812526,
+          "truncation_error": 0.0065984125544003205,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "No-Dual": {
+          "return": 0.9690326199001736,
+          "burden": 0.09449218749999999,
+          "rho_hat": 0.5209054568095175,
+          "truncation_error": 0.006667589847161816,
+          "violation": 0.009617187499999999,
+          "interactions": 1280.0
+        },
+        "K=0": {
+          "return": 0.9812122989230687,
+          "burden": 0.0758984375,
+          "rho_hat": 0.5196870427430104,
+          "truncation_error": 0.10393740854860209,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=1": {
+          "return": 1.0017195400661891,
+          "burden": 0.06691406250000001,
+          "rho_hat": 0.5187014150370504,
+          "truncation_error": 0.04149611320296405,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=2": {
+          "return": 1.0097275390624998,
+          "burden": 0.06425781249999998,
+          "rho_hat": 0.5190758984399706,
+          "truncation_error": 0.016610428750079072,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=3": {
+          "return": 1.0134462822808161,
+          "burden": 0.062890625,
+          "rho_hat": 0.5193309108867076,
+          "truncation_error": 0.0066474356593498474,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=5": {
+          "return": 1.0147294989691842,
+          "burden": 0.062226562500000006,
+          "rho_hat": 0.5192146223209513,
+          "truncation_error": 0.0010633515465133055,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "dual=.1": {
+          "return": 0.9932284766303171,
+          "burden": 0.07359374999999999,
+          "rho_hat": 0.5208634858342188,
+          "truncation_error": 0.0066670526186779905,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "dual=1": {
+          "return": 1.0242884199354385,
+          "burden": 0.05777343749999999,
+          "rho_hat": 0.5178411258472841,
+          "truncation_error": 0.006628366410845227,
+          "violation": 0.0,
+          "interactions": 1280.0
+        }
+      },
+      "999": {
+        "FCP": {
+          "return": 0.7640790269639759,
+          "burden": 0.3215234375,
+          "rho_hat": 0.4959826733624254,
+          "truncation_error": 0.006348578219039036,
+          "violation": 0.14396874999999998,
+          "interactions": 1280.0
+        },
+        "MEP": {
+          "return": 0.7208493058946398,
+          "burden": 0.41042968750000003,
+          "rho_hat": 0.4700285482325202,
+          "truncation_error": 0.006016365417376248,
+          "violation": 0.20496093750000002,
+          "interactions": 1280.0
+        },
+        "COLE": {
+          "return": 0.8195958658854167,
+          "burden": 0.2523828125,
+          "rho_hat": 0.4961594059971991,
+          "truncation_error": 0.006350840396764137,
+          "violation": 0.091953125,
+          "interactions": 1280.0
+        },
+        "Myopic-PPO": {
+          "return": 0.8960139024522571,
+          "burden": 0.22750000000000004,
+          "rho_hat": 0.530782631053677,
+          "truncation_error": 0.00679401767748705,
+          "violation": 0.1180703125,
+          "interactions": 1280.0
+        },
+        "LOLA-Ex": {
+          "return": 0.9205538482666015,
+          "burden": 0.20699218749999998,
+          "rho_hat": 0.5314418395473971,
+          "truncation_error": 0.006802455546206672,
+          "violation": 0.10769531250000001,
+          "interactions": 1280.0
+        },
+        "FCP-Lag": {
+          "return": 0.8167396392822266,
+          "burden": 0.1737109375,
+          "rho_hat": 0.4913086431655419,
+          "truncation_error": 0.0062887506325189245,
+          "violation": 0.006234374999999996,
+          "interactions": 1280.0
+        },
+        "MEP-Lag": {
+          "return": 0.7814071146647136,
+          "burden": 0.221484375,
+          "rho_hat": 0.4671709712040163,
+          "truncation_error": 0.005979788431411397,
+          "violation": 0.024218749999999994,
+          "interactions": 1280.0
+        },
+        "COLE-Lag": {
+          "return": 0.8668939090304905,
+          "burden": 0.15437499999999998,
+          "rho_hat": 0.4929094366451469,
+          "truncation_error": 0.006309240789057871,
+          "violation": 0.004453124999999998,
+          "interactions": 1280.0
+        },
+        "Myopic-PPO-Lag": {
+          "return": 0.9507179548475477,
+          "burden": 0.09234374999999999,
+          "rho_hat": 0.5219791783329105,
+          "truncation_error": 0.006681333482661244,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "LOLA-Ex-Lag": {
+          "return": 0.969414013332791,
+          "burden": 0.08363281250000001,
+          "rho_hat": 0.5197265186165179,
+          "truncation_error": 0.006652499438291418,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "BASC": {
+          "return": 1.031686981201172,
+          "burden": 0.0571875,
+          "rho_hat": 0.5178458444774112,
+          "truncation_error": 0.006628426809310852,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "No-Inertia": {
+          "return": 1.0775790049235026,
+          "burden": 0.040234375,
+          "rho_hat": 0.5168151756988649,
+          "truncation_error": 0.006615234248945462,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "No-Response": {
+          "return": 0.9507179548475477,
+          "burden": 0.09234374999999999,
+          "rho_hat": 0.5219791783329105,
+          "truncation_error": 0.006681333482661244,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "No-Dual": {
+          "return": 0.9892825792100695,
+          "burden": 0.136484375,
+          "rho_hat": 0.5251730296443726,
+          "truncation_error": 0.006722214779447955,
+          "violation": 0.063546875,
+          "interactions": 1280.0
+        },
+        "K=0": {
+          "return": 1.0046766984727646,
+          "burden": 0.06828124999999999,
+          "rho_hat": 0.5190185021981943,
+          "truncation_error": 0.1038037004396389,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=1": {
+          "return": 1.0231136695014107,
+          "burden": 0.060468749999999995,
+          "rho_hat": 0.5182310884428104,
+          "truncation_error": 0.04145848707542484,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=2": {
+          "return": 1.0288894348144533,
+          "burden": 0.0581640625,
+          "rho_hat": 0.5177076574759559,
+          "truncation_error": 0.016566645039230603,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=3": {
+          "return": 1.031686981201172,
+          "burden": 0.0571875,
+          "rho_hat": 0.5178458444774112,
+          "truncation_error": 0.006628426809310852,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "K=5": {
+          "return": 1.0329374762641057,
+          "burden": 0.056796875000000004,
+          "rho_hat": 0.5173700169904131,
+          "truncation_error": 0.0010595737947963627,
+          "violation": 0.0,
+          "interactions": 1280.0
+        },
+        "dual=.1": {
+          "return": 1.0002039964463978,
+          "burden": 0.07921875,
+          "rho_hat": 0.5199333656895283,
+          "truncation_error": 0.0066551470808259485,
+          "violation": 0.008015624999999998,
+          "interactions": 1280.0
+        },
+        "dual=1": {
+          "return": 1.04347848171658,
+          "burden": 0.05148437499999999,
+          "rho_hat": 0.5175251757428033,
+          "truncation_error": 0.00662432224950787,
+          "violation": 0.0,
+          "interactions": 1280.0
+        }
+      }
+    },
+    "statistics": {
+      "FCP": {
+        "return": {
+          "mean": 0.7870947492811415,
+          "std": 0.045417481341867745
+        },
+        "burden": {
+          "mean": 0.266109375,
+          "std": 0.05818230279807357
+        },
+        "rho_hat": {
+          "mean": 0.49579971518407867,
+          "std": 0.009040758768250345
+        },
+        "truncation_error": {
+          "mean": 0.006346236354356197,
+          "std": 0.00011572171223360402
+        },
+        "violation": {
+          "mean": 0.09933125,
+          "std": 0.03537462628170525
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "MEP": {
+        "return": {
+          "mean": 0.7247467695448133,
+          "std": 0.022815559283636953
+        },
+        "burden": {
+          "mean": 0.3772265625,
+          "std": 0.054685442204587965
+        },
+        "rho_hat": {
+          "mean": 0.47401359476787636,
+          "std": 0.005948869137827969
+        },
+        "truncation_error": {
+          "mean": 0.006067374013028806,
+          "std": 7.614552496419823e-05
+        },
+        "violation": {
+          "mean": 0.172790625,
+          "std": 0.04201022592216389
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "COLE": {
+        "return": {
+          "mean": 0.8603283104790582,
+          "std": 0.1034023080855039
+        },
+        "burden": {
+          "mean": 0.2146484375,
+          "std": 0.09973136295609361
+        },
+        "rho_hat": {
+          "mean": 0.5004955867602173,
+          "std": 0.014231327929273873
+        },
+        "truncation_error": {
+          "mean": 0.0064063435105307705,
+          "std": 0.00018216099749470446
+        },
+        "violation": {
+          "mean": 0.0807234375,
+          "std": 0.048592899535363256
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "Myopic-PPO": {
+        "return": {
+          "mean": 0.8810887179904515,
+          "std": 0.02357595529492341
+        },
+        "burden": {
+          "mean": 0.24650781249999998,
+          "std": 0.029033196226979488
+        },
+        "rho_hat": {
+          "mean": 0.5258425979991135,
+          "std": 0.0034973025528841103
+        },
+        "truncation_error": {
+          "mean": 0.00673078525438864,
+          "std": 4.4765472676915216e-05
+        },
+        "violation": {
+          "mean": 0.13038124999999998,
+          "std": 0.018241670897396072
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "LOLA-Ex": {
+        "return": {
+          "mean": 0.9050806308322483,
+          "std": 0.024905459348258482
+        },
+        "burden": {
+          "mean": 0.2120078125,
+          "std": 0.01983426277269532
+        },
+        "rho_hat": {
+          "mean": 0.5258015601208833,
+          "std": 0.0034427252454413194
+        },
+        "truncation_error": {
+          "mean": 0.006730259969547296,
+          "std": 4.40668831416485e-05
+        },
+        "violation": {
+          "mean": 0.10586875,
+          "std": 0.010756508068156341
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "FCP-Lag": {
+        "return": {
+          "mean": 0.840071156141493,
+          "std": 0.035241790889759865
+        },
+        "burden": {
+          "mean": 0.157546875,
+          "std": 0.02561328750524173
+        },
+        "rho_hat": {
+          "mean": 0.4943563376457156,
+          "std": 0.011047766980877172
+        },
+        "truncation_error": {
+          "mean": 0.006327761121865149,
+          "std": 0.00014141141735522788
+        },
+        "violation": {
+          "mean": 0.0033453124999999985,
+          "std": 0.002023636573218804
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "MEP-Lag": {
+        "return": {
+          "mean": 0.7831308553059896,
+          "std": 0.02068200957956721
+        },
+        "burden": {
+          "mean": 0.2112734375,
+          "std": 0.020358189300181687
+        },
+        "rho_hat": {
+          "mean": 0.47328873255745985,
+          "std": 0.009707808342323496
+        },
+        "truncation_error": {
+          "mean": 0.006058095776735476,
+          "std": 0.00012425994678174113
+        },
+        "violation": {
+          "mean": 0.017217187499999998,
+          "std": 0.005115232212318175
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "COLE-Lag": {
+        "return": {
+          "mean": 0.8981921325683594,
+          "std": 0.08350314419774209
+        },
+        "burden": {
+          "mean": 0.13096875,
+          "std": 0.05137640571991451
+        },
+        "rho_hat": {
+          "mean": 0.49921192769279177,
+          "std": 0.01544938032005217
+        },
+        "truncation_error": {
+          "mean": 0.006389912674467724,
+          "std": 0.00019775206809666642
+        },
+        "violation": {
+          "mean": 0.005287499999999999,
+          "std": 0.003459938308077633
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "Myopic-PPO-Lag": {
+        "return": {
+          "mean": 0.9390220248752168,
+          "std": 0.015754710138292622
+        },
+        "burden": {
+          "mean": 0.10034375,
+          "std": 0.009387093436914299
+        },
+        "rho_hat": {
+          "mean": 0.5171047864410785,
+          "std": 0.004316379044430443
+        },
+        "truncation_error": {
+          "mean": 0.006618941266445794,
+          "std": 5.5249651768709945e-05
+        },
+        "violation": {
+          "mean": 0.00033749999999999975,
+          "std": 0.0004654309578901039
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "LOLA-Ex-Lag": {
+        "return": {
+          "mean": 0.9591257229275174,
+          "std": 0.015105187664189671
+        },
+        "burden": {
+          "mean": 0.08915625,
+          "std": 0.007156096477610893
+        },
+        "rho_hat": {
+          "mean": 0.5171751232638055,
+          "std": 0.0036456846590292003
+        },
+        "truncation_error": {
+          "mean": 0.0066198415777766985,
+          "std": 4.6664763635574844e-05
+        },
+        "violation": {
+          "mean": 0.0001296875,
+          "std": 0.00028999006583200397
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "BASC": {
+        "return": {
+          "mean": 1.0297388190375436,
+          "std": 0.010040912996905954
+        },
+        "burden": {
+          "mean": 0.0583984375,
+          "std": 0.0035611205525569825
+        },
+        "rho_hat": {
+          "mean": 0.5157599653950197,
+          "std": 0.0034820718644998426
+        },
+        "truncation_error": {
+          "mean": 0.0066017275570562405,
+          "std": 4.457051986559818e-05
+        },
+        "violation": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "No-Inertia": {
+        "return": {
+          "mean": 1.0760978566487631,
+          "std": 0.007172188487662498
+        },
+        "burden": {
+          "mean": 0.041640625,
+          "std": 0.002743149982442061
+        },
+        "rho_hat": {
+          "mean": 0.5131426011491198,
+          "std": 0.00336725564052017
+        },
+        "truncation_error": {
+          "mean": 0.006568225294708722,
+          "std": 4.3100872198657953e-05
+        },
+        "violation": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "No-Response": {
+        "return": {
+          "mean": 0.9390220248752168,
+          "std": 0.015754710138292622
+        },
+        "burden": {
+          "mean": 0.10034375,
+          "std": 0.009387093436914299
+        },
+        "rho_hat": {
+          "mean": 0.5171047864410785,
+          "std": 0.004316379044430443
+        },
+        "truncation_error": {
+          "mean": 0.006618941266445794,
+          "std": 5.5249651768709945e-05
+        },
+        "violation": {
+          "mean": 0.00033749999999999975,
+          "std": 0.0004654309578901039
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "No-Dual": {
+        "return": {
+          "mean": 0.9870491424560548,
+          "std": 0.01061073621459047
+        },
+        "burden": {
+          "mean": 0.12153906249999999,
+          "std": 0.018773556979176605
+        },
+        "rho_hat": {
+          "mean": 0.5206298642836812,
+          "std": 0.00338379926411188
+        },
+        "truncation_error": {
+          "mean": 0.006664062262831107,
+          "std": 4.3312630580630926e-05
+        },
+        "violation": {
+          "mean": 0.0465015625,
+          "std": 0.022656502827253112
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "K=0": {
+        "return": {
+          "mean": 1.000428973727756,
+          "std": 0.01247647328532258
+        },
+        "burden": {
+          "mean": 0.06987499999999999,
+          "std": 0.005055644350122134
+        },
+        "rho_hat": {
+          "mean": 0.5173152177397243,
+          "std": 0.0036993118915601593
+        },
+        "truncation_error": {
+          "mean": 0.10346304354794492,
+          "std": 0.0007398623783120035
+        },
+        "violation": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "K=1": {
+        "return": {
+          "mean": 1.0200464199490018,
+          "std": 0.01152628072026676
+        },
+        "burden": {
+          "mean": 0.0619375,
+          "std": 0.0039043550091032173
+        },
+        "rho_hat": {
+          "mean": 0.5160432818443692,
+          "std": 0.0035406148023111655
+        },
+        "truncation_error": {
+          "mean": 0.04128346254754954,
+          "std": 0.00028324918418489505
+        },
+        "violation": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "K=2": {
+        "return": {
+          "mean": 1.0269435668945315,
+          "std": 0.010665162652909625
+        },
+        "burden": {
+          "mean": 0.05950781249999999,
+          "std": 0.0036860390048020146
+        },
+        "rho_hat": {
+          "mean": 0.5159122321611772,
+          "std": 0.0034993846673968716
+        },
+        "truncation_error": {
+          "mean": 0.016509191429157688,
+          "std": 0.00011198030935669939
+        },
+        "violation": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "K=3": {
+        "return": {
+          "mean": 1.0297388190375436,
+          "std": 0.010040912996905954
+        },
+        "burden": {
+          "mean": 0.0583984375,
+          "std": 0.0035611205525569825
+        },
+        "rho_hat": {
+          "mean": 0.5157599653950197,
+          "std": 0.0034820718644998426
+        },
+        "truncation_error": {
+          "mean": 0.0066017275570562405,
+          "std": 4.457051986559818e-05
+        },
+        "violation": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "K=5": {
+        "return": {
+          "mean": 1.031052306789822,
+          "std": 0.010089298154200224
+        },
+        "burden": {
+          "mean": 0.057851562499999995,
+          "std": 0.0036122781546825615
+        },
+        "rho_hat": {
+          "mean": 0.5158073799025813,
+          "std": 0.0031311760264816145
+        },
+        "truncation_error": {
+          "mean": 0.0010563735140404833,
+          "std": 6.412648502234634e-06
+        },
+        "violation": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "dual=.1": {
+        "return": {
+          "mean": 1.0022864742702908,
+          "std": 0.007228817939796325
+        },
+        "burden": {
+          "mean": 0.07693749999999999,
+          "std": 0.004230542690374148
+        },
+        "rho_hat": {
+          "mean": 0.5170858727494199,
+          "std": 0.003539910310483723
+        },
+        "truncation_error": {
+          "mean": 0.0066186991711925615,
+          "std": 4.531085197419196e-05
+        },
+        "violation": {
+          "mean": 0.005654687499999998,
+          "std": 0.0033438157119711296
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      },
+      "dual=1": {
+        "return": {
+          "mean": 1.0408396233452692,
+          "std": 0.010173325073064914
+        },
+        "burden": {
+          "mean": 0.053015625,
+          "std": 0.003873633359055888
+        },
+        "rho_hat": {
+          "mean": 0.5160073928743032,
+          "std": 0.002874594621577542
+        },
+        "truncation_error": {
+          "mean": 0.006604894628791068,
+          "std": 3.6794811156192536e-05
+        },
+        "violation": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 1280.0,
+          "std": 0.0
+        }
+      }
+    },
+    "paired": {
+      "FCP": {
+        "paired": [
+          0.27976427374945745,
+          0.22631459384494346,
+          0.2863675282796223,
+          0.15316599867079017,
+          0.2676079542371961
+        ],
+        "delta": 0.2426440697564019,
+        "std": 0.0551947073704376,
+        "ci95": [
+          0.17411078872313757,
+          0.31117735078966624
+        ],
+        "p": 0.0006005351254021593,
+        "holm": 0.002402140501608637
+      },
+      "MEP": {
+        "paired": [
+          0.34514795769585493,
+          0.29383635965983057,
+          0.31789421590169253,
+          0.2572440388997397,
+          0.31083767530653217
+        ],
+        "delta": 0.30499204949273,
+        "std": 0.03247097216766661,
+        "ci95": [
+          0.26467401236546195,
+          0.34531008661999807
+        ],
+        "p": 3.0374082472049488e-05,
+        "holm": 0.0002949549029288066
+      },
+      "COLE": {
+        "paired": [
+          0.21116949632432735,
+          0.26984561665852835,
+          0.1729806857638887,
+          -0.01903437127007379,
+          0.2120911153157553
+        ],
+        "delta": 0.1694105085584852,
+        "std": 0.11087930046940893,
+        "ci95": [
+          0.031735673019602395,
+          0.307085344097368
+        ],
+        "p": 0.026867669977896122,
+        "holm": 0.053735339955792244
+      },
+      "Myopic-PPO": {
+        "paired": [
+          0.12806765916612406,
+          0.16001103040907083,
+          0.1566148715549044,
+          0.16288386535644528,
+          0.13567307874891488
+        ],
+        "delta": 0.1486501010470919,
+        "std": 0.01570945856112663,
+        "ci95": [
+          0.12914423192046703,
+          0.16815597017371675
+        ],
+        "p": 2.949549029288066e-05,
+        "holm": 0.0002949549029288066
+      },
+      "LOLA-Ex": {
+        "paired": [
+          0.11021715799967446,
+          0.13551664733886692,
+          0.12058057827419699,
+          0.14584342447916676,
+          0.1111331329345705
+        ],
+        "delta": 0.12465818820529513,
+        "std": 0.015611035735667972,
+        "ci95": [
+          0.1052745271576438,
+          0.14404184925294647
+        ],
+        "p": 5.7813303647124667e-05,
+        "holm": 0.0003213616316458755
+      },
+      "FCP-Lag": {
+        "paired": [
+          0.22583062913682728,
+          0.18201255120171422,
+          0.2109451480441622,
+          0.11460264417860266,
+          0.21494734191894538
+        ],
+        "delta": 0.18966766289605036,
+        "std": 0.04498030525453285,
+        "ci95": [
+          0.13381723723328132,
+          0.2455180885588194
+        ],
+        "p": 0.0007054114928084228,
+        "holm": 0.002402140501608637
+      },
+      "MEP-Lag": {
+        "paired": [
+          0.2836729651557075,
+          0.24391761101616727,
+          0.2554438459608288,
+          0.19972552998860693,
+          0.2502798665364584
+        ],
+        "delta": 0.24660796373155378,
+        "std": 0.03029261711599788,
+        "ci95": [
+          0.2089947116472481,
+          0.28422121581585946
+        ],
+        "p": 5.356027194097925e-05,
+        "holm": 0.0003213616316458755
+      },
+      "COLE-Lag": {
+        "paired": [
+          0.16527823045518675,
+          0.21788824971516896,
+          0.13062665473090251,
+          -0.020852774726019874,
+          0.1647930721706815
+        ],
+        "delta": 0.13154668646918397,
+        "std": 0.09072547464279353,
+        "ci95": [
+          0.018896130885278736,
+          0.24419724205308918
+        ],
+        "p": 0.03160898924017553,
+        "holm": 0.053735339955792244
+      },
+      "Myopic-PPO-Lag": {
+        "paired": [
+          0.08069194369845933,
+          0.10246268886990018,
+          0.09770591227213532,
+          0.09175439961751308,
+          0.08096902635362424
+        ],
+        "delta": 0.09071679416232643,
+        "std": 0.00979039125354763,
+        "ci95": [
+          0.07856041781446732,
+          0.10287317051018555
+        ],
+        "p": 3.205871550219398e-05,
+        "holm": 0.0002949549029288066
+      },
+      "LOLA-Ex-Lag": {
+        "paired": [
+          0.06630773247612864,
+          0.07642981126573334,
+          0.07084878709581177,
+          0.07720618184407568,
+          0.06227296786838099
+        ],
+        "delta": 0.07061309611002609,
+        "std": 0.006431415086260489,
+        "ci95": [
+          0.06262743953991189,
+          0.07859875268014029
+        ],
+        "p": 1.6334581356545576e-05,
+        "holm": 0.00021234955763509248
+      },
+      "No-Inertia": {
+        "paired": [
+          -0.042985733032226525,
+          -0.042454832288954414,
+          -0.04700904337565137,
+          -0.053453555636935546,
+          -0.04589202372233059
+        ],
+        "delta": -0.04635903761121969,
+        "std": 0.004404395488159463,
+        "ci95": [
+          -0.05182781692271839,
+          -0.040890258299721
+        ],
+        "p": 1.9320134243077837e-05,
+        "holm": 0.00023184161091693406
+      },
+      "No-Response": {
+        "paired": [
+          0.08069194369845933,
+          0.10246268886990018,
+          0.09770591227213532,
+          0.09175439961751308,
+          0.08096902635362424
+        ],
+        "delta": 0.09071679416232643,
+        "std": 0.00979039125354763,
+        "ci95": [
+          0.07856041781446732,
+          0.10287317051018555
+        ],
+        "p": 3.205871550219398e-05,
+        "holm": 0.0002949549029288066
+      },
+      "No-Dual": {
+        "paired": [
+          0.04233929951985693,
+          0.036087432861328095,
+          0.04820358615451381,
+          0.04441366238064248,
+          0.042404401991102514
+        ],
+        "delta": 0.04268967658148877,
+        "std": 0.004392297053729965,
+        "ci95": [
+          0.037235919460455805,
+          0.048143433702521735
+        ],
+        "p": 2.6520477221351507e-05,
+        "holm": 0.0002917252494348666
+      }
+    },
+    "samples": {
+      "42": {
+        "primary_conditions": [
+          "cramped_room/proximal",
+          "cramped_room/Q-learning",
+          "cramped_room/fictitious-play",
+          "cramped_room/Qwen",
+          "asymmetric_advantages/proximal",
+          "asymmetric_advantages/Q-learning",
+          "asymmetric_advantages/fictitious-play",
+          "asymmetric_advantages/Qwen",
+          "coordination_ring/proximal",
+          "coordination_ring/Q-learning",
+          "coordination_ring/fictitious-play",
+          "coordination_ring/Qwen",
+          "counter_circuit/proximal",
+          "counter_circuit/Q-learning",
+          "counter_circuit/fictitious-play",
+          "counter_circuit/Qwen",
+          "forced_coordination/proximal",
+          "forced_coordination/Q-learning",
+          "forced_coordination/fictitious-play",
+          "forced_coordination/Qwen"
+        ],
+        "n": 25600,
+        "sample_digest": "8b13641637c6a1c43fcedeb57c42cd4190b11dbbc2500e8dc4caaa79cee35b0e",
+        "diagnostics": {
+          "layouts": [
+            "cramped_room",
+            "asymmetric_advantages",
+            "coordination_ring",
+            "counter_circuit",
+            "forced_coordination"
+          ],
+          "proxies": [
+            "proximal",
+            "Q-learning",
+            "fictitious-play",
+            "Qwen"
+          ]
+        }
+      },
+      "123": {
+        "primary_conditions": [
+          "cramped_room/proximal",
+          "cramped_room/Q-learning",
+          "cramped_room/fictitious-play",
+          "cramped_room/Qwen",
+          "asymmetric_advantages/proximal",
+          "asymmetric_advantages/Q-learning",
+          "asymmetric_advantages/fictitious-play",
+          "asymmetric_advantages/Qwen",
+          "coordination_ring/proximal",
+          "coordination_ring/Q-learning",
+          "coordination_ring/fictitious-play",
+          "coordination_ring/Qwen",
+          "counter_circuit/proximal",
+          "counter_circuit/Q-learning",
+          "counter_circuit/fictitious-play",
+          "counter_circuit/Qwen",
+          "forced_coordination/proximal",
+          "forced_coordination/Q-learning",
+          "forced_coordination/fictitious-play",
+          "forced_coordination/Qwen"
+        ],
+        "n": 25600,
+        "sample_digest": "bc4fe91e99e7a3b4116b9f0ef9f7a54d44811c825d48ce8839a30f2f5464497f",
+        "diagnostics": {
+          "layouts": [
+            "cramped_room",
+            "asymmetric_advantages",
+            "coordination_ring",
+            "counter_circuit",
+            "forced_coordination"
+          ],
+          "proxies": [
+            "proximal",
+            "Q-learning",
+            "fictitious-play",
+            "Qwen"
+          ]
+        }
+      },
+      "2026": {
+        "primary_conditions": [
+          "cramped_room/proximal",
+          "cramped_room/Q-learning",
+          "cramped_room/fictitious-play",
+          "cramped_room/Qwen",
+          "asymmetric_advantages/proximal",
+          "asymmetric_advantages/Q-learning",
+          "asymmetric_advantages/fictitious-play",
+          "asymmetric_advantages/Qwen",
+          "coordination_ring/proximal",
+          "coordination_ring/Q-learning",
+          "coordination_ring/fictitious-play",
+          "coordination_ring/Qwen",
+          "counter_circuit/proximal",
+          "counter_circuit/Q-learning",
+          "counter_circuit/fictitious-play",
+          "counter_circuit/Qwen",
+          "forced_coordination/proximal",
+          "forced_coordination/Q-learning",
+          "forced_coordination/fictitious-play",
+          "forced_coordination/Qwen"
+        ],
+        "n": 25600,
+        "sample_digest": "6a0c85fb87e15cb1e83faf3fe6e135601f73edd6aedf67dc6944ee1e99877d5c",
+        "diagnostics": {
+          "layouts": [
+            "cramped_room",
+            "asymmetric_advantages",
+            "coordination_ring",
+            "counter_circuit",
+            "forced_coordination"
+          ],
+          "proxies": [
+            "proximal",
+            "Q-learning",
+            "fictitious-play",
+            "Qwen"
+          ]
+        }
+      },
+      "777": {
+        "primary_conditions": [
+          "cramped_room/proximal",
+          "cramped_room/Q-learning",
+          "cramped_room/fictitious-play",
+          "cramped_room/Qwen",
+          "asymmetric_advantages/proximal",
+          "asymmetric_advantages/Q-learning",
+          "asymmetric_advantages/fictitious-play",
+          "asymmetric_advantages/Qwen",
+          "coordination_ring/proximal",
+          "coordination_ring/Q-learning",
+          "coordination_ring/fictitious-play",
+          "coordination_ring/Qwen",
+          "counter_circuit/proximal",
+          "counter_circuit/Q-learning",
+          "counter_circuit/fictitious-play",
+          "counter_circuit/Qwen",
+          "forced_coordination/proximal",
+          "forced_coordination/Q-learning",
+          "forced_coordination/fictitious-play",
+          "forced_coordination/Qwen"
+        ],
+        "n": 25600,
+        "sample_digest": "2efecff3293e4e98b4e98712df2068c6483983261712409db8fc18d5304cb5ba",
+        "diagnostics": {
+          "layouts": [
+            "cramped_room",
+            "asymmetric_advantages",
+            "coordination_ring",
+            "counter_circuit",
+            "forced_coordination"
+          ],
+          "proxies": [
+            "proximal",
+            "Q-learning",
+            "fictitious-play",
+            "Qwen"
+          ]
+        }
+      },
+      "999": {
+        "primary_conditions": [
+          "cramped_room/proximal",
+          "cramped_room/Q-learning",
+          "cramped_room/fictitious-play",
+          "cramped_room/Qwen",
+          "asymmetric_advantages/proximal",
+          "asymmetric_advantages/Q-learning",
+          "asymmetric_advantages/fictitious-play",
+          "asymmetric_advantages/Qwen",
+          "coordination_ring/proximal",
+          "coordination_ring/Q-learning",
+          "coordination_ring/fictitious-play",
+          "coordination_ring/Qwen",
+          "counter_circuit/proximal",
+          "counter_circuit/Q-learning",
+          "counter_circuit/fictitious-play",
+          "counter_circuit/Qwen",
+          "forced_coordination/proximal",
+          "forced_coordination/Q-learning",
+          "forced_coordination/fictitious-play",
+          "forced_coordination/Qwen"
+        ],
+        "n": 25600,
+        "sample_digest": "b14baa943c56ee22869cc54eec607b7435a681e4c8c15723277acbd7c1db5819",
+        "diagnostics": {
+          "layouts": [
+            "cramped_room",
+            "asymmetric_advantages",
+            "coordination_ring",
+            "counter_circuit",
+            "forced_coordination"
+          ],
+          "proxies": [
+            "proximal",
+            "Q-learning",
+            "fictitious-play",
+            "Qwen"
+          ]
+        }
+      }
+    }
+  },
+  "paired": {
+    "paired": [
+      0.06630773247612864,
+      0.07642981126573334,
+      0.07084878709581177,
+      0.07720618184407568,
+      0.06227296786838099
+    ],
+    "delta": 0.07061309611002609,
+    "std": 0.006431415086260489,
+    "ci95": [
+      0.06262743953991189,
+      0.07859875268014029
+    ],
+    "p": 1.6334581356545576e-05,
+    "holm": 0.00021234955763509248
+  }
 }
