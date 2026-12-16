@@ -1,0 +1,961 @@
+{
+  "config": {
+    "id": "07_AW_EVOI",
+    "grade": "C",
+    "primary": "success",
+    "sign": 1,
+    "baselines": [
+      "Max-Entropy",
+      "DialFRED",
+      "KnowNo-Ask"
+    ],
+    "diagnostic": "Max-Entropy",
+    "measure": "dropout",
+    "adverse": 1,
+    "kinds": [
+      "full",
+      "short"
+    ],
+    "hypothesis": "配对相同的省略指令和解答，在急躁状态将开放提问成本放大三倍，验证退出率是否上升。",
+    "ablation": "取消情绪成本",
+    "disable": "cost",
+    "adjustments": [
+      "提高单位代价门槛，减少高成本追问",
+      "提高代价幂次，优先短问"
+    ],
+    "params": {
+      "alpha": [
+        1,
+        1,
+        1.5
+      ],
+      "threshold": [
+        0.05,
+        0.12,
+        0.12
+      ],
+      "budget": 2.5
+    },
+    "correction": "原式按单步收益成本比排序。修正版枚举剩余预算内的两步澄清树。",
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "version": "12.12_v0",
+    "variants": {
+      "original": {
+        "corrected": false,
+        "params": {
+          "alpha": [
+            1,
+            1,
+            1.5
+          ],
+          "threshold": [
+            0.05,
+            0.12,
+            0.12
+          ],
+          "budget": 2.5
+        }
+      },
+      "corrected": {
+        "corrected": true,
+        "params": {
+          "alpha": [
+            1,
+            1,
+            1.5
+          ],
+          "threshold": [
+            0.05,
+            0.12,
+            0.12
+          ],
+          "budget": 2.5
+        }
+      }
+    }
+  },
+  "counts": {
+    "train": 320,
+    "dev": 240,
+    "test": 240
+  },
+  "diagnosis": {
+    "mean": 0.6222222222222221,
+    "std": 0.01577474540500077,
+    "differences": [
+      0.6041666666666666,
+      0.6333333333333333,
+      0.6291666666666667
+    ],
+    "ci": [
+      0.5830355822688851,
+      0.6614088621755592
+    ],
+    "wins": true
+  },
+  "confirmed": true,
+  "variants": {
+    "original": {
+      "status": "PASS (SOTA)",
+      "rounds": 0,
+      "validation": {
+        "original_v0": {
+          "paired": {
+            "Max-Entropy": {
+              "mean": 0.3819444444444444,
+              "std": 0.013393959390267988,
+              "differences": [
+                0.36666666666666664,
+                0.3875,
+                0.3916666666666666
+              ],
+              "ci": [
+                0.3486720048138396,
+                0.41521688407504925
+              ],
+              "wins": true
+            },
+            "DialFRED": {
+              "mean": 0.37777777777777777,
+              "std": 0.01339395939026801,
+              "differences": [
+                0.36249999999999993,
+                0.3833333333333333,
+                0.38749999999999996
+              ],
+              "ci": [
+                0.3445053381471729,
+                0.41105021740838266
+              ],
+              "wins": true
+            },
+            "KnowNo-Ask": {
+              "mean": 0.1347222222222222,
+              "std": 0.004811252243246865,
+              "differences": [
+                0.13749999999999996,
+                0.12916666666666665,
+                0.13749999999999996
+              ],
+              "ci": [
+                0.12277040908417738,
+                0.146674035360267
+              ],
+              "wins": true
+            }
+          },
+          "safe": true,
+          "passed": true
+        }
+      },
+      "selected": "original_v0",
+      "test": {
+        "paired": {
+          "Max-Entropy": {
+            "mean": 0.3736111111111111,
+            "std": 0.01339395939026802,
+            "differences": [
+              0.3791666666666667,
+              0.3583333333333333,
+              0.3833333333333333
+            ],
+            "ci": [
+              0.34033867148050617,
+              0.40688355074171606
+            ],
+            "wins": true
+          },
+          "DialFRED": {
+            "mean": 0.35833333333333334,
+            "std": 0.014433756729740673,
+            "differences": [
+              0.3666666666666667,
+              0.3416666666666666,
+              0.36666666666666664
+            ],
+            "ci": [
+              0.32247789391919873,
+              0.39418877274746794
+            ],
+            "wins": true
+          },
+          "KnowNo-Ask": {
+            "mean": 0.12777777777777774,
+            "std": 0.02646188733785788,
+            "differences": [
+              0.15833333333333333,
+              0.11249999999999993,
+              0.11249999999999993
+            ],
+            "ci": [
+              0.062042805518531044,
+              0.19351275003702445
+            ],
+            "wins": true
+          }
+        },
+        "safe": true,
+        "passed": true
+      },
+      "reason": "holdout"
+    },
+    "corrected": {
+      "status": "PASS (SOTA)",
+      "rounds": 0,
+      "validation": {
+        "corrected_v0": {
+          "paired": {
+            "Max-Entropy": {
+              "mean": 0.3,
+              "std": 0.011023963796102496,
+              "differences": [
+                0.2916666666666667,
+                0.31250000000000006,
+                0.2958333333333333
+              ],
+              "ci": [
+                0.2726149558014708,
+                0.32738504419852915
+              ],
+              "wins": true
+            },
+            "DialFRED": {
+              "mean": 0.29583333333333334,
+              "std": 0.011023963796102484,
+              "differences": [
+                0.2875,
+                0.30833333333333335,
+                0.29166666666666663
+              ],
+              "ci": [
+                0.2684482891348042,
+                0.3232183775318625
+              ],
+              "wins": true
+            },
+            "KnowNo-Ask": {
+              "mean": 0.05277777777777778,
+              "std": 0.010485881160098284,
+              "differences": [
+                0.0625,
+                0.054166666666666696,
+                0.04166666666666663
+              ],
+              "ci": [
+                0.026729404947368127,
+                0.07882615060818743
+              ],
+              "wins": true
+            }
+          },
+          "safe": true,
+          "passed": true
+        }
+      },
+      "selected": "corrected_v0",
+      "test": {
+        "paired": {
+          "Max-Entropy": {
+            "mean": 0.3069444444444444,
+            "std": 0.008673608331108909,
+            "differences": [
+              0.30416666666666664,
+              0.29999999999999993,
+              0.31666666666666665
+            ],
+            "ci": [
+              0.2853980068924519,
+              0.3284908819964369
+            ],
+            "wins": true
+          },
+          "DialFRED": {
+            "mean": 0.2916666666666667,
+            "std": 0.00833333333333336,
+            "differences": [
+              0.29166666666666663,
+              0.28333333333333327,
+              0.3
+            ],
+            "ci": [
+              0.27096551906900374,
+              0.31236781426432964
+            ],
+            "wins": true
+          },
+          "KnowNo-Ask": {
+            "mean": 0.06111111111111104,
+            "std": 0.019690898442719193,
+            "differences": [
+              0.08333333333333326,
+              0.054166666666666585,
+              0.04583333333333328
+            ],
+            "ci": [
+              0.01219620771191262,
+              0.11002601451030947
+            ],
+            "wins": true
+          }
+        },
+        "safe": true,
+        "passed": true
+      },
+      "reason": "holdout"
+    }
+  },
+  "aggregates": {
+    "dev/normal/Max-Entropy": {
+      "success": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "info_per_cost": {
+        "mean": 1.5262600694195456,
+        "std": 1.0175362097255202e-15
+      },
+      "dropout": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "questions": {
+        "mean": 0.9416666666666668,
+        "std": 1.3597399555105182e-16
+      },
+      "friction": {
+        "mean": 0.9416666666666668,
+        "std": 1.3597399555105182e-16
+      }
+    },
+    "dev/normal/DialFRED": {
+      "success": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "info_per_cost": {
+        "mean": 1.531414320154231,
+        "std": 1.0053497077208614e-15
+      },
+      "dropout": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "questions": {
+        "mean": 0.9375,
+        "std": 0.0
+      },
+      "friction": {
+        "mean": 0.9375,
+        "std": 0.0
+      }
+    },
+    "dev/normal/KnowNo-Ask": {
+      "success": {
+        "mean": 0.625,
+        "std": 0.0
+      },
+      "info_per_cost": {
+        "mean": 0.9096813208793345,
+        "std": 4.2998752849492583e-16
+      },
+      "dropout": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "questions": {
+        "mean": 1.6291666666666667,
+        "std": 0.0
+      },
+      "friction": {
+        "mean": 0.7331250000000019,
+        "std": 2.3551386880256624e-16
+      }
+    },
+    "dev/hard/Max-Entropy": {
+      "success": {
+        "mean": 0.37777777777777777,
+        "std": 0.015774745405000755
+      },
+      "info_per_cost": {
+        "mean": 0.22516800543289395,
+        "std": 0.0159326135187397
+      },
+      "dropout": {
+        "mean": 0.6222222222222221,
+        "std": 0.01577474540500077
+      },
+      "questions": {
+        "mean": 0.9416666666666668,
+        "std": 1.3597399555105182e-16
+      },
+      "friction": {
+        "mean": 2.1861111111111113,
+        "std": 0.03154949081000166
+      }
+    },
+    "dev/hard/DialFRED": {
+      "success": {
+        "mean": 0.3819444444444445,
+        "std": 0.01577474540500077
+      },
+      "info_per_cost": {
+        "mean": 0.22646397365595203,
+        "std": 0.01604385904496048
+      },
+      "dropout": {
+        "mean": 0.6180555555555555,
+        "std": 0.01577474540500077
+      },
+      "questions": {
+        "mean": 0.9375,
+        "std": 0.0
+      },
+      "friction": {
+        "mean": 2.173611111111111,
+        "std": 0.031549490810001406
+      }
+    },
+    "dev/hard/KnowNo-Ask": {
+      "success": {
+        "mean": 0.625,
+        "std": 0.0
+      },
+      "info_per_cost": {
+        "mean": 0.7940133491207898,
+        "std": 0.0029084188253636198
+      },
+      "dropout": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "questions": {
+        "mean": 1.6291666666666667,
+        "std": 0.0
+      },
+      "friction": {
+        "mean": 0.8399305555555551,
+        "std": 0.003071297831596514
+      }
+    },
+    "dev/hard/original_v0": {
+      "success": {
+        "mean": 0.7597222222222223,
+        "std": 0.004811252243246865
+      },
+      "info_per_cost": {
+        "mean": 1.0155636014987337,
+        "std": 0.008119985951077333
+      },
+      "dropout": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "questions": {
+        "mean": 1.4930555555555556,
+        "std": 0.015774745405000703
+      },
+      "friction": {
+        "mean": 0.8684722222222231,
+        "std": 0.0031823442326083685
+      }
+    },
+    "dev/hard/original_ablation": {
+      "success": {
+        "mean": 0.37777777777777777,
+        "std": 0.015774745405000755
+      },
+      "info_per_cost": {
+        "mean": 0.22516800543289395,
+        "std": 0.0159326135187397
+      },
+      "dropout": {
+        "mean": 0.6222222222222221,
+        "std": 0.01577474540500077
+      },
+      "questions": {
+        "mean": 0.9416666666666668,
+        "std": 1.3597399555105182e-16
+      },
+      "friction": {
+        "mean": 2.1861111111111113,
+        "std": 0.03154949081000166
+      }
+    },
+    "dev/hard/corrected_v0": {
+      "success": {
+        "mean": 0.6777777777777777,
+        "std": 0.010485881160098286
+      },
+      "info_per_cost": {
+        "mean": 0.8151503191520172,
+        "std": 0.015989170244537856
+      },
+      "dropout": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "questions": {
+        "mean": 1.8666666666666665,
+        "std": 0.008333333333333304
+      },
+      "friction": {
+        "mean": 0.8756944444444463,
+        "std": 0.006901254582669209
+      }
+    },
+    "dev/hard/corrected_ablation": {
+      "success": {
+        "mean": 0.4069444444444444,
+        "std": 0.019690898442719186
+      },
+      "info_per_cost": {
+        "mean": 0.2548279378984475,
+        "std": 0.016885741221970802
+      },
+      "dropout": {
+        "mean": 0.5930555555555556,
+        "std": 0.019690898442719193
+      },
+      "questions": {
+        "mean": 1.3847222222222222,
+        "std": 0.0024056261216234324
+      },
+      "friction": {
+        "mean": 2.287361111111114,
+        "std": 0.04038945246435452
+      }
+    },
+    "test/hard/Max-Entropy": {
+      "success": {
+        "mean": 0.3708333333333333,
+        "std": 0.024999999999999994
+      },
+      "info_per_cost": {
+        "mean": 0.21851924505532638,
+        "std": 0.024409118884219698
+      },
+      "dropout": {
+        "mean": 0.6291666666666668,
+        "std": 0.025000000000000022
+      },
+      "questions": {
+        "mean": 0.9541666666666667,
+        "std": 0.0
+      },
+      "friction": {
+        "mean": 2.2125,
+        "std": 0.050000000000000044
+      }
+    },
+    "test/hard/DialFRED": {
+      "success": {
+        "mean": 0.3861111111111111,
+        "std": 0.022948210613692094
+      },
+      "info_per_cost": {
+        "mean": 0.22411668147965905,
+        "std": 0.024493890909429133
+      },
+      "dropout": {
+        "mean": 0.6097222222222222,
+        "std": 0.022948210613692066
+      },
+      "questions": {
+        "mean": 0.9291666666666667,
+        "std": 0.0
+      },
+      "friction": {
+        "mean": 2.148611111111111,
+        "std": 0.045896421227384236
+      }
+    },
+    "test/hard/KnowNo-Ask": {
+      "success": {
+        "mean": 0.6166666666666667,
+        "std": 0.0
+      },
+      "info_per_cost": {
+        "mean": 0.8497680584271268,
+        "std": 0.0068838845147471866
+      },
+      "dropout": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "questions": {
+        "mean": 1.5041666666666667,
+        "std": 0.0
+      },
+      "friction": {
+        "mean": 0.7746527777777775,
+        "std": 0.00626849116466467
+      }
+    },
+    "test/hard/original_v0": {
+      "success": {
+        "mean": 0.7444444444444445,
+        "std": 0.026461887337857884
+      },
+      "info_per_cost": {
+        "mean": 1.1298844435525526,
+        "std": 0.04666585315372172
+      },
+      "dropout": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "questions": {
+        "mean": 1.4180555555555554,
+        "std": 0.03182344232608223
+      },
+      "friction": {
+        "mean": 0.8319444444444457,
+        "std": 0.0017347216662217818
+      }
+    },
+    "test/hard/corrected_v0": {
+      "success": {
+        "mean": 0.6777777777777777,
+        "std": 0.019690898442719193
+      },
+      "info_per_cost": {
+        "mean": 0.9206976977164607,
+        "std": 0.023278297325421853
+      },
+      "dropout": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "questions": {
+        "mean": 1.9041666666666668,
+        "std": 0.008333333333333415
+      },
+      "friction": {
+        "mean": 0.8881944444444465,
+        "std": 0.008147227431145624
+      }
+    }
+  },
+  "raw": {
+    "dev/normal/Max-Entropy/42": {
+      "success": 1.0,
+      "info_per_cost": 1.5262600694195458,
+      "dropout": 0.0,
+      "questions": 0.9416666666666667,
+      "friction": 0.9416666666666667
+    },
+    "dev/normal/Max-Entropy/123": {
+      "success": 1.0,
+      "info_per_cost": 1.5262600694195447,
+      "dropout": 0.0,
+      "questions": 0.9416666666666667,
+      "friction": 0.9416666666666667
+    },
+    "dev/normal/Max-Entropy/2026": {
+      "success": 1.0,
+      "info_per_cost": 1.5262600694195467,
+      "dropout": 0.0,
+      "questions": 0.9416666666666667,
+      "friction": 0.9416666666666667
+    },
+    "dev/normal/DialFRED/42": {
+      "success": 1.0,
+      "info_per_cost": 1.531414320154231,
+      "dropout": 0.0,
+      "questions": 0.9375,
+      "friction": 0.9375
+    },
+    "dev/normal/DialFRED/123": {
+      "success": 1.0,
+      "info_per_cost": 1.53141432015423,
+      "dropout": 0.0,
+      "questions": 0.9375,
+      "friction": 0.9375
+    },
+    "dev/normal/DialFRED/2026": {
+      "success": 1.0,
+      "info_per_cost": 1.531414320154232,
+      "dropout": 0.0,
+      "questions": 0.9375,
+      "friction": 0.9375
+    },
+    "dev/normal/KnowNo-Ask/42": {
+      "success": 0.625,
+      "info_per_cost": 0.9096813208793347,
+      "dropout": 0.0,
+      "questions": 1.6291666666666667,
+      "friction": 0.7331250000000017
+    },
+    "dev/normal/KnowNo-Ask/123": {
+      "success": 0.625,
+      "info_per_cost": 0.909681320879334,
+      "dropout": 0.0,
+      "questions": 1.6291666666666667,
+      "friction": 0.7331250000000021
+    },
+    "dev/normal/KnowNo-Ask/2026": {
+      "success": 0.625,
+      "info_per_cost": 0.9096813208793346,
+      "dropout": 0.0,
+      "questions": 1.6291666666666667,
+      "friction": 0.7331250000000018
+    },
+    "dev/hard/Max-Entropy/42": {
+      "success": 0.3958333333333333,
+      "info_per_cost": 0.2435584926026848,
+      "dropout": 0.6041666666666666,
+      "questions": 0.9416666666666667,
+      "friction": 2.15
+    },
+    "dev/hard/Max-Entropy/123": {
+      "success": 0.36666666666666664,
+      "info_per_cost": 0.21553611578899293,
+      "dropout": 0.6333333333333333,
+      "questions": 0.9416666666666667,
+      "friction": 2.2083333333333335
+    },
+    "dev/hard/Max-Entropy/2026": {
+      "success": 0.37083333333333335,
+      "info_per_cost": 0.21640940790700408,
+      "dropout": 0.6291666666666667,
+      "questions": 0.9416666666666667,
+      "friction": 2.2
+    },
+    "dev/hard/DialFRED/42": {
+      "success": 0.4,
+      "info_per_cost": 0.2449828112728759,
+      "dropout": 0.6,
+      "questions": 0.9375,
+      "friction": 2.1375
+    },
+    "dev/hard/DialFRED/123": {
+      "success": 0.37083333333333335,
+      "info_per_cost": 0.216763076599936,
+      "dropout": 0.6291666666666667,
+      "questions": 0.9375,
+      "friction": 2.1958333333333333
+    },
+    "dev/hard/DialFRED/2026": {
+      "success": 0.375,
+      "info_per_cost": 0.21764603309504413,
+      "dropout": 0.625,
+      "questions": 0.9375,
+      "friction": 2.1875
+    },
+    "dev/hard/KnowNo-Ask/42": {
+      "success": 0.625,
+      "info_per_cost": 0.7973022585739447,
+      "dropout": 0.0,
+      "questions": 1.6291666666666667,
+      "friction": 0.836458333333333
+    },
+    "dev/hard/KnowNo-Ask/123": {
+      "success": 0.625,
+      "info_per_cost": 0.7917805016508503,
+      "dropout": 0.0,
+      "questions": 1.6291666666666667,
+      "friction": 0.842291666666666
+    },
+    "dev/hard/KnowNo-Ask/2026": {
+      "success": 0.625,
+      "info_per_cost": 0.7929572871375745,
+      "dropout": 0.0,
+      "questions": 1.6291666666666667,
+      "friction": 0.8410416666666661
+    },
+    "dev/hard/original_v0/42": {
+      "success": 0.7625,
+      "info_per_cost": 1.023840963871256,
+      "dropout": 0.0,
+      "questions": 1.475,
+      "friction": 0.8712500000000012
+    },
+    "dev/hard/original_v0/123": {
+      "success": 0.7541666666666667,
+      "info_per_cost": 1.007610719746016,
+      "dropout": 0.0,
+      "questions": 1.5,
+      "friction": 0.8691666666666676
+    },
+    "dev/hard/original_v0/2026": {
+      "success": 0.7625,
+      "info_per_cost": 1.0152391208789295,
+      "dropout": 0.0,
+      "questions": 1.5041666666666667,
+      "friction": 0.8650000000000009
+    },
+    "dev/hard/original_ablation/42": {
+      "success": 0.3958333333333333,
+      "info_per_cost": 0.2435584926026848,
+      "dropout": 0.6041666666666666,
+      "questions": 0.9416666666666667,
+      "friction": 2.15
+    },
+    "dev/hard/original_ablation/123": {
+      "success": 0.36666666666666664,
+      "info_per_cost": 0.21553611578899293,
+      "dropout": 0.6333333333333333,
+      "questions": 0.9416666666666667,
+      "friction": 2.2083333333333335
+    },
+    "dev/hard/original_ablation/2026": {
+      "success": 0.37083333333333335,
+      "info_per_cost": 0.21640940790700408,
+      "dropout": 0.6291666666666667,
+      "questions": 0.9416666666666667,
+      "friction": 2.2
+    },
+    "dev/hard/corrected_v0/42": {
+      "success": 0.6875,
+      "info_per_cost": 0.8334928478250178,
+      "dropout": 0.0,
+      "questions": 1.8583333333333334,
+      "friction": 0.8691666666666688
+    },
+    "dev/hard/corrected_v0/123": {
+      "success": 0.6791666666666667,
+      "info_per_cost": 0.804157710114773,
+      "dropout": 0.0,
+      "questions": 1.875,
+      "friction": 0.875000000000002
+    },
+    "dev/hard/corrected_v0/2026": {
+      "success": 0.6666666666666666,
+      "info_per_cost": 0.8078003995162607,
+      "dropout": 0.0,
+      "questions": 1.8666666666666667,
+      "friction": 0.8829166666666685
+    },
+    "dev/hard/corrected_ablation/42": {
+      "success": 0.42916666666666664,
+      "info_per_cost": 0.2740645070483774,
+      "dropout": 0.5708333333333333,
+      "questions": 1.3833333333333333,
+      "friction": 2.242500000000003
+    },
+    "dev/hard/corrected_ablation/123": {
+      "success": 0.4,
+      "info_per_cost": 0.2479653859157956,
+      "dropout": 0.6,
+      "questions": 1.3833333333333333,
+      "friction": 2.298750000000003
+    },
+    "dev/hard/corrected_ablation/2026": {
+      "success": 0.39166666666666666,
+      "info_per_cost": 0.24245392073116942,
+      "dropout": 0.6083333333333333,
+      "questions": 1.3875,
+      "friction": 2.3208333333333355
+    },
+    "test/hard/Max-Entropy/42": {
+      "success": 0.3958333333333333,
+      "info_per_cost": 0.24358881719691217,
+      "dropout": 0.6041666666666666,
+      "questions": 0.9541666666666667,
+      "friction": 2.1625
+    },
+    "test/hard/Max-Entropy/123": {
+      "success": 0.37083333333333335,
+      "info_per_cost": 0.2171398388159126,
+      "dropout": 0.6291666666666667,
+      "questions": 0.9541666666666667,
+      "friction": 2.2125
+    },
+    "test/hard/Max-Entropy/2026": {
+      "success": 0.3458333333333333,
+      "info_per_cost": 0.19482907915315437,
+      "dropout": 0.6541666666666667,
+      "questions": 0.9541666666666667,
+      "friction": 2.2625
+    },
+    "test/hard/DialFRED/42": {
+      "success": 0.4083333333333333,
+      "info_per_cost": 0.24908556114759056,
+      "dropout": 0.5875,
+      "questions": 0.9291666666666667,
+      "friction": 2.1041666666666665
+    },
+    "test/hard/DialFRED/123": {
+      "success": 0.3875,
+      "info_per_cost": 0.22313732652062077,
+      "dropout": 0.6083333333333333,
+      "questions": 0.9291666666666667,
+      "friction": 2.1458333333333335
+    },
+    "test/hard/DialFRED/2026": {
+      "success": 0.3625,
+      "info_per_cost": 0.20012715677076592,
+      "dropout": 0.6333333333333333,
+      "questions": 0.9291666666666667,
+      "friction": 2.1958333333333333
+    },
+    "test/hard/KnowNo-Ask/42": {
+      "success": 0.6166666666666667,
+      "info_per_cost": 0.8569522141728143,
+      "dropout": 0.0,
+      "questions": 1.5041666666666667,
+      "friction": 0.768125
+    },
+    "test/hard/KnowNo-Ask/123": {
+      "success": 0.6166666666666667,
+      "info_per_cost": 0.8491219601330741,
+      "dropout": 0.0,
+      "questions": 1.5041666666666667,
+      "friction": 0.7752083333333329
+    },
+    "test/hard/KnowNo-Ask/2026": {
+      "success": 0.6166666666666667,
+      "info_per_cost": 0.8432300009754918,
+      "dropout": 0.0,
+      "questions": 1.5041666666666667,
+      "friction": 0.7806249999999996
+    },
+    "test/hard/original_v0/42": {
+      "success": 0.775,
+      "info_per_cost": 1.1819812484258367,
+      "dropout": 0.0,
+      "questions": 1.3833333333333333,
+      "friction": 0.8300000000000013
+    },
+    "test/hard/original_v0/123": {
+      "success": 0.7291666666666666,
+      "info_per_cost": 1.115758458742421,
+      "dropout": 0.0,
+      "questions": 1.425,
+      "friction": 0.8333333333333347
+    },
+    "test/hard/original_v0/2026": {
+      "success": 0.7291666666666666,
+      "info_per_cost": 1.0919136234893998,
+      "dropout": 0.0,
+      "questions": 1.4458333333333333,
+      "friction": 0.8325000000000011
+    },
+    "test/hard/corrected_v0/42": {
+      "success": 0.7,
+      "info_per_cost": 0.9457116040303373,
+      "dropout": 0.0,
+      "questions": 1.8958333333333333,
+      "friction": 0.8966666666666684
+    },
+    "test/hard/corrected_v0/123": {
+      "success": 0.6708333333333333,
+      "info_per_cost": 0.9167117477024158,
+      "dropout": 0.0,
+      "questions": 1.9041666666666666,
+      "friction": 0.8875000000000023
+    },
+    "test/hard/corrected_v0/2026": {
+      "success": 0.6625,
+      "info_per_cost": 0.8996697414166291,
+      "dropout": 0.0,
+      "questions": 1.9125,
+      "friction": 0.8804166666666687
+    }
+  },
+  "fingerprint": "04012a0d3caad68f101a2426b11b40f8dfa435bff70aa8e209a1f32df8755ca1"
+}

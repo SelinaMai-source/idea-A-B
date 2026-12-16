@@ -1,0 +1,56 @@
+id: 01_RA_ACP
+grade: B
+primary: window_deviation
+sign: -1
+baselines:
+- KnowNo
+- IntroPlan
+- ACI
+diagnostic: KnowNo
+measure: window_deviation
+adverse: 1
+kinds:
+- full
+- short
+- refuse
+hypothesis: 在同一 ALFRED 指令序列中交替平静、急促省略、间接撤回、平静，检查固定校准的滑窗偏差是否增大。
+ablation: 关闭变点混合
+disable: share
+adjustments:
+- 增强快速专家以缩短切换滞后
+- 缩小稳态步长并增大损失学习率抑制振荡
+params:
+  step: &id001
+  - 0.005
+  - 0.01
+  - 0.0025
+  eta: &id002
+  - 4
+  - 4
+  - 12
+  experts: 5
+  alpha: 0.1
+  window: 40
+correction: 原式使用 α 弹球损失，修正版按目标覆盖率使用 1−α。
+seeds:
+- 42
+- 123
+- 2026
+version: 12.12_v0
+variants:
+  original:
+    corrected: false
+    params:
+      step: *id001
+      eta: *id002
+      experts: 5
+      alpha: 0.1
+      window: 40
+  corrected:
+    corrected: true
+    params:
+      step: *id001
+      eta: *id002
+      experts: 5
+      alpha: 0.1
+      window: 40

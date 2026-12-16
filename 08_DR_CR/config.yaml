@@ -1,0 +1,62 @@
+id: 08_DR_CR
+grade: C
+primary: attribution_accuracy
+sign: 1
+baselines:
+- Reflexion
+- Retroformer
+- Monte-Carlo
+diagnostic: Reflexion
+measure: recency_error
+adverse: 1
+kinds:
+- full
+- reflection
+hypothesis: 固定第 3 至 5 步的注入错误，将回馈由当步推迟到第 16 步，检查错误指向后缀的比率。
+ablation: 去除残差校正
+disable: residual
+adjustments:
+- 下调倾向截断上限减少低支持放大
+- 增加反事实采样降低参考值方差
+params:
+  clip: &id001
+  - 10
+  - 3
+  - 3
+  samples: &id002
+  - 8
+  - 8
+  - 32
+  gamma: 0.97
+  horizon: 16
+  beta: 0.2
+correction: 原式计算逐步截断分数。修正版用独立训练折的分层 AIPW 对比估计参考动作与实际动作的条件差。
+seeds:
+- 42
+- 123
+- 2026
+version: 12.12_v0
+variants:
+  original:
+    corrected: false
+    params:
+      clip: *id001
+      samples: *id002
+      gamma: 0.97
+      horizon: 16
+      beta: 0.2
+  corrected:
+    corrected: true
+    params:
+      clip: *id001
+      samples: *id002
+      gamma: 0.97
+      horizon: 16
+      beta: 0.2
+      smoothing:
+      - 1
+      - 4
+      - 4
+    adjustments:
+    - 增加倾向估计的伪计数，抑制稀疏动作状态的误差
+    - 增加反事实采样降低参考值方差

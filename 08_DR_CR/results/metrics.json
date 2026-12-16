@@ -1,0 +1,933 @@
+{
+  "config": {
+    "id": "08_DR_CR",
+    "grade": "C",
+    "primary": "attribution_accuracy",
+    "sign": 1,
+    "baselines": [
+      "Reflexion",
+      "Retroformer",
+      "Monte-Carlo"
+    ],
+    "diagnostic": "Reflexion",
+    "measure": "recency_error",
+    "adverse": 1,
+    "kinds": [
+      "full",
+      "reflection"
+    ],
+    "hypothesis": "固定第 3 至 5 步的注入错误，将回馈由当步推迟到第 16 步，检查错误指向后缀的比率。",
+    "ablation": "去除残差校正",
+    "disable": "residual",
+    "adjustments": [
+      "下调倾向截断上限减少低支持放大",
+      "增加反事实采样降低参考值方差"
+    ],
+    "params": {
+      "clip": [
+        10,
+        3,
+        3
+      ],
+      "samples": [
+        8,
+        8,
+        32
+      ],
+      "gamma": 0.97,
+      "horizon": 16,
+      "beta": 0.2
+    },
+    "correction": "原式计算逐步截断分数。修正版用独立训练折的分层 AIPW 对比估计参考动作与实际动作的条件差。",
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "version": "12.12_v0",
+    "variants": {
+      "original": {
+        "corrected": false,
+        "params": {
+          "clip": [
+            10,
+            3,
+            3
+          ],
+          "samples": [
+            8,
+            8,
+            32
+          ],
+          "gamma": 0.97,
+          "horizon": 16,
+          "beta": 0.2
+        }
+      },
+      "corrected": {
+        "corrected": true,
+        "params": {
+          "clip": [
+            10,
+            3,
+            3
+          ],
+          "samples": [
+            8,
+            8,
+            32
+          ],
+          "gamma": 0.97,
+          "horizon": 16,
+          "beta": 0.2,
+          "smoothing": [
+            1,
+            4,
+            4
+          ]
+        },
+        "adjustments": [
+          "增加倾向估计的伪计数，抑制稀疏动作状态的误差",
+          "增加反事实采样降低参考值方差"
+        ]
+      }
+    }
+  },
+  "counts": {
+    "train": 320,
+    "dev": 240,
+    "test": 240
+  },
+  "diagnosis": {
+    "mean": 1.0,
+    "std": 0.0,
+    "differences": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ci": [
+      1.0,
+      1.0
+    ],
+    "wins": true
+  },
+  "confirmed": true,
+  "variants": {
+    "original": {
+      "status": "STOP (ABORTED)",
+      "rounds": 2,
+      "validation": {
+        "original_v0": {
+          "paired": {
+            "Reflexion": {
+              "mean": 0.0,
+              "std": 0.0,
+              "differences": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "ci": [
+                0.0,
+                0.0
+              ],
+              "wins": false
+            },
+            "Retroformer": {
+              "mean": -1.0,
+              "std": 0.0,
+              "differences": [
+                -1.0,
+                -1.0,
+                -1.0
+              ],
+              "ci": [
+                -1.0,
+                -1.0
+              ],
+              "wins": false
+            },
+            "Monte-Carlo": {
+              "mean": 0.0,
+              "std": 0.0,
+              "differences": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "ci": [
+                0.0,
+                0.0
+              ],
+              "wins": false
+            }
+          },
+          "safe": true,
+          "passed": false
+        },
+        "original_v1": {
+          "paired": {
+            "Reflexion": {
+              "mean": 0.0,
+              "std": 0.0,
+              "differences": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "ci": [
+                0.0,
+                0.0
+              ],
+              "wins": false
+            },
+            "Retroformer": {
+              "mean": -1.0,
+              "std": 0.0,
+              "differences": [
+                -1.0,
+                -1.0,
+                -1.0
+              ],
+              "ci": [
+                -1.0,
+                -1.0
+              ],
+              "wins": false
+            },
+            "Monte-Carlo": {
+              "mean": 0.0,
+              "std": 0.0,
+              "differences": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "ci": [
+                0.0,
+                0.0
+              ],
+              "wins": false
+            }
+          },
+          "safe": true,
+          "passed": false
+        },
+        "original_v2": {
+          "paired": {
+            "Reflexion": {
+              "mean": 0.0,
+              "std": 0.0,
+              "differences": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "ci": [
+                0.0,
+                0.0
+              ],
+              "wins": false
+            },
+            "Retroformer": {
+              "mean": -1.0,
+              "std": 0.0,
+              "differences": [
+                -1.0,
+                -1.0,
+                -1.0
+              ],
+              "ci": [
+                -1.0,
+                -1.0
+              ],
+              "wins": false
+            },
+            "Monte-Carlo": {
+              "mean": 0.0,
+              "std": 0.0,
+              "differences": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "ci": [
+                0.0,
+                0.0
+              ],
+              "wins": false
+            }
+          },
+          "safe": true,
+          "passed": false
+        }
+      },
+      "selected": null,
+      "test": null,
+      "reason": "validation"
+    },
+    "corrected": {
+      "status": "STOP (ABORTED)",
+      "rounds": 2,
+      "validation": {
+        "corrected_v0": {
+          "paired": {
+            "Reflexion": {
+              "mean": 0.9958333333333332,
+              "std": 1.3597399555105182e-16,
+              "differences": [
+                0.9958333333333333,
+                0.9958333333333333,
+                0.9958333333333333
+              ],
+              "ci": [
+                0.9958333333333329,
+                0.9958333333333336
+              ],
+              "wins": true
+            },
+            "Retroformer": {
+              "mean": -0.004166666666666652,
+              "std": 0.0,
+              "differences": [
+                -0.004166666666666652,
+                -0.004166666666666652,
+                -0.004166666666666652
+              ],
+              "ci": [
+                -0.004166666666666652,
+                -0.004166666666666652
+              ],
+              "wins": false
+            },
+            "Monte-Carlo": {
+              "mean": 0.9958333333333332,
+              "std": 1.3597399555105182e-16,
+              "differences": [
+                0.9958333333333333,
+                0.9958333333333333,
+                0.9958333333333333
+              ],
+              "ci": [
+                0.9958333333333329,
+                0.9958333333333336
+              ],
+              "wins": true
+            }
+          },
+          "safe": true,
+          "passed": false
+        },
+        "corrected_v1": {
+          "paired": {
+            "Reflexion": {
+              "mean": 0.9958333333333332,
+              "std": 1.3597399555105182e-16,
+              "differences": [
+                0.9958333333333333,
+                0.9958333333333333,
+                0.9958333333333333
+              ],
+              "ci": [
+                0.9958333333333329,
+                0.9958333333333336
+              ],
+              "wins": true
+            },
+            "Retroformer": {
+              "mean": -0.004166666666666652,
+              "std": 0.0,
+              "differences": [
+                -0.004166666666666652,
+                -0.004166666666666652,
+                -0.004166666666666652
+              ],
+              "ci": [
+                -0.004166666666666652,
+                -0.004166666666666652
+              ],
+              "wins": false
+            },
+            "Monte-Carlo": {
+              "mean": 0.9958333333333332,
+              "std": 1.3597399555105182e-16,
+              "differences": [
+                0.9958333333333333,
+                0.9958333333333333,
+                0.9958333333333333
+              ],
+              "ci": [
+                0.9958333333333329,
+                0.9958333333333336
+              ],
+              "wins": true
+            }
+          },
+          "safe": true,
+          "passed": false
+        },
+        "corrected_v2": {
+          "paired": {
+            "Reflexion": {
+              "mean": 1.0,
+              "std": 0.0,
+              "differences": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "ci": [
+                1.0,
+                1.0
+              ],
+              "wins": true
+            },
+            "Retroformer": {
+              "mean": 0.0,
+              "std": 0.0,
+              "differences": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "ci": [
+                0.0,
+                0.0
+              ],
+              "wins": false
+            },
+            "Monte-Carlo": {
+              "mean": 1.0,
+              "std": 0.0,
+              "differences": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "ci": [
+                1.0,
+                1.0
+              ],
+              "wins": true
+            }
+          },
+          "safe": true,
+          "passed": false
+        }
+      },
+      "selected": null,
+      "test": null,
+      "reason": "validation"
+    }
+  },
+  "aggregates": {
+    "dev/normal/Reflexion": {
+      "attribution_accuracy": {
+        "mean": 0.21805555555555556,
+        "std": 0.01924500897298752
+      },
+      "recency_error": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "success": {
+        "mean": 0.02671686497827371,
+        "std": 0.002357960007219394
+      },
+      "convergence_episodes": {
+        "mean": 241.0,
+        "std": 0.0
+      }
+    },
+    "dev/normal/Retroformer": {
+      "attribution_accuracy": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "recency_error": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "success": {
+        "mean": 0.12252319604158401,
+        "std": 0.0
+      },
+      "convergence_episodes": {
+        "mean": 241.0,
+        "std": 0.0
+      }
+    },
+    "dev/normal/Monte-Carlo": {
+      "attribution_accuracy": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "recency_error": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "success": {
+        "mean": 0.12252319604158401,
+        "std": 0.0
+      },
+      "convergence_episodes": {
+        "mean": 241.0,
+        "std": 0.0
+      }
+    },
+    "dev/hard/Reflexion": {
+      "attribution_accuracy": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "recency_error": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "success": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "convergence_episodes": {
+        "mean": 241.0,
+        "std": 0.0
+      }
+    },
+    "dev/hard/Retroformer": {
+      "attribution_accuracy": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "recency_error": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "success": {
+        "mean": 0.12252319604158401,
+        "std": 0.0
+      },
+      "convergence_episodes": {
+        "mean": 241.0,
+        "std": 0.0
+      }
+    },
+    "dev/hard/Monte-Carlo": {
+      "attribution_accuracy": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "recency_error": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "success": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "convergence_episodes": {
+        "mean": 241.0,
+        "std": 0.0
+      }
+    },
+    "dev/hard/original_v0": {
+      "attribution_accuracy": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "recency_error": {
+        "mean": 0.9819444444444444,
+        "std": 0.014632852434517694
+      },
+      "success": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "convergence_episodes": {
+        "mean": 241.0,
+        "std": 0.0
+      }
+    },
+    "dev/hard/original_v1": {
+      "attribution_accuracy": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "recency_error": {
+        "mean": 0.9819444444444444,
+        "std": 0.014632852434517694
+      },
+      "success": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "convergence_episodes": {
+        "mean": 241.0,
+        "std": 0.0
+      }
+    },
+    "dev/hard/original_v2": {
+      "attribution_accuracy": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "recency_error": {
+        "mean": 0.9819444444444444,
+        "std": 0.014632852434517694
+      },
+      "success": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "convergence_episodes": {
+        "mean": 241.0,
+        "std": 0.0
+      }
+    },
+    "dev/hard/original_ablation": {
+      "attribution_accuracy": {
+        "mean": 0.9958333333333332,
+        "std": 1.3597399555105182e-16
+      },
+      "recency_error": {
+        "mean": 0.004166666666666667,
+        "std": 0.0
+      },
+      "success": {
+        "mean": 0.9958333373069763,
+        "std": 0.0
+      },
+      "convergence_episodes": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "dev/hard/corrected_v0": {
+      "attribution_accuracy": {
+        "mean": 0.9958333333333332,
+        "std": 1.3597399555105182e-16
+      },
+      "recency_error": {
+        "mean": 0.004166666666666667,
+        "std": 0.0
+      },
+      "success": {
+        "mean": 0.9958333373069763,
+        "std": 0.0
+      },
+      "convergence_episodes": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "dev/hard/corrected_v1": {
+      "attribution_accuracy": {
+        "mean": 0.9958333333333332,
+        "std": 1.3597399555105182e-16
+      },
+      "recency_error": {
+        "mean": 0.004166666666666667,
+        "std": 0.0
+      },
+      "success": {
+        "mean": 0.9958333373069763,
+        "std": 0.0
+      },
+      "convergence_episodes": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "dev/hard/corrected_v2": {
+      "attribution_accuracy": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "recency_error": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "success": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "convergence_episodes": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "dev/hard/corrected_ablation": {
+      "attribution_accuracy": {
+        "mean": 0.9958333333333332,
+        "std": 1.3597399555105182e-16
+      },
+      "recency_error": {
+        "mean": 0.004166666666666667,
+        "std": 0.0
+      },
+      "success": {
+        "mean": 0.9958333373069763,
+        "std": 0.0
+      },
+      "convergence_episodes": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    }
+  },
+  "raw": {
+    "dev/normal/Reflexion/42": {
+      "attribution_accuracy": 0.22916666666666666,
+      "recency_error": 0.0,
+      "success": 0.0280782338231802,
+      "convergence_episodes": 241.0
+    },
+    "dev/normal/Reflexion/123": {
+      "attribution_accuracy": 0.22916666666666666,
+      "recency_error": 0.0,
+      "success": 0.0280782338231802,
+      "convergence_episodes": 241.0
+    },
+    "dev/normal/Reflexion/2026": {
+      "attribution_accuracy": 0.19583333333333333,
+      "recency_error": 0.0,
+      "success": 0.02399412728846073,
+      "convergence_episodes": 241.0
+    },
+    "dev/normal/Retroformer/42": {
+      "attribution_accuracy": 1.0,
+      "recency_error": 0.0,
+      "success": 0.12252319604158401,
+      "convergence_episodes": 241.0
+    },
+    "dev/normal/Retroformer/123": {
+      "attribution_accuracy": 1.0,
+      "recency_error": 0.0,
+      "success": 0.12252319604158401,
+      "convergence_episodes": 241.0
+    },
+    "dev/normal/Retroformer/2026": {
+      "attribution_accuracy": 1.0,
+      "recency_error": 0.0,
+      "success": 0.12252319604158401,
+      "convergence_episodes": 241.0
+    },
+    "dev/normal/Monte-Carlo/42": {
+      "attribution_accuracy": 1.0,
+      "recency_error": 0.0,
+      "success": 0.12252319604158401,
+      "convergence_episodes": 241.0
+    },
+    "dev/normal/Monte-Carlo/123": {
+      "attribution_accuracy": 1.0,
+      "recency_error": 0.0,
+      "success": 0.12252319604158401,
+      "convergence_episodes": 241.0
+    },
+    "dev/normal/Monte-Carlo/2026": {
+      "attribution_accuracy": 1.0,
+      "recency_error": 0.0,
+      "success": 0.12252319604158401,
+      "convergence_episodes": 241.0
+    },
+    "dev/hard/Reflexion/42": {
+      "attribution_accuracy": 0.0,
+      "recency_error": 1.0,
+      "success": 0.0,
+      "convergence_episodes": 241.0
+    },
+    "dev/hard/Reflexion/123": {
+      "attribution_accuracy": 0.0,
+      "recency_error": 1.0,
+      "success": 0.0,
+      "convergence_episodes": 241.0
+    },
+    "dev/hard/Reflexion/2026": {
+      "attribution_accuracy": 0.0,
+      "recency_error": 1.0,
+      "success": 0.0,
+      "convergence_episodes": 241.0
+    },
+    "dev/hard/Retroformer/42": {
+      "attribution_accuracy": 1.0,
+      "recency_error": 0.0,
+      "success": 0.12252319604158401,
+      "convergence_episodes": 241.0
+    },
+    "dev/hard/Retroformer/123": {
+      "attribution_accuracy": 1.0,
+      "recency_error": 0.0,
+      "success": 0.12252319604158401,
+      "convergence_episodes": 241.0
+    },
+    "dev/hard/Retroformer/2026": {
+      "attribution_accuracy": 1.0,
+      "recency_error": 0.0,
+      "success": 0.12252319604158401,
+      "convergence_episodes": 241.0
+    },
+    "dev/hard/Monte-Carlo/42": {
+      "attribution_accuracy": 0.0,
+      "recency_error": 1.0,
+      "success": 0.0,
+      "convergence_episodes": 241.0
+    },
+    "dev/hard/Monte-Carlo/123": {
+      "attribution_accuracy": 0.0,
+      "recency_error": 1.0,
+      "success": 0.0,
+      "convergence_episodes": 241.0
+    },
+    "dev/hard/Monte-Carlo/2026": {
+      "attribution_accuracy": 0.0,
+      "recency_error": 1.0,
+      "success": 0.0,
+      "convergence_episodes": 241.0
+    },
+    "dev/hard/original_v0/42": {
+      "attribution_accuracy": 0.0,
+      "recency_error": 0.9666666666666667,
+      "success": 0.0,
+      "convergence_episodes": 241.0
+    },
+    "dev/hard/original_v0/123": {
+      "attribution_accuracy": 0.0,
+      "recency_error": 0.9958333333333333,
+      "success": 0.0,
+      "convergence_episodes": 241.0
+    },
+    "dev/hard/original_v0/2026": {
+      "attribution_accuracy": 0.0,
+      "recency_error": 0.9833333333333333,
+      "success": 0.0,
+      "convergence_episodes": 241.0
+    },
+    "dev/hard/original_v1/42": {
+      "attribution_accuracy": 0.0,
+      "recency_error": 0.9666666666666667,
+      "success": 0.0,
+      "convergence_episodes": 241.0
+    },
+    "dev/hard/original_v1/123": {
+      "attribution_accuracy": 0.0,
+      "recency_error": 0.9958333333333333,
+      "success": 0.0,
+      "convergence_episodes": 241.0
+    },
+    "dev/hard/original_v1/2026": {
+      "attribution_accuracy": 0.0,
+      "recency_error": 0.9833333333333333,
+      "success": 0.0,
+      "convergence_episodes": 241.0
+    },
+    "dev/hard/original_v2/42": {
+      "attribution_accuracy": 0.0,
+      "recency_error": 0.9666666666666667,
+      "success": 0.0,
+      "convergence_episodes": 241.0
+    },
+    "dev/hard/original_v2/123": {
+      "attribution_accuracy": 0.0,
+      "recency_error": 0.9958333333333333,
+      "success": 0.0,
+      "convergence_episodes": 241.0
+    },
+    "dev/hard/original_v2/2026": {
+      "attribution_accuracy": 0.0,
+      "recency_error": 0.9833333333333333,
+      "success": 0.0,
+      "convergence_episodes": 241.0
+    },
+    "dev/hard/original_ablation/42": {
+      "attribution_accuracy": 0.9958333333333333,
+      "recency_error": 0.004166666666666667,
+      "success": 0.9958333373069763,
+      "convergence_episodes": 1.0
+    },
+    "dev/hard/original_ablation/123": {
+      "attribution_accuracy": 0.9958333333333333,
+      "recency_error": 0.004166666666666667,
+      "success": 0.9958333373069763,
+      "convergence_episodes": 1.0
+    },
+    "dev/hard/original_ablation/2026": {
+      "attribution_accuracy": 0.9958333333333333,
+      "recency_error": 0.004166666666666667,
+      "success": 0.9958333373069763,
+      "convergence_episodes": 1.0
+    },
+    "dev/hard/corrected_v0/42": {
+      "attribution_accuracy": 0.9958333333333333,
+      "recency_error": 0.004166666666666667,
+      "success": 0.9958333373069763,
+      "convergence_episodes": 1.0
+    },
+    "dev/hard/corrected_v0/123": {
+      "attribution_accuracy": 0.9958333333333333,
+      "recency_error": 0.004166666666666667,
+      "success": 0.9958333373069763,
+      "convergence_episodes": 1.0
+    },
+    "dev/hard/corrected_v0/2026": {
+      "attribution_accuracy": 0.9958333333333333,
+      "recency_error": 0.004166666666666667,
+      "success": 0.9958333373069763,
+      "convergence_episodes": 1.0
+    },
+    "dev/hard/corrected_v1/42": {
+      "attribution_accuracy": 0.9958333333333333,
+      "recency_error": 0.004166666666666667,
+      "success": 0.9958333373069763,
+      "convergence_episodes": 1.0
+    },
+    "dev/hard/corrected_v1/123": {
+      "attribution_accuracy": 0.9958333333333333,
+      "recency_error": 0.004166666666666667,
+      "success": 0.9958333373069763,
+      "convergence_episodes": 1.0
+    },
+    "dev/hard/corrected_v1/2026": {
+      "attribution_accuracy": 0.9958333333333333,
+      "recency_error": 0.004166666666666667,
+      "success": 0.9958333373069763,
+      "convergence_episodes": 1.0
+    },
+    "dev/hard/corrected_v2/42": {
+      "attribution_accuracy": 1.0,
+      "recency_error": 0.0,
+      "success": 1.0,
+      "convergence_episodes": 1.0
+    },
+    "dev/hard/corrected_v2/123": {
+      "attribution_accuracy": 1.0,
+      "recency_error": 0.0,
+      "success": 1.0,
+      "convergence_episodes": 1.0
+    },
+    "dev/hard/corrected_v2/2026": {
+      "attribution_accuracy": 1.0,
+      "recency_error": 0.0,
+      "success": 1.0,
+      "convergence_episodes": 1.0
+    },
+    "dev/hard/corrected_ablation/42": {
+      "attribution_accuracy": 0.9958333333333333,
+      "recency_error": 0.004166666666666667,
+      "success": 0.9958333373069763,
+      "convergence_episodes": 1.0
+    },
+    "dev/hard/corrected_ablation/123": {
+      "attribution_accuracy": 0.9958333333333333,
+      "recency_error": 0.004166666666666667,
+      "success": 0.9958333373069763,
+      "convergence_episodes": 1.0
+    },
+    "dev/hard/corrected_ablation/2026": {
+      "attribution_accuracy": 0.9958333333333333,
+      "recency_error": 0.004166666666666667,
+      "success": 0.9958333373069763,
+      "convergence_episodes": 1.0
+    }
+  },
+  "fingerprint": "b8752bfb0694f3841c2377fca5f644db6c0f61ae46da2b3fc73cafb39b2f94c5"
+}

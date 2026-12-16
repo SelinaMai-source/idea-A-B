@@ -1,0 +1,63 @@
+id: 09_DE_TTA
+grade: B
+primary: macro_f1
+sign: 1
+baselines:
+- Source-Only
+- TENT
+- CoTTA
+- EATA
+- SAR
+diagnostic: TENT
+measure: macro_f1
+adverse: -1
+kinds:
+- meld
+- meld_mask
+hypothesis: MELD 原始话轮与相同话轮交替遮词。困难流中 TENT 相对 Source-Only 的 Macro-F1 损失是否扩大。
+ablation: 关闭选择门
+disable: gate
+adjustments:
+- 缩紧偶然不确定性门限，减少混合话轮中的错误更新
+- 下调步长与历史权重，限制跨话轮偏移
+params:
+  adapt_lr: &id001
+  - 0.003
+  - 0.003
+  - 0.0007
+  ale_q: &id002
+  - 0.7
+  - 0.5
+  - 0.5
+  gamma: &id003
+  - 0.5
+  - 0.5
+  - 0.2
+  epochs: 18
+  batch: 8
+  anchor: 0.1
+correction: 原式对浓度做指数平滑。修正版只累积折扣后的证据增量并保留单位先验。
+seeds:
+- 42
+- 123
+- 2026
+version: 12.12_v0
+variants:
+  original:
+    corrected: false
+    params:
+      adapt_lr: *id001
+      ale_q: *id002
+      gamma: *id003
+      epochs: 18
+      batch: 8
+      anchor: 0.1
+  corrected:
+    corrected: true
+    params:
+      adapt_lr: *id001
+      ale_q: *id002
+      gamma: *id003
+      epochs: 18
+      batch: 8
+      anchor: 0.1

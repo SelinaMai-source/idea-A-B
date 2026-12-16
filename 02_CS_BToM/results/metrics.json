@@ -1,0 +1,738 @@
+{
+  "config": {
+    "id": "02_CS_BToM",
+    "grade": "B",
+    "primary": "conflict_accuracy",
+    "sign": 1,
+    "baselines": [
+      "Pure-VLM-CoT",
+      "BIP-ALM",
+      "Naive-Fusion"
+    ],
+    "diagnostic": "Naive-Fusion",
+    "measure": "conflict_accuracy",
+    "adverse": -1,
+    "kinds": [
+      "full",
+      "trace",
+      "joint",
+      "joint_conflict"
+    ],
+    "hypothesis": "配对相同 ALFRED 行为描述，用不同任务类别的话语替换原指令，检验融合准确率下降。",
+    "ablation": "移除 JS 退火",
+    "disable": "anneal",
+    "adjustments": [
+      "加大冲突降权强度缓解语言偏置",
+      "进一步降低强冲突中的言语影响"
+    ],
+    "params": {
+      "kappa": [
+        3,
+        6,
+        12
+      ],
+      "rejection": 0.3
+    },
+    "correction": "原式将均匀先验的通道分布作为似然。修正版按训练类别频率消除通道先验再融合。",
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "version": "12.12_v0",
+    "variants": {
+      "original": {
+        "corrected": false,
+        "params": {
+          "kappa": [
+            3,
+            6,
+            12
+          ],
+          "rejection": 0.3
+        }
+      },
+      "corrected": {
+        "corrected": true,
+        "params": {
+          "kappa": [
+            3,
+            6,
+            12
+          ],
+          "rejection": 0.3
+        }
+      }
+    }
+  },
+  "counts": {
+    "train": 320,
+    "dev": 240,
+    "test": 240
+  },
+  "diagnosis": {
+    "mean": 0.1625,
+    "std": 0.018162078931419474,
+    "differences": [
+      0.14166666666666666,
+      0.175,
+      0.17083333333333334
+    ],
+    "ci": [
+      0.11738289480323386,
+      0.20761710519676616
+    ],
+    "wins": true
+  },
+  "confirmed": true,
+  "variants": {
+    "original": {
+      "status": "PASS (SOTA)",
+      "rounds": 0,
+      "validation": {
+        "original_v0": {
+          "paired": {
+            "Pure-VLM-CoT": {
+              "mean": 0.15972222222222218,
+              "std": 0.03367876570272817,
+              "differences": [
+                0.15416666666666662,
+                0.1958333333333333,
+                0.12916666666666665
+              ],
+              "ci": [
+                0.07605953025590831,
+                0.24338491418853606
+              ],
+              "wins": true
+            },
+            "BIP-ALM": {
+              "mean": 0.20972222222222223,
+              "std": 0.01683938285136408,
+              "differences": [
+                0.21249999999999997,
+                0.22499999999999998,
+                0.19166666666666665
+              ],
+              "ci": [
+                0.1678908762390653,
+                0.25155356820537916
+              ],
+              "wins": true
+            },
+            "Naive-Fusion": {
+              "mean": 0.07777777777777774,
+              "std": 0.012028130608117192,
+              "differences": [
+                0.0708333333333333,
+                0.09166666666666662,
+                0.0708333333333333
+              ],
+              "ci": [
+                0.047898244932665666,
+                0.1076573106228898
+              ],
+              "wins": true
+            }
+          },
+          "safe": true,
+          "passed": true
+        }
+      },
+      "selected": "original_v0",
+      "test": {
+        "paired": {
+          "Pure-VLM-CoT": {
+            "mean": 0.23333333333333336,
+            "std": 0.039747466725706095,
+            "differences": [
+              0.19166666666666665,
+              0.27083333333333337,
+              0.23750000000000004
+            ],
+            "ci": [
+              0.13459515229468905,
+              0.3320715143719777
+            ],
+            "wins": true
+          },
+          "BIP-ALM": {
+            "mean": 0.3166666666666667,
+            "std": 0.04409585518440985,
+            "differences": [
+              0.2833333333333333,
+              0.3666666666666667,
+              0.30000000000000004
+            ],
+            "ci": [
+              0.20712648987255033,
+              0.4262068434607831
+            ],
+            "wins": true
+          },
+          "Naive-Fusion": {
+            "mean": 0.16111111111111112,
+            "std": 0.016839382851364104,
+            "differences": [
+              0.14583333333333331,
+              0.1791666666666667,
+              0.15833333333333338
+            ],
+            "ci": [
+              0.11927976512795413,
+              0.2029424570942681
+            ],
+            "wins": true
+          }
+        },
+        "safe": true,
+        "passed": true
+      },
+      "reason": "holdout"
+    },
+    "corrected": {
+      "status": "PASS (SOTA)",
+      "rounds": 0,
+      "validation": {
+        "corrected_v0": {
+          "paired": {
+            "Pure-VLM-CoT": {
+              "mean": 0.15416666666666665,
+              "std": 0.034105636549468535,
+              "differences": [
+                0.14583333333333331,
+                0.19166666666666665,
+                0.125
+              ],
+              "ci": [
+                0.06944356873193137,
+                0.23888976460140193
+              ],
+              "wins": true
+            },
+            "BIP-ALM": {
+              "mean": 0.2041666666666667,
+              "std": 0.016666666666666663,
+              "differences": [
+                0.20416666666666666,
+                0.22083333333333333,
+                0.1875
+              ],
+              "ci": [
+                0.16276437147134093,
+                0.24556896186199245
+              ],
+              "wins": true
+            },
+            "Naive-Fusion": {
+              "mean": 0.0722222222222222,
+              "std": 0.013393959390267976,
+              "differences": [
+                0.0625,
+                0.08749999999999997,
+                0.06666666666666665
+              ],
+              "ci": [
+                0.03894978259161739,
+                0.10549466185282702
+              ],
+              "wins": true
+            }
+          },
+          "safe": true,
+          "passed": true
+        }
+      },
+      "selected": "corrected_v0",
+      "test": {
+        "paired": {
+          "Pure-VLM-CoT": {
+            "mean": 0.2416666666666667,
+            "std": 0.03145764348029479,
+            "differences": [
+              0.20833333333333337,
+              0.27083333333333337,
+              0.24583333333333335
+            ],
+            "ci": [
+              0.1635215481754379,
+              0.3198117851578955
+            ],
+            "wins": true
+          },
+          "BIP-ALM": {
+            "mean": 0.325,
+            "std": 0.03632415786283895,
+            "differences": [
+              0.30000000000000004,
+              0.3666666666666667,
+              0.30833333333333335
+            ],
+            "ci": [
+              0.2347657896064677,
+              0.4152342103935323
+            ],
+            "wins": true
+          },
+          "Naive-Fusion": {
+            "mean": 0.16944444444444448,
+            "std": 0.008673608331108886,
+            "differences": [
+              0.16250000000000003,
+              0.1791666666666667,
+              0.16666666666666669
+            ],
+            "ci": [
+              0.14789800689245206,
+              0.1909908819964369
+            ],
+            "wins": true
+          }
+        },
+        "safe": true,
+        "passed": true
+      },
+      "reason": "holdout"
+    }
+  },
+  "aggregates": {
+    "dev/normal/Pure-VLM-CoT": {
+      "conflict_accuracy": {
+        "mean": 0.3972222222222222,
+        "std": 0.010485881160098255
+      },
+      "efficiency": {
+        "mean": 0.36722222222222217,
+        "std": 0.013072536238377855
+      },
+      "rejection": {
+        "mean": 0.39666666666666667,
+        "std": 0.010712466776818695
+      }
+    },
+    "dev/normal/BIP-ALM": {
+      "conflict_accuracy": {
+        "mean": 0.4888888888888889,
+        "std": 0.0024056261216234324
+      },
+      "efficiency": {
+        "mean": 0.4663888888888889,
+        "std": 0.006850756919521413
+      },
+      "rejection": {
+        "mean": 0.1252777777777778,
+        "std": 0.01046101669869476
+      }
+    },
+    "dev/normal/Naive-Fusion": {
+      "conflict_accuracy": {
+        "mean": 0.4805555555555556,
+        "std": 0.01683938285136408
+      },
+      "efficiency": {
+        "mean": 0.45305555555555554,
+        "std": 0.014567451669669173
+      },
+      "rejection": {
+        "mean": 0.1747222222222222,
+        "std": 0.010140791297928782
+      }
+    },
+    "dev/hard/Pure-VLM-CoT": {
+      "conflict_accuracy": {
+        "mean": 0.23611111111111113,
+        "std": 0.020971762320196537
+      },
+      "efficiency": {
+        "mean": 0.17694444444444446,
+        "std": 0.016584868717308892
+      },
+      "rejection": {
+        "mean": 0.49805555555555553,
+        "std": 0.005956050456219817
+      }
+    },
+    "dev/hard/BIP-ALM": {
+      "conflict_accuracy": {
+        "mean": 0.18611111111111112,
+        "std": 0.014632852434517696
+      },
+      "efficiency": {
+        "mean": 0.14777777777777779,
+        "std": 0.0145853173253612
+      },
+      "rejection": {
+        "mean": 0.2813888888888889,
+        "std": 0.020005786200034244
+      }
+    },
+    "dev/hard/Naive-Fusion": {
+      "conflict_accuracy": {
+        "mean": 0.3180555555555556,
+        "std": 0.025115474055590444
+      },
+      "efficiency": {
+        "mean": 0.23930555555555552,
+        "std": 0.020667394700438244
+      },
+      "rejection": {
+        "mean": 0.28291666666666665,
+        "std": 0.024569204979675935
+      }
+    },
+    "dev/hard/original_v0": {
+      "conflict_accuracy": {
+        "mean": 0.3958333333333333,
+        "std": 0.028867513459481284
+      },
+      "efficiency": {
+        "mean": 0.2911111111111111,
+        "std": 0.019455849829616605
+      },
+      "rejection": {
+        "mean": 0.46861111111111114,
+        "std": 0.012432689140297045
+      }
+    },
+    "dev/hard/original_ablation": {
+      "conflict_accuracy": {
+        "mean": 0.28611111111111115,
+        "std": 0.01339395939026801
+      },
+      "efficiency": {
+        "mean": 0.1926388888888889,
+        "std": 0.007798830634092484
+      },
+      "rejection": {
+        "mean": 0.2768055555555555,
+        "std": 0.014435761278980165
+      }
+    },
+    "dev/hard/corrected_v0": {
+      "conflict_accuracy": {
+        "mean": 0.3902777777777778,
+        "std": 0.027743033826997467
+      },
+      "efficiency": {
+        "mean": 0.2788888888888889,
+        "std": 0.014803887752634186
+      },
+      "rejection": {
+        "mean": 0.49055555555555547,
+        "std": 0.017932809265370237
+      }
+    },
+    "dev/hard/corrected_ablation": {
+      "conflict_accuracy": {
+        "mean": 0.29583333333333334,
+        "std": 0.020833333333333315
+      },
+      "efficiency": {
+        "mean": 0.20902777777777778,
+        "std": 0.02489677764364368
+      },
+      "rejection": {
+        "mean": 0.2881944444444444,
+        "std": 0.01825900336008797
+      }
+    },
+    "test/hard/Pure-VLM-CoT": {
+      "conflict_accuracy": {
+        "mean": 0.29444444444444445,
+        "std": 0.01924500897298752
+      },
+      "efficiency": {
+        "mean": 0.21652777777777776,
+        "std": 0.01754128727486268
+      },
+      "rejection": {
+        "mean": 0.4140277777777777,
+        "std": 0.02596182204129175
+      }
+    },
+    "test/hard/BIP-ALM": {
+      "conflict_accuracy": {
+        "mean": 0.2111111111111111,
+        "std": 0.020553678592984365
+      },
+      "efficiency": {
+        "mean": 0.16402777777777777,
+        "std": 0.020005786200034275
+      },
+      "rejection": {
+        "mean": 0.19847222222222224,
+        "std": 0.020005786200034265
+      }
+    },
+    "test/hard/Naive-Fusion": {
+      "conflict_accuracy": {
+        "mean": 0.3666666666666667,
+        "std": 0.007216878364870329
+      },
+      "efficiency": {
+        "mean": 0.27125,
+        "std": 0.0012499999999999734
+      },
+      "rejection": {
+        "mean": 0.23152777777777778,
+        "std": 0.016782583013129817
+      }
+    },
+    "test/hard/original_v0": {
+      "conflict_accuracy": {
+        "mean": 0.5277777777777778,
+        "std": 0.02369266959615555
+      },
+      "efficiency": {
+        "mean": 0.3558333333333333,
+        "std": 0.005319643889501551
+      },
+      "rejection": {
+        "mean": 0.34694444444444433,
+        "std": 0.040603805012356685
+      }
+    },
+    "test/hard/corrected_v0": {
+      "conflict_accuracy": {
+        "mean": 0.5361111111111111,
+        "std": 0.01577474540500077
+      },
+      "efficiency": {
+        "mean": 0.3752777777777778,
+        "std": 0.00667100553251267
+      },
+      "rejection": {
+        "mean": 0.35666666666666663,
+        "std": 0.02441325345881705
+      }
+    }
+  },
+  "raw": {
+    "dev/normal/Pure-VLM-CoT/42": {
+      "conflict_accuracy": 0.4083333333333333,
+      "efficiency": 0.3820833333333333,
+      "rejection": 0.39291666666666664
+    },
+    "dev/normal/Pure-VLM-CoT/123": {
+      "conflict_accuracy": 0.3875,
+      "efficiency": 0.35750000000000004,
+      "rejection": 0.38833333333333336
+    },
+    "dev/normal/Pure-VLM-CoT/2026": {
+      "conflict_accuracy": 0.3958333333333333,
+      "efficiency": 0.36208333333333337,
+      "rejection": 0.40875
+    },
+    "dev/normal/BIP-ALM/42": {
+      "conflict_accuracy": 0.49166666666666664,
+      "efficiency": 0.4741666666666667,
+      "rejection": 0.13416666666666668
+    },
+    "dev/normal/BIP-ALM/123": {
+      "conflict_accuracy": 0.4875,
+      "efficiency": 0.46375,
+      "rejection": 0.12791666666666665
+    },
+    "dev/normal/BIP-ALM/2026": {
+      "conflict_accuracy": 0.4875,
+      "efficiency": 0.46125,
+      "rejection": 0.11374999999999999
+    },
+    "dev/normal/Naive-Fusion/42": {
+      "conflict_accuracy": 0.48333333333333334,
+      "efficiency": 0.4608333333333333,
+      "rejection": 0.17666666666666667
+    },
+    "dev/normal/Naive-Fusion/123": {
+      "conflict_accuracy": 0.49583333333333335,
+      "efficiency": 0.4620833333333333,
+      "rejection": 0.18374999999999997
+    },
+    "dev/normal/Naive-Fusion/2026": {
+      "conflict_accuracy": 0.4625,
+      "efficiency": 0.43625,
+      "rejection": 0.16374999999999998
+    },
+    "dev/hard/Pure-VLM-CoT/42": {
+      "conflict_accuracy": 0.25833333333333336,
+      "efficiency": 0.19458333333333336,
+      "rejection": 0.4929166666666667
+    },
+    "dev/hard/Pure-VLM-CoT/123": {
+      "conflict_accuracy": 0.21666666666666667,
+      "efficiency": 0.16166666666666665,
+      "rejection": 0.4966666666666667
+    },
+    "dev/hard/Pure-VLM-CoT/2026": {
+      "conflict_accuracy": 0.23333333333333334,
+      "efficiency": 0.17458333333333334,
+      "rejection": 0.5045833333333333
+    },
+    "dev/hard/BIP-ALM/42": {
+      "conflict_accuracy": 0.2,
+      "efficiency": 0.1625,
+      "rejection": 0.25833333333333336
+    },
+    "dev/hard/BIP-ALM/123": {
+      "conflict_accuracy": 0.1875,
+      "efficiency": 0.1475,
+      "rejection": 0.29416666666666663
+    },
+    "dev/hard/BIP-ALM/2026": {
+      "conflict_accuracy": 0.17083333333333334,
+      "efficiency": 0.13333333333333333,
+      "rejection": 0.2916666666666667
+    },
+    "dev/hard/Naive-Fusion/42": {
+      "conflict_accuracy": 0.3416666666666667,
+      "efficiency": 0.2591666666666666,
+      "rejection": 0.26999999999999996
+    },
+    "dev/hard/Naive-Fusion/123": {
+      "conflict_accuracy": 0.32083333333333336,
+      "efficiency": 0.24083333333333332,
+      "rejection": 0.2675
+    },
+    "dev/hard/Naive-Fusion/2026": {
+      "conflict_accuracy": 0.2916666666666667,
+      "efficiency": 0.21791666666666665,
+      "rejection": 0.31124999999999997
+    },
+    "dev/hard/original_v0/42": {
+      "conflict_accuracy": 0.4125,
+      "efficiency": 0.30416666666666664,
+      "rejection": 0.4625
+    },
+    "dev/hard/original_v0/123": {
+      "conflict_accuracy": 0.4125,
+      "efficiency": 0.30041666666666667,
+      "rejection": 0.4829166666666667
+    },
+    "dev/hard/original_v0/2026": {
+      "conflict_accuracy": 0.3625,
+      "efficiency": 0.26875,
+      "rejection": 0.46041666666666664
+    },
+    "dev/hard/original_ablation/42": {
+      "conflict_accuracy": 0.2916666666666667,
+      "efficiency": 0.19583333333333333,
+      "rejection": 0.26666666666666666
+    },
+    "dev/hard/original_ablation/123": {
+      "conflict_accuracy": 0.29583333333333334,
+      "efficiency": 0.1983333333333333,
+      "rejection": 0.2933333333333333
+    },
+    "dev/hard/original_ablation/2026": {
+      "conflict_accuracy": 0.2708333333333333,
+      "efficiency": 0.18374999999999997,
+      "rejection": 0.27041666666666664
+    },
+    "dev/hard/corrected_v0/42": {
+      "conflict_accuracy": 0.4041666666666667,
+      "efficiency": 0.29,
+      "rejection": 0.4808333333333333
+    },
+    "dev/hard/corrected_v0/123": {
+      "conflict_accuracy": 0.4083333333333333,
+      "efficiency": 0.28458333333333335,
+      "rejection": 0.51125
+    },
+    "dev/hard/corrected_v0/2026": {
+      "conflict_accuracy": 0.35833333333333334,
+      "efficiency": 0.26208333333333333,
+      "rejection": 0.4795833333333333
+    },
+    "dev/hard/corrected_ablation/42": {
+      "conflict_accuracy": 0.31666666666666665,
+      "efficiency": 0.23249999999999998,
+      "rejection": 0.2758333333333333
+    },
+    "dev/hard/corrected_ablation/123": {
+      "conflict_accuracy": 0.29583333333333334,
+      "efficiency": 0.21166666666666664,
+      "rejection": 0.30916666666666665
+    },
+    "dev/hard/corrected_ablation/2026": {
+      "conflict_accuracy": 0.275,
+      "efficiency": 0.1829166666666667,
+      "rejection": 0.2795833333333333
+    },
+    "test/hard/Pure-VLM-CoT/42": {
+      "conflict_accuracy": 0.31666666666666665,
+      "efficiency": 0.23666666666666666,
+      "rejection": 0.44249999999999995
+    },
+    "test/hard/Pure-VLM-CoT/123": {
+      "conflict_accuracy": 0.2833333333333333,
+      "efficiency": 0.2045833333333333,
+      "rejection": 0.4079166666666667
+    },
+    "test/hard/Pure-VLM-CoT/2026": {
+      "conflict_accuracy": 0.2833333333333333,
+      "efficiency": 0.20833333333333334,
+      "rejection": 0.39166666666666666
+    },
+    "test/hard/BIP-ALM/42": {
+      "conflict_accuracy": 0.225,
+      "efficiency": 0.17875000000000002,
+      "rejection": 0.20874999999999996
+    },
+    "test/hard/BIP-ALM/123": {
+      "conflict_accuracy": 0.1875,
+      "efficiency": 0.14125,
+      "rejection": 0.17541666666666667
+    },
+    "test/hard/BIP-ALM/2026": {
+      "conflict_accuracy": 0.22083333333333333,
+      "efficiency": 0.1720833333333333,
+      "rejection": 0.21125000000000002
+    },
+    "test/hard/Naive-Fusion/42": {
+      "conflict_accuracy": 0.3625,
+      "efficiency": 0.2725,
+      "rejection": 0.2233333333333333
+    },
+    "test/hard/Naive-Fusion/123": {
+      "conflict_accuracy": 0.375,
+      "efficiency": 0.27125,
+      "rejection": 0.22041666666666665
+    },
+    "test/hard/Naive-Fusion/2026": {
+      "conflict_accuracy": 0.3625,
+      "efficiency": 0.2700000000000001,
+      "rejection": 0.25083333333333335
+    },
+    "test/hard/original_v0/42": {
+      "conflict_accuracy": 0.5083333333333333,
+      "efficiency": 0.35125,
+      "rejection": 0.3029166666666666
+    },
+    "test/hard/original_v0/123": {
+      "conflict_accuracy": 0.5541666666666667,
+      "efficiency": 0.3616666666666667,
+      "rejection": 0.3549999999999999
+    },
+    "test/hard/original_v0/2026": {
+      "conflict_accuracy": 0.5208333333333334,
+      "efficiency": 0.35458333333333336,
+      "rejection": 0.3829166666666666
+    },
+    "test/hard/corrected_v0/42": {
+      "conflict_accuracy": 0.525,
+      "efficiency": 0.36875,
+      "rejection": 0.33541666666666664
+    },
+    "test/hard/corrected_v0/123": {
+      "conflict_accuracy": 0.5541666666666667,
+      "efficiency": 0.38208333333333333,
+      "rejection": 0.35125
+    },
+    "test/hard/corrected_v0/2026": {
+      "conflict_accuracy": 0.5291666666666667,
+      "efficiency": 0.375,
+      "rejection": 0.38333333333333325
+    }
+  },
+  "fingerprint": "bb5dee3321e3e9ef01c80d5f48fac805e2352c6a8aeb735ad5bdccd0cdce4506"
+}

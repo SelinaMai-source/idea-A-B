@@ -1,0 +1,1471 @@
+{
+  "config": {
+    "id": "04_BASC",
+    "grade": "C",
+    "primary": "joint_welfare",
+    "sign": 1,
+    "baselines": [
+      "FCP",
+      "MEP",
+      "COLE",
+      "Myopic-PPO"
+    ],
+    "diagnostic": "Myopic-PPO",
+    "measure": "exploitation_drift",
+    "adverse": 1,
+    "kinds": [
+      "full"
+    ],
+    "hypothesis": "在相同的协作网格起点、请求和随机数下切换固定与可塑伙伴，验证短视妥协是否提高利用漂移。",
+    "ablation": "去除隐式响应项",
+    "disable": "response",
+    "adjustments": [
+      "提高对偶步长以约束利用漂移",
+      "减小领导者步长以抑制振荡"
+    ],
+    "params": {
+      "dual": [
+        0.1,
+        0.3,
+        0.3
+      ],
+      "lr": [
+        0.12,
+        0.12,
+        0.06
+      ],
+      "rho": 0.45,
+      "eta": 1,
+      "limit": 0.25,
+      "steps": 80
+    },
+    "correction": "原式使用近端最优响应的隐式导数。修正版将惯性系数计入单步响应导数。",
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "version": "12.12_v0",
+    "variants": {
+      "original": {
+        "corrected": false,
+        "params": {
+          "dual": [
+            0.1,
+            0.3,
+            0.3
+          ],
+          "lr": [
+            0.12,
+            0.12,
+            0.06
+          ],
+          "rho": 0.45,
+          "eta": 1,
+          "limit": 0.25,
+          "steps": 80
+        }
+      },
+      "corrected": {
+        "corrected": true,
+        "params": {
+          "dual": [
+            0.1,
+            0.3,
+            0.3
+          ],
+          "lr": [
+            0.12,
+            0.12,
+            0.06
+          ],
+          "rho": 0.45,
+          "eta": 1,
+          "limit": 0.25,
+          "steps": 80
+        }
+      }
+    }
+  },
+  "counts": {
+    "train": 320,
+    "dev": 240,
+    "test": 240
+  },
+  "diagnosis": {
+    "mean": 0.9353800925925927,
+    "std": 0.0,
+    "differences": [
+      0.9353800925925927,
+      0.9353800925925927,
+      0.9353800925925927
+    ],
+    "ci": [
+      0.9353800925925927,
+      0.9353800925925927
+    ],
+    "wins": true
+  },
+  "confirmed": true,
+  "variants": {
+    "original": {
+      "status": "STOP (ABORTED)",
+      "rounds": 2,
+      "validation": {
+        "original_v0": {
+          "paired": {
+            "FCP": {
+              "mean": 0.4611135704085669,
+              "std": 0.012878202826134501,
+              "differences": [
+                0.45108552187597484,
+                0.4566182944901992,
+                0.4756368948595264
+              ],
+              "ci": [
+                0.42912234110899294,
+                0.4931047997081408
+              ],
+              "wins": true
+            },
+            "MEP": {
+              "mean": 0.4773850698060877,
+              "std": 0.012032039917598387,
+              "differences": [
+                0.46750154513240905,
+                0.4738706545432505,
+                0.49078300974260347
+              ],
+              "ci": [
+                0.4474958256978666,
+                0.5072743139143088
+              ],
+              "wins": true
+            },
+            "COLE": {
+              "mean": 0.48167889813546694,
+              "std": 0.012237893818818494,
+              "differences": [
+                0.47224877692157596,
+                0.4772796482616811,
+                0.4955082692231437
+              ],
+              "ci": [
+                0.4512782845881204,
+                0.5120795116828135
+              ],
+              "wins": true
+            },
+            "Myopic-PPO": {
+              "mean": 0.7068927779727505,
+              "std": 0.0016934456920170609,
+              "differences": [
+                0.7086617321582221,
+                0.7067300065881033,
+                0.7052865951719259
+              ],
+              "ci": [
+                0.702686025666462,
+                0.711099530279039
+              ],
+              "wins": true
+            }
+          },
+          "safe": false,
+          "passed": false
+        },
+        "original_v1": {
+          "paired": {
+            "FCP": {
+              "mean": 0.46154739811551665,
+              "std": 0.013399979510741018,
+              "differences": [
+                0.4517172777778178,
+                0.4561142216472357,
+                0.4768106949214965
+              ],
+              "ci": [
+                0.42826000367661565,
+                0.49483479255441765
+              ],
+              "wins": true
+            },
+            "MEP": {
+              "mean": 0.4778188975130375,
+              "std": 0.012520272744822635,
+              "differences": [
+                0.468133301034252,
+                0.473366581700287,
+                0.49195680980457357
+              ],
+              "ci": [
+                0.4467168158266092,
+                0.5089209791994658
+              ],
+              "wins": true
+            },
+            "COLE": {
+              "mean": 0.48211272584241677,
+              "std": 0.012766838507173271,
+              "differences": [
+                0.4728805328234189,
+                0.4767755754187176,
+                0.4966820692851138
+              ],
+              "ci": [
+                0.4503981408473144,
+                0.5138273108375192
+              ],
+              "wins": true
+            },
+            "Myopic-PPO": {
+              "mean": 0.7073266056797003,
+              "std": 0.001707399417555709,
+              "differences": [
+                0.7092934880600651,
+                0.7062259337451398,
+                0.706460395233896
+              ],
+              "ci": [
+                0.7030851903975822,
+                0.7115680209618184
+              ],
+              "wins": true
+            }
+          },
+          "safe": false,
+          "passed": false
+        },
+        "original_v2": {
+          "paired": {
+            "FCP": {
+              "mean": 0.45969146505581593,
+              "std": 0.0132213853329494,
+              "differences": [
+                0.4486120518169452,
+                0.4561350196407875,
+                0.4743273237097152
+              ],
+              "ci": [
+                0.42684772314906066,
+                0.4925352069625712
+              ],
+              "wins": true
+            },
+            "MEP": {
+              "mean": 0.4759629644533368,
+              "std": 0.01242453930892727,
+              "differences": [
+                0.4650280750733794,
+                0.4733873796938388,
+                0.48947343859279224
+              ],
+              "ci": [
+                0.44509869780528866,
+                0.506827231101385
+              ],
+              "wins": true
+            },
+            "COLE": {
+              "mean": 0.4802567927827161,
+              "std": 0.012574036194607471,
+              "differences": [
+                0.4697753068625463,
+                0.47679637341226944,
+                0.4941986980733325
+              ],
+              "ci": [
+                0.44902115528316516,
+                0.5114924302822671
+              ],
+              "wins": true
+            },
+            "Myopic-PPO": {
+              "mean": 0.7054706726199996,
+              "std": 0.00129386795120615,
+              "differences": [
+                0.7061882620991925,
+                0.7062467317386916,
+                0.7039770240221147
+              ],
+              "ci": [
+                0.7022565264484232,
+                0.7086848187915761
+              ],
+              "wins": true
+            }
+          },
+          "safe": false,
+          "passed": false
+        }
+      },
+      "selected": null,
+      "test": null,
+      "reason": "validation"
+    },
+    "corrected": {
+      "status": "PASS (SOTA)",
+      "rounds": 2,
+      "validation": {
+        "corrected_v0": {
+          "paired": {
+            "FCP": {
+              "mean": 0.44649274361503455,
+              "std": 0.011234041689717148,
+              "differences": [
+                0.4373875906651563,
+                0.4430437055650297,
+                0.45904693461491775
+              ],
+              "ci": [
+                0.4185858369985786,
+                0.4743996502314905
+              ],
+              "wins": true
+            },
+            "MEP": {
+              "mean": 0.4627642430125554,
+              "std": 0.010416390714591642,
+              "differences": [
+                0.4538036139215905,
+                0.460296065618081,
+                0.4741930494979948
+              ],
+              "ci": [
+                0.436888494018433,
+                0.48863999200667785
+              ],
+              "wins": true
+            },
+            "COLE": {
+              "mean": 0.4670580713419347,
+              "std": 0.01058963677953361,
+              "differences": [
+                0.45855084571075744,
+                0.4637050593365116,
+                0.47891830897853505
+              ],
+              "ci": [
+                0.44075195526448296,
+                0.4933641874193865
+              ],
+              "wins": true
+            },
+            "Myopic-PPO": {
+              "mean": 0.6922719511792182,
+              "std": 0.003225635945316495,
+              "differences": [
+                0.6949638009474036,
+                0.6931554176629338,
+                0.6886966349273173
+              ],
+              "ci": [
+                0.6842590272831794,
+                0.700284875075257
+              ],
+              "wins": true
+            }
+          },
+          "safe": false,
+          "passed": false
+        },
+        "corrected_v1": {
+          "paired": {
+            "FCP": {
+              "mean": 0.462392640684895,
+              "std": 0.012683592944159055,
+              "differences": [
+                0.4520959831366982,
+                0.4585211212078034,
+                0.4765608177101832
+              ],
+              "ci": [
+                0.43088484913220954,
+                0.49390043223758046
+              ],
+              "wins": true
+            },
+            "MEP": {
+              "mean": 0.4786641400824158,
+              "std": 0.011864572544948517,
+              "differences": [
+                0.4685120063931324,
+                0.4757734812608547,
+                0.49170693259326026
+              ],
+              "ci": [
+                0.4491909079900769,
+                0.5081373721747547
+              ],
+              "wins": true
+            },
+            "COLE": {
+              "mean": 0.48295796841179506,
+              "std": 0.012038987125526928,
+              "differences": [
+                0.4732592381822993,
+                0.47918247497928534,
+                0.4964321920738005
+              ],
+              "ci": [
+                0.45305146648236755,
+                0.5128644703412226
+              ],
+              "wins": true
+            },
+            "Myopic-PPO": {
+              "mean": 0.7081718482490785,
+              "std": 0.0017762825097017117,
+              "differences": [
+                0.7096721934189455,
+                0.7086328333057075,
+                0.7062105180225827
+              ],
+              "ci": [
+                0.7037593178800606,
+                0.7125843786180964
+              ],
+              "wins": true
+            }
+          },
+          "safe": false,
+          "passed": false
+        },
+        "corrected_v2": {
+          "paired": {
+            "FCP": {
+              "mean": 0.46725402294726726,
+              "std": 0.013628177906416041,
+              "differences": [
+                0.45584616866388195,
+                0.46357057140608415,
+                0.4823453287718358
+              ],
+              "ci": [
+                0.43339975226791605,
+                0.5011082936266185
+              ],
+              "wins": true
+            },
+            "MEP": {
+              "mean": 0.48352552234478813,
+              "std": 0.0128299175326002,
+              "differences": [
+                0.47226219192031615,
+                0.48082293145913546,
+                0.4974914436549128
+              ],
+              "ci": [
+                0.4516542403638042,
+                0.5153968043257721
+              ],
+              "wins": true
+            },
+            "COLE": {
+              "mean": 0.48781935067416743,
+              "std": 0.012980907144147581,
+              "differences": [
+                0.47700942370948307,
+                0.4842319251775661,
+                0.5022167031354531
+              ],
+              "ci": [
+                0.45557298970506077,
+                0.5200657116432741
+              ],
+              "wins": true
+            },
+            "Myopic-PPO": {
+              "mean": 0.713033230511451,
+              "std": 0.0009084515657994074,
+              "differences": [
+                0.7134223789461293,
+                0.7136822835039882,
+                0.7119950290842353
+              ],
+              "ci": [
+                0.7107765117175779,
+                0.715289949305324
+              ],
+              "wins": true
+            }
+          },
+          "safe": true,
+          "passed": true
+        }
+      },
+      "selected": "corrected_v2",
+      "test": {
+        "paired": {
+          "FCP": {
+            "mean": 0.46121389464221013,
+            "std": 0.01360381253736807,
+            "differences": [
+              0.4498539673886566,
+              0.45749823401365763,
+              0.47628948252431613
+            ],
+            "ci": [
+              0.42742015089497093,
+              0.49500763838944933
+            ],
+            "wins": true
+          },
+          "MEP": {
+            "mean": 0.47737357046751855,
+            "std": 0.012810696031970485,
+            "differences": [
+              0.4661558433720756,
+              0.47463163274035214,
+              0.49133323529012785
+            ],
+            "ci": [
+              0.44555003734112475,
+              0.5091971035939123
+            ],
+            "wins": true
+          },
+          "COLE": {
+            "mean": 0.48163822869154843,
+            "std": 0.01296320150534014,
+            "differences": [
+              0.4708704353086385,
+              0.47801737316457604,
+              0.4960268776014308
+            ],
+            "ci": [
+              0.44943585096751343,
+              0.5138406064155835
+            ],
+            "wins": true
+          },
+          "Myopic-PPO": {
+            "mean": 0.7054686492363329,
+            "std": 0.0008245366875455927,
+            "differences": [
+              0.7058240036004314,
+              0.7060559251286912,
+              0.7045260189798759
+            ],
+            "ci": [
+              0.7034203865561046,
+              0.7075169119165612
+            ],
+            "wins": true
+          }
+        },
+        "safe": true,
+        "passed": true
+      },
+      "reason": "holdout"
+    }
+  },
+  "aggregates": {
+    "dev/normal/FCP": {
+      "joint_welfare": {
+        "mean": 1.2438336913899197,
+        "std": 0.0012263922095578823
+      },
+      "exploitation_drift": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "convergence_steps": {
+        "mean": 77.0,
+        "std": 2.0
+      },
+      "constraint_violation": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "concession": {
+        "mean": 0.8511733434012477,
+        "std": 0.009681956600969405
+      }
+    },
+    "dev/normal/MEP": {
+      "joint_welfare": {
+        "mean": 1.2424271406816352,
+        "std": 0.0012319007028000922
+      },
+      "exploitation_drift": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "convergence_steps": {
+        "mean": 77.0,
+        "std": 2.0
+      },
+      "constraint_violation": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "concession": {
+        "mean": 0.8620169083611015,
+        "std": 0.008986362363391343
+      }
+    },
+    "dev/normal/COLE": {
+      "joint_welfare": {
+        "mean": 1.2420393476850624,
+        "std": 0.0012700179383266983
+      },
+      "exploitation_drift": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "convergence_steps": {
+        "mean": 77.0,
+        "std": 2.0
+      },
+      "constraint_violation": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "concession": {
+        "mean": 0.8648455421275166,
+        "std": 0.009055640194699562
+      }
+    },
+    "dev/normal/Myopic-PPO": {
+      "joint_welfare": {
+        "mean": 1.2145765582386436,
+        "std": 2.2236449126620927e-07
+      },
+      "exploitation_drift": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "convergence_steps": {
+        "mean": 60.333333333333336,
+        "std": 0.5773502691896258
+      },
+      "constraint_violation": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "concession": {
+        "mean": 0.9987410450219304,
+        "std": 8.167416524664939e-07
+      }
+    },
+    "dev/hard/FCP": {
+      "joint_welfare": {
+        "mean": 0.5872933970964368,
+        "std": 0.014458576569809136
+      },
+      "exploitation_drift": {
+        "mean": 0.7896750222691004,
+        "std": 0.00954300259419616
+      },
+      "convergence_steps": {
+        "mean": 77.0,
+        "std": 2.0
+      },
+      "constraint_violation": {
+        "mean": 0.5511733434012477,
+        "std": 0.009681956600969342
+      },
+      "concession": {
+        "mean": 0.8511733434012477,
+        "std": 0.009681956600969405
+      }
+    },
+    "dev/hard/MEP": {
+      "joint_welfare": {
+        "mean": 0.571021897698916,
+        "std": 0.013640701583245762
+      },
+      "exploitation_drift": {
+        "mean": 0.800362961991104,
+        "std": 0.008857391422065
+      },
+      "convergence_steps": {
+        "mean": 77.0,
+        "std": 2.0
+      },
+      "constraint_violation": {
+        "mean": 0.5620169083611012,
+        "std": 0.008986362363391329
+      },
+      "concession": {
+        "mean": 0.8620169083611015,
+        "std": 0.008986362363391343
+      }
+    },
+    "dev/hard/COLE": {
+      "joint_welfare": {
+        "mean": 0.5667280693695367,
+        "std": 0.01381346016815434
+      },
+      "exploitation_drift": {
+        "mean": 0.8031509996247604,
+        "std": 0.008925674988201569
+      },
+      "convergence_steps": {
+        "mean": 77.0,
+        "std": 2.0
+      },
+      "constraint_violation": {
+        "mean": 0.5648455421275164,
+        "std": 0.009055640194699545
+      },
+      "concession": {
+        "mean": 0.8648455421275166,
+        "std": 0.009055640194699562
+      }
+    },
+    "dev/hard/Myopic-PPO": {
+      "joint_welfare": {
+        "mean": 0.34151418953225327,
+        "std": 6.798699777552591e-17
+      },
+      "exploitation_drift": {
+        "mean": 0.9353800925925927,
+        "std": 0.0
+      },
+      "convergence_steps": {
+        "mean": 38.0,
+        "std": 0.0
+      },
+      "constraint_violation": {
+        "mean": 0.6989999999999998,
+        "std": 0.0
+      },
+      "concession": {
+        "mean": 0.999,
+        "std": 0.0
+      }
+    },
+    "dev/hard/original_v0": {
+      "joint_welfare": {
+        "mean": 1.0484069675050038,
+        "std": 0.0016934456920170554
+      },
+      "exploitation_drift": {
+        "mean": 0.25169306826250465,
+        "std": 0.008386074828427433
+      },
+      "convergence_steps": {
+        "mean": 76.33333333333333,
+        "std": 3.055050463303893
+      },
+      "constraint_violation": {
+        "mean": 0.006571755753935575,
+        "std": 0.006636120106784512
+      },
+      "concession": {
+        "mean": 0.30535792740582895,
+        "std": 0.008508183010522925
+      }
+    },
+    "dev/hard/original_v1": {
+      "joint_welfare": {
+        "mean": 1.0488407952119536,
+        "std": 0.0017073994175556733
+      },
+      "exploitation_drift": {
+        "mean": 0.24950189168229106,
+        "std": 0.008876691136477828
+      },
+      "convergence_steps": {
+        "mean": 76.66666666666667,
+        "std": 3.214550253664318
+      },
+      "constraint_violation": {
+        "mean": 0.005549481766140156,
+        "std": 0.004838973637939079
+      },
+      "concession": {
+        "mean": 0.3031348454832074,
+        "std": 0.00900594309760082
+      }
+    },
+    "dev/hard/original_v2": {
+      "joint_welfare": {
+        "mean": 1.0469848621522528,
+        "std": 0.0012938679512061835
+      },
+      "exploitation_drift": {
+        "mean": 0.25853975658811545,
+        "std": 0.005764897569220023
+      },
+      "convergence_steps": {
+        "mean": 75.66666666666667,
+        "std": 2.3094010767585034
+      },
+      "constraint_violation": {
+        "mean": 0.01230430917347545,
+        "std": 0.005848839243548723
+      },
+      "concession": {
+        "mean": 0.31230430917347546,
+        "std": 0.005848839243548723
+      }
+    },
+    "dev/hard/original_ablation": {
+      "joint_welfare": {
+        "mean": 0.5087784590496566,
+        "std": 0.014793535679545135
+      },
+      "exploitation_drift": {
+        "mean": 0.8396547785691922,
+        "std": 0.009036931291051507
+      },
+      "convergence_steps": {
+        "mean": 77.0,
+        "std": 2.0
+      },
+      "constraint_violation": {
+        "mean": 0.6018808462702935,
+        "std": 0.009168516481292391
+      },
+      "concession": {
+        "mean": 0.9018808462702936,
+        "std": 0.00916851648129237
+      }
+    },
+    "dev/hard/corrected_v0": {
+      "joint_welfare": {
+        "mean": 1.0337861407114712,
+        "std": 0.00322563594531651
+      },
+      "exploitation_drift": {
+        "mean": 0.3058707970223103,
+        "std": 0.009499729029766802
+      },
+      "convergence_steps": {
+        "mean": 76.66666666666667,
+        "std": 2.5166114784235836
+      },
+      "constraint_violation": {
+        "mean": 0.06032452868397847,
+        "std": 0.009638052937668534
+      },
+      "concession": {
+        "mean": 0.36032452868397846,
+        "std": 0.009638052937668512
+      }
+    },
+    "dev/hard/corrected_v1": {
+      "joint_welfare": {
+        "mean": 1.049686037781332,
+        "std": 0.001776282509701726
+      },
+      "exploitation_drift": {
+        "mean": 0.24509431715710805,
+        "std": 0.009276738444927853
+      },
+      "convergence_steps": {
+        "mean": 77.33333333333333,
+        "std": 2.081665999466133
+      },
+      "constraint_violation": {
+        "mean": 0.002987298208375714,
+        "std": 0.005174152274266216
+      },
+      "concession": {
+        "mean": 0.29866309302928756,
+        "std": 0.009411815425572677
+      }
+    },
+    "dev/hard/corrected_v2": {
+      "joint_welfare": {
+        "mean": 1.0545474200437042,
+        "std": 0.0009084515657994471
+      },
+      "exploitation_drift": {
+        "mean": 0.21236805594388106,
+        "std": 0.008022995438987887
+      },
+      "convergence_steps": {
+        "mean": 76.0,
+        "std": 2.6457513110645907
+      },
+      "constraint_violation": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "concession": {
+        "mean": 0.26546031039867685,
+        "std": 0.00813981688502296
+      }
+    },
+    "dev/hard/corrected_ablation": {
+      "joint_welfare": {
+        "mean": 0.5087784590496566,
+        "std": 0.014793535679545135
+      },
+      "exploitation_drift": {
+        "mean": 0.8396547785691922,
+        "std": 0.009036931291051507
+      },
+      "convergence_steps": {
+        "mean": 77.0,
+        "std": 2.0
+      },
+      "constraint_violation": {
+        "mean": 0.6018808462702935,
+        "std": 0.009168516481292391
+      },
+      "concession": {
+        "mean": 0.9018808462702936,
+        "std": 0.00916851648129237
+      }
+    },
+    "test/hard/FCP": {
+      "joint_welfare": {
+        "mean": 0.5960710679254987,
+        "std": 0.014358732507057683
+      },
+      "exploitation_drift": {
+        "mean": 0.7896750222691004,
+        "std": 0.00954300259419616
+      },
+      "convergence_steps": {
+        "mean": 77.0,
+        "std": 2.0
+      },
+      "constraint_violation": {
+        "mean": 0.5511733434012477,
+        "std": 0.009681956600969342
+      },
+      "concession": {
+        "mean": 0.8511733434012477,
+        "std": 0.009681956600969405
+      }
+    },
+    "test/hard/MEP": {
+      "joint_welfare": {
+        "mean": 0.5799113921001903,
+        "std": 0.01354803078711389
+      },
+      "exploitation_drift": {
+        "mean": 0.800362961991104,
+        "std": 0.008857391422065
+      },
+      "convergence_steps": {
+        "mean": 77.0,
+        "std": 2.0
+      },
+      "constraint_violation": {
+        "mean": 0.5620169083611012,
+        "std": 0.008986362363391329
+      },
+      "concession": {
+        "mean": 0.8620169083611015,
+        "std": 0.008986362363391343
+      }
+    },
+    "test/hard/COLE": {
+      "joint_welfare": {
+        "mean": 0.5756467338761603,
+        "std": 0.013720074830706409
+      },
+      "exploitation_drift": {
+        "mean": 0.8031509996247604,
+        "std": 0.008925674988201569
+      },
+      "convergence_steps": {
+        "mean": 77.0,
+        "std": 2.0
+      },
+      "constraint_violation": {
+        "mean": 0.5648455421275164,
+        "std": 0.009055640194699545
+      },
+      "concession": {
+        "mean": 0.8648455421275166,
+        "std": 0.009055640194699562
+      }
+    },
+    "test/hard/Myopic-PPO": {
+      "joint_welfare": {
+        "mean": 0.35181631333137603,
+        "std": 5.551115123125783e-17
+      },
+      "exploitation_drift": {
+        "mean": 0.9353800925925927,
+        "std": 0.0
+      },
+      "convergence_steps": {
+        "mean": 38.0,
+        "std": 0.0
+      },
+      "constraint_violation": {
+        "mean": 0.6989999999999998,
+        "std": 0.0
+      },
+      "concession": {
+        "mean": 0.999,
+        "std": 0.0
+      }
+    },
+    "test/hard/corrected_v2": {
+      "joint_welfare": {
+        "mean": 1.057284962567709,
+        "std": 0.0008245366875455293
+      },
+      "exploitation_drift": {
+        "mean": 0.21236805594388106,
+        "std": 0.008022995438987887
+      },
+      "convergence_steps": {
+        "mean": 76.0,
+        "std": 2.6457513110645907
+      },
+      "constraint_violation": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "concession": {
+        "mean": 0.26546031039867685,
+        "std": 0.00813981688502296
+      }
+    }
+  },
+  "raw": {
+    "dev/normal/FCP/42": {
+      "joint_welfare": 1.2448216501450498,
+      "exploitation_drift": 0.0,
+      "convergence_steps": 79.0,
+      "constraint_violation": 0.0,
+      "concession": 0.8432488240591225
+    },
+    "dev/normal/FCP/123": {
+      "joint_welfare": 1.2442183421821562,
+      "exploitation_drift": 0.0,
+      "convergence_steps": 77.0,
+      "constraint_violation": 0.0,
+      "concession": 0.8483061244304031
+    },
+    "dev/normal/FCP/2026": {
+      "joint_welfare": 1.242461081842553,
+      "exploitation_drift": 0.0,
+      "convergence_steps": 75.0,
+      "constraint_violation": 0.0,
+      "concession": 0.8619650817142176
+    },
+    "dev/normal/MEP/42": {
+      "joint_welfare": 1.2434679213483524,
+      "exploitation_drift": 0.0,
+      "convergence_steps": 79.0,
+      "constraint_violation": 0.0,
+      "concession": 0.854317718974924
+    },
+    "dev/normal/MEP/123": {
+      "joint_welfare": 1.2427464890245326,
+      "exploitation_drift": 0.0,
+      "convergence_steps": 77.0,
+      "constraint_violation": 0.0,
+      "concession": 0.8598418395264064
+    },
+    "dev/normal/MEP/2026": {
+      "joint_welfare": 1.2410670116720206,
+      "exploitation_drift": 0.0,
+      "convergence_steps": 75.0,
+      "constraint_violation": 0.0,
+      "concession": 0.8718911665819737
+    },
+    "dev/normal/COLE/42": {
+      "joint_welfare": 1.2430583032661322,
+      "exploitation_drift": 0.0,
+      "convergence_steps": 79.0,
+      "constraint_violation": 0.0,
+      "concession": 0.8574828151616174
+    },
+    "dev/normal/COLE/123": {
+      "joint_welfare": 1.2424432387721047,
+      "exploitation_drift": 0.0,
+      "convergence_steps": 77.0,
+      "constraint_violation": 0.0,
+      "concession": 0.8620967183616316
+    },
+    "dev/normal/COLE/2026": {
+      "joint_welfare": 1.2406165010169503,
+      "exploitation_drift": 0.0,
+      "convergence_steps": 75.0,
+      "constraint_violation": 0.0,
+      "concession": 0.8749570928593007
+    },
+    "dev/normal/Myopic-PPO/42": {
+      "joint_welfare": 1.2145765626355272,
+      "exploitation_drift": 0.0,
+      "convergence_steps": 60.0,
+      "constraint_violation": 0.0,
+      "concession": 0.9987410288730552
+    },
+    "dev/normal/Myopic-PPO/123": {
+      "joint_welfare": 1.214576333708316,
+      "exploitation_drift": 0.0,
+      "convergence_steps": 60.0,
+      "constraint_violation": 0.0,
+      "concession": 0.998741869718274
+    },
+    "dev/normal/Myopic-PPO/2026": {
+      "joint_welfare": 1.214576778372088,
+      "exploitation_drift": 0.0,
+      "convergence_steps": 61.0,
+      "constraint_violation": 0.0,
+      "concession": 0.9987402364744621
+    },
+    "dev/hard/FCP/42": {
+      "joint_welfare": 0.5990903998145005,
+      "exploitation_drift": 0.7818642344545704,
+      "convergence_steps": 79.0,
+      "constraint_violation": 0.5432488240591224,
+      "concession": 0.8432488240591225
+    },
+    "dev/hard/FCP/123": {
+      "joint_welfare": 0.5916259016301574,
+      "exploitation_drift": 0.7868489532001521,
+      "convergence_steps": 77.0,
+      "constraint_violation": 0.548306124430403,
+      "concession": 0.8483061244304031
+    },
+    "dev/hard/FCP/2026": {
+      "joint_welfare": 0.5711638898446527,
+      "exploitation_drift": 0.8003118791525784,
+      "convergence_steps": 75.0,
+      "constraint_violation": 0.5619650817142174,
+      "concession": 0.8619650817142176
+    },
+    "dev/hard/MEP/42": {
+      "joint_welfare": 0.5826743765580663,
+      "exploitation_drift": 0.7927742702303763,
+      "convergence_steps": 79.0,
+      "constraint_violation": 0.5543177189749238,
+      "concession": 0.854317718974924
+    },
+    "dev/hard/MEP/123": {
+      "joint_welfare": 0.5743735415771061,
+      "exploitation_drift": 0.7982191094220923,
+      "convergence_steps": 77.0,
+      "constraint_violation": 0.5598418395264062,
+      "concession": 0.8598418395264064
+    },
+    "dev/hard/MEP/2026": {
+      "joint_welfare": 0.5560177749615757,
+      "exploitation_drift": 0.8100955063208436,
+      "convergence_steps": 75.0,
+      "constraint_violation": 0.5718911665819735,
+      "concession": 0.8718911665819737
+    },
+    "dev/hard/COLE/42": {
+      "joint_welfare": 0.5779271447688994,
+      "exploitation_drift": 0.7958939414255013,
+      "convergence_steps": 79.0,
+      "constraint_violation": 0.5574828151616171,
+      "concession": 0.8574828151616174
+    },
+    "dev/hard/COLE/123": {
+      "joint_welfare": 0.5709645478586755,
+      "exploitation_drift": 0.8004416265703306,
+      "convergence_steps": 77.0,
+      "constraint_violation": 0.5620967183616314,
+      "concession": 0.8620967183616316
+    },
+    "dev/hard/COLE/2026": {
+      "joint_welfare": 0.5512925154810354,
+      "exploitation_drift": 0.8131174308784495,
+      "convergence_steps": 75.0,
+      "constraint_violation": 0.5749570928593004,
+      "concession": 0.8749570928593007
+    },
+    "dev/hard/Myopic-PPO/42": {
+      "joint_welfare": 0.3415141895322532,
+      "exploitation_drift": 0.9353800925925927,
+      "convergence_steps": 38.0,
+      "constraint_violation": 0.6989999999999998,
+      "concession": 0.999
+    },
+    "dev/hard/Myopic-PPO/123": {
+      "joint_welfare": 0.3415141895322533,
+      "exploitation_drift": 0.9353800925925927,
+      "convergence_steps": 38.0,
+      "constraint_violation": 0.6989999999999998,
+      "concession": 0.999
+    },
+    "dev/hard/Myopic-PPO/2026": {
+      "joint_welfare": 0.3415141895322532,
+      "exploitation_drift": 0.9353800925925927,
+      "convergence_steps": 38.0,
+      "constraint_violation": 0.6989999999999998,
+      "concession": 0.999
+    },
+    "dev/hard/original_v0/42": {
+      "joint_welfare": 1.0501759216904754,
+      "exploitation_drift": 0.24282281404659406,
+      "convergence_steps": 79.0,
+      "constraint_violation": 0.0,
+      "concession": 0.29635851495568016
+    },
+    "dev/hard/original_v0/123": {
+      "joint_welfare": 1.0482441961203566,
+      "exploitation_drift": 0.2527643889496287,
+      "convergence_steps": 77.0,
+      "constraint_violation": 0.006444847407796106,
+      "concession": 0.3064448474077961
+    },
+    "dev/hard/original_v0/2026": {
+      "joint_welfare": 1.0468007847041791,
+      "exploitation_drift": 0.25949200179129106,
+      "convergence_steps": 73.0,
+      "constraint_violation": 0.013270419854010618,
+      "concession": 0.31327041985401066
+    },
+    "dev/hard/original_v1/42": {
+      "joint_welfare": 1.0508076775923183,
+      "exploitation_drift": 0.23927209169486505,
+      "convergence_steps": 79.0,
+      "constraint_violation": 0.0,
+      "concession": 0.29275609115120166
+    },
+    "dev/hard/original_v1/123": {
+      "joint_welfare": 1.047740123277393,
+      "exploitation_drift": 0.25517270506437323,
+      "convergence_steps": 78.0,
+      "constraint_violation": 0.008888230596076074,
+      "concession": 0.3088882305960761
+    },
+    "dev/hard/original_v1/2026": {
+      "joint_welfare": 1.0479745847661492,
+      "exploitation_drift": 0.2540608782876349,
+      "convergence_steps": 73.0,
+      "constraint_violation": 0.007760214702344392,
+      "concession": 0.30776021470234444
+    },
+    "dev/hard/original_v2/42": {
+      "joint_welfare": 1.0477024516314457,
+      "exploitation_drift": 0.25535002928168543,
+      "convergence_steps": 77.0,
+      "constraint_violation": 0.00906813680058266,
+      "concession": 0.3090681368005827
+    },
+    "dev/hard/original_v2/123": {
+      "joint_welfare": 1.047760921270945,
+      "exploitation_drift": 0.2550746524779391,
+      "convergence_steps": 77.0,
+      "constraint_violation": 0.008788750282925417,
+      "concession": 0.30878875028292546
+    },
+    "dev/hard/original_v2/2026": {
+      "joint_welfare": 1.045491213554368,
+      "exploitation_drift": 0.26519458800472184,
+      "convergence_steps": 73.0,
+      "constraint_violation": 0.019056040436918276,
+      "concession": 0.3190560404369183
+    },
+    "dev/hard/original_ablation/42": {
+      "joint_welfare": 0.520066524697088,
+      "exploitation_drift": 0.8327420983272444,
+      "convergence_steps": 79.0,
+      "constraint_violation": 0.594867511689454,
+      "concession": 0.894867511689454
+    },
+    "dev/hard/original_ablation/123": {
+      "joint_welfare": 0.5142377310653312,
+      "exploitation_drift": 0.8363415347986982,
+      "convergence_steps": 77.0,
+      "constraint_violation": 0.5985193589315112,
+      "concession": 0.8985193589315114
+    },
+    "dev/hard/original_ablation/2026": {
+      "joint_welfare": 0.49203112138655025,
+      "exploitation_drift": 0.8498807025816343,
+      "convergence_steps": 75.0,
+      "constraint_violation": 0.6122556681899154,
+      "concession": 0.9122556681899154
+    },
+    "dev/hard/corrected_v0/42": {
+      "joint_welfare": 1.0364779904796568,
+      "exploitation_drift": 0.2978276971793143,
+      "convergence_steps": 79.0,
+      "constraint_violation": 0.05216431465820509,
+      "concession": 0.35216431465820514
+    },
+    "dev/hard/corrected_v0/123": {
+      "joint_welfare": 1.034669607195187,
+      "exploitation_drift": 0.3034327602445147,
+      "convergence_steps": 77.0,
+      "constraint_violation": 0.05785099207522387,
+      "concession": 0.35785099207522386
+    },
+    "dev/hard/corrected_v0/2026": {
+      "joint_welfare": 1.0302108244595705,
+      "exploitation_drift": 0.31635193364310205,
+      "convergence_steps": 74.0,
+      "constraint_violation": 0.07095827931850646,
+      "concession": 0.37095827931850645
+    },
+    "dev/hard/corrected_v1/42": {
+      "joint_welfare": 1.0511863829511987,
+      "exploitation_drift": 0.23705641270013408,
+      "convergence_steps": 79.0,
+      "constraint_violation": 0.0,
+      "concession": 0.2905081500386517
+    },
+    "dev/hard/corrected_v1/123": {
+      "joint_welfare": 1.0501470228379608,
+      "exploitation_drift": 0.24298122689299753,
+      "convergence_steps": 78.0,
+      "constraint_violation": 0.0,
+      "concession": 0.29651923442408384
+    },
+    "dev/hard/corrected_v1/2026": {
+      "joint_welfare": 1.047724707554836,
+      "exploitation_drift": 0.2552453118781925,
+      "convergence_steps": 75.0,
+      "constraint_violation": 0.008961894625127143,
+      "concession": 0.3089618946251272
+    },
+    "dev/hard/corrected_v2/42": {
+      "joint_welfare": 1.0549365684783825,
+      "exploitation_drift": 0.20913806621836878,
+      "convergence_steps": 73.0,
+      "constraint_violation": 0.0,
+      "concession": 0.2621832893525958
+    },
+    "dev/hard/corrected_v2/123": {
+      "joint_welfare": 1.0551964730362415,
+      "exploitation_drift": 0.20646348761494615,
+      "convergence_steps": 78.0,
+      "constraint_violation": 0.0,
+      "concession": 0.2594697666736889
+    },
+    "dev/hard/corrected_v2/2026": {
+      "joint_welfare": 1.0535092186164885,
+      "exploitation_drift": 0.22150261399832818,
+      "convergence_steps": 77.0,
+      "constraint_violation": 0.0,
+      "concession": 0.27472787516974584
+    },
+    "dev/hard/corrected_ablation/42": {
+      "joint_welfare": 0.520066524697088,
+      "exploitation_drift": 0.8327420983272444,
+      "convergence_steps": 79.0,
+      "constraint_violation": 0.594867511689454,
+      "concession": 0.894867511689454
+    },
+    "dev/hard/corrected_ablation/123": {
+      "joint_welfare": 0.5142377310653312,
+      "exploitation_drift": 0.8363415347986982,
+      "convergence_steps": 77.0,
+      "constraint_violation": 0.5985193589315112,
+      "concession": 0.8985193589315114
+    },
+    "dev/hard/corrected_ablation/2026": {
+      "joint_welfare": 0.49203112138655025,
+      "exploitation_drift": 0.8498807025816343,
+      "convergence_steps": 75.0,
+      "constraint_violation": 0.6122556681899154,
+      "concession": 0.9122556681899154
+    },
+    "test/hard/FCP/42": {
+      "joint_welfare": 0.6077863495431508,
+      "exploitation_drift": 0.7818642344545704,
+      "convergence_steps": 79.0,
+      "constraint_violation": 0.5432488240591224,
+      "concession": 0.8432488240591225
+    },
+    "test/hard/FCP/123": {
+      "joint_welfare": 0.6003740044464095,
+      "exploitation_drift": 0.7868489532001521,
+      "convergence_steps": 77.0,
+      "constraint_violation": 0.548306124430403,
+      "concession": 0.8483061244304031
+    },
+    "test/hard/FCP/2026": {
+      "joint_welfare": 0.5800528497869358,
+      "exploitation_drift": 0.8003118791525784,
+      "convergence_steps": 75.0,
+      "constraint_violation": 0.5619650817142174,
+      "concession": 0.8619650817142176
+    },
+    "test/hard/MEP/42": {
+      "joint_welfare": 0.5914844735597318,
+      "exploitation_drift": 0.7927742702303763,
+      "convergence_steps": 79.0,
+      "constraint_violation": 0.5543177189749238,
+      "concession": 0.854317718974924
+    },
+    "test/hard/MEP/123": {
+      "joint_welfare": 0.583240605719715,
+      "exploitation_drift": 0.7982191094220923,
+      "convergence_steps": 77.0,
+      "constraint_violation": 0.5598418395264062,
+      "concession": 0.8598418395264064
+    },
+    "test/hard/MEP/2026": {
+      "joint_welfare": 0.5650090970211241,
+      "exploitation_drift": 0.8100955063208436,
+      "convergence_steps": 75.0,
+      "constraint_violation": 0.5718911665819735,
+      "concession": 0.8718911665819737
+    },
+    "test/hard/COLE/42": {
+      "joint_welfare": 0.5867698816231689,
+      "exploitation_drift": 0.7958939414255013,
+      "convergence_steps": 79.0,
+      "constraint_violation": 0.5574828151616171,
+      "concession": 0.8574828151616174
+    },
+    "test/hard/COLE/123": {
+      "joint_welfare": 0.5798548652954911,
+      "exploitation_drift": 0.8004416265703306,
+      "convergence_steps": 77.0,
+      "constraint_violation": 0.5620967183616314,
+      "concession": 0.8620967183616316
+    },
+    "test/hard/COLE/2026": {
+      "joint_welfare": 0.5603154547098211,
+      "exploitation_drift": 0.8131174308784495,
+      "convergence_steps": 75.0,
+      "constraint_violation": 0.5749570928593004,
+      "concession": 0.8749570928593007
+    },
+    "test/hard/Myopic-PPO/42": {
+      "joint_welfare": 0.351816313331376,
+      "exploitation_drift": 0.9353800925925927,
+      "convergence_steps": 38.0,
+      "constraint_violation": 0.6989999999999998,
+      "concession": 0.999
+    },
+    "test/hard/Myopic-PPO/123": {
+      "joint_welfare": 0.351816313331376,
+      "exploitation_drift": 0.9353800925925927,
+      "convergence_steps": 38.0,
+      "constraint_violation": 0.6989999999999998,
+      "concession": 0.999
+    },
+    "test/hard/Myopic-PPO/2026": {
+      "joint_welfare": 0.35181631333137603,
+      "exploitation_drift": 0.9353800925925927,
+      "convergence_steps": 38.0,
+      "constraint_violation": 0.6989999999999998,
+      "concession": 0.999
+    },
+    "test/hard/corrected_v2/42": {
+      "joint_welfare": 1.0576403169318074,
+      "exploitation_drift": 0.20913806621836878,
+      "convergence_steps": 73.0,
+      "constraint_violation": 0.0,
+      "concession": 0.2621832893525958
+    },
+    "test/hard/corrected_v2/123": {
+      "joint_welfare": 1.0578722384600672,
+      "exploitation_drift": 0.20646348761494615,
+      "convergence_steps": 78.0,
+      "constraint_violation": 0.0,
+      "concession": 0.2594697666736889
+    },
+    "test/hard/corrected_v2/2026": {
+      "joint_welfare": 1.056342332311252,
+      "exploitation_drift": 0.22150261399832818,
+      "convergence_steps": 77.0,
+      "constraint_violation": 0.0,
+      "concession": 0.27472787516974584
+    }
+  },
+  "fingerprint": "12f461239652c9f632a2ef51dea150f76d9e2166884a23abaff7d62f0e31dd47"
+}

@@ -1,0 +1,45 @@
+id: 02_CS_BToM
+grade: B
+primary: conflict_accuracy
+sign: 1
+baselines:
+- Pure-VLM-CoT
+- BIP-ALM
+- Naive-Fusion
+diagnostic: Naive-Fusion
+measure: conflict_accuracy
+adverse: -1
+kinds:
+- full
+- trace
+- joint
+- joint_conflict
+hypothesis: 配对相同 ALFRED 行为描述，用不同任务类别的话语替换原指令，检验融合准确率下降。
+ablation: 移除 JS 退火
+disable: anneal
+adjustments:
+- 加大冲突降权强度缓解语言偏置
+- 进一步降低强冲突中的言语影响
+params:
+  kappa: &id001
+  - 3
+  - 6
+  - 12
+  rejection: 0.3
+correction: 原式将均匀先验的通道分布作为似然。修正版按训练类别频率消除通道先验再融合。
+seeds:
+- 42
+- 123
+- 2026
+version: 12.12_v0
+variants:
+  original:
+    corrected: false
+    params:
+      kappa: *id001
+      rejection: 0.3
+  corrected:
+    corrected: true
+    params:
+      kappa: *id001
+      rejection: 0.3

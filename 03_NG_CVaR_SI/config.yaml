@@ -1,0 +1,54 @@
+id: 03_NG_CVaR_SI
+grade: C
+primary: cvar_05
+sign: 1
+baselines:
+- Reflexion
+- Online-DPO
+- PPO-Lagrangian
+diagnostic: Online-DPO
+measure: cvar_05
+adverse: -1
+kinds:
+- full
+hypothesis: 配对相同风险状态和策略初始化，在训练反馈中注入三成无关负反馈，检查干净评估的最差百分之五回报。
+ablation: 关闭 Huber 门
+disable: huber
+adjustments:
+- 收紧标准化残差门限降低极端污染
+- 减小策略步长控制尾部分位估计误差
+params:
+  delta: &id001
+  - 1.5
+  - 1
+  - 1
+  lr: &id002
+  - 0.03
+  - 0.03
+  - 0.012
+  alpha: 0.05
+  steps: 60
+  kl: 0.04
+correction: 原式联合随机梯度更新阈值。修正版精确求解当前混合分布的加权分位数。
+seeds:
+- 42
+- 123
+- 2026
+version: 12.12_v0
+variants:
+  original:
+    corrected: false
+    params:
+      delta: *id001
+      lr: *id002
+      alpha: 0.05
+      steps: 60
+      kl: 0.04
+  corrected:
+    corrected: true
+    params:
+      delta: *id001
+      lr: *id002
+      alpha: 0.05
+      steps: 60
+      kl: 0.04

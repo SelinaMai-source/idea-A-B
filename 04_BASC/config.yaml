@@ -1,0 +1,58 @@
+id: 04_BASC
+grade: C
+primary: joint_welfare
+sign: 1
+baselines:
+- FCP
+- MEP
+- COLE
+- Myopic-PPO
+diagnostic: Myopic-PPO
+measure: exploitation_drift
+adverse: 1
+kinds:
+- full
+hypothesis: 在相同的协作网格起点、请求和随机数下切换固定与可塑伙伴，验证短视妥协是否提高利用漂移。
+ablation: 去除隐式响应项
+disable: response
+adjustments:
+- 提高对偶步长以约束利用漂移
+- 减小领导者步长以抑制振荡
+params:
+  dual: &id001
+  - 0.1
+  - 0.3
+  - 0.3
+  lr: &id002
+  - 0.12
+  - 0.12
+  - 0.06
+  rho: 0.45
+  eta: 1
+  limit: 0.25
+  steps: 80
+correction: 原式使用近端最优响应的隐式导数。修正版将惯性系数计入单步响应导数。
+seeds:
+- 42
+- 123
+- 2026
+version: 12.12_v0
+variants:
+  original:
+    corrected: false
+    params:
+      dual: *id001
+      lr: *id002
+      rho: 0.45
+      eta: 1
+      limit: 0.25
+      steps: 80
+  corrected:
+    corrected: true
+    params:
+      dual: *id001
+      lr: *id002
+      rho: 0.45
+      eta: 1
+      limit: 0.25
+      steps: 80

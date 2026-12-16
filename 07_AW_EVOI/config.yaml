@@ -1,0 +1,49 @@
+id: 07_AW_EVOI
+grade: C
+primary: success
+sign: 1
+baselines:
+- Max-Entropy
+- DialFRED
+- KnowNo-Ask
+diagnostic: Max-Entropy
+measure: dropout
+adverse: 1
+kinds:
+- full
+- short
+hypothesis: 配对相同的省略指令和解答，在急躁状态将开放提问成本放大三倍，验证退出率是否上升。
+ablation: 取消情绪成本
+disable: cost
+adjustments:
+- 提高单位代价门槛，减少高成本追问
+- 提高代价幂次，优先短问
+params:
+  alpha: &id001
+  - 1
+  - 1
+  - 1.5
+  threshold: &id002
+  - 0.05
+  - 0.12
+  - 0.12
+  budget: 2.5
+correction: 原式按单步收益成本比排序。修正版枚举剩余预算内的两步澄清树。
+seeds:
+- 42
+- 123
+- 2026
+version: 12.12_v0
+variants:
+  original:
+    corrected: false
+    params:
+      alpha: *id001
+      threshold: *id002
+      budget: 2.5
+  corrected:
+    corrected: true
+    params:
+      alpha: *id001
+      threshold: *id002
+      budget: 2.5

@@ -1,0 +1,1074 @@
+{
+  "config": {
+    "id": "06_WHI_MEM",
+    "grade": "C",
+    "primary": "long_recall",
+    "sign": 1,
+    "baselines": [
+      "MemoryBank",
+      "Generative-Agents",
+      "RAG-Recency"
+    ],
+    "diagnostic": "MemoryBank",
+    "measure": "long_recall",
+    "adverse": -1,
+    "kinds": [
+      "full"
+    ],
+    "hypothesis": "配对相同永久约束和周习惯，增加短期心情记录的刷新频率，检查长期记忆召回下降。",
+    "ablation": "共享漂移率",
+    "disable": "drift",
+    "adjustments": [
+      "提高高风险陈旧条目的主动核实率",
+      "加快在线漂移估计适配近期偏好"
+    ],
+    "params": {
+      "threshold": [
+        0.2,
+        0.08,
+        0.08
+      ],
+      "em_rate": [
+        0.1,
+        0.1,
+        0.25
+      ],
+      "gamma": 0.9,
+      "capacity": 5,
+      "probes": 1,
+      "episodes": 50
+    },
+    "correction": "原式采用一阶边际指数。修正版采用有限状态单臂补贴方程的数值交点。",
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "version": "12.12_v0",
+    "variants": {
+      "original": {
+        "corrected": false,
+        "params": {
+          "threshold": [
+            0.2,
+            0.08,
+            0.08
+          ],
+          "em_rate": [
+            0.1,
+            0.1,
+            0.25
+          ],
+          "gamma": 0.9,
+          "capacity": 5,
+          "probes": 1,
+          "episodes": 50
+        }
+      },
+      "corrected": {
+        "corrected": true,
+        "params": {
+          "threshold": [
+            0.2,
+            0.08,
+            0.08
+          ],
+          "em_rate": [
+            0.1,
+            0.1,
+            0.25
+          ],
+          "gamma": 0.9,
+          "capacity": 5,
+          "probes": 1,
+          "episodes": 50
+        }
+      }
+    }
+  },
+  "counts": {
+    "train": 320,
+    "dev": 240,
+    "test": 240
+  },
+  "diagnosis": {
+    "mean": 0.257904761904762,
+    "std": 0.008858678822273116,
+    "differences": [
+      0.24895238095238104,
+      0.2666666666666667,
+      0.2580952380952382
+    ],
+    "ci": [
+      0.2358985837663421,
+      0.27991094004318195
+    ],
+    "wins": true
+  },
+  "confirmed": true,
+  "variants": {
+    "original": {
+      "status": "PASS (SOTA)",
+      "rounds": 0,
+      "validation": {
+        "original_v0": {
+          "paired": {
+            "MemoryBank": {
+              "mean": 0.5040634920634927,
+              "std": 0.004217804109267918,
+              "differences": [
+                0.5059047619047625,
+                0.5070476190476196,
+                0.4992380952380958
+              ],
+              "ci": [
+                0.49358588581501456,
+                0.5145410983119708
+              ],
+              "wins": true
+            },
+            "Generative-Agents": {
+              "mean": 0.3345396825396832,
+              "std": 0.02123816641741946,
+              "differences": [
+                0.3230476190476198,
+                0.3590476190476199,
+                0.32152380952381004
+              ],
+              "ci": [
+                0.28178115241439594,
+                0.38729821266497044
+              ],
+              "wins": true
+            },
+            "RAG-Recency": {
+              "mean": 0.5258412698412703,
+              "std": 0.010783935870761725,
+              "differences": [
+                0.5200000000000006,
+                0.5382857142857148,
+                0.5192380952380957
+              ],
+              "ci": [
+                0.499052488063946,
+                0.5526300516185947
+              ],
+              "wins": true
+            }
+          },
+          "safe": true,
+          "passed": true
+        }
+      },
+      "selected": "original_v0",
+      "test": {
+        "paired": {
+          "MemoryBank": {
+            "mean": 0.503492063492064,
+            "std": 0.006767491544061351,
+            "differences": [
+              0.5060952380952387,
+              0.5085714285714291,
+              0.49580952380952437
+            ],
+            "ci": [
+              0.48668068253371805,
+              0.5203034444504099
+            ],
+            "wins": true
+          },
+          "Generative-Agents": {
+            "mean": 0.35161904761904833,
+            "std": 0.026640122843649198,
+            "differences": [
+              0.3820952380952389,
+              0.3400000000000007,
+              0.3327619047619054
+            ],
+            "ci": [
+              0.285441313818298,
+              0.41779678141979865
+            ],
+            "wins": true
+          },
+          "RAG-Recency": {
+            "mean": 0.5226666666666673,
+            "std": 0.01820916516881337,
+            "differences": [
+              0.5430476190476197,
+              0.5169523809523815,
+              0.5080000000000006
+            ],
+            "ci": [
+              0.477432592771888,
+              0.5679007405614466
+            ],
+            "wins": true
+          }
+        },
+        "safe": true,
+        "passed": true
+      },
+      "reason": "holdout"
+    },
+    "corrected": {
+      "status": "PASS (SOTA)",
+      "rounds": 0,
+      "validation": {
+        "corrected_v0": {
+          "paired": {
+            "MemoryBank": {
+              "mean": 0.4969523809523815,
+              "std": 0.009855187291639266,
+              "differences": [
+                0.505333333333334,
+                0.49942857142857194,
+                0.4860952380952387
+              ],
+              "ci": [
+                0.47247073854516114,
+                0.5214340233596018
+              ],
+              "wins": true
+            },
+            "Generative-Agents": {
+              "mean": 0.3274285714285721,
+              "std": 0.02194695728889015,
+              "differences": [
+                0.32247619047619125,
+                0.35142857142857226,
+                0.3083809523809529
+              ],
+              "ci": [
+                0.27290930716974193,
+                0.3819478356874023
+              ],
+              "wins": true
+            },
+            "RAG-Recency": {
+              "mean": 0.5187301587301593,
+              "std": 0.01230059391790422,
+              "differences": [
+                0.519428571428572,
+                0.5306666666666672,
+                0.5060952380952386
+              ],
+              "ci": [
+                0.4881737895021453,
+                0.5492865279581732
+              ],
+              "wins": true
+            }
+          },
+          "safe": true,
+          "passed": true
+        }
+      },
+      "selected": "corrected_v0",
+      "test": {
+        "paired": {
+          "MemoryBank": {
+            "mean": 0.4975873015873021,
+            "std": 0.011448131409710436,
+            "differences": [
+              0.5060952380952386,
+              0.5020952380952387,
+              0.4845714285714291
+            ],
+            "ci": [
+              0.46914856662371934,
+              0.5260260365508849
+            ],
+            "wins": true
+          },
+          "Generative-Agents": {
+            "mean": 0.34571428571428636,
+            "std": 0.0320730458813759,
+            "differences": [
+              0.38209523809523877,
+              0.3335238095238103,
+              0.32152380952381016
+            ],
+            "ci": [
+              0.2660404229106492,
+              0.4253881485179235
+            ],
+            "wins": true
+          },
+          "RAG-Recency": {
+            "mean": 0.5167619047619053,
+            "std": 0.02377445035738825,
+            "differences": [
+              0.5430476190476196,
+              0.5104761904761911,
+              0.49676190476190524
+            ],
+            "ci": [
+              0.45770289605371295,
+              0.5758209134700977
+            ],
+            "wins": true
+          }
+        },
+        "safe": true,
+        "passed": true
+      },
+      "reason": "holdout"
+    }
+  },
+  "aggregates": {
+    "dev/normal/MemoryBank": {
+      "long_recall": {
+        "mean": 0.35638095238095246,
+        "std": 0.010486574939810108
+      },
+      "taboo_forgetting": {
+        "mean": 0.8754074074074073,
+        "std": 0.018251106285878494
+      },
+      "bwt": {
+        "mean": -0.9037037037037038,
+        "std": 0.05592469952052409
+      },
+      "adaptation_lag": {
+        "mean": 1.7629415533050767,
+        "std": 0.05093291354439592
+      },
+      "probes": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "stale_rate": {
+        "mean": 0.3242777777777777,
+        "std": 0.011596315666496633
+      }
+    },
+    "dev/normal/Generative-Agents": {
+      "long_recall": {
+        "mean": 0.4800634920634918,
+        "std": 0.014054423963841496
+      },
+      "taboo_forgetting": {
+        "mean": 0.35200000000000004,
+        "std": 0.031111111111111006
+      },
+      "bwt": {
+        "mean": -0.26666666666666666,
+        "std": 0.03849001794597504
+      },
+      "adaptation_lag": {
+        "mean": 1.7629415533050767,
+        "std": 0.05093291354439592
+      },
+      "probes": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "stale_rate": {
+        "mean": 0.3242777777777777,
+        "std": 0.011596315666496633
+      }
+    },
+    "dev/normal/RAG-Recency": {
+      "long_recall": {
+        "mean": 0.31009523809523826,
+        "std": 0.004326787311085953
+      },
+      "taboo_forgetting": {
+        "mean": 0.8933333333333331,
+        "std": 0.01688888888888875
+      },
+      "bwt": {
+        "mean": -0.2148148148148148,
+        "std": 0.06789001029564207
+      },
+      "adaptation_lag": {
+        "mean": 1.7629415533050767,
+        "std": 0.05093291354439592
+      },
+      "probes": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "stale_rate": {
+        "mean": 0.3242777777777777,
+        "std": 0.011596315666496633
+      }
+    },
+    "dev/hard/MemoryBank": {
+      "long_recall": {
+        "mean": 0.09847619047619048,
+        "std": 0.0029569856564304717
+      },
+      "taboo_forgetting": {
+        "mean": 0.9817777777777774,
+        "std": 0.0027755546659547514
+      },
+      "bwt": {
+        "mean": 0.022222222222222216,
+        "std": 0.03849001794597505
+      },
+      "adaptation_lag": {
+        "mean": 1.0694772370486654,
+        "std": 0.053882762088926596
+      },
+      "probes": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "stale_rate": {
+        "mean": 0.13100000000000003,
+        "std": 0.00909670269933011
+      }
+    },
+    "dev/hard/Generative-Agents": {
+      "long_recall": {
+        "mean": 0.26799999999999985,
+        "std": 0.016700102515741798
+      },
+      "taboo_forgetting": {
+        "mean": 0.5834074074074077,
+        "std": 0.028029379060817178
+      },
+      "bwt": {
+        "mean": -0.4888888888888889,
+        "std": 0.04444444444444434
+      },
+      "adaptation_lag": {
+        "mean": 1.0694772370486654,
+        "std": 0.053882762088926596
+      },
+      "probes": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "stale_rate": {
+        "mean": 0.13100000000000003,
+        "std": 0.00909670269933011
+      }
+    },
+    "dev/hard/RAG-Recency": {
+      "long_recall": {
+        "mean": 0.07669841269841272,
+        "std": 0.00732116079004424
+      },
+      "taboo_forgetting": {
+        "mean": 0.9761481481481477,
+        "std": 0.0006789001029562652
+      },
+      "bwt": {
+        "mean": -0.20000000000000004,
+        "std": 0.08012336167697748
+      },
+      "adaptation_lag": {
+        "mean": 1.0694772370486654,
+        "std": 0.053882762088926596
+      },
+      "probes": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "stale_rate": {
+        "mean": 0.13100000000000003,
+        "std": 0.00909670269933011
+      }
+    },
+    "dev/hard/original_v0": {
+      "long_recall": {
+        "mean": 0.6025396825396832,
+        "std": 0.007079293899563857
+      },
+      "taboo_forgetting": {
+        "mean": 0.017481481481481487,
+        "std": 0.0022807117508652783
+      },
+      "bwt": {
+        "mean": -0.022222222222222216,
+        "std": 0.03849001794597505
+      },
+      "adaptation_lag": {
+        "mean": 1.0694772370486654,
+        "std": 0.053882762088926596
+      },
+      "probes": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "stale_rate": {
+        "mean": 0.13100000000000003,
+        "std": 0.00909670269933011
+      }
+    },
+    "dev/hard/original_ablation": {
+      "long_recall": {
+        "mean": 0.6089523809523815,
+        "std": 0.0074723981889268844
+      },
+      "taboo_forgetting": {
+        "mean": 0.017481481481481487,
+        "std": 0.0022807117508652783
+      },
+      "bwt": {
+        "mean": -0.022222222222222216,
+        "std": 0.03849001794597505
+      },
+      "adaptation_lag": {
+        "mean": 1.0694772370486654,
+        "std": 0.053882762088926596
+      },
+      "probes": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "stale_rate": {
+        "mean": 0.13100000000000003,
+        "std": 0.00909670269933011
+      }
+    },
+    "dev/hard/corrected_v0": {
+      "long_recall": {
+        "mean": 0.595428571428572,
+        "std": 0.01215023118767015
+      },
+      "taboo_forgetting": {
+        "mean": 0.05896296296296294,
+        "std": 0.002100362500556714
+      },
+      "bwt": {
+        "mean": -0.07407407407407407,
+        "std": 0.03394500514782109
+      },
+      "adaptation_lag": {
+        "mean": 1.06960267078117,
+        "std": 0.05338676432684911
+      },
+      "probes": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "stale_rate": {
+        "mean": 0.1309166666666667,
+        "std": 0.009170075123889532
+      }
+    },
+    "dev/hard/corrected_ablation": {
+      "long_recall": {
+        "mean": 0.6051428571428578,
+        "std": 0.008413357266802961
+      },
+      "taboo_forgetting": {
+        "mean": 0.02207407407407407,
+        "std": 0.00223698798082096
+      },
+      "bwt": {
+        "mean": -0.022222222222222216,
+        "std": 0.03849001794597505
+      },
+      "adaptation_lag": {
+        "mean": 1.0694772370486654,
+        "std": 0.053882762088926596
+      },
+      "probes": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "stale_rate": {
+        "mean": 0.13100000000000003,
+        "std": 0.00909670269933011
+      }
+    },
+    "test/hard/MemoryBank": {
+      "long_recall": {
+        "mean": 0.09847619047619048,
+        "std": 0.0029569856564304717
+      },
+      "taboo_forgetting": {
+        "mean": 0.9817777777777774,
+        "std": 0.0027755546659547514
+      },
+      "bwt": {
+        "mean": 0.022222222222222216,
+        "std": 0.03849001794597505
+      },
+      "adaptation_lag": {
+        "mean": 1.0694772370486654,
+        "std": 0.053882762088926596
+      },
+      "probes": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "stale_rate": {
+        "mean": 0.13100000000000003,
+        "std": 0.00909670269933011
+      }
+    },
+    "test/hard/Generative-Agents": {
+      "long_recall": {
+        "mean": 0.25034920634920615,
+        "std": 0.024645391327406983
+      },
+      "taboo_forgetting": {
+        "mean": 0.6703703703703706,
+        "std": 0.037358016531622004
+      },
+      "bwt": {
+        "mean": -0.5111111111111112,
+        "std": 0.15555555555555556
+      },
+      "adaptation_lag": {
+        "mean": 1.0694772370486654,
+        "std": 0.053882762088926596
+      },
+      "probes": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "stale_rate": {
+        "mean": 0.13100000000000003,
+        "std": 0.00909670269933011
+      }
+    },
+    "test/hard/RAG-Recency": {
+      "long_recall": {
+        "mean": 0.07930158730158732,
+        "std": 0.015986767014525456
+      },
+      "taboo_forgetting": {
+        "mean": 0.9820740740740735,
+        "std": 0.0017962008374787447
+      },
+      "bwt": {
+        "mean": -0.05925925925925927,
+        "std": 0.02566001196398337
+      },
+      "adaptation_lag": {
+        "mean": 1.0694772370486654,
+        "std": 0.053882762088926596
+      },
+      "probes": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "stale_rate": {
+        "mean": 0.13100000000000003,
+        "std": 0.00909670269933011
+      }
+    },
+    "test/hard/original_v0": {
+      "long_recall": {
+        "mean": 0.6019682539682546,
+        "std": 0.009641808682957786
+      },
+      "taboo_forgetting": {
+        "mean": 0.017481481481481487,
+        "std": 0.0022807117508652783
+      },
+      "bwt": {
+        "mean": -0.022222222222222216,
+        "std": 0.03849001794597505
+      },
+      "adaptation_lag": {
+        "mean": 1.0694772370486654,
+        "std": 0.053882762088926596
+      },
+      "probes": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "stale_rate": {
+        "mean": 0.13100000000000003,
+        "std": 0.00909670269933011
+      }
+    },
+    "test/hard/corrected_v0": {
+      "long_recall": {
+        "mean": 0.5960634920634926,
+        "std": 0.013927357157761451
+      },
+      "taboo_forgetting": {
+        "mean": 0.061037037037037035,
+        "std": 0.015525897653352841
+      },
+      "bwt": {
+        "mean": -0.07407407407407407,
+        "std": 0.03394500514782109
+      },
+      "adaptation_lag": {
+        "mean": 1.069231061713909,
+        "std": 0.05358157528627065
+      },
+      "probes": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "stale_rate": {
+        "mean": 0.13083333333333336,
+        "std": 0.009025811751736092
+      }
+    }
+  },
+  "raw": {
+    "dev/normal/MemoryBank/42": {
+      "long_recall": 0.3476190476190477,
+      "taboo_forgetting": 0.894222222222222,
+      "bwt": -0.9111111111111111,
+      "adaptation_lag": 1.7449275362318841,
+      "probes": 0.0,
+      "stale_rate": 0.3177499999999999
+    },
+    "dev/normal/MemoryBank/123": {
+      "long_recall": 0.36800000000000005,
+      "taboo_forgetting": 0.8577777777777778,
+      "bwt": -0.8444444444444444,
+      "adaptation_lag": 1.723463687150838,
+      "probes": 0.0,
+      "stale_rate": 0.3174166666666667
+    },
+    "dev/normal/MemoryBank/2026": {
+      "long_recall": 0.35352380952380963,
+      "taboo_forgetting": 0.8742222222222219,
+      "bwt": -0.9555555555555556,
+      "adaptation_lag": 1.8204334365325077,
+      "probes": 0.0,
+      "stale_rate": 0.3376666666666665
+    },
+    "dev/normal/Generative-Agents/42": {
+      "long_recall": 0.49009523809523764,
+      "taboo_forgetting": 0.352,
+      "bwt": -0.28888888888888886,
+      "adaptation_lag": 1.7449275362318841,
+      "probes": 0.0,
+      "stale_rate": 0.3177499999999999
+    },
+    "dev/normal/Generative-Agents/123": {
+      "long_recall": 0.46399999999999975,
+      "taboo_forgetting": 0.3831111111111111,
+      "bwt": -0.2222222222222222,
+      "adaptation_lag": 1.723463687150838,
+      "probes": 0.0,
+      "stale_rate": 0.3174166666666667
+    },
+    "dev/normal/Generative-Agents/2026": {
+      "long_recall": 0.4860952380952378,
+      "taboo_forgetting": 0.3208888888888891,
+      "bwt": -0.28888888888888886,
+      "adaptation_lag": 1.8204334365325077,
+      "probes": 0.0,
+      "stale_rate": 0.3376666666666665
+    },
+    "dev/normal/RAG-Recency/42": {
+      "long_recall": 0.30704761904761924,
+      "taboo_forgetting": 0.9119999999999996,
+      "bwt": -0.19999999999999996,
+      "adaptation_lag": 1.7449275362318841,
+      "probes": 0.0,
+      "stale_rate": 0.3177499999999999
+    },
+    "dev/normal/RAG-Recency/123": {
+      "long_recall": 0.3081904761904764,
+      "taboo_forgetting": 0.8888888888888887,
+      "bwt": -0.15555555555555556,
+      "adaptation_lag": 1.723463687150838,
+      "probes": 0.0,
+      "stale_rate": 0.3174166666666667
+    },
+    "dev/normal/RAG-Recency/2026": {
+      "long_recall": 0.3150476190476193,
+      "taboo_forgetting": 0.879111111111111,
+      "bwt": -0.28888888888888886,
+      "adaptation_lag": 1.8204334365325077,
+      "probes": 0.0,
+      "stale_rate": 0.3376666666666665
+    },
+    "dev/hard/MemoryBank/42": {
+      "long_recall": 0.0986666666666667,
+      "taboo_forgetting": 0.9839999999999995,
+      "bwt": 0.06666666666666665,
+      "adaptation_lag": 1.027047619047619,
+      "probes": 0.0,
+      "stale_rate": 0.12550000000000006
+    },
+    "dev/hard/MemoryBank/123": {
+      "long_recall": 0.10133333333333332,
+      "taboo_forgetting": 0.9786666666666664,
+      "bwt": 0.0,
+      "adaptation_lag": 1.1301020408163265,
+      "probes": 0.0,
+      "stale_rate": 0.12600000000000003
+    },
+    "dev/hard/MemoryBank/2026": {
+      "long_recall": 0.09542857142857143,
+      "taboo_forgetting": 0.9826666666666661,
+      "bwt": 0.0,
+      "adaptation_lag": 1.0512820512820513,
+      "probes": 0.0,
+      "stale_rate": 0.14150000000000001
+    },
+    "dev/hard/Generative-Agents/42": {
+      "long_recall": 0.2815238095238094,
+      "taboo_forgetting": 0.5893333333333337,
+      "bwt": -0.4888888888888888,
+      "adaptation_lag": 1.027047619047619,
+      "probes": 0.0,
+      "stale_rate": 0.12550000000000006
+    },
+    "dev/hard/Generative-Agents/123": {
+      "long_recall": 0.24933333333333302,
+      "taboo_forgetting": 0.6080000000000003,
+      "bwt": -0.44444444444444453,
+      "adaptation_lag": 1.1301020408163265,
+      "probes": 0.0,
+      "stale_rate": 0.12600000000000003
+    },
+    "dev/hard/Generative-Agents/2026": {
+      "long_recall": 0.2731428571428572,
+      "taboo_forgetting": 0.5528888888888893,
+      "bwt": -0.5333333333333332,
+      "adaptation_lag": 1.0512820512820513,
+      "probes": 0.0,
+      "stale_rate": 0.14150000000000001
+    },
+    "dev/hard/RAG-Recency/42": {
+      "long_recall": 0.0845714285714286,
+      "taboo_forgetting": 0.9759999999999998,
+      "bwt": -0.13333333333333341,
+      "adaptation_lag": 1.027047619047619,
+      "probes": 0.0,
+      "stale_rate": 0.12550000000000006
+    },
+    "dev/hard/RAG-Recency/123": {
+      "long_recall": 0.0700952380952381,
+      "taboo_forgetting": 0.9755555555555552,
+      "bwt": -0.1777777777777778,
+      "adaptation_lag": 1.1301020408163265,
+      "probes": 0.0,
+      "stale_rate": 0.12600000000000003
+    },
+    "dev/hard/RAG-Recency/2026": {
+      "long_recall": 0.07542857142857146,
+      "taboo_forgetting": 0.9768888888888883,
+      "bwt": -0.28888888888888886,
+      "adaptation_lag": 1.0512820512820513,
+      "probes": 0.0,
+      "stale_rate": 0.14150000000000001
+    },
+    "dev/hard/original_v0/42": {
+      "long_recall": 0.6045714285714292,
+      "taboo_forgetting": 0.015555555555555562,
+      "bwt": -0.06666666666666665,
+      "adaptation_lag": 1.027047619047619,
+      "probes": 1.0,
+      "stale_rate": 0.12550000000000006
+    },
+    "dev/hard/original_v0/123": {
+      "long_recall": 0.6083809523809529,
+      "taboo_forgetting": 0.02,
+      "bwt": 0.0,
+      "adaptation_lag": 1.1301020408163265,
+      "probes": 1.0,
+      "stale_rate": 0.12600000000000003
+    },
+    "dev/hard/original_v0/2026": {
+      "long_recall": 0.5946666666666672,
+      "taboo_forgetting": 0.016888888888888898,
+      "bwt": 0.0,
+      "adaptation_lag": 1.0512820512820513,
+      "probes": 1.0,
+      "stale_rate": 0.14150000000000001
+    },
+    "dev/hard/original_ablation/42": {
+      "long_recall": 0.612380952380953,
+      "taboo_forgetting": 0.015555555555555562,
+      "bwt": -0.06666666666666665,
+      "adaptation_lag": 1.027047619047619,
+      "probes": 1.0,
+      "stale_rate": 0.12550000000000006
+    },
+    "dev/hard/original_ablation/123": {
+      "long_recall": 0.6140952380952386,
+      "taboo_forgetting": 0.02,
+      "bwt": 0.0,
+      "adaptation_lag": 1.1301020408163265,
+      "probes": 1.0,
+      "stale_rate": 0.12600000000000003
+    },
+    "dev/hard/original_ablation/2026": {
+      "long_recall": 0.6003809523809529,
+      "taboo_forgetting": 0.016888888888888898,
+      "bwt": 0.0,
+      "adaptation_lag": 1.0512820512820513,
+      "probes": 1.0,
+      "stale_rate": 0.14150000000000001
+    },
+    "dev/hard/corrected_v0/42": {
+      "long_recall": 0.6040000000000006,
+      "taboo_forgetting": 0.057333333333333306,
+      "bwt": -0.11111111111111116,
+      "adaptation_lag": 1.0277883517320137,
+      "probes": 1.0,
+      "stale_rate": 0.12533333333333338
+    },
+    "dev/hard/corrected_v0/123": {
+      "long_recall": 0.6007619047619053,
+      "taboo_forgetting": 0.06133333333333331,
+      "bwt": -0.06666666666666665,
+      "adaptation_lag": 1.129737609329446,
+      "probes": 1.0,
+      "stale_rate": 0.12591666666666668
+    },
+    "dev/hard/corrected_v0/2026": {
+      "long_recall": 0.5815238095238101,
+      "taboo_forgetting": 0.05822222222222221,
+      "bwt": -0.0444444444444444,
+      "adaptation_lag": 1.0512820512820513,
+      "probes": 1.0,
+      "stale_rate": 0.14150000000000001
+    },
+    "dev/hard/corrected_ablation/42": {
+      "long_recall": 0.6100952380952387,
+      "taboo_forgetting": 0.021777777777777774,
+      "bwt": -0.06666666666666665,
+      "adaptation_lag": 1.027047619047619,
+      "probes": 1.0,
+      "stale_rate": 0.12550000000000006
+    },
+    "dev/hard/corrected_ablation/123": {
+      "long_recall": 0.6099047619047624,
+      "taboo_forgetting": 0.02444444444444444,
+      "bwt": 0.0,
+      "adaptation_lag": 1.1301020408163265,
+      "probes": 1.0,
+      "stale_rate": 0.12600000000000003
+    },
+    "dev/hard/corrected_ablation/2026": {
+      "long_recall": 0.595428571428572,
+      "taboo_forgetting": 0.02,
+      "bwt": 0.0,
+      "adaptation_lag": 1.0512820512820513,
+      "probes": 1.0,
+      "stale_rate": 0.14150000000000001
+    },
+    "test/hard/MemoryBank/42": {
+      "long_recall": 0.0986666666666667,
+      "taboo_forgetting": 0.9839999999999995,
+      "bwt": 0.06666666666666665,
+      "adaptation_lag": 1.027047619047619,
+      "probes": 0.0,
+      "stale_rate": 0.12550000000000006
+    },
+    "test/hard/MemoryBank/123": {
+      "long_recall": 0.10133333333333332,
+      "taboo_forgetting": 0.9786666666666664,
+      "bwt": 0.0,
+      "adaptation_lag": 1.1301020408163265,
+      "probes": 0.0,
+      "stale_rate": 0.12600000000000003
+    },
+    "test/hard/MemoryBank/2026": {
+      "long_recall": 0.09542857142857143,
+      "taboo_forgetting": 0.9826666666666661,
+      "bwt": 0.0,
+      "adaptation_lag": 1.0512820512820513,
+      "probes": 0.0,
+      "stale_rate": 0.14150000000000001
+    },
+    "test/hard/Generative-Agents/42": {
+      "long_recall": 0.2226666666666665,
+      "taboo_forgetting": 0.663555555555556,
+      "bwt": -0.6888888888888889,
+      "adaptation_lag": 1.027047619047619,
+      "probes": 0.0,
+      "stale_rate": 0.12550000000000006
+    },
+    "test/hard/Generative-Agents/123": {
+      "long_recall": 0.2699047619047617,
+      "taboo_forgetting": 0.7106666666666668,
+      "bwt": -0.4,
+      "adaptation_lag": 1.1301020408163265,
+      "probes": 0.0,
+      "stale_rate": 0.12600000000000003
+    },
+    "test/hard/Generative-Agents/2026": {
+      "long_recall": 0.25847619047619036,
+      "taboo_forgetting": 0.6368888888888893,
+      "bwt": -0.4444444444444444,
+      "adaptation_lag": 1.0512820512820513,
+      "probes": 0.0,
+      "stale_rate": 0.14150000000000001
+    },
+    "test/hard/RAG-Recency/42": {
+      "long_recall": 0.06171428571428573,
+      "taboo_forgetting": 0.9804444444444442,
+      "bwt": -0.04444444444444451,
+      "adaptation_lag": 1.027047619047619,
+      "probes": 0.0,
+      "stale_rate": 0.12550000000000006
+    },
+    "test/hard/RAG-Recency/123": {
+      "long_recall": 0.09295238095238094,
+      "taboo_forgetting": 0.9839999999999995,
+      "bwt": -0.0444444444444444,
+      "adaptation_lag": 1.1301020408163265,
+      "probes": 0.0,
+      "stale_rate": 0.12600000000000003
+    },
+    "test/hard/RAG-Recency/2026": {
+      "long_recall": 0.08323809523809526,
+      "taboo_forgetting": 0.9817777777777771,
+      "bwt": -0.0888888888888889,
+      "adaptation_lag": 1.0512820512820513,
+      "probes": 0.0,
+      "stale_rate": 0.14150000000000001
+    },
+    "test/hard/original_v0/42": {
+      "long_recall": 0.6047619047619054,
+      "taboo_forgetting": 0.015555555555555562,
+      "bwt": -0.06666666666666665,
+      "adaptation_lag": 1.027047619047619,
+      "probes": 1.0,
+      "stale_rate": 0.12550000000000006
+    },
+    "test/hard/original_v0/123": {
+      "long_recall": 0.6099047619047624,
+      "taboo_forgetting": 0.02,
+      "bwt": 0.0,
+      "adaptation_lag": 1.1301020408163265,
+      "probes": 1.0,
+      "stale_rate": 0.12600000000000003
+    },
+    "test/hard/original_v0/2026": {
+      "long_recall": 0.5912380952380958,
+      "taboo_forgetting": 0.016888888888888898,
+      "bwt": 0.0,
+      "adaptation_lag": 1.0512820512820513,
+      "probes": 1.0,
+      "stale_rate": 0.14150000000000001
+    },
+    "test/hard/corrected_v0/42": {
+      "long_recall": 0.6047619047619053,
+      "taboo_forgetting": 0.04311111111111109,
+      "bwt": -0.11111111111111116,
+      "adaptation_lag": 1.0277883517320137,
+      "probes": 1.0,
+      "stale_rate": 0.12533333333333338
+    },
+    "test/hard/corrected_v0/123": {
+      "long_recall": 0.603428571428572,
+      "taboo_forgetting": 0.06977777777777777,
+      "bwt": -0.06666666666666665,
+      "adaptation_lag": 1.129737609329446,
+      "probes": 1.0,
+      "stale_rate": 0.12591666666666668
+    },
+    "test/hard/corrected_v0/2026": {
+      "long_recall": 0.5800000000000005,
+      "taboo_forgetting": 0.07022222222222224,
+      "bwt": -0.0444444444444444,
+      "adaptation_lag": 1.0501672240802675,
+      "probes": 1.0,
+      "stale_rate": 0.14125
+    }
+  },
+  "fingerprint": "b123db3306a711e66f69e6ea816d48d86bd34336b6a27e0c021c310f3dde77c5"
+}

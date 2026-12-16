@@ -1,0 +1,54 @@
+id: 05_A_DOS
+grade: C
+primary: timing_regret
+sign: -1
+baselines:
+- Fixed-Threshold
+- Binary-Classifier
+- ReAct-Proactive
+diagnostic: Fixed-Threshold
+measure: premature
+adverse: 1
+kinds:
+- full
+hypothesis: 配对同一任务的平稳前缀与暂时停顿前缀，比较恢复前的干预率。
+ablation: 取消继续观察价值
+disable: wait
+adjustments:
+- 增加逆推优化步数以改善延续价值拟合
+- 降低停止头步长以改善边界稳定性
+params:
+  epochs: &id001
+  - 24
+  - 48
+  - 48
+  lr: &id002
+  - 0.03
+  - 0.03
+  - 0.012
+  gamma: 0.95
+  cost: 0.025
+  horizon: 8
+correction: 原始光滑目标沿用未来实现值。修正版显式计入折扣与等待成本。
+seeds:
+- 42
+- 123
+- 2026
+version: 12.12_v0
+variants:
+  original:
+    corrected: false
+    params:
+      epochs: *id001
+      lr: *id002
+      gamma: 0.95
+      cost: 0.025
+      horizon: 8
+  corrected:
+    corrected: true
+    params:
+      epochs: *id001
+      lr: *id002
+      gamma: 0.95
+      cost: 0.025
+      horizon: 8

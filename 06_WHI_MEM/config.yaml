@@ -1,0 +1,57 @@
+id: 06_WHI_MEM
+grade: C
+primary: long_recall
+sign: 1
+baselines:
+- MemoryBank
+- Generative-Agents
+- RAG-Recency
+diagnostic: MemoryBank
+measure: long_recall
+adverse: -1
+kinds:
+- full
+hypothesis: 配对相同永久约束和周习惯，增加短期心情记录的刷新频率，检查长期记忆召回下降。
+ablation: 共享漂移率
+disable: drift
+adjustments:
+- 提高高风险陈旧条目的主动核实率
+- 加快在线漂移估计适配近期偏好
+params:
+  threshold: &id001
+  - 0.2
+  - 0.08
+  - 0.08
+  em_rate: &id002
+  - 0.1
+  - 0.1
+  - 0.25
+  gamma: 0.9
+  capacity: 5
+  probes: 1
+  episodes: 50
+correction: 原式采用一阶边际指数。修正版采用有限状态单臂补贴方程的数值交点。
+seeds:
+- 42
+- 123
+- 2026
+version: 12.12_v0
+variants:
+  original:
+    corrected: false
+    params:
+      threshold: *id001
+      em_rate: *id002
+      gamma: 0.9
+      capacity: 5
+      probes: 1
+      episodes: 50
+  corrected:
+    corrected: true
+    params:
+      threshold: *id001
+      em_rate: *id002
+      gamma: 0.9
+      capacity: 5
+      probes: 1
+      episodes: 50

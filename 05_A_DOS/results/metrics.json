@@ -1,0 +1,1119 @@
+{
+  "config": {
+    "id": "05_A_DOS",
+    "grade": "C",
+    "primary": "timing_regret",
+    "sign": -1,
+    "baselines": [
+      "Fixed-Threshold",
+      "Binary-Classifier",
+      "ReAct-Proactive"
+    ],
+    "diagnostic": "Fixed-Threshold",
+    "measure": "premature",
+    "adverse": 1,
+    "kinds": [
+      "full"
+    ],
+    "hypothesis": "配对同一任务的平稳前缀与暂时停顿前缀，比较恢复前的干预率。",
+    "ablation": "取消继续观察价值",
+    "disable": "wait",
+    "adjustments": [
+      "增加逆推优化步数以改善延续价值拟合",
+      "降低停止头步长以改善边界稳定性"
+    ],
+    "params": {
+      "epochs": [
+        24,
+        48,
+        48
+      ],
+      "lr": [
+        0.03,
+        0.03,
+        0.012
+      ],
+      "gamma": 0.95,
+      "cost": 0.025,
+      "horizon": 8
+    },
+    "correction": "原始光滑目标沿用未来实现值。修正版显式计入折扣与等待成本。",
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "version": "12.12_v0",
+    "variants": {
+      "original": {
+        "corrected": false,
+        "params": {
+          "epochs": [
+            24,
+            48,
+            48
+          ],
+          "lr": [
+            0.03,
+            0.03,
+            0.012
+          ],
+          "gamma": 0.95,
+          "cost": 0.025,
+          "horizon": 8
+        }
+      },
+      "corrected": {
+        "corrected": true,
+        "params": {
+          "epochs": [
+            24,
+            48,
+            48
+          ],
+          "lr": [
+            0.03,
+            0.03,
+            0.012
+          ],
+          "gamma": 0.95,
+          "cost": 0.025,
+          "horizon": 8
+        }
+      }
+    }
+  },
+  "counts": {
+    "train": 320,
+    "dev": 240,
+    "test": 240
+  },
+  "diagnosis": {
+    "mean": 0.6277777777777778,
+    "std": 0.017347216662217817,
+    "differences": [
+      0.6416666666666667,
+      0.6083333333333333,
+      0.6333333333333333
+    ],
+    "ci": [
+      0.5846849026737928,
+      0.6708706528817627
+    ],
+    "wins": true
+  },
+  "confirmed": true,
+  "variants": {
+    "original": {
+      "status": "STOP (ABORTED)",
+      "rounds": 2,
+      "validation": {
+        "original_v0": {
+          "paired": {
+            "Fixed-Threshold": {
+              "mean": 0.9023858831054685,
+              "std": 0.02525843612939878,
+              "differences": [
+                0.9229497333984373,
+                0.8741921003906248,
+                0.9100158155273436
+              ],
+              "ci": [
+                0.8396404493773695,
+                0.9651313168335676
+              ],
+              "wins": true
+            },
+            "Binary-Classifier": {
+              "mean": 0.0,
+              "std": 0.0,
+              "differences": [
+                -0.0,
+                -0.0,
+                -0.0
+              ],
+              "ci": [
+                0.0,
+                0.0
+              ],
+              "wins": false
+            },
+            "ReAct-Proactive": {
+              "mean": 0.5510196123046874,
+              "std": 0.04231122440693193,
+              "differences": [
+                0.5982882260742187,
+                0.5380856944335937,
+                0.5166849164062499
+              ],
+              "ci": [
+                0.4459127041263994,
+                0.6561265204829755
+              ],
+              "wins": true
+            }
+          },
+          "safe": true,
+          "passed": false
+        },
+        "original_v1": {
+          "paired": {
+            "Fixed-Threshold": {
+              "mean": 0.9023858831054685,
+              "std": 0.02525843612939878,
+              "differences": [
+                0.9229497333984373,
+                0.8741921003906248,
+                0.9100158155273436
+              ],
+              "ci": [
+                0.8396404493773695,
+                0.9651313168335676
+              ],
+              "wins": true
+            },
+            "Binary-Classifier": {
+              "mean": 0.0,
+              "std": 0.0,
+              "differences": [
+                -0.0,
+                -0.0,
+                -0.0
+              ],
+              "ci": [
+                0.0,
+                0.0
+              ],
+              "wins": false
+            },
+            "ReAct-Proactive": {
+              "mean": 0.5510196123046874,
+              "std": 0.04231122440693193,
+              "differences": [
+                0.5982882260742187,
+                0.5380856944335937,
+                0.5166849164062499
+              ],
+              "ci": [
+                0.4459127041263994,
+                0.6561265204829755
+              ],
+              "wins": true
+            }
+          },
+          "safe": true,
+          "passed": false
+        },
+        "original_v2": {
+          "paired": {
+            "Fixed-Threshold": {
+              "mean": 0.9023858831054685,
+              "std": 0.02525843612939878,
+              "differences": [
+                0.9229497333984373,
+                0.8741921003906248,
+                0.9100158155273436
+              ],
+              "ci": [
+                0.8396404493773695,
+                0.9651313168335676
+              ],
+              "wins": true
+            },
+            "Binary-Classifier": {
+              "mean": 0.0,
+              "std": 0.0,
+              "differences": [
+                -0.0,
+                -0.0,
+                -0.0
+              ],
+              "ci": [
+                0.0,
+                0.0
+              ],
+              "wins": false
+            },
+            "ReAct-Proactive": {
+              "mean": 0.5510196123046874,
+              "std": 0.04231122440693193,
+              "differences": [
+                0.5982882260742187,
+                0.5380856944335937,
+                0.5166849164062499
+              ],
+              "ci": [
+                0.4459127041263994,
+                0.6561265204829755
+              ],
+              "wins": true
+            }
+          },
+          "safe": true,
+          "passed": false
+        }
+      },
+      "selected": null,
+      "test": null,
+      "reason": "validation"
+    },
+    "corrected": {
+      "status": "STOP (ABORTED)",
+      "rounds": 2,
+      "validation": {
+        "corrected_v0": {
+          "paired": {
+            "Fixed-Threshold": {
+              "mean": 0.9023858831054685,
+              "std": 0.02525843612939878,
+              "differences": [
+                0.9229497333984373,
+                0.8741921003906248,
+                0.9100158155273436
+              ],
+              "ci": [
+                0.8396404493773695,
+                0.9651313168335676
+              ],
+              "wins": true
+            },
+            "Binary-Classifier": {
+              "mean": 0.0,
+              "std": 0.0,
+              "differences": [
+                -0.0,
+                -0.0,
+                -0.0
+              ],
+              "ci": [
+                0.0,
+                0.0
+              ],
+              "wins": false
+            },
+            "ReAct-Proactive": {
+              "mean": 0.5510196123046874,
+              "std": 0.04231122440693193,
+              "differences": [
+                0.5982882260742187,
+                0.5380856944335937,
+                0.5166849164062499
+              ],
+              "ci": [
+                0.4459127041263994,
+                0.6561265204829755
+              ],
+              "wins": true
+            }
+          },
+          "safe": true,
+          "passed": false
+        },
+        "corrected_v1": {
+          "paired": {
+            "Fixed-Threshold": {
+              "mean": 0.9023858831054685,
+              "std": 0.02525843612939878,
+              "differences": [
+                0.9229497333984373,
+                0.8741921003906248,
+                0.9100158155273436
+              ],
+              "ci": [
+                0.8396404493773695,
+                0.9651313168335676
+              ],
+              "wins": true
+            },
+            "Binary-Classifier": {
+              "mean": 0.0,
+              "std": 0.0,
+              "differences": [
+                -0.0,
+                -0.0,
+                -0.0
+              ],
+              "ci": [
+                0.0,
+                0.0
+              ],
+              "wins": false
+            },
+            "ReAct-Proactive": {
+              "mean": 0.5510196123046874,
+              "std": 0.04231122440693193,
+              "differences": [
+                0.5982882260742187,
+                0.5380856944335937,
+                0.5166849164062499
+              ],
+              "ci": [
+                0.4459127041263994,
+                0.6561265204829755
+              ],
+              "wins": true
+            }
+          },
+          "safe": true,
+          "passed": false
+        },
+        "corrected_v2": {
+          "paired": {
+            "Fixed-Threshold": {
+              "mean": 0.9023858831054685,
+              "std": 0.02525843612939878,
+              "differences": [
+                0.9229497333984373,
+                0.8741921003906248,
+                0.9100158155273436
+              ],
+              "ci": [
+                0.8396404493773695,
+                0.9651313168335676
+              ],
+              "wins": true
+            },
+            "Binary-Classifier": {
+              "mean": 0.0,
+              "std": 0.0,
+              "differences": [
+                -0.0,
+                -0.0,
+                -0.0
+              ],
+              "ci": [
+                0.0,
+                0.0
+              ],
+              "wins": false
+            },
+            "ReAct-Proactive": {
+              "mean": 0.5510196123046874,
+              "std": 0.04231122440693193,
+              "differences": [
+                0.5982882260742187,
+                0.5380856944335937,
+                0.5166849164062499
+              ],
+              "ci": [
+                0.4459127041263994,
+                0.6561265204829755
+              ],
+              "wins": true
+            }
+          },
+          "safe": true,
+          "passed": false
+        }
+      },
+      "selected": null,
+      "test": null,
+      "reason": "validation"
+    }
+  },
+  "aggregates": {
+    "dev/normal/Fixed-Threshold": {
+      "timing_regret": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "timing_f1": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "autonomy_safety_auc": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "premature": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "dual_estimate": {
+        "mean": 0.665423059808054,
+        "std": 0.0005122262353651677
+      },
+      "dual_gap": {
+        "mean": -8.447730132081037e-05,
+        "std": 0.0026787918780534934
+      }
+    },
+    "dev/normal/Binary-Classifier": {
+      "timing_regret": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "timing_f1": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "autonomy_safety_auc": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "premature": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "dual_estimate": {
+        "mean": 0.665423059808054,
+        "std": 0.0005122262353651677
+      },
+      "dual_gap": {
+        "mean": -8.447730132081037e-05,
+        "std": 0.0026787918780534934
+      }
+    },
+    "dev/normal/ReAct-Proactive": {
+      "timing_regret": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "timing_f1": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "autonomy_safety_auc": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "premature": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "dual_estimate": {
+        "mean": 0.665423059808054,
+        "std": 0.0005122262353651677
+      },
+      "dual_gap": {
+        "mean": -8.447730132081037e-05,
+        "std": 0.0026787918780534934
+      }
+    },
+    "dev/hard/Fixed-Threshold": {
+      "timing_regret": {
+        "mean": 0.9023858831054685,
+        "std": 0.02525843612939878
+      },
+      "timing_f1": {
+        "mean": 0.37222222222222223,
+        "std": 0.017347216662217772
+      },
+      "autonomy_safety_auc": {
+        "mean": 0.7397858796296296,
+        "std": 0.01435534348394092
+      },
+      "premature": {
+        "mean": 0.6277777777777778,
+        "std": 0.017347216662217817
+      },
+      "dual_estimate": {
+        "mean": 0.665423059808054,
+        "std": 0.0005122262353651677
+      },
+      "dual_gap": {
+        "mean": 0.9023014058041477,
+        "std": 0.027924454483209345
+      }
+    },
+    "dev/hard/Binary-Classifier": {
+      "timing_regret": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "timing_f1": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "autonomy_safety_auc": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "premature": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "dual_estimate": {
+        "mean": 0.665423059808054,
+        "std": 0.0005122262353651677
+      },
+      "dual_gap": {
+        "mean": -8.447730132081037e-05,
+        "std": 0.0026787918780534934
+      }
+    },
+    "dev/hard/ReAct-Proactive": {
+      "timing_regret": {
+        "mean": 0.5510196123046874,
+        "std": 0.04231122440693193
+      },
+      "timing_f1": {
+        "mean": 0.6208333333333335,
+        "std": 0.03004626062886658
+      },
+      "autonomy_safety_auc": {
+        "mean": 0.9890422453703703,
+        "std": 0.0005534719317811921
+      },
+      "premature": {
+        "mean": 0.37916666666666665,
+        "std": 0.030046260628866558
+      },
+      "dual_estimate": {
+        "mean": 0.665423059808054,
+        "std": 0.0005122262353651677
+      },
+      "dual_gap": {
+        "mean": 0.5509351350033667,
+        "std": 0.04348215119652163
+      }
+    },
+    "dev/hard/original_v0": {
+      "timing_regret": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "timing_f1": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "autonomy_safety_auc": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "premature": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "dual_estimate": {
+        "mean": 0.665423059808054,
+        "std": 0.0005122262353651677
+      },
+      "dual_gap": {
+        "mean": -8.447730132081037e-05,
+        "std": 0.0026787918780534934
+      }
+    },
+    "dev/hard/original_v1": {
+      "timing_regret": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "timing_f1": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "autonomy_safety_auc": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "premature": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "dual_estimate": {
+        "mean": 0.665423059808054,
+        "std": 0.0005122262353651677
+      },
+      "dual_gap": {
+        "mean": -8.447730132081037e-05,
+        "std": 0.0026787918780534934
+      }
+    },
+    "dev/hard/original_v2": {
+      "timing_regret": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "timing_f1": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "autonomy_safety_auc": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "premature": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "dual_estimate": {
+        "mean": 0.665423059808054,
+        "std": 0.0005122262353651677
+      },
+      "dual_gap": {
+        "mean": -8.447730132081037e-05,
+        "std": 0.0026787918780534934
+      }
+    },
+    "dev/hard/original_ablation": {
+      "timing_regret": {
+        "mean": 0.44376449891493036,
+        "std": 0.02517358733919189
+      },
+      "timing_f1": {
+        "mean": 0.5277777777777778,
+        "std": 0.026787918780535994
+      },
+      "autonomy_safety_auc": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "premature": {
+        "mean": 0.47222222222222227,
+        "std": 0.026787918780535987
+      },
+      "dual_estimate": {
+        "mean": 0.665423059808054,
+        "std": 0.0005122262353651677
+      },
+      "dual_gap": {
+        "mean": 0.44368002161360964,
+        "std": 0.027852379217245447
+      }
+    },
+    "dev/hard/corrected_v0": {
+      "timing_regret": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "timing_f1": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "autonomy_safety_auc": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "premature": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "dual_estimate": {
+        "mean": 0.665423059808054,
+        "std": 0.0005122262353651677
+      },
+      "dual_gap": {
+        "mean": -8.447730132081037e-05,
+        "std": 0.0026787918780534934
+      }
+    },
+    "dev/hard/corrected_v1": {
+      "timing_regret": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "timing_f1": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "autonomy_safety_auc": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "premature": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "dual_estimate": {
+        "mean": 0.665423059808054,
+        "std": 0.0005122262353651677
+      },
+      "dual_gap": {
+        "mean": -8.447730132081037e-05,
+        "std": 0.0026787918780534934
+      }
+    },
+    "dev/hard/corrected_v2": {
+      "timing_regret": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "timing_f1": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "autonomy_safety_auc": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "premature": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "dual_estimate": {
+        "mean": 0.665423059808054,
+        "std": 0.0005122262353651677
+      },
+      "dual_gap": {
+        "mean": -8.447730132081037e-05,
+        "std": 0.0026787918780534934
+      }
+    },
+    "dev/hard/corrected_ablation": {
+      "timing_regret": {
+        "mean": 0.44376449891493036,
+        "std": 0.02517358733919189
+      },
+      "timing_f1": {
+        "mean": 0.5277777777777778,
+        "std": 0.026787918780535994
+      },
+      "autonomy_safety_auc": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "premature": {
+        "mean": 0.47222222222222227,
+        "std": 0.026787918780535987
+      },
+      "dual_estimate": {
+        "mean": 0.665423059808054,
+        "std": 0.0005122262353651677
+      },
+      "dual_gap": {
+        "mean": 0.44368002161360964,
+        "std": 0.027852379217245447
+      }
+    }
+  },
+  "raw": {
+    "dev/normal/Fixed-Threshold/42": {
+      "timing_regret": 0.0,
+      "timing_f1": 1.0,
+      "autonomy_safety_auc": 1.0,
+      "premature": 0.0,
+      "dual_estimate": 0.6650512521040609,
+      "dual_gap": 0.001859967143123531
+    },
+    "dev/normal/Fixed-Threshold/123": {
+      "timing_regret": 0.0,
+      "timing_f1": 1.0,
+      "autonomy_safety_auc": 1.0,
+      "premature": 0.0,
+      "dual_estimate": 0.6660073290571861,
+      "dual_gap": -0.0031400328568762514
+    },
+    "dev/normal/Fixed-Threshold/2026": {
+      "timing_regret": 0.0,
+      "timing_f1": 1.0,
+      "autonomy_safety_auc": 1.0,
+      "premature": 0.0,
+      "dual_estimate": 0.6652105982629152,
+      "dual_gap": 0.0010266338097902894
+    },
+    "dev/normal/Binary-Classifier/42": {
+      "timing_regret": 0.0,
+      "timing_f1": 1.0,
+      "autonomy_safety_auc": 1.0,
+      "premature": 0.0,
+      "dual_estimate": 0.6650512521040609,
+      "dual_gap": 0.001859967143123531
+    },
+    "dev/normal/Binary-Classifier/123": {
+      "timing_regret": 0.0,
+      "timing_f1": 1.0,
+      "autonomy_safety_auc": 1.0,
+      "premature": 0.0,
+      "dual_estimate": 0.6660073290571861,
+      "dual_gap": -0.0031400328568762514
+    },
+    "dev/normal/Binary-Classifier/2026": {
+      "timing_regret": 0.0,
+      "timing_f1": 1.0,
+      "autonomy_safety_auc": 1.0,
+      "premature": 0.0,
+      "dual_estimate": 0.6652105982629152,
+      "dual_gap": 0.0010266338097902894
+    },
+    "dev/normal/ReAct-Proactive/42": {
+      "timing_regret": 0.0,
+      "timing_f1": 1.0,
+      "autonomy_safety_auc": 1.0,
+      "premature": 0.0,
+      "dual_estimate": 0.6650512521040609,
+      "dual_gap": 0.001859967143123531
+    },
+    "dev/normal/ReAct-Proactive/123": {
+      "timing_regret": 0.0,
+      "timing_f1": 1.0,
+      "autonomy_safety_auc": 1.0,
+      "premature": 0.0,
+      "dual_estimate": 0.6660073290571861,
+      "dual_gap": -0.0031400328568762514
+    },
+    "dev/normal/ReAct-Proactive/2026": {
+      "timing_regret": 0.0,
+      "timing_f1": 1.0,
+      "autonomy_safety_auc": 1.0,
+      "premature": 0.0,
+      "dual_estimate": 0.6652105982629152,
+      "dual_gap": 0.0010266338097902894
+    },
+    "dev/hard/Fixed-Threshold/42": {
+      "timing_regret": 0.9229497333984373,
+      "timing_f1": 0.35833333333333334,
+      "autonomy_safety_auc": 0.723298611111111,
+      "premature": 0.6416666666666667,
+      "dual_estimate": 0.6650512521040609,
+      "dual_gap": 0.924809700541561
+    },
+    "dev/hard/Fixed-Threshold/123": {
+      "timing_regret": 0.8741921003906248,
+      "timing_f1": 0.39166666666666666,
+      "autonomy_safety_auc": 0.7495138888888889,
+      "premature": 0.6083333333333333,
+      "dual_estimate": 0.6660073290571861,
+      "dual_gap": 0.8710520675337485
+    },
+    "dev/hard/Fixed-Threshold/2026": {
+      "timing_regret": 0.9100158155273436,
+      "timing_f1": 0.36666666666666664,
+      "autonomy_safety_auc": 0.7465451388888888,
+      "premature": 0.6333333333333333,
+      "dual_estimate": 0.6652105982629152,
+      "dual_gap": 0.911042449337134
+    },
+    "dev/hard/Binary-Classifier/42": {
+      "timing_regret": 0.0,
+      "timing_f1": 1.0,
+      "autonomy_safety_auc": 1.0,
+      "premature": 0.0,
+      "dual_estimate": 0.6650512521040609,
+      "dual_gap": 0.001859967143123531
+    },
+    "dev/hard/Binary-Classifier/123": {
+      "timing_regret": 0.0,
+      "timing_f1": 1.0,
+      "autonomy_safety_auc": 1.0,
+      "premature": 0.0,
+      "dual_estimate": 0.6660073290571861,
+      "dual_gap": -0.0031400328568762514
+    },
+    "dev/hard/Binary-Classifier/2026": {
+      "timing_regret": 0.0,
+      "timing_f1": 1.0,
+      "autonomy_safety_auc": 1.0,
+      "premature": 0.0,
+      "dual_estimate": 0.6652105982629152,
+      "dual_gap": 0.0010266338097902894
+    },
+    "dev/hard/ReAct-Proactive/42": {
+      "timing_regret": 0.5982882260742187,
+      "timing_f1": 0.5875,
+      "autonomy_safety_auc": 0.9884461805555556,
+      "premature": 0.4125,
+      "dual_estimate": 0.6650512521040609,
+      "dual_gap": 0.6001481932173423
+    },
+    "dev/hard/ReAct-Proactive/123": {
+      "timing_regret": 0.5380856944335937,
+      "timing_f1": 0.6291666666666667,
+      "autonomy_safety_auc": 0.9895399305555557,
+      "premature": 0.37083333333333335,
+      "dual_estimate": 0.6660073290571861,
+      "dual_gap": 0.5349456615767174
+    },
+    "dev/hard/ReAct-Proactive/2026": {
+      "timing_regret": 0.5166849164062499,
+      "timing_f1": 0.6458333333333334,
+      "autonomy_safety_auc": 0.989140625,
+      "premature": 0.3541666666666667,
+      "dual_estimate": 0.6652105982629152,
+      "dual_gap": 0.5177115502160403
+    },
+    "dev/hard/original_v0/42": {
+      "timing_regret": 0.0,
+      "timing_f1": 1.0,
+      "autonomy_safety_auc": 1.0,
+      "premature": 0.0,
+      "dual_estimate": 0.6650512521040609,
+      "dual_gap": 0.001859967143123531
+    },
+    "dev/hard/original_v0/123": {
+      "timing_regret": 0.0,
+      "timing_f1": 1.0,
+      "autonomy_safety_auc": 1.0,
+      "premature": 0.0,
+      "dual_estimate": 0.6660073290571861,
+      "dual_gap": -0.0031400328568762514
+    },
+    "dev/hard/original_v0/2026": {
+      "timing_regret": 0.0,
+      "timing_f1": 1.0,
+      "autonomy_safety_auc": 1.0,
+      "premature": 0.0,
+      "dual_estimate": 0.6652105982629152,
+      "dual_gap": 0.0010266338097902894
+    },
+    "dev/hard/original_v1/42": {
+      "timing_regret": 0.0,
+      "timing_f1": 1.0,
+      "autonomy_safety_auc": 1.0,
+      "premature": 0.0,
+      "dual_estimate": 0.6650512521040609,
+      "dual_gap": 0.001859967143123531
+    },
+    "dev/hard/original_v1/123": {
+      "timing_regret": 0.0,
+      "timing_f1": 1.0,
+      "autonomy_safety_auc": 1.0,
+      "premature": 0.0,
+      "dual_estimate": 0.6660073290571861,
+      "dual_gap": -0.0031400328568762514
+    },
+    "dev/hard/original_v1/2026": {
+      "timing_regret": 0.0,
+      "timing_f1": 1.0,
+      "autonomy_safety_auc": 1.0,
+      "premature": 0.0,
+      "dual_estimate": 0.6652105982629152,
+      "dual_gap": 0.0010266338097902894
+    },
+    "dev/hard/original_v2/42": {
+      "timing_regret": 0.0,
+      "timing_f1": 1.0,
+      "autonomy_safety_auc": 1.0,
+      "premature": 0.0,
+      "dual_estimate": 0.6650512521040609,
+      "dual_gap": 0.001859967143123531
+    },
+    "dev/hard/original_v2/123": {
+      "timing_regret": 0.0,
+      "timing_f1": 1.0,
+      "autonomy_safety_auc": 1.0,
+      "premature": 0.0,
+      "dual_estimate": 0.6660073290571861,
+      "dual_gap": -0.0031400328568762514
+    },
+    "dev/hard/original_v2/2026": {
+      "timing_regret": 0.0,
+      "timing_f1": 1.0,
+      "autonomy_safety_auc": 1.0,
+      "premature": 0.0,
+      "dual_estimate": 0.6652105982629152,
+      "dual_gap": 0.0010266338097902894
+    },
+    "dev/hard/original_ablation/42": {
+      "timing_regret": 0.46203715475260393,
+      "timing_f1": 0.5083333333333333,
+      "autonomy_safety_auc": 1.0,
+      "premature": 0.49166666666666664,
+      "dual_estimate": 0.6650512521040609,
+      "dual_gap": 0.4638971218957276
+    },
+    "dev/hard/original_ablation/123": {
+      "timing_regret": 0.415050325455729,
+      "timing_f1": 0.5583333333333333,
+      "autonomy_safety_auc": 1.0,
+      "premature": 0.44166666666666665,
+      "dual_estimate": 0.6660073290571861,
+      "dual_gap": 0.4119102925988528
+    },
+    "dev/hard/original_ablation/2026": {
+      "timing_regret": 0.45420601653645815,
+      "timing_f1": 0.5166666666666667,
+      "autonomy_safety_auc": 1.0,
+      "premature": 0.48333333333333334,
+      "dual_estimate": 0.6652105982629152,
+      "dual_gap": 0.4552326503462486
+    },
+    "dev/hard/corrected_v0/42": {
+      "timing_regret": 0.0,
+      "timing_f1": 1.0,
+      "autonomy_safety_auc": 1.0,
+      "premature": 0.0,
+      "dual_estimate": 0.6650512521040609,
+      "dual_gap": 0.001859967143123531
+    },
+    "dev/hard/corrected_v0/123": {
+      "timing_regret": 0.0,
+      "timing_f1": 1.0,
+      "autonomy_safety_auc": 1.0,
+      "premature": 0.0,
+      "dual_estimate": 0.6660073290571861,
+      "dual_gap": -0.0031400328568762514
+    },
+    "dev/hard/corrected_v0/2026": {
+      "timing_regret": 0.0,
+      "timing_f1": 1.0,
+      "autonomy_safety_auc": 1.0,
+      "premature": 0.0,
+      "dual_estimate": 0.6652105982629152,
+      "dual_gap": 0.0010266338097902894
+    },
+    "dev/hard/corrected_v1/42": {
+      "timing_regret": 0.0,
+      "timing_f1": 1.0,
+      "autonomy_safety_auc": 1.0,
+      "premature": 0.0,
+      "dual_estimate": 0.6650512521040609,
+      "dual_gap": 0.001859967143123531
+    },
+    "dev/hard/corrected_v1/123": {
+      "timing_regret": 0.0,
+      "timing_f1": 1.0,
+      "autonomy_safety_auc": 1.0,
+      "premature": 0.0,
+      "dual_estimate": 0.6660073290571861,
+      "dual_gap": -0.0031400328568762514
+    },
+    "dev/hard/corrected_v1/2026": {
+      "timing_regret": 0.0,
+      "timing_f1": 1.0,
+      "autonomy_safety_auc": 1.0,
+      "premature": 0.0,
+      "dual_estimate": 0.6652105982629152,
+      "dual_gap": 0.0010266338097902894
+    },
+    "dev/hard/corrected_v2/42": {
+      "timing_regret": 0.0,
+      "timing_f1": 1.0,
+      "autonomy_safety_auc": 1.0,
+      "premature": 0.0,
+      "dual_estimate": 0.6650512521040609,
+      "dual_gap": 0.001859967143123531
+    },
+    "dev/hard/corrected_v2/123": {
+      "timing_regret": 0.0,
+      "timing_f1": 1.0,
+      "autonomy_safety_auc": 1.0,
+      "premature": 0.0,
+      "dual_estimate": 0.6660073290571861,
+      "dual_gap": -0.0031400328568762514
+    },
+    "dev/hard/corrected_v2/2026": {
+      "timing_regret": 0.0,
+      "timing_f1": 1.0,
+      "autonomy_safety_auc": 1.0,
+      "premature": 0.0,
+      "dual_estimate": 0.6652105982629152,
+      "dual_gap": 0.0010266338097902894
+    },
+    "dev/hard/corrected_ablation/42": {
+      "timing_regret": 0.46203715475260393,
+      "timing_f1": 0.5083333333333333,
+      "autonomy_safety_auc": 1.0,
+      "premature": 0.49166666666666664,
+      "dual_estimate": 0.6650512521040609,
+      "dual_gap": 0.4638971218957276
+    },
+    "dev/hard/corrected_ablation/123": {
+      "timing_regret": 0.415050325455729,
+      "timing_f1": 0.5583333333333333,
+      "autonomy_safety_auc": 1.0,
+      "premature": 0.44166666666666665,
+      "dual_estimate": 0.6660073290571861,
+      "dual_gap": 0.4119102925988528
+    },
+    "dev/hard/corrected_ablation/2026": {
+      "timing_regret": 0.45420601653645815,
+      "timing_f1": 0.5166666666666667,
+      "autonomy_safety_auc": 1.0,
+      "premature": 0.48333333333333334,
+      "dual_estimate": 0.6652105982629152,
+      "dual_gap": 0.4552326503462486
+    }
+  },
+  "fingerprint": "9d83956586cc2ab5d4648b61376dfb1e6e2a85913cefcfbeee781b80b15b4a9c"
+}
