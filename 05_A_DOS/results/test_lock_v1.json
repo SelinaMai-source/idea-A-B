@@ -1,0 +1,54 @@
+{
+  "design": {
+    "protocol": "controlled-v1",
+    "direction": "05",
+    "folder": "05_A_DOS",
+    "seeds": [
+      42,
+      123,
+      2026,
+      777,
+      999
+    ],
+    "metric": "utility",
+    "sign": 1,
+    "method": "A-DOS",
+    "baselines": [
+      "Fixed-Threshold",
+      "Binary-Classifier",
+      "Sliding-Window",
+      "ReAct-Proactive"
+    ],
+    "fair": [
+      "Fixed-Threshold",
+      "Binary-Classifier",
+      "Sliding-Window",
+      "ReAct-Proactive"
+    ],
+    "ablations": [
+      "No-History",
+      "No-Wait-Cost",
+      "Myopic",
+      "Exact-Belief"
+    ],
+    "budget": "每条轨迹最多 12 步、一次干预。相同观察、折扣 0.97 与等待代价。",
+    "algorithm_code": {
+      "base.py": "134e9bd79a2f721d75509ee449e934c04939e8aef72b927cb987c30da29cc47d",
+      "language.py": "e09dfce2d9a672b0f59b538266ea95cb57bf58d3c89c2c9db6ff7777903906ff",
+      "state.py": "110611f0959972071716db5fba538947e321530eaa92c8da0409b11542aa4cb7",
+      "protocol.py": "f95629167593c808b12f8682c0408df9ef0657c139b8ce80189beb07ae37e222",
+      "grids.py": "4197671fd7296a959579a592cf13ab8b2a7edec402a18b8367ba22b973169463",
+      "prepare.py": "2656be8da1955075e2a5acf22575e13033ac7d7e83ef651f3eb60f958a2cb568",
+      "alfred.py": "53e725553b7205e604e0acc7da63a7e93a229cfbc84047ea49cff41986a6a8fc",
+      "d05.py": "f7a3b3cf4e8043813e9edbe91acc875831b8d1778cb687605b1a5d1c4720071b",
+      "encoder": "999d42a23a875a06f9e592ec3b90c71dfa30f08fd51fe816d4701603f32b78c7"
+    },
+    "inputs": {
+      "repos/overcooked_ai/src/overcooked_ai_py/mdp/overcooked_mdp.py": "1c4e6c520384acd4e3c18ffb38732430644762dab7a6b165b5e58a5f05f83fed"
+    },
+    "qwen_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  },
+  "dev_digest": "611d181ba635fe916e00e01b13cff0ce97a8f53ed56a0e0e998b14f0195522ee",
+  "selected": "Sliding-Window",
+  "locked_at": "2026-12-16T09:28:51.906750+00:00"
+}
