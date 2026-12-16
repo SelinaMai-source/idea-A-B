@@ -1,6 +1,60 @@
 {
-  "direction": "02",
   "stage": "controlled",
+  "status": "MEASURED",
+  "direction": "02_CS_BToM",
+  "lock": {
+    "design": {
+      "protocol": "controlled-v1",
+      "direction": "02",
+      "folder": "02_CS_BToM",
+      "seeds": [
+        42,
+        123,
+        2026,
+        777,
+        999
+      ],
+      "metric": "welfare",
+      "sign": 1,
+      "method": "CS-BToM",
+      "baselines": [
+        "Pure-VLM-CoT",
+        "BIP-ALM",
+        "Naive-Fusion"
+      ],
+      "fair": [
+        "Pure-VLM-CoT",
+        "BIP-ALM",
+        "Naive-Fusion"
+      ],
+      "ablations": [
+        "No-Reliability",
+        "No-JS",
+        "No-Debias",
+        "No-Rejection"
+      ],
+      "budget": "每题一次选择。共享冻结 Qwen2.5-VL-7B NF4 的场景、证词、动作与推理缓存。没有额外交互。",
+      "algorithm_code": {
+        "base.py": "134e9bd79a2f721d75509ee449e934c04939e8aef72b927cb987c30da29cc47d",
+        "language.py": "e09dfce2d9a672b0f59b538266ea95cb57bf58d3c89c2c9db6ff7777903906ff",
+        "state.py": "110611f0959972071716db5fba538947e321530eaa92c8da0409b11542aa4cb7",
+        "protocol.py": "f95629167593c808b12f8682c0408df9ef0657c139b8ce80189beb07ae37e222",
+        "grids.py": "4197671fd7296a959579a592cf13ab8b2a7edec402a18b8367ba22b973169463",
+        "prepare.py": "2656be8da1955075e2a5acf22575e13033ac7d7e83ef651f3eb60f958a2cb568",
+        "alfred.py": "53e725553b7205e604e0acc7da63a7e93a229cfbc84047ea49cff41986a6a8fc",
+        "d02.py": "a9b64b8bed5fdd9aad456dae87732d7be279b2d656434ffcadee46ee06b51031",
+        "encoder": "999d42a23a875a06f9e592ec3b90c71dfa30f08fd51fe816d4701603f32b78c7"
+      },
+      "inputs": {
+        "repos/MMToM-QA/files/multimodal_representations.json": "0c7247c1f2ec0c3601ae829890c051485abf07679385eed3f796c6926c3f1f1d"
+      },
+      "qwen_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+    },
+    "dev_digest": "ee4be88b852cf3359dd212b065d4b15ff253a24a199fd02cc6317ebfe3e091e9",
+    "selected": "Naive-Fusion",
+    "locked_at": "2026-12-16T09:03:59.611979+00:00"
+  },
+  "lock_digest": "aa0fb7055b64b1825a5717a049053f2e7f84b4263b85a2b15fb9a521aad9561e",
   "seeds": [
     42,
     123,
@@ -8,21 +62,1644 @@
     777,
     999
   ],
-  "method": "CS-BToM",
   "baselines": [
     "Pure-VLM-CoT",
     "BIP-ALM",
     "Naive-Fusion"
   ],
-  "ablations": [
-    "No-Reliability",
-    "No-JS",
-    "No-Debias",
-    "No-Rejection"
-  ],
-  "metric": "welfare",
-  "budget": "每题一次选择。共享冻结 Qwen2.5-VL-7B NF4 的场景、证词、动作与推理缓存。没有额外交互。",
-  "status": "QUEUED",
-  "dev": null,
-  "test": null
+  "dev": {
+    "raw": {
+      "42": {
+        "Pure-VLM-CoT": {
+          "welfare": 0.41294642857142855,
+          "reference_welfare": 0.41294642857142855,
+          "rejection": 0.10491071428571427,
+          "accuracy": 0.4575892857142857,
+          "brier": 0.3444723760170634,
+          "log_ratio": -0.06898717342742852,
+          "interactions": 1.0
+        },
+        "BIP-ALM": {
+          "welfare": 0.47098214285714285,
+          "reference_welfare": 0.47098214285714285,
+          "rejection": 0.11160714285714286,
+          "accuracy": 0.6651785714285714,
+          "brier": 0.25482830303482906,
+          "log_ratio": 0.37888338363866303,
+          "interactions": 1.0
+        },
+        "Naive-Fusion": {
+          "welfare": 0.4888392857142857,
+          "reference_welfare": 0.4888392857142857,
+          "rejection": 0.09598214285714285,
+          "accuracy": 0.5,
+          "brier": 0.2859706194138059,
+          "log_ratio": -0.034810354763640486,
+          "interactions": 1.0
+        },
+        "CS-BToM": {
+          "welfare": 0.4977678571428571,
+          "reference_welfare": 0.4977678571428571,
+          "rejection": 0.09375,
+          "accuracy": 0.5625,
+          "brier": 0.24588832889768988,
+          "log_ratio": 0.1991552888724439,
+          "interactions": 1.0
+        },
+        "No-Reliability": {
+          "welfare": 0.4196428571428571,
+          "reference_welfare": 0.4196428571428571,
+          "rejection": 0.10714285714285715,
+          "accuracy": 0.4933035714285714,
+          "brier": 0.3473872518312222,
+          "log_ratio": -0.07310964876512857,
+          "interactions": 1.0
+        },
+        "No-JS": {
+          "welfare": 0.4977678571428571,
+          "reference_welfare": 0.4977678571428571,
+          "rejection": 0.09375,
+          "accuracy": 0.5602678571428571,
+          "brier": 0.24617685966433145,
+          "log_ratio": 0.1981779862490233,
+          "interactions": 1.0
+        },
+        "No-Debias": {
+          "welfare": 0.4977678571428571,
+          "reference_welfare": 0.4977678571428571,
+          "rejection": 0.09375,
+          "accuracy": 0.546875,
+          "brier": 0.25447826962235737,
+          "log_ratio": 0.18327344082456007,
+          "interactions": 1.0
+        },
+        "No-Rejection": {
+          "welfare": 0.3549107142857143,
+          "reference_welfare": 0.3549107142857143,
+          "rejection": 0.140625,
+          "accuracy": 0.5625,
+          "brier": 0.24588832889768988,
+          "log_ratio": 0.1991552888724439,
+          "interactions": 1.0
+        }
+      },
+      "123": {
+        "Pure-VLM-CoT": {
+          "welfare": 0.4144736842105263,
+          "reference_welfare": 0.4144736842105263,
+          "rejection": 0.10307017543859648,
+          "accuracy": 0.5350877192982456,
+          "brier": 0.296195516974846,
+          "log_ratio": 0.14322918026070847,
+          "interactions": 1.0
+        },
+        "BIP-ALM": {
+          "welfare": 0.3969298245614036,
+          "reference_welfare": 0.3969298245614036,
+          "rejection": 0.13596491228070176,
+          "accuracy": 0.6293859649122807,
+          "brier": 0.28981153398691994,
+          "log_ratio": 1.0040925437934776,
+          "interactions": 1.0
+        },
+        "Naive-Fusion": {
+          "welfare": 0.5,
+          "reference_welfare": 0.5,
+          "rejection": 0.07894736842105263,
+          "accuracy": 0.5482456140350878,
+          "brier": 0.26311056498927476,
+          "log_ratio": 0.06577798807641619,
+          "interactions": 1.0
+        },
+        "CS-BToM": {
+          "welfare": 0.5043859649122807,
+          "reference_welfare": 0.5043859649122807,
+          "rejection": 0.07894736842105263,
+          "accuracy": 0.5964912280701755,
+          "brier": 0.24312939318770746,
+          "log_ratio": 0.21744729246564648,
+          "interactions": 1.0
+        },
+        "No-Reliability": {
+          "welfare": 0.4407894736842105,
+          "reference_welfare": 0.4407894736842105,
+          "rejection": 0.10087719298245613,
+          "accuracy": 0.5482456140350878,
+          "brier": 0.31222796421001886,
+          "log_ratio": 0.127966668646652,
+          "interactions": 1.0
+        },
+        "No-JS": {
+          "welfare": 0.5043859649122807,
+          "reference_welfare": 0.5043859649122807,
+          "rejection": 0.07894736842105263,
+          "accuracy": 0.5964912280701755,
+          "brier": 0.24350278458051847,
+          "log_ratio": 0.2162440510625562,
+          "interactions": 1.0
+        },
+        "No-Debias": {
+          "welfare": 0.5021929824561403,
+          "reference_welfare": 0.5021929824561403,
+          "rejection": 0.07894736842105263,
+          "accuracy": 0.5899122807017544,
+          "brier": 0.24865265015540827,
+          "log_ratio": 0.20136820318720772,
+          "interactions": 1.0
+        },
+        "No-Rejection": {
+          "welfare": 0.4057017543859649,
+          "reference_welfare": 0.4057017543859649,
+          "rejection": 0.1293859649122807,
+          "accuracy": 0.5964912280701755,
+          "brier": 0.24312939318770746,
+          "log_ratio": 0.21744729246564648,
+          "interactions": 1.0
+        }
+      },
+      "2026": {
+        "Pure-VLM-CoT": {
+          "welfare": 0.46381578947368424,
+          "reference_welfare": 0.46381578947368424,
+          "rejection": 0.09868421052631579,
+          "accuracy": 0.4917763157894737,
+          "brier": 0.31194201300669877,
+          "log_ratio": 0.044459306585945574,
+          "interactions": 1.0
+        },
+        "BIP-ALM": {
+          "welfare": 0.4851973684210526,
+          "reference_welfare": 0.4851973684210526,
+          "rejection": 0.11019736842105263,
+          "accuracy": 0.6578947368421053,
+          "brier": 0.24861727603271866,
+          "log_ratio": 0.3428064074986735,
+          "interactions": 1.0
+        },
+        "Naive-Fusion": {
+          "welfare": 0.4868421052631579,
+          "reference_welfare": 0.4868421052631579,
+          "rejection": 0.09046052631578948,
+          "accuracy": 0.4703947368421052,
+          "brier": 0.2872958997590883,
+          "log_ratio": -0.03970868165326878,
+          "interactions": 1.0
+        },
+        "CS-BToM": {
+          "welfare": 0.5115131578947368,
+          "reference_welfare": 0.5115131578947368,
+          "rejection": 0.08552631578947369,
+          "accuracy": 0.5444078947368421,
+          "brier": 0.23870034540217583,
+          "log_ratio": 0.23903602042184785,
+          "interactions": 1.0
+        },
+        "No-Reliability": {
+          "welfare": 0.38980263157894735,
+          "reference_welfare": 0.38980263157894735,
+          "rejection": 0.12006578947368421,
+          "accuracy": 0.4671052631578947,
+          "brier": 0.354048442300042,
+          "log_ratio": -0.08488596695442167,
+          "interactions": 1.0
+        },
+        "No-JS": {
+          "welfare": 0.5115131578947368,
+          "reference_welfare": 0.5115131578947368,
+          "rejection": 0.08552631578947369,
+          "accuracy": 0.5444078947368421,
+          "brier": 0.23887167100835924,
+          "log_ratio": 0.23851766532548757,
+          "interactions": 1.0
+        },
+        "No-Debias": {
+          "welfare": 0.5115131578947368,
+          "reference_welfare": 0.5115131578947368,
+          "rejection": 0.08552631578947369,
+          "accuracy": 0.5444078947368421,
+          "brier": 0.23847313485337,
+          "log_ratio": 0.238644219467796,
+          "interactions": 1.0
+        },
+        "No-Rejection": {
+          "welfare": 0.3125,
+          "reference_welfare": 0.3125,
+          "rejection": 0.15789473684210525,
+          "accuracy": 0.5444078947368421,
+          "brier": 0.23870034540217583,
+          "log_ratio": 0.23903602042184785,
+          "interactions": 1.0
+        }
+      },
+      "777": {
+        "Pure-VLM-CoT": {
+          "welfare": 0.4580745341614907,
+          "reference_welfare": 0.4580745341614907,
+          "rejection": 0.09161490683229813,
+          "accuracy": 0.5031055900621118,
+          "brier": 0.3241426713579014,
+          "log_ratio": 0.06196624688480213,
+          "interactions": 1.0
+        },
+        "BIP-ALM": {
+          "welfare": 0.48291925465838514,
+          "reference_welfare": 0.48291925465838514,
+          "rejection": 0.10248447204968944,
+          "accuracy": 0.6599378881987578,
+          "brier": 0.2456053311914283,
+          "log_ratio": 0.2570406746419769,
+          "interactions": 1.0
+        },
+        "Naive-Fusion": {
+          "welfare": 0.5077639751552795,
+          "reference_welfare": 0.5077639751552795,
+          "rejection": 0.07608695652173914,
+          "accuracy": 0.5015527950310559,
+          "brier": 0.28026643861110523,
+          "log_ratio": -0.003961180045063444,
+          "interactions": 1.0
+        },
+        "CS-BToM": {
+          "welfare": 0.515527950310559,
+          "reference_welfare": 0.515527950310559,
+          "rejection": 0.07608695652173914,
+          "accuracy": 0.531055900621118,
+          "brier": 0.25015500716465544,
+          "log_ratio": 0.1726556189271581,
+          "interactions": 1.0
+        },
+        "No-Reliability": {
+          "welfare": 0.4409937888198757,
+          "reference_welfare": 0.4409937888198757,
+          "rejection": 0.09006211180124224,
+          "accuracy": 0.5093167701863354,
+          "brier": 0.3432500893863317,
+          "log_ratio": -0.032529072813326516,
+          "interactions": 1.0
+        },
+        "No-JS": {
+          "welfare": 0.515527950310559,
+          "reference_welfare": 0.515527950310559,
+          "rejection": 0.07608695652173914,
+          "accuracy": 0.5295031055900621,
+          "brier": 0.2504925896037747,
+          "log_ratio": 0.17156344742176996,
+          "interactions": 1.0
+        },
+        "No-Debias": {
+          "welfare": 0.515527950310559,
+          "reference_welfare": 0.515527950310559,
+          "rejection": 0.07608695652173914,
+          "accuracy": 0.5201863354037267,
+          "brier": 0.2520837319335833,
+          "log_ratio": 0.16881303619275806,
+          "interactions": 1.0
+        },
+        "No-Rejection": {
+          "welfare": 0.35093167701863354,
+          "reference_welfare": 0.35093167701863354,
+          "rejection": 0.13043478260869568,
+          "accuracy": 0.531055900621118,
+          "brier": 0.25015500716465544,
+          "log_ratio": 0.1726556189271581,
+          "interactions": 1.0
+        }
+      },
+      "999": {
+        "Pure-VLM-CoT": {
+          "welfare": 0.39545454545454545,
+          "reference_welfare": 0.39545454545454545,
+          "rejection": 0.11818181818181818,
+          "accuracy": 0.3977272727272727,
+          "brier": 0.3751299573556309,
+          "log_ratio": -0.23892042487859727,
+          "interactions": 1.0
+        },
+        "BIP-ALM": {
+          "welfare": 0.3340909090909091,
+          "reference_welfare": 0.3340909090909091,
+          "rejection": 0.16136363636363635,
+          "accuracy": 0.5818181818181818,
+          "brier": 0.328538864934449,
+          "log_ratio": -0.09106797467473722,
+          "interactions": 1.0
+        },
+        "Naive-Fusion": {
+          "welfare": 0.4590909090909091,
+          "reference_welfare": 0.4590909090909091,
+          "rejection": 0.10454545454545455,
+          "accuracy": 0.4704545454545454,
+          "brier": 0.29401947906282766,
+          "log_ratio": -0.07713112705892422,
+          "interactions": 1.0
+        },
+        "CS-BToM": {
+          "welfare": 0.4727272727272728,
+          "reference_welfare": 0.4727272727272728,
+          "rejection": 0.10227272727272727,
+          "accuracy": 0.509090909090909,
+          "brier": 0.25917020666692275,
+          "log_ratio": 0.11103750892854189,
+          "interactions": 1.0
+        },
+        "No-Reliability": {
+          "welfare": 0.4068181818181818,
+          "reference_welfare": 0.4068181818181818,
+          "rejection": 0.1159090909090909,
+          "accuracy": 0.44545454545454544,
+          "brier": 0.36547251544649095,
+          "log_ratio": -0.205125984233395,
+          "interactions": 1.0
+        },
+        "No-JS": {
+          "welfare": 0.4727272727272728,
+          "reference_welfare": 0.4727272727272728,
+          "rejection": 0.10227272727272727,
+          "accuracy": 0.509090909090909,
+          "brier": 0.2594188995583902,
+          "log_ratio": 0.11020453127786786,
+          "interactions": 1.0
+        },
+        "No-Debias": {
+          "welfare": 0.4727272727272728,
+          "reference_welfare": 0.4727272727272728,
+          "rejection": 0.10227272727272727,
+          "accuracy": 0.5113636363636364,
+          "brier": 0.25899509962010714,
+          "log_ratio": 0.11154497499686748,
+          "interactions": 1.0
+        },
+        "No-Rejection": {
+          "welfare": 0.2954545454545454,
+          "reference_welfare": 0.2954545454545454,
+          "rejection": 0.15,
+          "accuracy": 0.509090909090909,
+          "brier": 0.25917020666692275,
+          "log_ratio": 0.11103750892854189,
+          "interactions": 1.0
+        }
+      }
+    },
+    "statistics": {
+      "Pure-VLM-CoT": {
+        "welfare": {
+          "mean": 0.4289529963743351,
+          "std": 0.03021376016556189
+        },
+        "reference_welfare": {
+          "mean": 0.4289529963743351,
+          "std": 0.03021376016556189
+        },
+        "rejection": {
+          "mean": 0.10329236505294856,
+          "std": 0.009771928616924693
+        },
+        "accuracy": {
+          "mean": 0.4770572367182779,
+          "std": 0.05228515375372174
+        },
+        "brier": {
+          "mean": 0.3303765069424281,
+          "std": 0.030612890245701914
+        },
+        "log_ratio": {
+          "mean": -0.011650572914913926,
+          "std": 0.14789740028875828
+        },
+        "interactions": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "BIP-ALM": {
+        "welfare": {
+          "mean": 0.4340238999177787,
+          "std": 0.06659197473640875
+        },
+        "reference_welfare": {
+          "mean": 0.4340238999177787,
+          "std": 0.06659197473640875
+        },
+        "rejection": {
+          "mean": 0.12432350639444463,
+          "std": 0.024216165344200964
+        },
+        "accuracy": {
+          "mean": 0.6388430686399793,
+          "std": 0.034795081220571
+        },
+        "brier": {
+          "mean": 0.273480261836069,
+          "std": 0.03550082961648355
+        },
+        "log_ratio": {
+          "mean": 0.3783510069796107,
+          "std": 0.39619646324160296
+        },
+        "interactions": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "Naive-Fusion": {
+        "welfare": {
+          "mean": 0.48850725504472636,
+          "std": 0.01851424339163226
+        },
+        "reference_welfare": {
+          "mean": 0.48850725504472636,
+          "std": 0.01851424339163226
+        },
+        "rejection": {
+          "mean": 0.08920448973223573,
+          "std": 0.011833613420063357
+        },
+        "accuracy": {
+          "mean": 0.49812953827255885,
+          "std": 0.03186676482484434
+        },
+        "brier": {
+          "mean": 0.2821326003672204,
+          "std": 0.011704788822912407
+        },
+        "log_ratio": {
+          "mean": -0.01796667108889615,
+          "std": 0.053540123438965706
+        },
+        "interactions": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "CS-BToM": {
+        "welfare": {
+          "mean": 0.5003844405975413,
+          "std": 0.016888989575535238
+        },
+        "reference_welfare": {
+          "mean": 0.5003844405975413,
+          "std": 0.016888989575535238
+        },
+        "rejection": {
+          "mean": 0.08731667360099855,
+          "std": 0.010775300760956598
+        },
+        "accuracy": {
+          "mean": 0.5487091865038088,
+          "std": 0.03306454880843982
+        },
+        "brier": {
+          "mean": 0.2474086562638303,
+          "std": 0.00778355119776732
+        },
+        "log_ratio": {
+          "mean": 0.18786634592312765,
+          "std": 0.049383308488941374
+        },
+        "interactions": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "No-Reliability": {
+        "welfare": {
+          "mean": 0.41960938660881447,
+          "std": 0.022124349889481847
+        },
+        "reference_welfare": {
+          "mean": 0.41960938660881447,
+          "std": 0.022124349889481847
+        },
+        "rejection": {
+          "mean": 0.10681140846186614,
+          "std": 0.011982384488560404
+        },
+        "accuracy": {
+          "mean": 0.49268515285248693,
+          "std": 0.039525368484886074
+        },
+        "brier": {
+          "mean": 0.34447725263482115,
+          "std": 0.019889691808863585
+        },
+        "log_ratio": {
+          "mean": -0.05353680082392396,
+          "std": 0.12013532077035136
+        },
+        "interactions": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "No-JS": {
+        "welfare": {
+          "mean": 0.5003844405975413,
+          "std": 0.016888989575535238
+        },
+        "reference_welfare": {
+          "mean": 0.5003844405975413,
+          "std": 0.016888989575535238
+        },
+        "rejection": {
+          "mean": 0.08731667360099855,
+          "std": 0.010775300760956598
+        },
+        "accuracy": {
+          "mean": 0.5479521989261691,
+          "std": 0.0330561785916186
+        },
+        "brier": {
+          "mean": 0.2476925608830748,
+          "std": 0.0077943385446868465
+        },
+        "log_ratio": {
+          "mean": 0.186941536267341,
+          "std": 0.04942177106659055
+        },
+        "interactions": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "No-Debias": {
+        "welfare": {
+          "mean": 0.49994584410631315,
+          "std": 0.01678726204546484
+        },
+        "reference_welfare": {
+          "mean": 0.49994584410631315,
+          "std": 0.01678726204546484
+        },
+        "rejection": {
+          "mean": 0.08731667360099855,
+          "std": 0.010775300760956598
+        },
+        "accuracy": {
+          "mean": 0.5425490294411919,
+          "std": 0.030569861781864306
+        },
+        "brier": {
+          "mean": 0.2505365772369652,
+          "std": 0.007722581349739608
+        },
+        "log_ratio": {
+          "mean": 0.18072877493383788,
+          "std": 0.04667719743662798
+        },
+        "interactions": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "No-Rejection": {
+        "welfare": {
+          "mean": 0.34389973822897163,
+          "std": 0.04278743747214896
+        },
+        "reference_welfare": {
+          "mean": 0.34389973822897163,
+          "std": 0.04278743747214896
+        },
+        "rejection": {
+          "mean": 0.14166809687261633,
+          "std": 0.012357696188532519
+        },
+        "accuracy": {
+          "mean": 0.5487091865038088,
+          "std": 0.03306454880843982
+        },
+        "brier": {
+          "mean": 0.2474086562638303,
+          "std": 0.00778355119776732
+        },
+        "log_ratio": {
+          "mean": 0.18786634592312765,
+          "std": 0.049383308488941374
+        },
+        "interactions": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      }
+    },
+    "paired": {
+      "Pure-VLM-CoT": {
+        "paired": [
+          0.08482142857142855,
+          0.08991228070175439,
+          0.0476973684210526,
+          0.05745341614906829,
+          0.07727272727272733
+        ],
+        "delta": 0.07143144422320623,
+        "std": 0.018122121898944812,
+        "ci95": [
+          0.04892985789022643,
+          0.09393303055618603
+        ],
+        "p": 0.0009143430778637815,
+        "holm": 0.005513110333628911
+      },
+      "BIP-ALM": {
+        "paired": [
+          0.026785714285714246,
+          0.10745614035087714,
+          0.026315789473684237,
+          0.032608695652173836,
+          0.13863636363636367
+        ],
+        "delta": 0.06636054067976263,
+        "std": 0.05296597710423315,
+        "ci95": [
+          0.0005945937797514761,
+          0.1321264875797738
+        ],
+        "p": 0.048734645387298645,
+        "holm": 0.14620393616189592
+      },
+      "Naive-Fusion": {
+        "paired": [
+          0.008928571428571397,
+          0.004385964912280715,
+          0.024671052631578927,
+          0.00776397515527949,
+          0.013636363636363669
+        ],
+        "delta": 0.01187718555281484,
+        "std": 0.00788208338689663,
+        "ci95": [
+          0.002090286380465302,
+          0.021664084725164377
+        ],
+        "p": 0.028058314428330063,
+        "holm": 0.11223325771332025
+      },
+      "No-Reliability": {
+        "paired": [
+          0.078125,
+          0.0635964912280702,
+          0.12171052631578949,
+          0.07453416149068326,
+          0.06590909090909097
+        ],
+        "delta": 0.08077505398872678,
+        "std": 0.02365261241788067,
+        "ci95": [
+          0.05140645668597707,
+          0.11014365129147649
+        ],
+        "p": 0.0015795380004621023,
+        "holm": 0.007897690002310512
+      },
+      "No-JS": {
+        "paired": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "std": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p": null,
+        "holm": null
+      },
+      "No-Debias": {
+        "paired": [
+          0.0,
+          0.002192982456140413,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "delta": 0.00043859649122808265,
+        "std": 0.000980731569078883,
+        "ci95": [
+          -0.0007791425899990544,
+          0.0016563355724552196
+        ],
+        "p": 0.37390096630005887,
+        "holm": 0.7478019326001177
+      },
+      "No-Rejection": {
+        "paired": [
+          0.1428571428571428,
+          0.09868421052631582,
+          0.19901315789473684,
+          0.16459627329192544,
+          0.17727272727272736
+        ],
+        "delta": 0.15648470236856965,
+        "std": 0.03818774779672672,
+        "ci95": [
+          0.10906835075688898,
+          0.20390105398025032
+        ],
+        "p": 0.0007875871905184158,
+        "holm": 0.005513110333628911
+      }
+    },
+    "samples": {
+      "42": {
+        "primary_conditions": [
+          "cheap_talk/cost=1",
+          "noisy_vision/cost=1",
+          "aligned/cost=1",
+          "persuasion/cost=1"
+        ],
+        "n": 112,
+        "sample_digest": "c36fbe6becc1985231ee6aa0ec2908a5f48386316a1b4392c18d8eb7608ac807",
+        "diagnostics": {
+          "unique_episodes": 31,
+          "raw_questions": 128
+        }
+      },
+      "123": {
+        "primary_conditions": [
+          "cheap_talk/cost=1",
+          "noisy_vision/cost=1",
+          "aligned/cost=1",
+          "persuasion/cost=1"
+        ],
+        "n": 114,
+        "sample_digest": "338dd8568bd7a7bcaf975dd60b4cbd4b0d6567e346b0a9a327e38db03cb04e08",
+        "diagnostics": {
+          "unique_episodes": 31,
+          "raw_questions": 128
+        }
+      },
+      "2026": {
+        "primary_conditions": [
+          "cheap_talk/cost=1",
+          "noisy_vision/cost=1",
+          "aligned/cost=1",
+          "persuasion/cost=1"
+        ],
+        "n": 152,
+        "sample_digest": "3d622a621772821fcab7a2b30bab8768f10749f6e2d0f23b97b2608c26fba0e3",
+        "diagnostics": {
+          "unique_episodes": 31,
+          "raw_questions": 128
+        }
+      },
+      "777": {
+        "primary_conditions": [
+          "cheap_talk/cost=1",
+          "noisy_vision/cost=1",
+          "aligned/cost=1",
+          "persuasion/cost=1"
+        ],
+        "n": 161,
+        "sample_digest": "cd54eaa13a05911e6a9c29abc067f329360f6de047cc52fe6035638bc14244c7",
+        "diagnostics": {
+          "unique_episodes": 31,
+          "raw_questions": 128
+        }
+      },
+      "999": {
+        "primary_conditions": [
+          "cheap_talk/cost=1",
+          "noisy_vision/cost=1",
+          "aligned/cost=1",
+          "persuasion/cost=1"
+        ],
+        "n": 110,
+        "sample_digest": "1e69af57e3b0ee95f10b61ce2dce240b75f968e229cdf4ad7e251085b5f50b23",
+        "diagnostics": {
+          "unique_episodes": 31,
+          "raw_questions": 128
+        }
+      }
+    }
+  },
+  "test": {
+    "raw": {
+      "42": {
+        "Pure-VLM-CoT": {
+          "welfare": 0.49,
+          "reference_welfare": 0.49,
+          "rejection": 0.07400000000000001,
+          "accuracy": 0.46599999999999997,
+          "brier": 0.3087750409827891,
+          "log_ratio": 0.01493750655651093,
+          "interactions": 1.0
+        },
+        "BIP-ALM": {
+          "welfare": 0.24600000000000002,
+          "reference_welfare": 0.24600000000000002,
+          "rejection": 0.142,
+          "accuracy": 0.408,
+          "brier": 0.5032830958390186,
+          "log_ratio": -1.6969623461365702,
+          "interactions": 1.0
+        },
+        "Naive-Fusion": {
+          "welfare": 0.5,
+          "reference_welfare": 0.5,
+          "rejection": 0.07200000000000001,
+          "accuracy": 0.56,
+          "brier": 0.2645202352006377,
+          "log_ratio": 0.05816199380904989,
+          "interactions": 1.0
+        },
+        "CS-BToM": {
+          "welfare": 0.498,
+          "reference_welfare": 0.498,
+          "rejection": 0.07200000000000001,
+          "accuracy": 0.612,
+          "brier": 0.23842597352723194,
+          "log_ratio": 0.29572532664206735,
+          "interactions": 1.0
+        },
+        "No-Reliability": {
+          "welfare": 0.434,
+          "reference_welfare": 0.434,
+          "rejection": 0.096,
+          "accuracy": 0.58,
+          "brier": 0.31918622797172796,
+          "log_ratio": 0.1403254082019417,
+          "interactions": 1.0
+        },
+        "No-JS": {
+          "welfare": 0.498,
+          "reference_welfare": 0.498,
+          "rejection": 0.07200000000000001,
+          "accuracy": 0.612,
+          "brier": 0.2387545479633602,
+          "log_ratio": 0.2946579533995274,
+          "interactions": 1.0
+        },
+        "No-Debias": {
+          "welfare": 0.498,
+          "reference_welfare": 0.498,
+          "rejection": 0.07200000000000001,
+          "accuracy": 0.614,
+          "brier": 0.24477240433201075,
+          "log_ratio": 0.28784766913297194,
+          "interactions": 1.0
+        },
+        "No-Rejection": {
+          "welfare": 0.422,
+          "reference_welfare": 0.422,
+          "rejection": 0.122,
+          "accuracy": 0.612,
+          "brier": 0.23842597352723194,
+          "log_ratio": 0.29572532664206735,
+          "interactions": 1.0
+        }
+      },
+      "123": {
+        "Pure-VLM-CoT": {
+          "welfare": 0.43162393162393164,
+          "reference_welfare": 0.43162393162393164,
+          "rejection": 0.11965811965811966,
+          "accuracy": 0.47435897435897434,
+          "brier": 0.3193314569517877,
+          "log_ratio": -0.030248394251888636,
+          "interactions": 1.0
+        },
+        "BIP-ALM": {
+          "welfare": 0.3525641025641026,
+          "reference_welfare": 0.3525641025641026,
+          "rejection": 0.1581196581196581,
+          "accuracy": 0.5363247863247863,
+          "brier": 0.37314190243086054,
+          "log_ratio": -0.37838142632673943,
+          "interactions": 1.0
+        },
+        "Naive-Fusion": {
+          "welfare": 0.47222222222222227,
+          "reference_welfare": 0.47222222222222227,
+          "rejection": 0.10256410256410256,
+          "accuracy": 0.5705128205128205,
+          "brier": 0.2609049285276234,
+          "log_ratio": 0.06487270782811788,
+          "interactions": 1.0
+        },
+        "CS-BToM": {
+          "welfare": 0.4743589743589744,
+          "reference_welfare": 0.4743589743589744,
+          "rejection": 0.10256410256410256,
+          "accuracy": 0.6217948717948718,
+          "brier": 0.22587415203063743,
+          "log_ratio": 0.31668290193976323,
+          "interactions": 1.0
+        },
+        "No-Reliability": {
+          "welfare": 0.41239316239316237,
+          "reference_welfare": 0.41239316239316237,
+          "rejection": 0.1217948717948718,
+          "accuracy": 0.5683760683760684,
+          "brier": 0.31153866213301706,
+          "log_ratio": 0.11892464818137853,
+          "interactions": 1.0
+        },
+        "No-JS": {
+          "welfare": 0.4743589743589744,
+          "reference_welfare": 0.4743589743589744,
+          "rejection": 0.10256410256410256,
+          "accuracy": 0.6217948717948718,
+          "brier": 0.22620268336119925,
+          "log_ratio": 0.31572890382435775,
+          "interactions": 1.0
+        },
+        "No-Debias": {
+          "welfare": 0.4764957264957265,
+          "reference_welfare": 0.4764957264957265,
+          "rejection": 0.10256410256410256,
+          "accuracy": 0.6175213675213675,
+          "brier": 0.22729602440509,
+          "log_ratio": 0.3220501804203872,
+          "interactions": 1.0
+        },
+        "No-Rejection": {
+          "welfare": 0.39316239316239315,
+          "reference_welfare": 0.39316239316239315,
+          "rejection": 0.14102564102564102,
+          "accuracy": 0.6217948717948718,
+          "brier": 0.22587415203063743,
+          "log_ratio": 0.31668290193976323,
+          "interactions": 1.0
+        }
+      },
+      "2026": {
+        "Pure-VLM-CoT": {
+          "welfare": 0.4303571428571429,
+          "reference_welfare": 0.4303571428571429,
+          "rejection": 0.12142857142857143,
+          "accuracy": 0.4660714285714285,
+          "brier": 0.31888715507666504,
+          "log_ratio": -0.09732141814061572,
+          "interactions": 1.0
+        },
+        "BIP-ALM": {
+          "welfare": 0.2285714285714286,
+          "reference_welfare": 0.2285714285714286,
+          "rejection": 0.18571428571428572,
+          "accuracy": 0.4535714285714286,
+          "brier": 0.4856838024278626,
+          "log_ratio": -0.8257738696145159,
+          "interactions": 1.0
+        },
+        "Naive-Fusion": {
+          "welfare": 0.48214285714285715,
+          "reference_welfare": 0.48214285714285715,
+          "rejection": 0.09999999999999999,
+          "accuracy": 0.5767857142857142,
+          "brier": 0.2573209939846194,
+          "log_ratio": 0.06628120625301823,
+          "interactions": 1.0
+        },
+        "CS-BToM": {
+          "welfare": 0.4857142857142857,
+          "reference_welfare": 0.4857142857142857,
+          "rejection": 0.09999999999999999,
+          "accuracy": 0.6321428571428571,
+          "brier": 0.22316960247885725,
+          "log_ratio": 0.37213413979960996,
+          "interactions": 1.0
+        },
+        "No-Reliability": {
+          "welfare": 0.4571428571428572,
+          "reference_welfare": 0.4571428571428572,
+          "rejection": 0.11071428571428571,
+          "accuracy": 0.5428571428571428,
+          "brier": 0.297339441956679,
+          "log_ratio": 0.20418991525933547,
+          "interactions": 1.0
+        },
+        "No-JS": {
+          "welfare": 0.4857142857142857,
+          "reference_welfare": 0.4857142857142857,
+          "rejection": 0.09999999999999999,
+          "accuracy": 0.6321428571428571,
+          "brier": 0.2235224015338111,
+          "log_ratio": 0.3709800055381177,
+          "interactions": 1.0
+        },
+        "No-Debias": {
+          "welfare": 0.4857142857142857,
+          "reference_welfare": 0.4857142857142857,
+          "rejection": 0.09999999999999999,
+          "accuracy": 0.6375000000000001,
+          "brier": 0.22274098647036722,
+          "log_ratio": 0.3725574782665847,
+          "interactions": 1.0
+        },
+        "No-Rejection": {
+          "welfare": 0.43392857142857144,
+          "reference_welfare": 0.43392857142857144,
+          "rejection": 0.12857142857142856,
+          "accuracy": 0.6321428571428571,
+          "brier": 0.22316960247885725,
+          "log_ratio": 0.37213413979960996,
+          "interactions": 1.0
+        }
+      },
+      "777": {
+        "Pure-VLM-CoT": {
+          "welfare": 0.4517857142857143,
+          "reference_welfare": 0.4517857142857143,
+          "rejection": 0.09642857142857142,
+          "accuracy": 0.4660714285714286,
+          "brier": 0.32613108751378,
+          "log_ratio": -0.059207586305482035,
+          "interactions": 1.0
+        },
+        "BIP-ALM": {
+          "welfare": 0.35535714285714287,
+          "reference_welfare": 0.35535714285714287,
+          "rejection": 0.14107142857142857,
+          "accuracy": 0.5089285714285714,
+          "brier": 0.3678745217286143,
+          "log_ratio": -0.9223488863025393,
+          "interactions": 1.0
+        },
+        "Naive-Fusion": {
+          "welfare": 0.47857142857142854,
+          "reference_welfare": 0.47857142857142854,
+          "rejection": 0.08928571428571427,
+          "accuracy": 0.5410714285714285,
+          "brier": 0.286069172436421,
+          "log_ratio": -0.05084480789267904,
+          "interactions": 1.0
+        },
+        "CS-BToM": {
+          "welfare": 0.4857142857142857,
+          "reference_welfare": 0.4857142857142857,
+          "rejection": 0.08928571428571427,
+          "accuracy": 0.5857142857142856,
+          "brier": 0.2522247553269537,
+          "log_ratio": 0.16479696128698829,
+          "interactions": 1.0
+        },
+        "No-Reliability": {
+          "welfare": 0.43392857142857144,
+          "reference_welfare": 0.43392857142857144,
+          "rejection": 0.1,
+          "accuracy": 0.5142857142857143,
+          "brier": 0.3599939883600448,
+          "log_ratio": -0.19489901648957209,
+          "interactions": 1.0
+        },
+        "No-JS": {
+          "welfare": 0.4857142857142857,
+          "reference_welfare": 0.4857142857142857,
+          "rejection": 0.08928571428571427,
+          "accuracy": 0.5857142857142856,
+          "brier": 0.25262093385329576,
+          "log_ratio": 0.16353063051344022,
+          "interactions": 1.0
+        },
+        "No-Debias": {
+          "welfare": 0.4857142857142857,
+          "reference_welfare": 0.4857142857142857,
+          "rejection": 0.08928571428571427,
+          "accuracy": 0.5892857142857143,
+          "brier": 0.25249600383353443,
+          "log_ratio": 0.16690109342980547,
+          "interactions": 1.0
+        },
+        "No-Rejection": {
+          "welfare": 0.39285714285714285,
+          "reference_welfare": 0.39285714285714285,
+          "rejection": 0.1232142857142857,
+          "accuracy": 0.5857142857142856,
+          "brier": 0.2522247553269537,
+          "log_ratio": 0.16479696128698829,
+          "interactions": 1.0
+        }
+      },
+      "999": {
+        "Pure-VLM-CoT": {
+          "welfare": 0.3984375,
+          "reference_welfare": 0.3984375,
+          "rejection": 0.109375,
+          "accuracy": 0.42447916666666663,
+          "brier": 0.35911652405856737,
+          "log_ratio": -0.2384440046735108,
+          "interactions": 1.0
+        },
+        "BIP-ALM": {
+          "welfare": 0.2421875,
+          "reference_welfare": 0.2421875,
+          "rejection": 0.17447916666666666,
+          "accuracy": 0.4635416666666667,
+          "brier": 0.432257504143166,
+          "log_ratio": -1.199299604088689,
+          "interactions": 1.0
+        },
+        "Naive-Fusion": {
+          "welfare": 0.4505208333333333,
+          "reference_welfare": 0.4505208333333333,
+          "rejection": 0.09895833333333331,
+          "accuracy": 0.5494791666666666,
+          "brier": 0.27983243606896074,
+          "log_ratio": -0.01021412154186907,
+          "interactions": 1.0
+        },
+        "CS-BToM": {
+          "welfare": 0.4661458333333333,
+          "reference_welfare": 0.4661458333333333,
+          "rejection": 0.09895833333333331,
+          "accuracy": 0.6015625,
+          "brier": 0.2420753346277042,
+          "log_ratio": 0.2664401146794093,
+          "interactions": 1.0
+        },
+        "No-Reliability": {
+          "welfare": 0.3932291666666667,
+          "reference_welfare": 0.3932291666666667,
+          "rejection": 0.12239583333333334,
+          "accuracy": 0.5260416666666666,
+          "brier": 0.3451732835513768,
+          "log_ratio": -0.058556432217440765,
+          "interactions": 1.0
+        },
+        "No-JS": {
+          "welfare": 0.4661458333333333,
+          "reference_welfare": 0.4661458333333333,
+          "rejection": 0.09895833333333331,
+          "accuracy": 0.6015625,
+          "brier": 0.24241016714531938,
+          "log_ratio": 0.2653256304218482,
+          "interactions": 1.0
+        },
+        "No-Debias": {
+          "welfare": 0.4661458333333333,
+          "reference_welfare": 0.4661458333333333,
+          "rejection": 0.09895833333333331,
+          "accuracy": 0.6067708333333333,
+          "brier": 0.24204321813304835,
+          "log_ratio": 0.266108557219334,
+          "interactions": 1.0
+        },
+        "No-Rejection": {
+          "welfare": 0.4088541666666667,
+          "reference_welfare": 0.4088541666666667,
+          "rejection": 0.125,
+          "accuracy": 0.6015625,
+          "brier": 0.2420753346277042,
+          "log_ratio": 0.2664401146794093,
+          "interactions": 1.0
+        }
+      }
+    },
+    "statistics": {
+      "Pure-VLM-CoT": {
+        "welfare": {
+          "mean": 0.44044085775335773,
+          "std": 0.03364712433848967
+        },
+        "reference_welfare": {
+          "mean": 0.44044085775335773,
+          "std": 0.03364712433848967
+        },
+        "rejection": {
+          "mean": 0.1041780525030525,
+          "std": 0.019589477120458304
+        },
+        "accuracy": {
+          "mean": 0.4593961996336996,
+          "std": 0.01984824526702754
+        },
+        "brier": {
+          "mean": 0.3264482529167178,
+          "std": 0.01928391777301152
+        },
+        "log_ratio": {
+          "mean": -0.08205677936299724,
+          "std": 0.0965712940391299
+        },
+        "interactions": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "BIP-ALM": {
+        "welfare": {
+          "mean": 0.28493603479853485,
+          "std": 0.06335043188151399
+        },
+        "reference_welfare": {
+          "mean": 0.28493603479853485,
+          "std": 0.06335043188151399
+        },
+        "rejection": {
+          "mean": 0.1602769078144078,
+          "std": 0.019725072049184816
+        },
+        "accuracy": {
+          "mean": 0.4740732905982906,
+          "std": 0.049967640782899315
+        },
+        "brier": {
+          "mean": 0.4324481653139044,
+          "std": 0.06232705082093492
+        },
+        "log_ratio": {
+          "mean": -1.0045532264938106,
+          "std": 0.4868694064807613
+        },
+        "interactions": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "Naive-Fusion": {
+        "welfare": {
+          "mean": 0.47669146825396835,
+          "std": 0.017898434540556406
+        },
+        "reference_welfare": {
+          "mean": 0.47669146825396835,
+          "std": 0.017898434540556406
+        },
+        "rejection": {
+          "mean": 0.09256163003663004,
+          "std": 0.012547996565300831
+        },
+        "accuracy": {
+          "mean": 0.559569826007326,
+          "std": 0.014665717688293124
+        },
+        "brier": {
+          "mean": 0.26972955324365244,
+          "std": 0.012530310605523351
+        },
+        "log_ratio": {
+          "mean": 0.025651395691127576,
+          "std": 0.05334799975433232
+        },
+        "interactions": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "CS-BToM": {
+        "welfare": {
+          "mean": 0.48198667582417587,
+          "std": 0.012179191502390897
+        },
+        "reference_welfare": {
+          "mean": 0.48198667582417587,
+          "std": 0.012179191502390897
+        },
+        "rejection": {
+          "mean": 0.09256163003663004,
+          "std": 0.012547996565300831
+        },
+        "accuracy": {
+          "mean": 0.610642902930403,
+          "std": 0.017974605884651468
+        },
+        "brier": {
+          "mean": 0.2363539635982769,
+          "std": 0.0119641461283034
+        },
+        "log_ratio": {
+          "mean": 0.28315588886956766,
+          "std": 0.07662805190524227
+        },
+        "interactions": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "No-Reliability": {
+        "welfare": {
+          "mean": 0.4261387515262515,
+          "std": 0.02426786498132945
+        },
+        "reference_welfare": {
+          "mean": 0.4261387515262515,
+          "std": 0.02426786498132945
+        },
+        "rejection": {
+          "mean": 0.11018099816849818,
+          "std": 0.012135918661991296
+        },
+        "accuracy": {
+          "mean": 0.5463121184371184,
+          "std": 0.0277047373440389
+        },
+        "brier": {
+          "mean": 0.3266463207945691,
+          "std": 0.025485793902818507
+        },
+        "log_ratio": {
+          "mean": 0.04199690458712857,
+          "std": 0.16441076305541644
+        },
+        "interactions": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "No-JS": {
+        "welfare": {
+          "mean": 0.48198667582417587,
+          "std": 0.012179191502390897
+        },
+        "reference_welfare": {
+          "mean": 0.48198667582417587,
+          "std": 0.012179191502390897
+        },
+        "rejection": {
+          "mean": 0.09256163003663004,
+          "std": 0.012547996565300831
+        },
+        "accuracy": {
+          "mean": 0.610642902930403,
+          "std": 0.017974605884651468
+        },
+        "brier": {
+          "mean": 0.23670214677139714,
+          "std": 0.011980672412582502
+        },
+        "log_ratio": {
+          "mean": 0.28204462473945824,
+          "std": 0.07669471995117362
+        },
+        "interactions": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "No-Debias": {
+        "welfare": {
+          "mean": 0.4824140262515263,
+          "std": 0.011878408727121464
+        },
+        "reference_welfare": {
+          "mean": 0.4824140262515263,
+          "std": 0.011878408727121464
+        },
+        "rejection": {
+          "mean": 0.09256163003663004,
+          "std": 0.012547996565300831
+        },
+        "accuracy": {
+          "mean": 0.6130155830280831,
+          "std": 0.017484717715832206
+        },
+        "brier": {
+          "mean": 0.23786972743481014,
+          "std": 0.012446635420639118
+        },
+        "log_ratio": {
+          "mean": 0.2830929956938167,
+          "std": 0.07637603044373491
+        },
+        "interactions": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "No-Rejection": {
+        "welfare": {
+          "mean": 0.4101604548229548,
+          "std": 0.01799404964791979
+        },
+        "reference_welfare": {
+          "mean": 0.4101604548229548,
+          "std": 0.01799404964791979
+        },
+        "rejection": {
+          "mean": 0.12796227106227104,
+          "std": 0.007711838279584942
+        },
+        "accuracy": {
+          "mean": 0.610642902930403,
+          "std": 0.017974605884651468
+        },
+        "brier": {
+          "mean": 0.2363539635982769,
+          "std": 0.0119641461283034
+        },
+        "log_ratio": {
+          "mean": 0.28315588886956766,
+          "std": 0.07662805190524227
+        },
+        "interactions": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      }
+    },
+    "paired": {
+      "Pure-VLM-CoT": {
+        "paired": [
+          0.008000000000000007,
+          0.04273504273504275,
+          0.05535714285714283,
+          0.03392857142857142,
+          0.06770833333333331
+        ],
+        "delta": 0.041545818070818065,
+        "std": 0.02269354814129962,
+        "ci95": [
+          0.013368056352262382,
+          0.06972357978937374
+        ],
+        "p": 0.014930517526326133,
+        "holm": 0.05972207010530453
+      },
+      "BIP-ALM": {
+        "paired": [
+          0.252,
+          0.1217948717948718,
+          0.2571428571428571,
+          0.13035714285714284,
+          0.22395833333333331
+        ],
+        "delta": 0.19705064102564102,
+        "std": 0.06607946711226353,
+        "ci95": [
+          0.11500214569185374,
+          0.2790991363594283
+        ],
+        "p": 0.0026284531723270066,
+        "holm": 0.013142265861635033
+      },
+      "Naive-Fusion": {
+        "paired": [
+          -0.0020000000000000018,
+          0.002136752136752129,
+          0.0035714285714285587,
+          0.007142857142857173,
+          0.015625
+        ],
+        "delta": 0.005295207570207572,
+        "std": 0.00663863180256442,
+        "ci95": [
+          -0.002947742536367228,
+          0.013538157676782372
+        ],
+        "p": 0.14906342848700174,
+        "holm": 0.44719028546100525
+      },
+      "No-Reliability": {
+        "paired": [
+          0.064,
+          0.06196581196581202,
+          0.028571428571428525,
+          0.05178571428571427,
+          0.07291666666666663
+        ],
+        "delta": 0.05584792429792429,
+        "std": 0.01699805594119962,
+        "ci95": [
+          0.034742050196283125,
+          0.07695379839956545
+        ],
+        "p": 0.001827911400094528,
+        "holm": 0.010967468400567167
+      },
+      "No-JS": {
+        "paired": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "std": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p": null,
+        "holm": null
+      },
+      "No-Debias": {
+        "paired": [
+          0.0,
+          -0.002136752136752129,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "delta": -0.00042735042735042583,
+        "std": 0.0009555846057691376,
+        "ci95": [
+          -0.001613865429571701,
+          0.0007591645748708494
+        ],
+        "p": 0.37390096630005887,
+        "holm": 0.7478019326001177
+      },
+      "No-Rejection": {
+        "paired": [
+          0.07600000000000001,
+          0.08119658119658124,
+          0.05178571428571427,
+          0.09285714285714286,
+          0.05729166666666663
+        ],
+        "delta": 0.071826221001221,
+        "std": 0.017032314394627317,
+        "ci95": [
+          0.05067780941132453,
+          0.09297463259111749
+        ],
+        "p": 0.0007051706498973168,
+        "holm": 0.004936194549281217
+      }
+    },
+    "samples": {
+      "42": {
+        "primary_conditions": [
+          "cheap_talk/cost=1",
+          "noisy_vision/cost=1",
+          "aligned/cost=1",
+          "persuasion/cost=1"
+        ],
+        "n": 125,
+        "sample_digest": "dd8112daf834065687d18f23dd79175ff100d2ddbaea43e2a8363bbaa68334e7",
+        "diagnostics": {
+          "unique_episodes": 26,
+          "raw_questions": 128
+        }
+      },
+      "123": {
+        "primary_conditions": [
+          "cheap_talk/cost=1",
+          "noisy_vision/cost=1",
+          "aligned/cost=1",
+          "persuasion/cost=1"
+        ],
+        "n": 117,
+        "sample_digest": "7463fdf5d80e1794b1db7f1d5a5b53a6e458bf4e9d0f4233ab6b7f5b5460132d",
+        "diagnostics": {
+          "unique_episodes": 26,
+          "raw_questions": 128
+        }
+      },
+      "2026": {
+        "primary_conditions": [
+          "cheap_talk/cost=1",
+          "noisy_vision/cost=1",
+          "aligned/cost=1",
+          "persuasion/cost=1"
+        ],
+        "n": 140,
+        "sample_digest": "c60e17e77b135a8db1076b0e0b8574cc631c2bf26856d8a41343cf52bb22c427",
+        "diagnostics": {
+          "unique_episodes": 26,
+          "raw_questions": 128
+        }
+      },
+      "777": {
+        "primary_conditions": [
+          "cheap_talk/cost=1",
+          "noisy_vision/cost=1",
+          "aligned/cost=1",
+          "persuasion/cost=1"
+        ],
+        "n": 140,
+        "sample_digest": "8989e52a907cc6ea64287f5a8e65eec9b35c6c8222226d14fbf588bda9db2e6b",
+        "diagnostics": {
+          "unique_episodes": 26,
+          "raw_questions": 128
+        }
+      },
+      "999": {
+        "primary_conditions": [
+          "cheap_talk/cost=1",
+          "noisy_vision/cost=1",
+          "aligned/cost=1",
+          "persuasion/cost=1"
+        ],
+        "n": 96,
+        "sample_digest": "4aeeae6ee129767e34faa614be89b47eff10f1d5fd3f964d9e253c9f99d2886e",
+        "diagnostics": {
+          "unique_episodes": 26,
+          "raw_questions": 128
+        }
+      }
+    }
+  },
+  "paired": {
+    "paired": [
+      -0.0020000000000000018,
+      0.002136752136752129,
+      0.0035714285714285587,
+      0.007142857142857173,
+      0.015625
+    ],
+    "delta": 0.005295207570207572,
+    "std": 0.00663863180256442,
+    "ci95": [
+      -0.002947742536367228,
+      0.013538157676782372
+    ],
+    "p": 0.14906342848700174,
+    "holm": 0.44719028546100525
+  }
 }

@@ -1,0 +1,52 @@
+{
+  "design": {
+    "protocol": "controlled-v1",
+    "direction": "02",
+    "folder": "02_CS_BToM",
+    "seeds": [
+      42,
+      123,
+      2026,
+      777,
+      999
+    ],
+    "metric": "welfare",
+    "sign": 1,
+    "method": "CS-BToM",
+    "baselines": [
+      "Pure-VLM-CoT",
+      "BIP-ALM",
+      "Naive-Fusion"
+    ],
+    "fair": [
+      "Pure-VLM-CoT",
+      "BIP-ALM",
+      "Naive-Fusion"
+    ],
+    "ablations": [
+      "No-Reliability",
+      "No-JS",
+      "No-Debias",
+      "No-Rejection"
+    ],
+    "budget": "每题一次选择。共享冻结 Qwen2.5-VL-7B NF4 的场景、证词、动作与推理缓存。没有额外交互。",
+    "algorithm_code": {
+      "base.py": "134e9bd79a2f721d75509ee449e934c04939e8aef72b927cb987c30da29cc47d",
+      "language.py": "e09dfce2d9a672b0f59b538266ea95cb57bf58d3c89c2c9db6ff7777903906ff",
+      "state.py": "110611f0959972071716db5fba538947e321530eaa92c8da0409b11542aa4cb7",
+      "protocol.py": "f95629167593c808b12f8682c0408df9ef0657c139b8ce80189beb07ae37e222",
+      "grids.py": "4197671fd7296a959579a592cf13ab8b2a7edec402a18b8367ba22b973169463",
+      "prepare.py": "2656be8da1955075e2a5acf22575e13033ac7d7e83ef651f3eb60f958a2cb568",
+      "alfred.py": "53e725553b7205e604e0acc7da63a7e93a229cfbc84047ea49cff41986a6a8fc",
+      "d02.py": "a9b64b8bed5fdd9aad456dae87732d7be279b2d656434ffcadee46ee06b51031",
+      "encoder": "999d42a23a875a06f9e592ec3b90c71dfa30f08fd51fe816d4701603f32b78c7"
+    },
+    "inputs": {
+      "repos/MMToM-QA/files/multimodal_representations.json": "0c7247c1f2ec0c3601ae829890c051485abf07679385eed3f796c6926c3f1f1d"
+    },
+    "qwen_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  },
+  "dev_digest": "ee4be88b852cf3359dd212b065d4b15ff253a24a199fd02cc6317ebfe3e091e9",
+  "selected": "Naive-Fusion",
+  "locked_at": "2026-12-16T09:03:59.611979+00:00"
+}
