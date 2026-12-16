@@ -1,0 +1,54 @@
+{
+  "design": {
+    "protocol": "controlled-v1",
+    "direction": "10",
+    "folder": "10_LC_NBA",
+    "seeds": [
+      42,
+      123,
+      2026,
+      777,
+      999
+    ],
+    "metric": "nsw",
+    "sign": 1,
+    "method": "LC-NBA",
+    "baselines": [
+      "MaxMin-RLHF",
+      "Single-RM",
+      "Online-DPO",
+      "Linear-RLHF"
+    ],
+    "fair": [
+      "MaxMin-RLHF",
+      "Single-RM",
+      "Online-DPO",
+      "Linear-RLHF"
+    ],
+    "ablations": [
+      "No-IPW",
+      "No-Nash",
+      "No-Projection",
+      "No-Normalization"
+    ],
+    "budget": "每个家庭 60 轮，所有方法共享同一组反馈者与可见评分向量。3 至 5 人，罕见成员约束风险上限 0.30。",
+    "algorithm_code": {
+      "base.py": "134e9bd79a2f721d75509ee449e934c04939e8aef72b927cb987c30da29cc47d",
+      "language.py": "e09dfce2d9a672b0f59b538266ea95cb57bf58d3c89c2c9db6ff7777903906ff",
+      "state.py": "110611f0959972071716db5fba538947e321530eaa92c8da0409b11542aa4cb7",
+      "protocol.py": "f95629167593c808b12f8682c0408df9ef0657c139b8ce80189beb07ae37e222",
+      "grids.py": "4197671fd7296a959579a592cf13ab8b2a7edec402a18b8367ba22b973169463",
+      "prepare.py": "2656be8da1955075e2a5acf22575e13033ac7d7e83ef651f3eb60f958a2cb568",
+      "alfred.py": "53e725553b7205e604e0acc7da63a7e93a229cfbc84047ea49cff41986a6a8fc",
+      "d10.py": "0211df69df95a269d3941958ec097f7a653f05c13d575fc31fc1388166ab97ba",
+      "encoder": "999d42a23a875a06f9e592ec3b90c71dfa30f08fd51fe816d4701603f32b78c7"
+    },
+    "inputs": {
+      "repos/prism-alignment-code/data/utterances.jsonl": "7829679350031d6678fa42b8106b2d05051bf9feea348a294400347af4a6deb4"
+    },
+    "qwen_revision": null
+  },
+  "dev_digest": "10d18dcd421be8c04ded6344aab668960c1fdd18643d48e65c6807a0a788713d",
+  "selected": "Linear-RLHF",
+  "locked_at": "2026-12-16T09:27:05.091999+00:00"
+}

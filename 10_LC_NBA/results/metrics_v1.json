@@ -1,6 +1,62 @@
 {
-  "direction": "10",
   "stage": "controlled",
+  "status": "MEASURED",
+  "direction": "10_LC_NBA",
+  "lock": {
+    "design": {
+      "protocol": "controlled-v1",
+      "direction": "10",
+      "folder": "10_LC_NBA",
+      "seeds": [
+        42,
+        123,
+        2026,
+        777,
+        999
+      ],
+      "metric": "nsw",
+      "sign": 1,
+      "method": "LC-NBA",
+      "baselines": [
+        "MaxMin-RLHF",
+        "Single-RM",
+        "Online-DPO",
+        "Linear-RLHF"
+      ],
+      "fair": [
+        "MaxMin-RLHF",
+        "Single-RM",
+        "Online-DPO",
+        "Linear-RLHF"
+      ],
+      "ablations": [
+        "No-IPW",
+        "No-Nash",
+        "No-Projection",
+        "No-Normalization"
+      ],
+      "budget": "每个家庭 60 轮，所有方法共享同一组反馈者与可见评分向量。3 至 5 人，罕见成员约束风险上限 0.30。",
+      "algorithm_code": {
+        "base.py": "134e9bd79a2f721d75509ee449e934c04939e8aef72b927cb987c30da29cc47d",
+        "language.py": "e09dfce2d9a672b0f59b538266ea95cb57bf58d3c89c2c9db6ff7777903906ff",
+        "state.py": "110611f0959972071716db5fba538947e321530eaa92c8da0409b11542aa4cb7",
+        "protocol.py": "f95629167593c808b12f8682c0408df9ef0657c139b8ce80189beb07ae37e222",
+        "grids.py": "4197671fd7296a959579a592cf13ab8b2a7edec402a18b8367ba22b973169463",
+        "prepare.py": "2656be8da1955075e2a5acf22575e13033ac7d7e83ef651f3eb60f958a2cb568",
+        "alfred.py": "53e725553b7205e604e0acc7da63a7e93a229cfbc84047ea49cff41986a6a8fc",
+        "d10.py": "0211df69df95a269d3941958ec097f7a653f05c13d575fc31fc1388166ab97ba",
+        "encoder": "999d42a23a875a06f9e592ec3b90c71dfa30f08fd51fe816d4701603f32b78c7"
+      },
+      "inputs": {
+        "repos/prism-alignment-code/data/utterances.jsonl": "7829679350031d6678fa42b8106b2d05051bf9feea348a294400347af4a6deb4"
+      },
+      "qwen_revision": null
+    },
+    "dev_digest": "10d18dcd421be8c04ded6344aab668960c1fdd18643d48e65c6807a0a788713d",
+    "selected": "Linear-RLHF",
+    "locked_at": "2026-12-16T09:27:05.091999+00:00"
+  },
+  "lock_digest": "edd1a358f4137e7367e9e3fa45b23b686ec73d9ba5eec37be9d72372991d64ff",
   "seeds": [
     42,
     123,
@@ -8,22 +64,1727 @@
     777,
     999
   ],
-  "method": "LC-NBA",
   "baselines": [
     "MaxMin-RLHF",
     "Single-RM",
     "Online-DPO",
     "Linear-RLHF"
   ],
-  "ablations": [
-    "No-IPW",
-    "No-Nash",
-    "No-Projection",
-    "No-Normalization"
-  ],
-  "metric": "nsw",
-  "budget": "每个家庭 60 轮，所有方法共享同一组反馈者与可见评分向量。3 至 5 人，罕见成员约束风险上限 0.30。",
-  "status": "QUEUED",
-  "dev": null,
-  "test": null
+  "dev": {
+    "raw": {
+      "42": {
+        "MaxMin-RLHF": {
+          "nsw": 0.6619280117392744,
+          "minimum": 0.5299730873132713,
+          "welfare": 0.6722017501340576,
+          "violation": 1.1243578085034861e-17,
+          "policy_shift": 0.03801811043919102,
+          "interactions": 60.0
+        },
+        "Single-RM": {
+          "nsw": 0.6948161442910524,
+          "minimum": 0.5432072170780268,
+          "welfare": 0.7087297720963517,
+          "violation": 1.8749874338327055e-13,
+          "policy_shift": 0.2912637562788828,
+          "interactions": 60.0
+        },
+        "Online-DPO": {
+          "nsw": 0.6482873106986702,
+          "minimum": 0.5198411066853218,
+          "welfare": 0.6578962814634766,
+          "violation": 5.782411586589358e-18,
+          "policy_shift": 0.0,
+          "interactions": 60.0
+        },
+        "Linear-RLHF": {
+          "nsw": 0.708104129423237,
+          "minimum": 0.558397080759002,
+          "welfare": 0.7209131433916242,
+          "violation": 4.882925339786568e-18,
+          "policy_shift": 2.3134022683251574e-16,
+          "interactions": 60.0
+        },
+        "LC-NBA": {
+          "nsw": 0.7129364958379023,
+          "minimum": 0.5584602642746745,
+          "welfare": 0.7267901586421637,
+          "violation": 5.975158639475669e-18,
+          "policy_shift": 2.0836742667500706e-16,
+          "interactions": 60.0
+        },
+        "No-IPW": {
+          "nsw": 0.7111895462184248,
+          "minimum": 0.5570500465079318,
+          "welfare": 0.7250312234356521,
+          "violation": 8.416621309368952e-18,
+          "policy_shift": 2.5059677875415124e-16,
+          "interactions": 60.0
+        },
+        "No-Nash": {
+          "nsw": 0.7086728367466647,
+          "minimum": 0.5599879728756256,
+          "welfare": 0.7213207999792636,
+          "violation": 4.240435163498861e-18,
+          "policy_shift": 1.1215147581018225e-16,
+          "interactions": 60.0
+        },
+        "No-Projection": {
+          "nsw": 0.6834867620732015,
+          "minimum": 0.5316440562136147,
+          "welfare": 0.6980075894208139,
+          "violation": 0.05988924937431836,
+          "policy_shift": 2.1675934285674777e-16,
+          "interactions": 60.0
+        },
+        "No-Normalization": {
+          "nsw": 0.6807120963869479,
+          "minimum": 0.5439672101741498,
+          "welfare": 0.6915687715256992,
+          "violation": 4.7544273045290264e-18,
+          "policy_shift": 0.0034323359401156606,
+          "interactions": 60.0
+        }
+      },
+      "123": {
+        "MaxMin-RLHF": {
+          "nsw": 0.6648059012750202,
+          "minimum": 0.5359853921096762,
+          "welfare": 0.6751163348673926,
+          "violation": 1.015134478534576e-17,
+          "policy_shift": 0.03995739666575551,
+          "interactions": 60.0
+        },
+        "Single-RM": {
+          "nsw": 0.6865469628975046,
+          "minimum": 0.5312185828978006,
+          "welfare": 0.7049306834918604,
+          "violation": 2.409803323966531e-13,
+          "policy_shift": 0.3003688161456672,
+          "interactions": 60.0
+        },
+        "Online-DPO": {
+          "nsw": 0.6511493728815669,
+          "minimum": 0.5269685272045955,
+          "welfare": 0.6607620173576291,
+          "violation": 8.480870326997724e-18,
+          "policy_shift": 0.0,
+          "interactions": 60.0
+        },
+        "Linear-RLHF": {
+          "nsw": 0.7012988077426505,
+          "minimum": 0.55046038402975,
+          "welfare": 0.7162964513849017,
+          "violation": 5.653913551331816e-18,
+          "policy_shift": 2.3889332158085193e-16,
+          "interactions": 60.0
+        },
+        "LC-NBA": {
+          "nsw": 0.7093913245851695,
+          "minimum": 0.5550009079421983,
+          "welfare": 0.724750243160836,
+          "violation": 5.461166498445504e-18,
+          "policy_shift": 2.2498214484206597e-16,
+          "interactions": 60.0
+        },
+        "No-IPW": {
+          "nsw": 0.7034743303298614,
+          "minimum": 0.5488383572140044,
+          "welfare": 0.7199672519246632,
+          "violation": 6.93889390390723e-18,
+          "policy_shift": 2.446532539522051e-16,
+          "interactions": 60.0
+        },
+        "No-Nash": {
+          "nsw": 0.7063858759507444,
+          "minimum": 0.557856373871134,
+          "welfare": 0.7201535064750182,
+          "violation": 5.011423375044109e-18,
+          "policy_shift": 1.3288452086126022e-16,
+          "interactions": 60.0
+        },
+        "No-Projection": {
+          "nsw": 0.678089638686304,
+          "minimum": 0.5266027388601511,
+          "welfare": 0.6938336489457491,
+          "violation": 0.05876474295648442,
+          "policy_shift": 2.0838694470619556e-16,
+          "interactions": 60.0
+        },
+        "No-Normalization": {
+          "nsw": 0.6817743749772439,
+          "minimum": 0.5464963709274011,
+          "welfare": 0.6928923355759695,
+          "violation": 7.838380150710017e-18,
+          "policy_shift": 0.003562040105055212,
+          "interactions": 60.0
+        }
+      },
+      "2026": {
+        "MaxMin-RLHF": {
+          "nsw": 0.6629043264120217,
+          "minimum": 0.5262013369219732,
+          "welfare": 0.6744011671926037,
+          "violation": 1.3556542719670605e-17,
+          "policy_shift": 0.03581122551375623,
+          "interactions": 60.0
+        },
+        "Single-RM": {
+          "nsw": 0.6893912330378471,
+          "minimum": 0.527683825533108,
+          "welfare": 0.7064953415123187,
+          "violation": 2.5685375894103483e-13,
+          "policy_shift": 0.29556792176276453,
+          "interactions": 60.0
+        },
+        "Online-DPO": {
+          "nsw": 0.6498022163297756,
+          "minimum": 0.5170605542631724,
+          "welfare": 0.6607007458064199,
+          "violation": 6.5533997981346044e-18,
+          "policy_shift": 0.0,
+          "interactions": 60.0
+        },
+        "Linear-RLHF": {
+          "nsw": 0.7053073599358682,
+          "minimum": 0.5492585167594078,
+          "welfare": 0.7199076521928186,
+          "violation": 9.508854609058053e-18,
+          "policy_shift": 2.318245414488014e-16,
+          "interactions": 60.0
+        },
+        "LC-NBA": {
+          "nsw": 0.7114206777786937,
+          "minimum": 0.551425026105487,
+          "welfare": 0.7268543649522421,
+          "violation": 8.03112720359633e-18,
+          "policy_shift": 2.236065390717604e-16,
+          "interactions": 60.0
+        },
+        "No-IPW": {
+          "nsw": 0.7076792773740223,
+          "minimum": 0.5460171671940733,
+          "welfare": 0.7234283458580871,
+          "violation": 9.316107556171742e-18,
+          "policy_shift": 2.4556945096301533e-16,
+          "interactions": 60.0
+        },
+        "No-Nash": {
+          "nsw": 0.7081021299953765,
+          "minimum": 0.5529773624347636,
+          "welfare": 0.7223877701138357,
+          "violation": 7.260138992051081e-18,
+          "policy_shift": 1.54232588300297e-16,
+          "interactions": 60.0
+        },
+        "No-Projection": {
+          "nsw": 0.6791754550109292,
+          "minimum": 0.5208318234509504,
+          "welfare": 0.6960284138725168,
+          "violation": 0.06696465614871722,
+          "policy_shift": 2.1076369023550606e-16,
+          "interactions": 60.0
+        },
+        "No-Normalization": {
+          "nsw": 0.6821053640506219,
+          "minimum": 0.5394167734938601,
+          "welfare": 0.6943841704413107,
+          "violation": 9.05911148565666e-18,
+          "policy_shift": 0.0034599514054450384,
+          "interactions": 60.0
+        }
+      },
+      "777": {
+        "MaxMin-RLHF": {
+          "nsw": 0.665578449298398,
+          "minimum": 0.5344064742247858,
+          "welfare": 0.6759908482027436,
+          "violation": 1.1886068261322566e-17,
+          "policy_shift": 0.037210695912139005,
+          "interactions": 60.0
+        },
+        "Single-RM": {
+          "nsw": 0.6883413385504297,
+          "minimum": 0.5337806603410501,
+          "welfare": 0.7049644700822982,
+          "violation": 2.993523638848848e-13,
+          "policy_shift": 0.2961527983892702,
+          "interactions": 60.0
+        },
+        "Online-DPO": {
+          "nsw": 0.6513056200465605,
+          "minimum": 0.5228727167109031,
+          "welfare": 0.6613314128595174,
+          "violation": 1.1372076120292402e-17,
+          "policy_shift": 0.0,
+          "interactions": 60.0
+        },
+        "Linear-RLHF": {
+          "nsw": 0.7016566865131445,
+          "minimum": 0.5531204151954816,
+          "welfare": 0.715846084383409,
+          "violation": 7.260138992051081e-18,
+          "policy_shift": 2.1406250367470617e-16,
+          "interactions": 60.0
+        },
+        "LC-NBA": {
+          "nsw": 0.7110783381362528,
+          "minimum": 0.5561690696697111,
+          "welfare": 0.7257107681119523,
+          "violation": 6.8746448862784575e-18,
+          "policy_shift": 2.0763588921905263e-16,
+          "interactions": 60.0
+        },
+        "No-IPW": {
+          "nsw": 0.7036927046454816,
+          "minimum": 0.5508208040606917,
+          "welfare": 0.7188397105054106,
+          "violation": 7.838380150710017e-18,
+          "policy_shift": 2.5587170094223257e-16,
+          "interactions": 60.0
+        },
+        "No-Nash": {
+          "nsw": 0.7079132233299124,
+          "minimum": 0.5585386949675152,
+          "welfare": 0.7213071749136422,
+          "violation": 4.176186145870091e-18,
+          "policy_shift": 1.3425500448412236e-16,
+          "interactions": 60.0
+        },
+        "No-Projection": {
+          "nsw": 0.6791856546367628,
+          "minimum": 0.5243481737792893,
+          "welfare": 0.6944108023885212,
+          "violation": 0.06849548411025695,
+          "policy_shift": 2.1551915329270727e-16,
+          "interactions": 60.0
+        },
+        "No-Normalization": {
+          "nsw": 0.6832621946209962,
+          "minimum": 0.546117490297919,
+          "welfare": 0.6944443831610361,
+          "violation": 8.930613450399118e-18,
+          "policy_shift": 0.003440800338683188,
+          "interactions": 60.0
+        }
+      },
+      "999": {
+        "MaxMin-RLHF": {
+          "nsw": 0.6648544972360325,
+          "minimum": 0.5355012583143844,
+          "welfare": 0.6751079846467788,
+          "violation": 1.1564823173178714e-17,
+          "policy_shift": 0.03839594505161947,
+          "interactions": 60.0
+        },
+        "Single-RM": {
+          "nsw": 0.6890746937514881,
+          "minimum": 0.5349062703360428,
+          "welfare": 0.7049579271234093,
+          "violation": 3.9720226850413234e-13,
+          "policy_shift": 0.2921709958295436,
+          "interactions": 60.0
+        },
+        "Online-DPO": {
+          "nsw": 0.6518030749681478,
+          "minimum": 0.5243628182237541,
+          "welfare": 0.6616877634496792,
+          "violation": 6.5533997981346044e-18,
+          "policy_shift": 0.0,
+          "interactions": 60.0
+        },
+        "Linear-RLHF": {
+          "nsw": 0.7041611505807529,
+          "minimum": 0.5526144258161224,
+          "welfare": 0.7174855297156035,
+          "violation": 6.810395868649687e-18,
+          "policy_shift": 2.2848954529142906e-16,
+          "interactions": 60.0
+        },
+        "LC-NBA": {
+          "nsw": 0.7142678681896375,
+          "minimum": 0.5597034694291263,
+          "welfare": 0.7281051441622525,
+          "violation": 6.938893903907228e-18,
+          "policy_shift": 2.234911582828388e-16,
+          "interactions": 60.0
+        },
+        "No-IPW": {
+          "nsw": 0.7077832210483433,
+          "minimum": 0.5514203751106661,
+          "welfare": 0.7220728282671727,
+          "violation": 8.866364432770347e-18,
+          "policy_shift": 2.4392192947994027e-16,
+          "interactions": 60.0
+        },
+        "No-Nash": {
+          "nsw": 0.7089611332653389,
+          "minimum": 0.5596366414706327,
+          "welfare": 0.7216751086624758,
+          "violation": 5.653913551331816e-18,
+          "policy_shift": 1.3293364877220097e-16,
+          "interactions": 60.0
+        },
+        "No-Projection": {
+          "nsw": 0.6835021260063384,
+          "minimum": 0.5291490018459692,
+          "welfare": 0.6984597527296886,
+          "violation": 0.07141650410807955,
+          "policy_shift": 2.1429932781244037e-16,
+          "interactions": 60.0
+        },
+        "No-Normalization": {
+          "nsw": 0.683397533211672,
+          "minimum": 0.5470221153754619,
+          "welfare": 0.6944172785768692,
+          "violation": 8.0953762212251e-18,
+          "policy_shift": 0.0035769733599375036,
+          "interactions": 60.0
+        }
+      }
+    },
+    "statistics": {
+      "MaxMin-RLHF": {
+        "nsw": {
+          "mean": 0.6640142371921494,
+          "std": 0.0015300136482116812
+        },
+        "minimum": {
+          "mean": 0.5324135097768182,
+          "std": 0.004207469402768886
+        },
+        "welfare": {
+          "mean": 0.6745636170087154,
+          "std": 0.0014355858659654578
+        },
+        "violation": {
+          "mean": 1.16804714049105e-17,
+          "std": 1.2353534059681431e-18
+        },
+        "policy_shift": {
+          "mean": 0.03787867471649224,
+          "std": 0.0015271409358401586
+        },
+        "interactions": {
+          "mean": 60.0,
+          "std": 0.0
+        }
+      },
+      "Single-RM": {
+        "nsw": {
+          "mean": 0.6896340745056644,
+          "std": 0.0030994818275986713
+        },
+        "minimum": {
+          "mean": 0.5341593112372056,
+          "std": 0.0057694393742159485
+        },
+        "welfare": {
+          "mean": 0.7060156388612477,
+          "std": 0.0016581218235628948
+        },
+        "violation": {
+          "mean": 2.763774934219951e-13,
+          "std": 7.85175750574652e-14
+        },
+        "policy_shift": {
+          "mean": 0.29510485768122563,
+          "std": 0.00361882135972438
+        },
+        "interactions": {
+          "mean": 60.0,
+          "std": 0.0
+        }
+      },
+      "Online-DPO": {
+        "nsw": {
+          "mean": 0.6504695189849442,
+          "std": 0.0014271443256206704
+        },
+        "minimum": {
+          "mean": 0.5222211446175493,
+          "std": 0.003867984837763414
+        },
+        "welfare": {
+          "mean": 0.6604756441873445,
+          "std": 0.00149894675682993
+        },
+        "violation": {
+          "mean": 7.748431526029739e-18,
+          "std": 2.257692561351172e-18
+        },
+        "policy_shift": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 60.0,
+          "std": 0.0
+        }
+      },
+      "Linear-RLHF": {
+        "nsw": {
+          "mean": 0.7041056268391306,
+          "std": 0.0027978031738039514
+        },
+        "minimum": {
+          "mean": 0.5527701645119527,
+          "std": 0.003516954376584819
+        },
+        "welfare": {
+          "mean": 0.7180897722136714,
+          "std": 0.002229986328327852
+        },
+        "violation": {
+          "mean": 6.823245672175442e-18,
+          "std": 1.770290714359133e-18
+        },
+        "policy_shift": {
+          "mean": 2.2892202776566085e-16,
+          "std": 9.147287440230625e-18
+        },
+        "interactions": {
+          "mean": 60.0,
+          "std": 0.0
+        }
+      },
+      "LC-NBA": {
+        "nsw": {
+          "mean": 0.7118189409055311,
+          "std": 0.0018605510506738965
+        },
+        "minimum": {
+          "mean": 0.5561517474842395,
+          "std": 0.003225314141579921
+        },
+        "welfare": {
+          "mean": 0.7264421358058895,
+          "std": 0.00127024101877606
+        },
+        "violation": {
+          "mean": 6.656198226340638e-18,
+          "std": 9.886836237395966e-19
+        },
+        "policy_shift": {
+          "mean": 2.1761663161814496e-16,
+          "std": 8.800608655173202e-18
+        },
+        "interactions": {
+          "mean": 60.0,
+          "std": 0.0
+        }
+      },
+      "No-IPW": {
+        "nsw": {
+          "mean": 0.7067638159232267,
+          "std": 0.0032294266159835494
+        },
+        "minimum": {
+          "mean": 0.5508293500174734,
+          "std": 0.0040671736006056385
+        },
+        "welfare": {
+          "mean": 0.7218678719981971,
+          "std": 0.002513264647164914
+        },
+        "violation": {
+          "mean": 8.275273470585658e-18,
+          "std": 9.259440385372285e-19
+        },
+        "policy_shift": {
+          "mean": 2.4812262281830887e-16,
+          "std": 5.0589201105647126e-18
+        },
+        "interactions": {
+          "mean": 60.0,
+          "std": 0.0
+        }
+      },
+      "No-Nash": {
+        "nsw": {
+          "mean": 0.7080070398576075,
+          "std": 0.000999949475753661
+        },
+        "minimum": {
+          "mean": 0.5577994091239342,
+          "std": 0.0028269752742311506
+        },
+        "welfare": {
+          "mean": 0.7213688720288471,
+          "std": 0.0008085736003573325
+        },
+        "violation": {
+          "mean": 5.268419445559192e-18,
+          "std": 1.2680028295351238e-18
+        },
+        "policy_shift": {
+          "mean": 1.3329144764561258e-16,
+          "std": 1.4888349743547308e-17
+        },
+        "interactions": {
+          "mean": 60.0,
+          "std": 0.0
+        }
+      },
+      "No-Projection": {
+        "nsw": {
+          "mean": 0.6806879272827072,
+          "std": 0.0026004177427106498
+        },
+        "minimum": {
+          "mean": 0.5265151588299949,
+          "std": 0.004190659641001086
+        },
+        "welfare": {
+          "mean": 0.6961480414714578,
+          "std": 0.002073080478065973
+        },
+        "violation": {
+          "mean": 0.0651061273395713,
+          "std": 0.005527017622831197
+        },
+        "policy_shift": {
+          "mean": 2.1314569178071937e-16,
+          "std": 3.476430454594969e-18
+        },
+        "interactions": {
+          "mean": 60.0,
+          "std": 0.0
+        }
+      },
+      "No-Normalization": {
+        "nsw": {
+          "mean": 0.6822503126494964,
+          "std": 0.0011128405295771746
+        },
+        "minimum": {
+          "mean": 0.5446039920537584,
+          "std": 0.003123772666416527
+        },
+        "welfare": {
+          "mean": 0.6935413878561769,
+          "std": 0.001285043930251728
+        },
+        "violation": {
+          "mean": 7.735581722503985e-18,
+          "std": 1.746935397101895e-18
+        },
+        "policy_shift": {
+          "mean": 0.0034944202298473207,
+          "std": 6.947143014655555e-05
+        },
+        "interactions": {
+          "mean": 60.0,
+          "std": 0.0
+        }
+      }
+    },
+    "paired": {
+      "MaxMin-RLHF": {
+        "paired": [
+          0.051008484098627904,
+          0.044585423310149364,
+          0.048516351366671984,
+          0.04549988883785472,
+          0.049413370953604985
+        ],
+        "delta": 0.04780470371338179,
+        "std": 0.002694178880205233,
+        "ci95": [
+          0.04445943879311002,
+          0.05114996863365356
+        ],
+        "p": 2.411001271118086e-06,
+        "holm": 1.4466007626708516e-05
+      },
+      "Single-RM": {
+        "paired": [
+          0.018120351546849878,
+          0.022844361687664905,
+          0.02202944474084656,
+          0.022736999585823092,
+          0.02519317443814939
+        ],
+        "delta": 0.022184866399866766,
+        "std": 0.0025658399806567037,
+        "ci95": [
+          0.018998955270733496,
+          0.025370777529000035
+        ],
+        "p": 4.2188671016815304e-05,
+        "holm": 0.00016875468406726121
+      },
+      "Online-DPO": {
+        "paired": [
+          0.06464918513923212,
+          0.05824195170360258,
+          0.06161846144891803,
+          0.05977271808969231,
+          0.06246479322148968
+        ],
+        "delta": 0.06134942192058694,
+        "std": 0.0024671460650723706,
+        "ci95": [
+          0.0582860554732765,
+          0.06441278836789739
+        ],
+        "p": 6.263439773829339e-07,
+        "holm": 4.384407841680537e-06
+      },
+      "Linear-RLHF": {
+        "paired": [
+          0.0048323664146653345,
+          0.008092516842518993,
+          0.0061133178428254276,
+          0.009421651623108263,
+          0.010106717608884597
+        ],
+        "delta": 0.007713314066400523,
+        "std": 0.0022164408269646236,
+        "ci95": [
+          0.004961239287409571,
+          0.010465388845391475
+        ],
+        "p": 0.001470648951433547,
+        "holm": 0.002941297902867094
+      },
+      "No-IPW": {
+        "paired": [
+          0.0017469496194775225,
+          0.005916994255308117,
+          0.0037414004046714133,
+          0.0073856334907711485,
+          0.006484647141294153
+        ],
+        "delta": 0.005055124982304471,
+        "std": 0.002285143247802985,
+        "ci95": [
+          0.002217744880769081,
+          0.00789250508383986
+        ],
+        "p": 0.00778025708752808,
+        "holm": 0.00778025708752808
+      },
+      "No-Nash": {
+        "paired": [
+          0.004263659091237604,
+          0.0030054486344250897,
+          0.003318547783317194,
+          0.0031651148063404078,
+          0.005306734924298562
+        ],
+        "delta": 0.003811901047923771,
+        "std": 0.000968337367462107,
+        "ci95": [
+          0.002609551400630664,
+          0.0050142506952168785
+        ],
+        "p": 0.0009189214698862453,
+        "holm": 0.002756764409658736
+      },
+      "No-Projection": {
+        "paired": [
+          0.029449733764700836,
+          0.031301685898865506,
+          0.032245222767764425,
+          0.03189268349948993,
+          0.030765742183299083
+        ],
+        "delta": 0.031131013622823955,
+        "std": 0.0010966833215839476,
+        "ci95": [
+          0.029769301424982644,
+          0.032492725820665265
+        ],
+        "p": 3.6901572460552395e-07,
+        "holm": 2.9521257968441916e-06
+      },
+      "No-Normalization": {
+        "paired": [
+          0.032224399450954455,
+          0.0276169496079256,
+          0.029315313728071724,
+          0.02781614351525652,
+          0.03087033497796554
+        ],
+        "delta": 0.02956862825603477,
+        "std": 0.00198065529509225,
+        "ci95": [
+          0.02710931988326707,
+          0.03202793662880247
+        ],
+        "p": 4.803174370060616e-06,
+        "holm": 2.401587185030308e-05
+      }
+    },
+    "samples": {
+      "42": {
+        "primary_conditions": [
+          "unequal/M=3/x1",
+          "unequal/M=3/x5",
+          "unequal/M=3/x10",
+          "unequal/M=4/x1",
+          "unequal/M=4/x5",
+          "unequal/M=4/x10",
+          "unequal/M=5/x1",
+          "unequal/M=5/x5",
+          "unequal/M=5/x10"
+        ],
+        "n": 864,
+        "sample_digest": "16d497fadb8b8505105f49b5d814bb0affe2179e97665f463b8f6a36452f787d",
+        "diagnostics": {
+          "eligible_members": 268,
+          "raw_scores": 68371,
+          "unique_households": 288
+        }
+      },
+      "123": {
+        "primary_conditions": [
+          "unequal/M=3/x1",
+          "unequal/M=3/x5",
+          "unequal/M=3/x10",
+          "unequal/M=4/x1",
+          "unequal/M=4/x5",
+          "unequal/M=4/x10",
+          "unequal/M=5/x1",
+          "unequal/M=5/x5",
+          "unequal/M=5/x10"
+        ],
+        "n": 864,
+        "sample_digest": "8e8054a1b0549373ab9f21c2c6de8475768f0c7ac3fc6cccd9c4be47c209ffb3",
+        "diagnostics": {
+          "eligible_members": 268,
+          "raw_scores": 68371,
+          "unique_households": 288
+        }
+      },
+      "2026": {
+        "primary_conditions": [
+          "unequal/M=3/x1",
+          "unequal/M=3/x5",
+          "unequal/M=3/x10",
+          "unequal/M=4/x1",
+          "unequal/M=4/x5",
+          "unequal/M=4/x10",
+          "unequal/M=5/x1",
+          "unequal/M=5/x5",
+          "unequal/M=5/x10"
+        ],
+        "n": 864,
+        "sample_digest": "6bb55e4c5a82f992bac18eaf53bec9118cc563b2ed6b5b5521fb9acaee395ef2",
+        "diagnostics": {
+          "eligible_members": 268,
+          "raw_scores": 68371,
+          "unique_households": 288
+        }
+      },
+      "777": {
+        "primary_conditions": [
+          "unequal/M=3/x1",
+          "unequal/M=3/x5",
+          "unequal/M=3/x10",
+          "unequal/M=4/x1",
+          "unequal/M=4/x5",
+          "unequal/M=4/x10",
+          "unequal/M=5/x1",
+          "unequal/M=5/x5",
+          "unequal/M=5/x10"
+        ],
+        "n": 864,
+        "sample_digest": "e8c7f5726651f52537cf79dc8e63bf28950cdbd3d0d4ce65b9ee65d01ed1cb43",
+        "diagnostics": {
+          "eligible_members": 268,
+          "raw_scores": 68371,
+          "unique_households": 288
+        }
+      },
+      "999": {
+        "primary_conditions": [
+          "unequal/M=3/x1",
+          "unequal/M=3/x5",
+          "unequal/M=3/x10",
+          "unequal/M=4/x1",
+          "unequal/M=4/x5",
+          "unequal/M=4/x10",
+          "unequal/M=5/x1",
+          "unequal/M=5/x5",
+          "unequal/M=5/x10"
+        ],
+        "n": 864,
+        "sample_digest": "e811e690dd46701d3189398da1fa55e7f065d35df00246eb7b8c8497dbdf3b62",
+        "diagnostics": {
+          "eligible_members": 268,
+          "raw_scores": 68371,
+          "unique_households": 288
+        }
+      }
+    }
+  },
+  "test": {
+    "raw": {
+      "42": {
+        "MaxMin-RLHF": {
+          "nsw": 0.665986507914413,
+          "minimum": 0.5378719040847001,
+          "welfare": 0.6759911142783334,
+          "violation": 9.380356573800514e-18,
+          "policy_shift": 0.040597380299986656,
+          "interactions": 60.0
+        },
+        "Single-RM": {
+          "nsw": 0.695877164354129,
+          "minimum": 0.5423558963768849,
+          "welfare": 0.7108529807442024,
+          "violation": 2.871464640138062e-13,
+          "policy_shift": 0.29734733976124705,
+          "interactions": 60.0
+        },
+        "Online-DPO": {
+          "nsw": 0.6524022770923056,
+          "minimum": 0.5277897520462836,
+          "welfare": 0.661919780433271,
+          "violation": 8.28812327411141e-18,
+          "policy_shift": 0.0,
+          "interactions": 60.0
+        },
+        "Linear-RLHF": {
+          "nsw": 0.7067985708232585,
+          "minimum": 0.5611571323145973,
+          "welfare": 0.7195290183951191,
+          "violation": 7.003142921536e-18,
+          "policy_shift": 2.618532789934428e-16,
+          "interactions": 60.0
+        },
+        "LC-NBA": {
+          "nsw": 0.7144804207620161,
+          "minimum": 0.5618507097695805,
+          "welfare": 0.728435286175168,
+          "violation": 4.818676322157797e-18,
+          "policy_shift": 2.0906926038152792e-16,
+          "interactions": 60.0
+        },
+        "No-IPW": {
+          "nsw": 0.7111425829879623,
+          "minimum": 0.5609044206175928,
+          "welfare": 0.7249284786534133,
+          "violation": 7.581384080194934e-18,
+          "policy_shift": 2.4338813696340576e-16,
+          "interactions": 60.0
+        },
+        "No-Nash": {
+          "nsw": 0.708654358093252,
+          "minimum": 0.5626145831594874,
+          "welfare": 0.7213318596692895,
+          "violation": 5.653913551331816e-18,
+          "policy_shift": 1.2001253369947542e-16,
+          "interactions": 60.0
+        },
+        "No-Projection": {
+          "nsw": 0.6904196692037927,
+          "minimum": 0.5444462222046145,
+          "welfare": 0.7042349231154518,
+          "violation": 0.05624074412081738,
+          "policy_shift": 2.1025326808345439e-16,
+          "interactions": 60.0
+        },
+        "No-Normalization": {
+          "nsw": 0.68477854111555,
+          "minimum": 0.5518153276812254,
+          "welfare": 0.6953372214992642,
+          "violation": 6.874644886278459e-18,
+          "policy_shift": 0.0035123713496457067,
+          "interactions": 60.0
+        }
+      },
+      "123": {
+        "MaxMin-RLHF": {
+          "nsw": 0.6670136940093019,
+          "minimum": 0.5376378658090275,
+          "welfare": 0.6774387132282839,
+          "violation": 1.0472589873489613e-17,
+          "policy_shift": 0.03818522791215459,
+          "interactions": 60.0
+        },
+        "Single-RM": {
+          "nsw": 0.690972853034244,
+          "minimum": 0.5380322764372987,
+          "welfare": 0.7068522407848297,
+          "violation": 1.990239891615899e-13,
+          "policy_shift": 0.29831380493605736,
+          "interactions": 60.0
+        },
+        "Online-DPO": {
+          "nsw": 0.6529442367655846,
+          "minimum": 0.5261002838153536,
+          "welfare": 0.6630291368565968,
+          "violation": 7.13164095679354e-18,
+          "policy_shift": 0.0,
+          "interactions": 60.0
+        },
+        "Linear-RLHF": {
+          "nsw": 0.7049827666405273,
+          "minimum": 0.5573845948109238,
+          "welfare": 0.7185736175990236,
+          "violation": 7.195889974422312e-18,
+          "policy_shift": 2.5210905118271755e-16,
+          "interactions": 60.0
+        },
+        "LC-NBA": {
+          "nsw": 0.7148263673679573,
+          "minimum": 0.563240298813434,
+          "welfare": 0.7290262035543749,
+          "violation": 5.525415516074274e-18,
+          "policy_shift": 2.3506378072755904e-16,
+          "interactions": 60.0
+        },
+        "No-IPW": {
+          "nsw": 0.7092877633906035,
+          "minimum": 0.557391991548081,
+          "welfare": 0.7238599593514645,
+          "violation": 9.380356573800512e-18,
+          "policy_shift": 2.79862221724761e-16,
+          "interactions": 60.0
+        },
+        "No-Nash": {
+          "nsw": 0.7094633691884575,
+          "minimum": 0.5632800457118797,
+          "welfare": 0.722546277654938,
+          "violation": 7.645633097823707e-18,
+          "policy_shift": 1.4188071662189025e-16,
+          "interactions": 60.0
+        },
+        "No-Projection": {
+          "nsw": 0.691101076554944,
+          "minimum": 0.5363491003410024,
+          "welfare": 0.7066030829294304,
+          "violation": 0.0682592108340962,
+          "policy_shift": 2.1968442996793262e-16,
+          "interactions": 60.0
+        },
+        "No-Normalization": {
+          "nsw": 0.684495967189786,
+          "minimum": 0.549531004476451,
+          "welfare": 0.6956993254563881,
+          "violation": 7.003142921535998e-18,
+          "policy_shift": 0.0034122878014815248,
+          "interactions": 60.0
+        }
+      },
+      "2026": {
+        "MaxMin-RLHF": {
+          "nsw": 0.675135696962691,
+          "minimum": 0.5486063846321638,
+          "welfare": 0.6850385338621642,
+          "violation": 1.1757570226065027e-17,
+          "policy_shift": 0.03831278844476101,
+          "interactions": 60.0
+        },
+        "Single-RM": {
+          "nsw": 0.7041748548143298,
+          "minimum": 0.5548882961592638,
+          "welfare": 0.7188135090692385,
+          "violation": 1.6579626046550097e-13,
+          "policy_shift": 0.29375238372139223,
+          "interactions": 60.0
+        },
+        "Online-DPO": {
+          "nsw": 0.6586978318922532,
+          "minimum": 0.53410962713547,
+          "welfare": 0.6683454226127609,
+          "violation": 7.709882115452476e-18,
+          "policy_shift": 0.0,
+          "interactions": 60.0
+        },
+        "Linear-RLHF": {
+          "nsw": 0.7182171775759407,
+          "minimum": 0.5709539552847853,
+          "welfare": 0.7310775738881546,
+          "violation": 8.159625238853871e-18,
+          "policy_shift": 2.452559272076175e-16,
+          "interactions": 60.0
+        },
+        "LC-NBA": {
+          "nsw": 0.7270928212429006,
+          "minimum": 0.5751506918496063,
+          "welfare": 0.7407040226482501,
+          "violation": 5.975158639475669e-18,
+          "policy_shift": 2.2135223269417476e-16,
+          "interactions": 60.0
+        },
+        "No-IPW": {
+          "nsw": 0.7236339594992773,
+          "minimum": 0.5720108229668713,
+          "welfare": 0.7373306028074353,
+          "violation": 8.480870326997724e-18,
+          "policy_shift": 2.5750814212654827e-16,
+          "interactions": 60.0
+        },
+        "No-Nash": {
+          "nsw": 0.7205437076941554,
+          "minimum": 0.5746746563516489,
+          "welfare": 0.7330978974448951,
+          "violation": 5.204170427930421e-18,
+          "policy_shift": 1.3350496661295075e-16,
+          "interactions": 60.0
+        },
+        "No-Projection": {
+          "nsw": 0.7017028164192181,
+          "minimum": 0.5548878538222257,
+          "welfare": 0.7150899700532849,
+          "violation": 0.06513077680117324,
+          "policy_shift": 2.2442073625741877e-16,
+          "interactions": 60.0
+        },
+        "No-Normalization": {
+          "nsw": 0.6928767851312275,
+          "minimum": 0.5605023592491519,
+          "welfare": 0.7035042759766506,
+          "violation": 7.003142921536e-18,
+          "policy_shift": 0.0034304527145053412,
+          "interactions": 60.0
+        }
+      },
+      "777": {
+        "MaxMin-RLHF": {
+          "nsw": 0.6812437227121814,
+          "minimum": 0.5622995407702462,
+          "welfare": 0.6899241309947565,
+          "violation": 1.1179329067406089e-17,
+          "policy_shift": 0.037202032364348304,
+          "interactions": 60.0
+        },
+        "Single-RM": {
+          "nsw": 0.7048975943037248,
+          "minimum": 0.5597068654412849,
+          "welfare": 0.718644478020226,
+          "violation": 3.7175271862923523e-13,
+          "policy_shift": 0.29491114817479114,
+          "interactions": 60.0
+        },
+        "Online-DPO": {
+          "nsw": 0.6647788865595285,
+          "minimum": 0.5494596038391854,
+          "welfare": 0.673304898275175,
+          "violation": 9.25185853854297e-18,
+          "policy_shift": 0.0,
+          "interactions": 60.0
+        },
+        "Linear-RLHF": {
+          "nsw": 0.7195884753704711,
+          "minimum": 0.5804806527091437,
+          "welfare": 0.7308644320873432,
+          "violation": 9.05911148565666e-18,
+          "policy_shift": 2.650129550165287e-16,
+          "interactions": 60.0
+        },
+        "LC-NBA": {
+          "nsw": 0.7294337118985386,
+          "minimum": 0.5856405353964608,
+          "welfare": 0.7417494111818926,
+          "violation": 8.545119344626495e-18,
+          "policy_shift": 2.108997936756786e-16,
+          "interactions": 60.0
+        },
+        "No-IPW": {
+          "nsw": 0.7243853966508147,
+          "minimum": 0.5803337066969274,
+          "welfare": 0.7365187780373358,
+          "violation": 1.0793834961633467e-17,
+          "policy_shift": 2.6059890775479954e-16,
+          "interactions": 60.0
+        },
+        "No-Nash": {
+          "nsw": 0.72417424258508,
+          "minimum": 0.5874837266785311,
+          "welfare": 0.7353466442200669,
+          "violation": 5.0756723926728794e-18,
+          "policy_shift": 1.6450939003733272e-16,
+          "interactions": 60.0
+        },
+        "No-Projection": {
+          "nsw": 0.7043859635627131,
+          "minimum": 0.5616210397295835,
+          "welfare": 0.7172188192364954,
+          "violation": 0.06488468805431734,
+          "policy_shift": 2.1976288443394767e-16,
+          "interactions": 60.0
+        },
+        "No-Normalization": {
+          "nsw": 0.698703513818097,
+          "minimum": 0.5751665276381549,
+          "welfare": 0.7079212997857949,
+          "violation": 7.902629168338789e-18,
+          "policy_shift": 0.0033799991575414355,
+          "interactions": 60.0
+        }
+      },
+      "999": {
+        "MaxMin-RLHF": {
+          "nsw": 0.6720607184535852,
+          "minimum": 0.5496106717368061,
+          "welfare": 0.6814209218159022,
+          "violation": 1.1757570226065024e-17,
+          "policy_shift": 0.040915921302719885,
+          "interactions": 60.0
+        },
+        "Single-RM": {
+          "nsw": 0.6924828255236535,
+          "minimum": 0.5443918062861113,
+          "welfare": 0.7078179683832296,
+          "violation": 2.1898570919572555e-13,
+          "policy_shift": 0.3045281187094449,
+          "interactions": 60.0
+        },
+        "Online-DPO": {
+          "nsw": 0.6552684131096594,
+          "minimum": 0.5361831644771559,
+          "welfare": 0.6642373655246758,
+          "violation": 9.444605591429283e-18,
+          "policy_shift": 0.0,
+          "interactions": 60.0
+        },
+        "Linear-RLHF": {
+          "nsw": 0.7091646638105116,
+          "minimum": 0.5657217181131109,
+          "welfare": 0.7218338602782424,
+          "violation": 1.0022846750088219e-17,
+          "policy_shift": 2.649987280001739e-16,
+          "interactions": 60.0
+        },
+        "LC-NBA": {
+          "nsw": 0.7204685853079483,
+          "minimum": 0.5718339808483317,
+          "welfare": 0.7335204862079931,
+          "violation": 8.0953762212251e-18,
+          "policy_shift": 2.1596880009552177e-16,
+          "interactions": 60.0
+        },
+        "No-IPW": {
+          "nsw": 0.7140338750105466,
+          "minimum": 0.5651629255127487,
+          "welfare": 0.7277612559347882,
+          "violation": 9.958597732459448e-18,
+          "policy_shift": 2.5714129389723535e-16,
+          "interactions": 60.0
+        },
+        "No-Nash": {
+          "nsw": 0.7140835201944374,
+          "minimum": 0.5729299899943412,
+          "welfare": 0.7259387315162705,
+          "violation": 4.497431234013944e-18,
+          "policy_shift": 1.4428110603673937e-16,
+          "interactions": 60.0
+        },
+        "No-Projection": {
+          "nsw": 0.6932072822046861,
+          "minimum": 0.5469177994235817,
+          "welfare": 0.70662572009308,
+          "violation": 0.059282473861890686,
+          "policy_shift": 2.2121269504518944e-16,
+          "interactions": 60.0
+        },
+        "No-Normalization": {
+          "nsw": 0.6899524145171362,
+          "minimum": 0.5622452326985807,
+          "welfare": 0.6998208838176126,
+          "violation": 7.581384080194934e-18,
+          "policy_shift": 0.0034880275657714205,
+          "interactions": 60.0
+        }
+      }
+    },
+    "statistics": {
+      "MaxMin-RLHF": {
+        "nsw": {
+          "mean": 0.6722880680104345,
+          "std": 0.006242858126596415
+        },
+        "minimum": {
+          "mean": 0.5472052734065888,
+          "std": 0.01017635779731218
+        },
+        "welfare": {
+          "mean": 0.681962682835888,
+          "std": 0.0056847373152387505
+        },
+        "violation": {
+          "mean": 1.0909483193365253e-17,
+          "std": 1.005040299865796e-18
+        },
+        "policy_shift": {
+          "mean": 0.039042670064794095,
+          "std": 0.0016265051094671178
+        },
+        "interactions": {
+          "mean": 60.0,
+          "std": 0.0
+        }
+      },
+      "Single-RM": {
+        "nsw": {
+          "mean": 0.6976810584060162,
+          "std": 0.006510058761546001
+        },
+        "minimum": {
+          "mean": 0.5478750281401686,
+          "std": 0.009064376884501903
+        },
+        "welfare": {
+          "mean": 0.7125962354003452,
+          "std": 0.005790077229384459
+        },
+        "violation": {
+          "mean": 2.4854102829317157e-13,
+          "std": 8.19201607615849e-14
+        },
+        "policy_shift": {
+          "mean": 0.29777055906058647,
+          "std": 0.0041970467812124405
+        },
+        "interactions": {
+          "mean": 60.0,
+          "std": 0.0
+        }
+      },
+      "Online-DPO": {
+        "nsw": {
+          "mean": 0.6568183290838662,
+          "std": 0.005094490949542821
+        },
+        "minimum": {
+          "mean": 0.5347284862626898,
+          "std": 0.009247929638271288
+        },
+        "welfare": {
+          "mean": 0.6661673207404959,
+          "std": 0.004671821505453074
+        },
+        "violation": {
+          "mean": 8.365222095265934e-18,
+          "std": 9.884748424842356e-19
+        },
+        "policy_shift": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 60.0,
+          "std": 0.0
+        }
+      },
+      "Linear-RLHF": {
+        "nsw": {
+          "mean": 0.711750330844142,
+          "std": 0.006713086898578581
+        },
+        "minimum": {
+          "mean": 0.5671396106465123,
+          "std": 0.009020718215822851
+        },
+        "welfare": {
+          "mean": 0.7243757004495766,
+          "std": 0.006136656044865992
+        },
+        "violation": {
+          "mean": 8.288123274111413e-18,
+          "std": 1.2712541241787983e-18
+        },
+        "policy_shift": {
+          "mean": 2.5784598808009604e-16,
+          "std": 8.803515798157062e-18
+        },
+        "interactions": {
+          "mean": 60.0,
+          "std": 0.0
+        }
+      },
+      "LC-NBA": {
+        "nsw": {
+          "mean": 0.7212603813158722,
+          "std": 0.006870444487584414
+        },
+        "minimum": {
+          "mean": 0.5715432433354827,
+          "std": 0.009678790616578932
+        },
+        "welfare": {
+          "mean": 0.7346870819535358,
+          "std": 0.006296259004191204
+        },
+        "violation": {
+          "mean": 6.591949208711868e-18,
+          "std": 1.638412937555802e-18
+        },
+        "policy_shift": {
+          "mean": 2.1847077351489242e-16,
+          "std": 1.0435501320915563e-17
+        },
+        "interactions": {
+          "mean": 60.0,
+          "std": 0.0
+        }
+      },
+      "No-IPW": {
+        "nsw": {
+          "mean": 0.716496715507841,
+          "std": 0.007068819755676363
+        },
+        "minimum": {
+          "mean": 0.5671607734684442,
+          "std": 0.009159852586632046
+        },
+        "welfare": {
+          "mean": 0.7300798149568875,
+          "std": 0.006415464819632898
+        },
+        "violation": {
+          "mean": 9.239008735017217e-18,
+          "std": 1.252773470517652e-18
+        },
+        "policy_shift": {
+          "mean": 2.5969974049335e-16,
+          "std": 1.3083876654834494e-17
+        },
+        "interactions": {
+          "mean": 60.0,
+          "std": 0.0
+        }
+      },
+      "No-Nash": {
+        "nsw": {
+          "mean": 0.7153838395510765,
+          "std": 0.006817700220552439
+        },
+        "minimum": {
+          "mean": 0.5721966003791776,
+          "std": 0.010145132494897081
+        },
+        "welfare": {
+          "mean": 0.727652282101092,
+          "std": 0.006281186424910081
+        },
+        "violation": {
+          "mean": 5.615364140754554e-18,
+          "std": 1.2076422826608857e-18
+        },
+        "policy_shift": {
+          "mean": 1.408377426016777e-16,
+          "std": 1.6284581422252814e-17
+        },
+        "interactions": {
+          "mean": 60.0,
+          "std": 0.0
+        }
+      },
+      "No-Projection": {
+        "nsw": {
+          "mean": 0.6961633615890708,
+          "std": 0.006435290986863334
+        },
+        "minimum": {
+          "mean": 0.5488444031042016,
+          "std": 0.00973337207947384
+        },
+        "welfare": {
+          "mean": 0.7099545030855485,
+          "std": 0.005791582651264981
+        },
+        "violation": {
+          "mean": 0.06275957873445896,
+          "std": 0.00487262983765308
+        },
+        "policy_shift": {
+          "mean": 2.1906680275758859e-16,
+          "std": 5.28710327480641e-18
+        },
+        "interactions": {
+          "mean": 60.0,
+          "std": 0.0
+        }
+      },
+      "No-Normalization": {
+        "nsw": {
+          "mean": 0.6901614443543593,
+          "std": 0.005946784814321481
+        },
+        "minimum": {
+          "mean": 0.5598520903487127,
+          "std": 0.01014638281849726
+        },
+        "welfare": {
+          "mean": 0.7004566013071422,
+          "std": 0.0053444808946316895
+        },
+        "violation": {
+          "mean": 7.272988795576837e-18,
+          "std": 4.460566421810491e-19
+        },
+        "policy_shift": {
+          "mean": 0.003444627717789086,
+          "std": 5.453530546025559e-05
+        },
+        "interactions": {
+          "mean": 60.0,
+          "std": 0.0
+        }
+      }
+    },
+    "paired": {
+      "MaxMin-RLHF": {
+        "paired": [
+          0.04849391284760307,
+          0.047812673358655466,
+          0.0519571242802096,
+          0.048189989186357196,
+          0.04840786685436316
+        ],
+        "delta": 0.0489723133054377,
+        "std": 0.0016891831741091604,
+        "ci95": [
+          0.046874915371774795,
+          0.051069711239100604
+        ],
+        "p": 3.391775786109345e-07,
+        "holm": 2.713420628887476e-06
+      },
+      "Single-RM": {
+        "paired": [
+          0.01860325640788707,
+          0.0238535143337133,
+          0.022917966428570802,
+          0.024536117594813778,
+          0.02798575978429485
+        ],
+        "delta": 0.02357932290985596,
+        "std": 0.0033766089928303077,
+        "ci95": [
+          0.019386709087447496,
+          0.027771936732264427
+        ],
+        "p": 9.822605206261312e-05,
+        "holm": 0.0002767476400122959
+      },
+      "Online-DPO": {
+        "paired": [
+          0.06207814366971054,
+          0.0618821306023728,
+          0.06839498935064747,
+          0.06465482533901001,
+          0.06520017219828889
+        ],
+        "delta": 0.06444205223200594,
+        "std": 0.0026639722494346744,
+        "ci95": [
+          0.061134293797669007,
+          0.06774981066634288
+        ],
+        "p": 6.993002143807392e-07,
+        "holm": 4.895101500665175e-06
+      },
+      "Linear-RLHF": {
+        "paired": [
+          0.0076818499387576455,
+          0.009843600727430069,
+          0.00887564366695992,
+          0.009845236528067458,
+          0.011303921497436753
+        ],
+        "delta": 0.009510050471730369,
+        "std": 0.001340370089285961,
+        "ci95": [
+          0.007845761187594827,
+          0.011174339755865912
+        ],
+        "p": 9.224921333743198e-05,
+        "holm": 0.0002767476400122959
+      },
+      "No-IPW": {
+        "paired": [
+          0.003337837774053831,
+          0.00553860397735384,
+          0.0034588617436233093,
+          0.005048315247723867,
+          0.0064347102974017245
+        ],
+        "delta": 0.004763665808031314,
+        "std": 0.0013425203335720086,
+        "ci95": [
+          0.0030967066429784425,
+          0.0064306249730841855
+        ],
+        "p": 0.001366099388203757,
+        "holm": 0.001366099388203757
+      },
+      "No-Nash": {
+        "paired": [
+          0.005826062668764176,
+          0.005362998179499812,
+          0.006549113548745211,
+          0.0052594693134585535,
+          0.0063850651135108905
+        ],
+        "delta": 0.005876541764795728,
+        "std": 0.0005826667924481989,
+        "ci95": [
+          0.005153065385663935,
+          0.006600018143927522
+        ],
+        "p": 2.289462977455214e-05,
+        "holm": 9.157851909820856e-05
+      },
+      "No-Projection": {
+        "paired": [
+          0.024060751558223403,
+          0.023725290813013333,
+          0.025390004823682588,
+          0.02504774833582546,
+          0.027261303103262247
+        ],
+        "delta": 0.025097019726801405,
+        "std": 0.0013899534525226133,
+        "ci95": [
+          0.02337116456562505,
+          0.02682287488797776
+        ],
+        "p": 2.248793600241533e-06,
+        "holm": 1.3492761601449199e-05
+      },
+      "No-Normalization": {
+        "paired": [
+          0.02970187964646609,
+          0.030330400178171346,
+          0.03421603611167312,
+          0.03073019808044153,
+          0.030516170790812147
+        ],
+        "delta": 0.031098936961512846,
+        "std": 0.0017842582361398348,
+        "ci95": [
+          0.028883487746199463,
+          0.03331438617682623
+        ],
+        "p": 2.5891439676560455e-06,
+        "holm": 1.3492761601449199e-05
+      }
+    },
+    "samples": {
+      "42": {
+        "primary_conditions": [
+          "unequal/M=3/x1",
+          "unequal/M=3/x5",
+          "unequal/M=3/x10",
+          "unequal/M=4/x1",
+          "unequal/M=4/x5",
+          "unequal/M=4/x10",
+          "unequal/M=5/x1",
+          "unequal/M=5/x5",
+          "unequal/M=5/x10"
+        ],
+        "n": 864,
+        "sample_digest": "6626e0d831b2f19ad31b57d568010a4f48678f67e27703e1dfd7858b9a5ea5bd",
+        "diagnostics": {
+          "eligible_members": 284,
+          "raw_scores": 68371,
+          "unique_households": 288
+        }
+      },
+      "123": {
+        "primary_conditions": [
+          "unequal/M=3/x1",
+          "unequal/M=3/x5",
+          "unequal/M=3/x10",
+          "unequal/M=4/x1",
+          "unequal/M=4/x5",
+          "unequal/M=4/x10",
+          "unequal/M=5/x1",
+          "unequal/M=5/x5",
+          "unequal/M=5/x10"
+        ],
+        "n": 864,
+        "sample_digest": "8a9077f002d00074e6f4fe9d0ae0ed6a1070b529f37b9c827b76bd0d57d83395",
+        "diagnostics": {
+          "eligible_members": 284,
+          "raw_scores": 68371,
+          "unique_households": 288
+        }
+      },
+      "2026": {
+        "primary_conditions": [
+          "unequal/M=3/x1",
+          "unequal/M=3/x5",
+          "unequal/M=3/x10",
+          "unequal/M=4/x1",
+          "unequal/M=4/x5",
+          "unequal/M=4/x10",
+          "unequal/M=5/x1",
+          "unequal/M=5/x5",
+          "unequal/M=5/x10"
+        ],
+        "n": 864,
+        "sample_digest": "c87e1450b460d9e922c64fab9d5c31282a4598bccc0eaff4ec06f6b67fdd8869",
+        "diagnostics": {
+          "eligible_members": 284,
+          "raw_scores": 68371,
+          "unique_households": 288
+        }
+      },
+      "777": {
+        "primary_conditions": [
+          "unequal/M=3/x1",
+          "unequal/M=3/x5",
+          "unequal/M=3/x10",
+          "unequal/M=4/x1",
+          "unequal/M=4/x5",
+          "unequal/M=4/x10",
+          "unequal/M=5/x1",
+          "unequal/M=5/x5",
+          "unequal/M=5/x10"
+        ],
+        "n": 864,
+        "sample_digest": "84b7673239418f91b6e4d4b378e6d916bbcdf475b388f5dc868b3b4229d35bd9",
+        "diagnostics": {
+          "eligible_members": 284,
+          "raw_scores": 68371,
+          "unique_households": 288
+        }
+      },
+      "999": {
+        "primary_conditions": [
+          "unequal/M=3/x1",
+          "unequal/M=3/x5",
+          "unequal/M=3/x10",
+          "unequal/M=4/x1",
+          "unequal/M=4/x5",
+          "unequal/M=4/x10",
+          "unequal/M=5/x1",
+          "unequal/M=5/x5",
+          "unequal/M=5/x10"
+        ],
+        "n": 864,
+        "sample_digest": "66600fa7efc64d20ae9ac08376e13cb2e599724debdf0913a8505160f2aa13ad",
+        "diagnostics": {
+          "eligible_members": 284,
+          "raw_scores": 68371,
+          "unique_households": 288
+        }
+      }
+    }
+  },
+  "paired": {
+    "paired": [
+      0.0076818499387576455,
+      0.009843600727430069,
+      0.00887564366695992,
+      0.009845236528067458,
+      0.011303921497436753
+    ],
+    "delta": 0.009510050471730369,
+    "std": 0.001340370089285961,
+    "ci95": [
+      0.007845761187594827,
+      0.011174339755865912
+    ],
+    "p": 9.224921333743198e-05,
+    "holm": 0.0002767476400122959
+  }
 }
