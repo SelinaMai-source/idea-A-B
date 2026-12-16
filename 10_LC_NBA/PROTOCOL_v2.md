@@ -41,4 +41,4 @@ The primary offline welfare is the geometric mean of four mean held-out ratings 
 
 After a successful dev gate, freeze the configuration and file fingerprints before evaluating test. Train one full epoch with each seed 42, 123, 2026, 777 and 999. Score all eligible PRISM pairs, sample 256 PRISM prompts and 1,024 distinct PKU prompts per seed, and store all outcomes including losses to baselines. The inferential unit is the training seed. Report sample standard deviations, full-minus-comparator paired Student intervals at 95%, two-sided paired t tests, Holm adjustment across methods and endpoints and exact paired sign flips for sensitivity. Five seeds imply low power. The smallest two-sided exact sign-flip p-value with five nonzero pairs is 0.0625.
 
-Only the LC-NBA direction is wired into this launcher. The remaining directions still require separate v2 experiment implementations.
+The LC launcher handles this direction alone. The [ordered supervisor](../realv2/panel/README.md) adopts its running process and handles all six directions. Use `./run_v2.sh` to resume the whole series.

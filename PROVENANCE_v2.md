@@ -58,3 +58,21 @@ These are local source revisions, including existing sparse working trees. Avail
 | weirayao/Retroformer | `9e4f1b1a38ff399e2858eb80a85dcc3a980db673` |
 
 The DPO baseline calls TRL's native preference loss and trainer. The other policies share the QLoRA backbone. Linear-MODPO is a uniform group-weighted DPO implementation. Safe-RLHF is a Lagrangian DPO adaptation of the [primal-dual approach](https://github.com/PKU-Alignment/safe-rlhf). The [MaxMin-RLHF](https://proceedings.mlr.press/v235/chakraborty24b.html) implementation uses Algorithm 1 with observed groups, separate Bradley-Terry rewards and a clipped on-policy PPO update. It also subtracts the same calibrated PKU cost from every stakeholder's reward. These adaptations have distinct objectives and are not upstream training runs.
+
+## Verified inputs for the ordered series
+
+The [panel manifest](reports/v2/panel_inputs.json) contains Git blob IDs for the raw records and tokenizer files, LFS SHA-256 values for the five model shards, archive hashes, and content hashes for both cached ranking lists. The [audit](realv2/setup/panel_audit.py) also checks every unpacked ALFWorld entry against its archive. These checks establish input integrity only.
+
+| Input | Revision and use |
+|---|---|
+| [Overcooked-AI](https://github.com/HumanCompatibleAI/overcooked_ai/tree/739950a079cdaed5a44fcc662efc40244c205d06) | Source archive at the pinned Git commit above. Cleaned 2019 and 2020 human-human gameplay train and test pickles from the same tree |
+| [MELD](https://github.com/declare-lab/MELD/tree/e8cedf27b5d2877e198332c957127e16eb214afe/data/MELD) | Original utterance text and emotion labels from all three CSV files |
+| [Qwen2.5-VL-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct/tree/cc594898137f460bfe9f0759e9844b3ce807cfb5) | Frozen NF4 model at `cc594898137f460bfe9f0759e9844b3ce807cfb5`. The stopping inputs use text only |
+| [LongMemEval_M](https://huggingface.co/datasets/xiaowu0162/longmemeval/tree/2ec2a557f339b6c0369619b1ed5793734cc87533) | Original 500 questions. SHA-256 `fb5413e3b077c62927daab794836991a2fcfa61ceacab57dc679fb02daaff2d9`. The v1 official retriever cache is reused without the v1 simulator |
+| [Stella V5](https://huggingface.co/NovaSearch/stella_en_1.5B_v5/tree/7817065102fd9e1b031fe874e910c01f40b2f001) | See the [Stella](reproduction/long_stella.json) and [BM25](reproduction/long_bm25.json) session retrieval manifests |
+| ALFWorld | [0.4.0 games](https://github.com/alfworld/alfworld/releases/tag/0.4.0) and [0.2.2 assets](https://github.com/alfworld/alfworld/releases/tag/0.2.2). The checked set has 3,553 train, 140 valid_seen, 200 valid_train, and 134 valid_unseen games |
+| Safety-Gymnasium | Native MuJoCo simulator in the isolated safety venv. The environment returns reward and physical cost separately. Only the training feedback is perturbed |
+
+The [Overcooked installer](realv2/setup/cook.sh) completed under Python 3.10.10 with overcooked-ai 2.0.0, pandas 2.2.3, numpy 1.26.4, gymnasium 1.1.1 and opencv-python 4.11.0.86. The series loads the same pinned source directly in the ML interpreter for sharing PyTorch tensors. Its [isolated dependency path](realv2/setup/game_libraries.sh) supplies gymnasium 1.1.1, pygame 2.6.1, opencv-python-headless 4.11.0.86, ijson 3.4.0, rank-bm25 0.2.2, cloudpickle 3.1.1 and farama-notifications 0.0.4. ALFWorld and MuJoCo run in separate interpreters without this path.
+
+The [ordered protocol](realv2/panel/README.md) identifies adaptations, budgets, estimands and checks. The official LongMemEval rubric is pinned by digest. Local Qwen judgments must be labeled as proxy QA scores. No external API calls are used for grading.
