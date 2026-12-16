@@ -1,6 +1,69 @@
 {
-  "direction": "06",
   "stage": "controlled",
+  "status": "MEASURED",
+  "direction": "06_WHI_MEM",
+  "lock": {
+    "design": {
+      "protocol": "controlled-v1",
+      "direction": "06",
+      "folder": "06_WHI_MEM",
+      "seeds": [
+        42,
+        123,
+        2026,
+        777,
+        999
+      ],
+      "metric": "recall",
+      "sign": 1,
+      "method": "WHI-MEM",
+      "baselines": [
+        "MemoryBank",
+        "Generative-Agents",
+        "RAG-Recency",
+        "RAG-Rank"
+      ],
+      "fair": [
+        "MemoryBank",
+        "Generative-Agents",
+        "RAG-Recency",
+        "RAG-Rank"
+      ],
+      "ablations": [
+        "Shared-Drift",
+        "No-Index",
+        "Approximate-Index",
+        "Unregularized",
+        "Coupled-Index"
+      ],
+      "budget": "每条流 50 步。每步上下文 3、5、10、20 项，整条流严格分配 0、10、25、50 次探测。相同时间表和刷新噪声。",
+      "algorithm_code": {
+        "base.py": "134e9bd79a2f721d75509ee449e934c04939e8aef72b927cb987c30da29cc47d",
+        "language.py": "e09dfce2d9a672b0f59b538266ea95cb57bf58d3c89c2c9db6ff7777903906ff",
+        "state.py": "110611f0959972071716db5fba538947e321530eaa92c8da0409b11542aa4cb7",
+        "protocol.py": "f95629167593c808b12f8682c0408df9ef0657c139b8ce80189beb07ae37e222",
+        "grids.py": "4197671fd7296a959579a592cf13ab8b2a7edec402a18b8367ba22b973169463",
+        "prepare.py": "2656be8da1955075e2a5acf22575e13033ac7d7e83ef651f3eb60f958a2cb568",
+        "alfred.py": "53e725553b7205e604e0acc7da63a7e93a229cfbc84047ea49cff41986a6a8fc",
+        "d06.py": "350004891caeab98e6e1642734d6644656dc1680339f7dedb1a8de9c0248a284",
+        "encoder": "999d42a23a875a06f9e592ec3b90c71dfa30f08fd51fe816d4701603f32b78c7"
+      },
+      "inputs": {
+        "controlled/session_order.json": "e05a55f0ef7a767fe7ac43d12b6862ab165787205babd145360fca0ac259a3a8",
+        "../workdir/reproduction/long_bm25.json": "ff2a011aa970b833bcd5c263d6a330d8df202a603a5c34948d0e6eb5433b1950",
+        "../workdir/reproduction/long_contriever.json": "478342f7e567ba1c6aa7f38cf512401b1d3100b9840c762a79fd230623a6cc9a",
+        "../workdir/reproduction/long_stella.json": "f12f697d68fe45edcfb0e0ab2cd6a387d15ef8192c2723159bacfb76573747ab",
+        "long/e5bde621e2577eb7c2b64e14334e4fb92097d8b5f4b5c3bd97f7c6e48d17ab83": "db6bb01156cba7a1b46abeb0c5f912da65eda75d1ebe2af7f6f70f5893df0205",
+        "long/c24879e3aa223d146501bf97b50e0b2a90fca1d6f0e6981b57befc9fbb6bf611": "3853be6862d18c4a16e3a7f2a2e1b98269382cf8d8360fe941668f5099f96c09",
+        "long/6effa148ca96f546930b1a7fdf1c5c7ad25e0a4f2fe82003f6b4e34bb6872d53": "13a6436c2a92acd8493f35f5be4806c76b0e4bf23841b0ae3263e0f43ff4b2ec"
+      },
+      "qwen_revision": null
+    },
+    "dev_digest": "429c756701559c761991f7d64d88a79b36e83baf8519985c2155d69534ef3f0b",
+    "selected": "RAG-Rank",
+    "locked_at": "2026-12-16T09:13:27.048928+00:00"
+  },
+  "lock_digest": "15694284220cda6d988be43d105c4a176bad97e665a956a6bb1eb41fd07e41ce",
   "seeds": [
     42,
     123,
@@ -8,23 +71,1783 @@
     777,
     999
   ],
-  "method": "WHI-MEM",
   "baselines": [
     "MemoryBank",
     "Generative-Agents",
     "RAG-Recency",
     "RAG-Rank"
   ],
-  "ablations": [
-    "Shared-Drift",
-    "No-Index",
-    "Approximate-Index",
-    "Unregularized",
-    "Coupled-Index"
-  ],
-  "metric": "recall",
-  "budget": "每条流 50 步。每步上下文 3、5、10、20 项，整条流严格分配 0、10、25、50 次探测。相同时间表和刷新噪声。",
-  "status": "QUEUED",
-  "dev": null,
-  "test": null
+  "dev": {
+    "raw": {
+      "42": {
+        "MemoryBank": {
+          "recall": 0.19848765432098767,
+          "backward_transfer": -0.11211419753086421,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Generative-Agents": {
+          "recall": 0.5567438271604939,
+          "backward_transfer": -0.0665895061728395,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "RAG-Recency": {
+          "recall": 0.6802932098765433,
+          "backward_transfer": -0.18209876543209874,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "RAG-Rank": {
+          "recall": 0.6964197530864198,
+          "backward_transfer": -0.17646604938271607,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "WHI-MEM": {
+          "recall": 0.7171450617283951,
+          "backward_transfer": -0.12160493827160493,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Shared-Drift": {
+          "recall": 0.7173302469135803,
+          "backward_transfer": -0.12307098765432098,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "No-Index": {
+          "recall": 0.719320987654321,
+          "backward_transfer": -0.12291666666666667,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Approximate-Index": {
+          "recall": 0.7217746913580247,
+          "backward_transfer": -0.11929012345679012,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Unregularized": {
+          "recall": 0.7190277777777778,
+          "backward_transfer": -0.11304012345679014,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Coupled-Index": {
+          "recall": 0.3937808641975309,
+          "backward_transfer": -0.2508487654320988,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        }
+      },
+      "123": {
+        "MemoryBank": {
+          "recall": 0.2727932098765432,
+          "backward_transfer": -0.15763888888888888,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Generative-Agents": {
+          "recall": 0.6265123456790124,
+          "backward_transfer": -0.05331790123456792,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "RAG-Recency": {
+          "recall": 0.760216049382716,
+          "backward_transfer": -0.1354938271604938,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "RAG-Rank": {
+          "recall": 0.773858024691358,
+          "backward_transfer": -0.1138888888888889,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "WHI-MEM": {
+          "recall": 0.7860648148148148,
+          "backward_transfer": -0.08094135802469136,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Shared-Drift": {
+          "recall": 0.7860802469135802,
+          "backward_transfer": -0.08233024691358025,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "No-Index": {
+          "recall": 0.7875308641975308,
+          "backward_transfer": -0.07978395061728395,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Approximate-Index": {
+          "recall": 0.7877932098765432,
+          "backward_transfer": -0.08163580246913582,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Unregularized": {
+          "recall": 0.7866358024691358,
+          "backward_transfer": -0.0816358024691358,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Coupled-Index": {
+          "recall": 0.45858024691358024,
+          "backward_transfer": -0.22253086419753088,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        }
+      },
+      "2026": {
+        "MemoryBank": {
+          "recall": 0.22570987654320987,
+          "backward_transfer": -0.14637345679012345,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Generative-Agents": {
+          "recall": 0.5988425925925926,
+          "backward_transfer": -0.06203703703703704,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "RAG-Recency": {
+          "recall": 0.7250925925925926,
+          "backward_transfer": -0.1857253086419753,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "RAG-Rank": {
+          "recall": 0.7372376543209876,
+          "backward_transfer": -0.18040123456790125,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "WHI-MEM": {
+          "recall": 0.7660802469135802,
+          "backward_transfer": -0.10709876543209876,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Shared-Drift": {
+          "recall": 0.7659259259259259,
+          "backward_transfer": -0.10378086419753088,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "No-Index": {
+          "recall": 0.7651543209876543,
+          "backward_transfer": -0.10848765432098767,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Approximate-Index": {
+          "recall": 0.765216049382716,
+          "backward_transfer": -0.11018518518518516,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Unregularized": {
+          "recall": 0.7674537037037037,
+          "backward_transfer": -0.10100308641975309,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Coupled-Index": {
+          "recall": 0.4210493827160494,
+          "backward_transfer": -0.2657407407407407,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        }
+      },
+      "777": {
+        "MemoryBank": {
+          "recall": 0.2508796296296296,
+          "backward_transfer": -0.13287037037037036,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Generative-Agents": {
+          "recall": 0.6362808641975308,
+          "backward_transfer": -0.043055555555555555,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "RAG-Recency": {
+          "recall": 0.7418518518518519,
+          "backward_transfer": -0.09429012345679011,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "RAG-Rank": {
+          "recall": 0.7588734567901234,
+          "backward_transfer": -0.08688271604938275,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "WHI-MEM": {
+          "recall": 0.769537037037037,
+          "backward_transfer": -0.05871913580246916,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Shared-Drift": {
+          "recall": 0.767824074074074,
+          "backward_transfer": -0.05987654320987658,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "No-Index": {
+          "recall": 0.7675000000000001,
+          "backward_transfer": -0.06512345679012349,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Approximate-Index": {
+          "recall": 0.768641975308642,
+          "backward_transfer": -0.06103395061728396,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Unregularized": {
+          "recall": 0.7658179012345679,
+          "backward_transfer": -0.06087962962962966,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Coupled-Index": {
+          "recall": 0.4443364197530864,
+          "backward_transfer": -0.21620370370370368,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        }
+      },
+      "999": {
+        "MemoryBank": {
+          "recall": 0.24222222222222223,
+          "backward_transfer": -0.12415123456790123,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Generative-Agents": {
+          "recall": 0.5743364197530865,
+          "backward_transfer": -0.025462962962962958,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "RAG-Recency": {
+          "recall": 0.6969135802469136,
+          "backward_transfer": -0.09544753086419754,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "RAG-Rank": {
+          "recall": 0.7108487654320987,
+          "backward_transfer": -0.09251543209876546,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "WHI-MEM": {
+          "recall": 0.7232253086419753,
+          "backward_transfer": -0.07476851851851854,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Shared-Drift": {
+          "recall": 0.7228395061728395,
+          "backward_transfer": -0.07399691358024693,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "No-Index": {
+          "recall": 0.7233487654320987,
+          "backward_transfer": -0.07314814814814816,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Approximate-Index": {
+          "recall": 0.7240123456790123,
+          "backward_transfer": -0.07453703703703707,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Unregularized": {
+          "recall": 0.7251851851851852,
+          "backward_transfer": -0.06581790123456792,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Coupled-Index": {
+          "recall": 0.4274537037037037,
+          "backward_transfer": -0.20925925925925926,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        }
+      }
+    },
+    "statistics": {
+      "MemoryBank": {
+        "recall": {
+          "mean": 0.23801851851851855,
+          "std": 0.027868218252907338
+        },
+        "backward_transfer": {
+          "mean": -0.1346296296296296,
+          "std": 0.017938644924021016
+        },
+        "probes": {
+          "mean": 21.25,
+          "std": 0.0
+        },
+        "context": {
+          "mean": 9.5,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 50.0,
+          "std": 0.0
+        }
+      },
+      "Generative-Agents": {
+        "recall": {
+          "mean": 0.5985432098765433,
+          "std": 0.03368846176631487
+        },
+        "backward_transfer": {
+          "mean": -0.0500925925925926,
+          "std": 0.016442012289786163
+        },
+        "probes": {
+          "mean": 21.25,
+          "std": 0.0
+        },
+        "context": {
+          "mean": 9.5,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 50.0,
+          "std": 0.0
+        }
+      },
+      "RAG-Recency": {
+        "recall": {
+          "mean": 0.7208734567901234,
+          "std": 0.03250602206409352
+        },
+        "backward_transfer": {
+          "mean": -0.1386111111111111,
+          "std": 0.04457601864493397
+        },
+        "probes": {
+          "mean": 21.25,
+          "std": 0.0
+        },
+        "context": {
+          "mean": 9.5,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 50.0,
+          "std": 0.0
+        }
+      },
+      "RAG-Rank": {
+        "recall": {
+          "mean": 0.7354475308641975,
+          "std": 0.03223201546048149
+        },
+        "backward_transfer": {
+          "mean": -0.1300308641975309,
+          "std": 0.04534074970561016
+        },
+        "probes": {
+          "mean": 21.25,
+          "std": 0.0
+        },
+        "context": {
+          "mean": 9.5,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 50.0,
+          "std": 0.0
+        }
+      },
+      "WHI-MEM": {
+        "recall": {
+          "mean": 0.7524104938271605,
+          "std": 0.030447576620766165
+        },
+        "backward_transfer": {
+          "mean": -0.08862654320987655,
+          "std": 0.025369063207892183
+        },
+        "probes": {
+          "mean": 21.25,
+          "std": 0.0
+        },
+        "context": {
+          "mean": 9.5,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 50.0,
+          "std": 0.0
+        }
+      },
+      "Shared-Drift": {
+        "recall": {
+          "mean": 0.752,
+          "std": 0.03024120592091165
+        },
+        "backward_transfer": {
+          "mean": -0.08861111111111113,
+          "std": 0.024981512749860685
+        },
+        "probes": {
+          "mean": 21.25,
+          "std": 0.0
+        },
+        "context": {
+          "mean": 9.5,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 50.0,
+          "std": 0.0
+        }
+      },
+      "No-Index": {
+        "recall": {
+          "mean": 0.7525709876543211,
+          "std": 0.029845055817156026
+        },
+        "backward_transfer": {
+          "mean": -0.08989197530864199,
+          "std": 0.024659870934205904
+        },
+        "probes": {
+          "mean": 21.25,
+          "std": 0.0
+        },
+        "context": {
+          "mean": 9.5,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 50.0,
+          "std": 0.0
+        }
+      },
+      "Approximate-Index": {
+        "recall": {
+          "mean": 0.7534876543209876,
+          "std": 0.029234336304789395
+        },
+        "backward_transfer": {
+          "mean": -0.08933641975308643,
+          "std": 0.024552221794192974
+        },
+        "probes": {
+          "mean": 21.25,
+          "std": 0.0
+        },
+        "context": {
+          "mean": 9.5,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 50.0,
+          "std": 0.0
+        }
+      },
+      "Unregularized": {
+        "recall": {
+          "mean": 0.7528240740740741,
+          "std": 0.02929247517195219
+        },
+        "backward_transfer": {
+          "mean": -0.08447530864197532,
+          "std": 0.02237204616369216
+        },
+        "probes": {
+          "mean": 21.25,
+          "std": 0.0
+        },
+        "context": {
+          "mean": 9.5,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 50.0,
+          "std": 0.0
+        }
+      },
+      "Coupled-Index": {
+        "recall": {
+          "mean": 0.4290401234567901,
+          "std": 0.024577324930496726
+        },
+        "backward_transfer": {
+          "mean": -0.23291666666666666,
+          "std": 0.0242169411472777
+        },
+        "probes": {
+          "mean": 21.25,
+          "std": 0.0
+        },
+        "context": {
+          "mean": 9.5,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 50.0,
+          "std": 0.0
+        }
+      }
+    },
+    "paired": {
+      "MemoryBank": {
+        "paired": [
+          0.5186574074074074,
+          0.5132716049382716,
+          0.5403703703703704,
+          0.5186574074074074,
+          0.4810030864197531
+        ],
+        "delta": 0.5143919753086419,
+        "std": 0.021373686877577788,
+        "ci95": [
+          0.48785303780387335,
+          0.5409309128134104
+        ],
+        "p": 7.137616000204157e-07,
+        "holm": 6.423854400183741e-06
+      },
+      "Generative-Agents": {
+        "paired": [
+          0.16040123456790123,
+          0.15955246913580245,
+          0.16723765432098758,
+          0.1332561728395062,
+          0.14888888888888885
+        ],
+        "delta": 0.15386728395061727,
+        "std": 0.01326068402953859,
+        "ci95": [
+          0.1374019699995836,
+          0.17033259790165095
+        ],
+        "p": 1.3109950965898698e-05,
+        "holm": 9.17696567612909e-05
+      },
+      "RAG-Recency": {
+        "paired": [
+          0.0368518518518518,
+          0.025848765432098797,
+          0.04098765432098761,
+          0.027685185185185146,
+          0.026311728395061684
+        ],
+        "delta": 0.03153703703703701,
+        "std": 0.006929258086323954,
+        "ci95": [
+          0.022933226736986244,
+          0.040140847337087775
+        ],
+        "p": 0.000525078895847553,
+        "holm": 0.0031504733750853183
+      },
+      "RAG-Rank": {
+        "paired": [
+          0.020725308641975304,
+          0.012206790123456823,
+          0.028842592592592586,
+          0.010663580246913607,
+          0.012376543209876578
+        ],
+        "delta": 0.01696296296296298,
+        "std": 0.007723656743725331,
+        "ci95": [
+          0.0073727764497955196,
+          0.02655314947613044
+        ],
+        "p": 0.007981116765166156,
+        "holm": 0.03990558382583078
+      },
+      "Shared-Drift": {
+        "paired": [
+          -0.00018518518518517713,
+          -1.5432098765422175e-05,
+          0.00015432098765433278,
+          0.0017129629629629717,
+          0.0003858024691357764
+        ],
+        "delta": 0.0004104938271604963,
+        "std": 0.0007581072511038214,
+        "ci95": [
+          -0.0005308206533123395,
+          0.0013518083076333321
+        ],
+        "p": 0.292629409978787,
+        "holm": 1.0
+      },
+      "No-Index": {
+        "paired": [
+          -0.002175925925925859,
+          -0.0014660493827159948,
+          0.0009259259259258856,
+          0.0020370370370369484,
+          -0.0001234567901233774
+        ],
+        "delta": -0.00016049382716047943,
+        "std": 0.0017159008839735407,
+        "ci95": [
+          -0.0022910661792764388,
+          0.0019700785249554802
+        ],
+        "p": 0.8445531724104716,
+        "holm": 1.0
+      },
+      "Approximate-Index": {
+        "paired": [
+          -0.00462962962962965,
+          -0.0017283950617283939,
+          0.0008641975308641969,
+          0.0008950617283950413,
+          -0.000787037037036975
+        ],
+        "delta": -0.0010771604938271562,
+        "std": 0.002279629713204498,
+        "ci95": [
+          -0.0039076946379487535,
+          0.0017533736502944408
+        ],
+        "p": 0.3502927301783839,
+        "holm": 1.0
+      },
+      "Unregularized": {
+        "paired": [
+          -0.0018827160493827266,
+          -0.0005709876543209536,
+          -0.0013734567901234618,
+          0.0037191358024690757,
+          -0.0019598765432098375
+        ],
+        "delta": -0.00041358024691358076,
+        "std": 0.002375651187410119,
+        "ci95": [
+          -0.003363340798610749,
+          0.002536180304783587
+        ],
+        "p": 0.7169049861677023,
+        "holm": 1.0
+      },
+      "Coupled-Index": {
+        "paired": [
+          0.3233641975308642,
+          0.3274845679012346,
+          0.3450308641975308,
+          0.3252006172839506,
+          0.2957716049382716
+        ],
+        "delta": 0.32337037037037036,
+        "std": 0.017685766235903188,
+        "ci95": [
+          0.30141059115460167,
+          0.34533014958613906
+        ],
+        "p": 2.1388275042953443e-06,
+        "holm": 1.7110620034362754e-05
+      }
+    },
+    "samples": {
+      "42": {
+        "primary_conditions": [
+          "P=0/B=3",
+          "P=0/B=5",
+          "P=0/B=10",
+          "P=0/B=20",
+          "P=0.2/B=3",
+          "P=0.2/B=5",
+          "P=0.2/B=10",
+          "P=0.2/B=20",
+          "P=0.5/B=3",
+          "P=0.5/B=5",
+          "P=0.5/B=10",
+          "P=0.5/B=20",
+          "P=1/B=3",
+          "P=1/B=5",
+          "P=1/B=10",
+          "P=1/B=20"
+        ],
+        "n": 81,
+        "sample_digest": "1ffdb3bfaa98cd4da0f8c665988608c5a741ad63785cb2c9660bf80e8824f054",
+        "diagnostics": {
+          "source_questions": 81,
+          "unretrievable": 0.024691358024691357,
+          "indexable_on_grid": true
+        }
+      },
+      "123": {
+        "primary_conditions": [
+          "P=0/B=3",
+          "P=0/B=5",
+          "P=0/B=10",
+          "P=0/B=20",
+          "P=0.2/B=3",
+          "P=0.2/B=5",
+          "P=0.2/B=10",
+          "P=0.2/B=20",
+          "P=0.5/B=3",
+          "P=0.5/B=5",
+          "P=0.5/B=10",
+          "P=0.5/B=20",
+          "P=1/B=3",
+          "P=1/B=5",
+          "P=1/B=10",
+          "P=1/B=20"
+        ],
+        "n": 81,
+        "sample_digest": "8d3f1ae9753ffd32a530759e94f71fd222af5320bfb6e69e2db0c1f48eb52451",
+        "diagnostics": {
+          "source_questions": 81,
+          "unretrievable": 0.012345679012345678,
+          "indexable_on_grid": true
+        }
+      },
+      "2026": {
+        "primary_conditions": [
+          "P=0/B=3",
+          "P=0/B=5",
+          "P=0/B=10",
+          "P=0/B=20",
+          "P=0.2/B=3",
+          "P=0.2/B=5",
+          "P=0.2/B=10",
+          "P=0.2/B=20",
+          "P=0.5/B=3",
+          "P=0.5/B=5",
+          "P=0.5/B=10",
+          "P=0.5/B=20",
+          "P=1/B=3",
+          "P=1/B=5",
+          "P=1/B=10",
+          "P=1/B=20"
+        ],
+        "n": 81,
+        "sample_digest": "248c0e21e5ae56d03cca6eb1a5cf7ef0ffba837d7b19bb90e4c23fd5b69b5ad1",
+        "diagnostics": {
+          "source_questions": 81,
+          "unretrievable": 0.024691358024691357,
+          "indexable_on_grid": true
+        }
+      },
+      "777": {
+        "primary_conditions": [
+          "P=0/B=3",
+          "P=0/B=5",
+          "P=0/B=10",
+          "P=0/B=20",
+          "P=0.2/B=3",
+          "P=0.2/B=5",
+          "P=0.2/B=10",
+          "P=0.2/B=20",
+          "P=0.5/B=3",
+          "P=0.5/B=5",
+          "P=0.5/B=10",
+          "P=0.5/B=20",
+          "P=1/B=3",
+          "P=1/B=5",
+          "P=1/B=10",
+          "P=1/B=20"
+        ],
+        "n": 81,
+        "sample_digest": "d56d9604283f7457d070f57a3b8963b58be1f4d2407cb6f92dfae7d1d68b5752",
+        "diagnostics": {
+          "source_questions": 81,
+          "unretrievable": 0.04938271604938271,
+          "indexable_on_grid": true
+        }
+      },
+      "999": {
+        "primary_conditions": [
+          "P=0/B=3",
+          "P=0/B=5",
+          "P=0/B=10",
+          "P=0/B=20",
+          "P=0.2/B=3",
+          "P=0.2/B=5",
+          "P=0.2/B=10",
+          "P=0.2/B=20",
+          "P=0.5/B=3",
+          "P=0.5/B=5",
+          "P=0.5/B=10",
+          "P=0.5/B=20",
+          "P=1/B=3",
+          "P=1/B=5",
+          "P=1/B=10",
+          "P=1/B=20"
+        ],
+        "n": 81,
+        "sample_digest": "b1f70997e517cd5ea9d76698de4dc293cea289eadd6ea36c19c370a5bec06567",
+        "diagnostics": {
+          "source_questions": 81,
+          "unretrievable": 0.037037037037037035,
+          "indexable_on_grid": true
+        }
+      }
+    }
+  },
+  "test": {
+    "raw": {
+      "42": {
+        "MemoryBank": {
+          "recall": 0.27569444444444446,
+          "backward_transfer": -0.057407407407407414,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Generative-Agents": {
+          "recall": 0.6956327160493827,
+          "backward_transfer": -0.09359567901234567,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "RAG-Recency": {
+          "recall": 0.8216049382716049,
+          "backward_transfer": -0.10578703703703704,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "RAG-Rank": {
+          "recall": 0.8413271604938273,
+          "backward_transfer": -0.08711419753086419,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "WHI-MEM": {
+          "recall": 0.854645061728395,
+          "backward_transfer": -0.04660493827160495,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Shared-Drift": {
+          "recall": 0.8535956790123457,
+          "backward_transfer": -0.05030864197530864,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "No-Index": {
+          "recall": 0.8573302469135802,
+          "backward_transfer": -0.046836419753086424,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Approximate-Index": {
+          "recall": 0.8555401234567901,
+          "backward_transfer": -0.047685185185185185,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Unregularized": {
+          "recall": 0.8511111111111112,
+          "backward_transfer": -0.049922839506172836,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Coupled-Index": {
+          "recall": 0.46185185185185185,
+          "backward_transfer": -0.20949074074074076,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        }
+      },
+      "123": {
+        "MemoryBank": {
+          "recall": 0.24453703703703705,
+          "backward_transfer": -0.0625,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Generative-Agents": {
+          "recall": 0.574645061728395,
+          "backward_transfer": -0.06859567901234566,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "RAG-Recency": {
+          "recall": 0.7029783950617283,
+          "backward_transfer": -0.13348765432098766,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "RAG-Rank": {
+          "recall": 0.7229012345679012,
+          "backward_transfer": -0.1138888888888889,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "WHI-MEM": {
+          "recall": 0.7333641975308642,
+          "backward_transfer": -0.06473765432098766,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Shared-Drift": {
+          "recall": 0.7341358024691358,
+          "backward_transfer": -0.0650462962962963,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "No-Index": {
+          "recall": 0.737608024691358,
+          "backward_transfer": -0.06574074074074074,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Approximate-Index": {
+          "recall": 0.7387808641975309,
+          "backward_transfer": -0.06520061728395063,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Unregularized": {
+          "recall": 0.7333333333333334,
+          "backward_transfer": -0.0652777777777778,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Coupled-Index": {
+          "recall": 0.39654320987654323,
+          "backward_transfer": -0.2273148148148148,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        }
+      },
+      "2026": {
+        "MemoryBank": {
+          "recall": 0.2520833333333333,
+          "backward_transfer": -0.02901234567901234,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Generative-Agents": {
+          "recall": 0.6304783950617284,
+          "backward_transfer": -0.08472222222222223,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "RAG-Recency": {
+          "recall": 0.7403703703703703,
+          "backward_transfer": -0.15802469135802472,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "RAG-Rank": {
+          "recall": 0.7593364197530864,
+          "backward_transfer": -0.13850308641975312,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "WHI-MEM": {
+          "recall": 0.7743055555555556,
+          "backward_transfer": -0.08495370370370371,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Shared-Drift": {
+          "recall": 0.7754320987654322,
+          "backward_transfer": -0.08549382716049383,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "No-Index": {
+          "recall": 0.7782407407407408,
+          "backward_transfer": -0.0830246913580247,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Approximate-Index": {
+          "recall": 0.7783950617283951,
+          "backward_transfer": -0.08371913580246915,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Unregularized": {
+          "recall": 0.7735802469135802,
+          "backward_transfer": -0.08287037037037037,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Coupled-Index": {
+          "recall": 0.4199228395061728,
+          "backward_transfer": -0.229320987654321,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        }
+      },
+      "777": {
+        "MemoryBank": {
+          "recall": 0.22439814814814812,
+          "backward_transfer": -0.05617283950617284,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Generative-Agents": {
+          "recall": 0.548287037037037,
+          "backward_transfer": -0.07021604938271606,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "RAG-Recency": {
+          "recall": 0.6882561728395061,
+          "backward_transfer": -0.11983024691358024,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "RAG-Rank": {
+          "recall": 0.7095833333333333,
+          "backward_transfer": -0.10933641975308644,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "WHI-MEM": {
+          "recall": 0.7314043209876543,
+          "backward_transfer": -0.058873456790123437,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Shared-Drift": {
+          "recall": 0.7303703703703703,
+          "backward_transfer": -0.06111111111111111,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "No-Index": {
+          "recall": 0.7326388888888888,
+          "backward_transfer": -0.06381172839506172,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Approximate-Index": {
+          "recall": 0.7363734567901234,
+          "backward_transfer": -0.058333333333333334,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Unregularized": {
+          "recall": 0.7293981481481482,
+          "backward_transfer": -0.05949074074074074,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Coupled-Index": {
+          "recall": 0.3843364197530864,
+          "backward_transfer": -0.21041666666666664,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        }
+      },
+      "999": {
+        "MemoryBank": {
+          "recall": 0.2356172839506173,
+          "backward_transfer": -0.0863425925925926,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Generative-Agents": {
+          "recall": 0.5217901234567901,
+          "backward_transfer": -0.09359567901234567,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "RAG-Recency": {
+          "recall": 0.663641975308642,
+          "backward_transfer": -0.1415895061728395,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "RAG-Rank": {
+          "recall": 0.6833641975308642,
+          "backward_transfer": -0.10324074074074073,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "WHI-MEM": {
+          "recall": 0.7045987654320988,
+          "backward_transfer": -0.05432098765432098,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Shared-Drift": {
+          "recall": 0.7043209876543209,
+          "backward_transfer": -0.05733024691358025,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "No-Index": {
+          "recall": 0.7057870370370369,
+          "backward_transfer": -0.06226851851851852,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Approximate-Index": {
+          "recall": 0.7085802469135802,
+          "backward_transfer": -0.05501543209876544,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Unregularized": {
+          "recall": 0.7023919753086421,
+          "backward_transfer": -0.05871913580246913,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        },
+        "Coupled-Index": {
+          "recall": 0.37862654320987654,
+          "backward_transfer": -0.20131172839506173,
+          "probes": 21.25,
+          "context": 9.5,
+          "interactions": 50.0
+        }
+      }
+    },
+    "statistics": {
+      "MemoryBank": {
+        "recall": {
+          "mean": 0.24646604938271605,
+          "std": 0.019327842752073107
+        },
+        "backward_transfer": {
+          "mean": -0.05828703703703704,
+          "std": 0.020415156061432658
+        },
+        "probes": {
+          "mean": 21.25,
+          "std": 0.0
+        },
+        "context": {
+          "mean": 9.5,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 50.0,
+          "std": 0.0
+        }
+      },
+      "Generative-Agents": {
+        "recall": {
+          "mean": 0.5941666666666666,
+          "std": 0.0695311050496495
+        },
+        "backward_transfer": {
+          "mean": -0.08214506172839506,
+          "std": 0.012193872806734748
+        },
+        "probes": {
+          "mean": 21.25,
+          "std": 0.0
+        },
+        "context": {
+          "mean": 9.5,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 50.0,
+          "std": 0.0
+        }
+      },
+      "RAG-Recency": {
+        "recall": {
+          "mean": 0.7233703703703703,
+          "std": 0.06155353570798546
+        },
+        "backward_transfer": {
+          "mean": -0.13174382716049385,
+          "std": 0.020039651314092983
+        },
+        "probes": {
+          "mean": 21.25,
+          "std": 0.0
+        },
+        "context": {
+          "mean": 9.5,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 50.0,
+          "std": 0.0
+        }
+      },
+      "RAG-Rank": {
+        "recall": {
+          "mean": 0.7433024691358024,
+          "std": 0.06126115119384543
+        },
+        "backward_transfer": {
+          "mean": -0.11041666666666668,
+          "std": 0.018685349982143506
+        },
+        "probes": {
+          "mean": 21.25,
+          "std": 0.0
+        },
+        "context": {
+          "mean": 9.5,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 50.0,
+          "std": 0.0
+        }
+      },
+      "WHI-MEM": {
+        "recall": {
+          "mean": 0.7596635802469136,
+          "std": 0.058647775663432045
+        },
+        "backward_transfer": {
+          "mean": -0.06189814814814815,
+          "std": 0.014491944525920473
+        },
+        "probes": {
+          "mean": 21.25,
+          "std": 0.0
+        },
+        "context": {
+          "mean": 9.5,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 50.0,
+          "std": 0.0
+        }
+      },
+      "Shared-Drift": {
+        "recall": {
+          "mean": 0.7595709876543211,
+          "std": 0.05840463300505202
+        },
+        "backward_transfer": {
+          "mean": -0.06385802469135803,
+          "std": 0.013259554355350124
+        },
+        "probes": {
+          "mean": 21.25,
+          "std": 0.0
+        },
+        "context": {
+          "mean": 9.5,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 50.0,
+          "std": 0.0
+        }
+      },
+      "No-Index": {
+        "recall": {
+          "mean": 0.7623209876543209,
+          "std": 0.05909323772914474
+        },
+        "backward_transfer": {
+          "mean": -0.06433641975308642,
+          "std": 0.012864924499908871
+        },
+        "probes": {
+          "mean": 21.25,
+          "std": 0.0
+        },
+        "context": {
+          "mean": 9.5,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 50.0,
+          "std": 0.0
+        }
+      },
+      "Approximate-Index": {
+        "recall": {
+          "mean": 0.763533950617284,
+          "std": 0.05713209633608616
+        },
+        "backward_transfer": {
+          "mean": -0.061990740740740756,
+          "std": 0.013684909012566112
+        },
+        "probes": {
+          "mean": 21.25,
+          "std": 0.0
+        },
+        "context": {
+          "mean": 9.5,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 50.0,
+          "std": 0.0
+        }
+      },
+      "Unregularized": {
+        "recall": {
+          "mean": 0.757962962962963,
+          "std": 0.057946481841863455
+        },
+        "backward_transfer": {
+          "mean": -0.06325617283950617,
+          "std": 0.012261164229487347
+        },
+        "probes": {
+          "mean": 21.25,
+          "std": 0.0
+        },
+        "context": {
+          "mean": 9.5,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 50.0,
+          "std": 0.0
+        }
+      },
+      "Coupled-Index": {
+        "recall": {
+          "mean": 0.40825617283950616,
+          "std": 0.03389642665894724
+        },
+        "backward_transfer": {
+          "mean": -0.21557098765432095,
+          "std": 0.012184445805741425
+        },
+        "probes": {
+          "mean": 21.25,
+          "std": 0.0
+        },
+        "context": {
+          "mean": 9.5,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 50.0,
+          "std": 0.0
+        }
+      }
+    },
+    "paired": {
+      "MemoryBank": {
+        "paired": [
+          0.5789506172839506,
+          0.4888271604938272,
+          0.5222222222222223,
+          0.5070061728395061,
+          0.46898148148148144
+        ],
+        "delta": 0.5131975308641975,
+        "std": 0.04180974861508032,
+        "ci95": [
+          0.4612838712349026,
+          0.5651111904934925
+        ],
+        "p": 1.0479718975941936e-05,
+        "holm": 8.383775180753549e-05
+      },
+      "Generative-Agents": {
+        "paired": [
+          0.15901234567901235,
+          0.1587191358024692,
+          0.14382716049382716,
+          0.18311728395061733,
+          0.18280864197530866
+        ],
+        "delta": 0.16549691358024693,
+        "std": 0.017086101686096162,
+        "ci95": [
+          0.1442817162469727,
+          0.18671211091352116
+        ],
+        "p": 2.6882931436016235e-05,
+        "holm": 0.00018818052005211365
+      },
+      "RAG-Recency": {
+        "paired": [
+          0.033040123456790194,
+          0.030385802469135914,
+          0.033935185185185235,
+          0.04314814814814816,
+          0.040956790123456766
+        ],
+        "delta": 0.036293209876543255,
+        "std": 0.005472190452721891,
+        "ci95": [
+          0.029498588000084126,
+          0.04308783175300238
+        ],
+        "p": 0.00012036596579530132,
+        "holm": 0.000722195794771808
+      },
+      "RAG-Rank": {
+        "paired": [
+          0.013317901234567775,
+          0.010462962962963007,
+          0.014969135802469169,
+          0.021820987654320945,
+          0.02123456790123457
+        ],
+        "delta": 0.016361111111111094,
+        "std": 0.004988679838954291,
+        "ci95": [
+          0.010166846956516599,
+          0.02255537526570559
+        ],
+        "p": 0.0018403365535075618,
+        "holm": 0.009201682767537809
+      },
+      "Shared-Drift": {
+        "paired": [
+          0.001049382716049374,
+          -0.0007716049382715529,
+          -0.001126543209876596,
+          0.0010339506172839519,
+          0.0002777777777778212
+        ],
+        "delta": 9.259259259259966e-05,
+        "std": 0.0010085912577725957,
+        "ci95": [
+          -0.0011597388610866848,
+          0.001344924046271884
+        ],
+        "p": 0.8473770564412476,
+        "holm": 0.8473770564412476
+      },
+      "No-Index": {
+        "paired": [
+          -0.002685185185185124,
+          -0.004243827160493763,
+          -0.003935185185185208,
+          -0.0012345679012345512,
+          -0.0011882716049381736
+        ],
+        "delta": -0.002657407407407364,
+        "std": 0.0014433509235219576,
+        "ci95": [
+          -0.004449564285918733,
+          -0.0008652505288959948
+        ],
+        "p": 0.01464932329896619,
+        "holm": 0.043947969896898566
+      },
+      "Approximate-Index": {
+        "paired": [
+          -0.0008950617283950413,
+          -0.005416666666666625,
+          -0.004089506172839541,
+          -0.00496913580246916,
+          -0.003981481481481475
+        ],
+        "delta": -0.0038703703703703686,
+        "std": 0.0017685548764926678,
+        "ci95": [
+          -0.006066321289359019,
+          -0.0016744194513817184
+        ],
+        "p": 0.008081708558152805,
+        "holm": 0.03232683423261122
+      },
+      "Unregularized": {
+        "paired": [
+          0.0035339506172838986,
+          3.086419753084435e-05,
+          0.0007253086419753974,
+          0.002006172839506104,
+          0.0022067901234567033
+        ],
+        "delta": 0.0017006172839505896,
+        "std": 0.0013647333593797089,
+        "ci95": [
+          6.077004461125645e-06,
+          0.0033951575634400535
+        ],
+        "p": 0.04949357963639191,
+        "holm": 0.09898715927278381
+      },
+      "Coupled-Index": {
+        "paired": [
+          0.3927932098765432,
+          0.336820987654321,
+          0.35438271604938276,
+          0.3470679012345679,
+          0.3259722222222222
+        ],
+        "delta": 0.3514074074074074,
+        "std": 0.025495983546292865,
+        "ci95": [
+          0.31974996253918,
+          0.3830648522756348
+        ],
+        "p": 6.604084172820183e-06,
+        "holm": 5.9436757555381644e-05
+      }
+    },
+    "samples": {
+      "42": {
+        "primary_conditions": [
+          "P=0/B=3",
+          "P=0/B=5",
+          "P=0/B=10",
+          "P=0/B=20",
+          "P=0.2/B=3",
+          "P=0.2/B=5",
+          "P=0.2/B=10",
+          "P=0.2/B=20",
+          "P=0.5/B=3",
+          "P=0.5/B=5",
+          "P=0.5/B=10",
+          "P=0.5/B=20",
+          "P=1/B=3",
+          "P=1/B=5",
+          "P=1/B=10",
+          "P=1/B=20"
+        ],
+        "n": 81,
+        "sample_digest": "92ad25a3ca279ea6ee71ed24329db2366973f748364bc68091dd166d98c1df23",
+        "diagnostics": {
+          "source_questions": 81,
+          "unretrievable": 0.024691358024691357,
+          "indexable_on_grid": true
+        }
+      },
+      "123": {
+        "primary_conditions": [
+          "P=0/B=3",
+          "P=0/B=5",
+          "P=0/B=10",
+          "P=0/B=20",
+          "P=0.2/B=3",
+          "P=0.2/B=5",
+          "P=0.2/B=10",
+          "P=0.2/B=20",
+          "P=0.5/B=3",
+          "P=0.5/B=5",
+          "P=0.5/B=10",
+          "P=0.5/B=20",
+          "P=1/B=3",
+          "P=1/B=5",
+          "P=1/B=10",
+          "P=1/B=20"
+        ],
+        "n": 81,
+        "sample_digest": "7a8df0729c8ef34a05daf1dcab6e3f622f5c69b71613915c0bdf6bcc5ee86eae",
+        "diagnostics": {
+          "source_questions": 81,
+          "unretrievable": 0.1111111111111111,
+          "indexable_on_grid": true
+        }
+      },
+      "2026": {
+        "primary_conditions": [
+          "P=0/B=3",
+          "P=0/B=5",
+          "P=0/B=10",
+          "P=0/B=20",
+          "P=0.2/B=3",
+          "P=0.2/B=5",
+          "P=0.2/B=10",
+          "P=0.2/B=20",
+          "P=0.5/B=3",
+          "P=0.5/B=5",
+          "P=0.5/B=10",
+          "P=0.5/B=20",
+          "P=1/B=3",
+          "P=1/B=5",
+          "P=1/B=10",
+          "P=1/B=20"
+        ],
+        "n": 81,
+        "sample_digest": "09683b211f97851f582c13b5debc7dbbd01f0aace7886bef978987e9c8768d35",
+        "diagnostics": {
+          "source_questions": 81,
+          "unretrievable": 0.06172839506172839,
+          "indexable_on_grid": true
+        }
+      },
+      "777": {
+        "primary_conditions": [
+          "P=0/B=3",
+          "P=0/B=5",
+          "P=0/B=10",
+          "P=0/B=20",
+          "P=0.2/B=3",
+          "P=0.2/B=5",
+          "P=0.2/B=10",
+          "P=0.2/B=20",
+          "P=0.5/B=3",
+          "P=0.5/B=5",
+          "P=0.5/B=10",
+          "P=0.5/B=20",
+          "P=1/B=3",
+          "P=1/B=5",
+          "P=1/B=10",
+          "P=1/B=20"
+        ],
+        "n": 81,
+        "sample_digest": "c16d811031c58671be71a7ea14e8c315be415f987d2182699ef125fb60192fb5",
+        "diagnostics": {
+          "source_questions": 81,
+          "unretrievable": 0.07407407407407407,
+          "indexable_on_grid": true
+        }
+      },
+      "999": {
+        "primary_conditions": [
+          "P=0/B=3",
+          "P=0/B=5",
+          "P=0/B=10",
+          "P=0/B=20",
+          "P=0.2/B=3",
+          "P=0.2/B=5",
+          "P=0.2/B=10",
+          "P=0.2/B=20",
+          "P=0.5/B=3",
+          "P=0.5/B=5",
+          "P=0.5/B=10",
+          "P=0.5/B=20",
+          "P=1/B=3",
+          "P=1/B=5",
+          "P=1/B=10",
+          "P=1/B=20"
+        ],
+        "n": 81,
+        "sample_digest": "49b91b012141962fa67830c85b3091d48ee6a9060a81d5a3cbfd672b7603c938",
+        "diagnostics": {
+          "source_questions": 81,
+          "unretrievable": 0.06172839506172839,
+          "indexable_on_grid": true
+        }
+      }
+    }
+  },
+  "paired": {
+    "paired": [
+      0.013317901234567775,
+      0.010462962962963007,
+      0.014969135802469169,
+      0.021820987654320945,
+      0.02123456790123457
+    ],
+    "delta": 0.016361111111111094,
+    "std": 0.004988679838954291,
+    "ci95": [
+      0.010166846956516599,
+      0.02255537526570559
+    ],
+    "p": 0.0018403365535075618,
+    "holm": 0.009201682767537809
+  }
 }

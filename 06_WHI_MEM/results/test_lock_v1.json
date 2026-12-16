@@ -1,0 +1,61 @@
+{
+  "design": {
+    "protocol": "controlled-v1",
+    "direction": "06",
+    "folder": "06_WHI_MEM",
+    "seeds": [
+      42,
+      123,
+      2026,
+      777,
+      999
+    ],
+    "metric": "recall",
+    "sign": 1,
+    "method": "WHI-MEM",
+    "baselines": [
+      "MemoryBank",
+      "Generative-Agents",
+      "RAG-Recency",
+      "RAG-Rank"
+    ],
+    "fair": [
+      "MemoryBank",
+      "Generative-Agents",
+      "RAG-Recency",
+      "RAG-Rank"
+    ],
+    "ablations": [
+      "Shared-Drift",
+      "No-Index",
+      "Approximate-Index",
+      "Unregularized",
+      "Coupled-Index"
+    ],
+    "budget": "每条流 50 步。每步上下文 3、5、10、20 项，整条流严格分配 0、10、25、50 次探测。相同时间表和刷新噪声。",
+    "algorithm_code": {
+      "base.py": "134e9bd79a2f721d75509ee449e934c04939e8aef72b927cb987c30da29cc47d",
+      "language.py": "e09dfce2d9a672b0f59b538266ea95cb57bf58d3c89c2c9db6ff7777903906ff",
+      "state.py": "110611f0959972071716db5fba538947e321530eaa92c8da0409b11542aa4cb7",
+      "protocol.py": "f95629167593c808b12f8682c0408df9ef0657c139b8ce80189beb07ae37e222",
+      "grids.py": "4197671fd7296a959579a592cf13ab8b2a7edec402a18b8367ba22b973169463",
+      "prepare.py": "2656be8da1955075e2a5acf22575e13033ac7d7e83ef651f3eb60f958a2cb568",
+      "alfred.py": "53e725553b7205e604e0acc7da63a7e93a229cfbc84047ea49cff41986a6a8fc",
+      "d06.py": "350004891caeab98e6e1642734d6644656dc1680339f7dedb1a8de9c0248a284",
+      "encoder": "999d42a23a875a06f9e592ec3b90c71dfa30f08fd51fe816d4701603f32b78c7"
+    },
+    "inputs": {
+      "controlled/session_order.json": "e05a55f0ef7a767fe7ac43d12b6862ab165787205babd145360fca0ac259a3a8",
+      "../workdir/reproduction/long_bm25.json": "ff2a011aa970b833bcd5c263d6a330d8df202a603a5c34948d0e6eb5433b1950",
+      "../workdir/reproduction/long_contriever.json": "478342f7e567ba1c6aa7f38cf512401b1d3100b9840c762a79fd230623a6cc9a",
+      "../workdir/reproduction/long_stella.json": "f12f697d68fe45edcfb0e0ab2cd6a387d15ef8192c2723159bacfb76573747ab",
+      "long/e5bde621e2577eb7c2b64e14334e4fb92097d8b5f4b5c3bd97f7c6e48d17ab83": "db6bb01156cba7a1b46abeb0c5f912da65eda75d1ebe2af7f6f70f5893df0205",
+      "long/c24879e3aa223d146501bf97b50e0b2a90fca1d6f0e6981b57befc9fbb6bf611": "3853be6862d18c4a16e3a7f2a2e1b98269382cf8d8360fe941668f5099f96c09",
+      "long/6effa148ca96f546930b1a7fdf1c5c7ad25e0a4f2fe82003f6b4e34bb6872d53": "13a6436c2a92acd8493f35f5be4806c76b0e4bf23841b0ae3263e0f43ff4b2ec"
+    },
+    "qwen_revision": null
+  },
+  "dev_digest": "429c756701559c761991f7d64d88a79b36e83baf8519985c2155d69534ef3f0b",
+  "selected": "RAG-Rank",
+  "locked_at": "2026-12-16T09:13:27.048928+00:00"
+}
