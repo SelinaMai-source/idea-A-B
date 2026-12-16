@@ -1,6 +1,7 @@
 {
+  "protocol": "controlled-v1",
   "direction": "07",
-  "stage": "controlled",
+  "folder": "07_AW_EVOI",
   "seeds": [
     42,
     123,
@@ -8,8 +9,17 @@
     777,
     999
   ],
+  "metric": "net_success",
+  "sign": 1,
   "method": "AW-EVOI",
   "baselines": [
+    "Max-Entropy",
+    "DialFRED Uniform-Cost",
+    "KnowNo-Ask",
+    "Budget-Aware KnowNo",
+    "Cost-Aware Max-Entropy"
+  ],
+  "fair": [
     "Max-Entropy",
     "DialFRED Uniform-Cost",
     "KnowNo-Ask",
@@ -21,7 +31,20 @@
     "Depth-1",
     "No-Stop"
   ],
-  "metric": "net_success",
   "budget": "每个子任务至多两个回答。相同候选集、成本上限 0.36、最大单问代价 0.18。",
-  "status": "QUEUED"
+  "algorithm_code": {
+    "base.py": "134e9bd79a2f721d75509ee449e934c04939e8aef72b927cb987c30da29cc47d",
+    "language.py": "e09dfce2d9a672b0f59b538266ea95cb57bf58d3c89c2c9db6ff7777903906ff",
+    "state.py": "110611f0959972071716db5fba538947e321530eaa92c8da0409b11542aa4cb7",
+    "protocol.py": "f95629167593c808b12f8682c0408df9ef0657c139b8ce80189beb07ae37e222",
+    "grids.py": "4197671fd7296a959579a592cf13ab8b2a7edec402a18b8367ba22b973169463",
+    "prepare.py": "2656be8da1955075e2a5acf22575e13033ac7d7e83ef651f3eb60f958a2cb568",
+    "alfred.py": "53e725553b7205e604e0acc7da63a7e93a229cfbc84047ea49cff41986a6a8fc",
+    "d07.py": "d868576c9d6ac910e3c0d47f56330d0a853927113ded1ddc3aed225f93ac8770",
+    "encoder": "999d42a23a875a06f9e592ec3b90c71dfa30f08fd51fe816d4701603f32b78c7"
+  },
+  "inputs": {
+    "repos/DialFRED-code/data/dialfred_human_qa.csv": "39e0c913b6dac038d5b5950423a1fbdd46cfdda6a9ad6ee2f9941608fa6e73a5"
+  },
+  "qwen_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
 }

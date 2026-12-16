@@ -1,6 +1,63 @@
 {
-  "direction": "07",
   "stage": "controlled",
+  "status": "MEASURED",
+  "direction": "07_AW_EVOI",
+  "lock": {
+    "design": {
+      "protocol": "controlled-v1",
+      "direction": "07",
+      "folder": "07_AW_EVOI",
+      "seeds": [
+        42,
+        123,
+        2026,
+        777,
+        999
+      ],
+      "metric": "net_success",
+      "sign": 1,
+      "method": "AW-EVOI",
+      "baselines": [
+        "Max-Entropy",
+        "DialFRED Uniform-Cost",
+        "KnowNo-Ask",
+        "Budget-Aware KnowNo",
+        "Cost-Aware Max-Entropy"
+      ],
+      "fair": [
+        "Max-Entropy",
+        "DialFRED Uniform-Cost",
+        "KnowNo-Ask",
+        "Budget-Aware KnowNo",
+        "Cost-Aware Max-Entropy"
+      ],
+      "ablations": [
+        "Uniform-Cost EVOI",
+        "Depth-1",
+        "No-Stop"
+      ],
+      "budget": "每个子任务至多两个回答。相同候选集、成本上限 0.36、最大单问代价 0.18。",
+      "algorithm_code": {
+        "base.py": "134e9bd79a2f721d75509ee449e934c04939e8aef72b927cb987c30da29cc47d",
+        "language.py": "e09dfce2d9a672b0f59b538266ea95cb57bf58d3c89c2c9db6ff7777903906ff",
+        "state.py": "110611f0959972071716db5fba538947e321530eaa92c8da0409b11542aa4cb7",
+        "protocol.py": "f95629167593c808b12f8682c0408df9ef0657c139b8ce80189beb07ae37e222",
+        "grids.py": "4197671fd7296a959579a592cf13ab8b2a7edec402a18b8367ba22b973169463",
+        "prepare.py": "2656be8da1955075e2a5acf22575e13033ac7d7e83ef651f3eb60f958a2cb568",
+        "alfred.py": "53e725553b7205e604e0acc7da63a7e93a229cfbc84047ea49cff41986a6a8fc",
+        "d07.py": "d868576c9d6ac910e3c0d47f56330d0a853927113ded1ddc3aed225f93ac8770",
+        "encoder": "999d42a23a875a06f9e592ec3b90c71dfa30f08fd51fe816d4701603f32b78c7"
+      },
+      "inputs": {
+        "repos/DialFRED-code/data/dialfred_human_qa.csv": "39e0c913b6dac038d5b5950423a1fbdd46cfdda6a9ad6ee2f9941608fa6e73a5"
+      },
+      "qwen_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+    },
+    "dev_digest": "cc5fea1e3e7b4fea0eb72a88b129f0a635f750e8d7548b1798761de3b585ea24",
+    "selected": "DialFRED Uniform-Cost",
+    "locked_at": "2026-12-16T09:25:44.713777+00:00"
+  },
+  "lock_digest": "0a9b36c799740d883ed1930db7cbbba9c0ec22d409f672015bddb67695c9c4dc",
   "seeds": [
     42,
     123,
@@ -8,7 +65,6 @@
     777,
     999
   ],
-  "method": "AW-EVOI",
   "baselines": [
     "Max-Entropy",
     "DialFRED Uniform-Cost",
@@ -16,14 +72,1651 @@
     "Budget-Aware KnowNo",
     "Cost-Aware Max-Entropy"
   ],
-  "ablations": [
-    "Uniform-Cost EVOI",
-    "Depth-1",
-    "No-Stop"
-  ],
-  "metric": "net_success",
-  "budget": "每个子任务至多两个回答。相同候选集、成本上限 0.36、最大单问代价 0.18。",
-  "status": "QUEUED",
-  "dev": null,
-  "test": null
+  "dev": {
+    "raw": {
+      "42": {
+        "Max-Entropy": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6216607646669289,
+          "success": 0.6517775752051048,
+          "friction": 0.030116810538175588,
+          "questions": 0.5223336371923427,
+          "cost_mae": 0.02903705210853006
+        },
+        "DialFRED Uniform-Cost": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6929644783856176,
+          "success": 0.7110300820419325,
+          "friction": 0.018065603656315526,
+          "questions": 0.3099361896080219,
+          "cost_mae": 0.02903705210853006
+        },
+        "KnowNo-Ask": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6178313805649891,
+          "success": 0.6481312670920693,
+          "friction": 0.030299886527079777,
+          "questions": 0.5350957155879672,
+          "cost_mae": 0.02903705210853006
+        },
+        "Budget-Aware KnowNo": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6243355728297322,
+          "success": 0.6545123062898814,
+          "friction": 0.030176733460149055,
+          "questions": 0.536918869644485,
+          "cost_mae": 0.02903705210853006
+        },
+        "Cost-Aware Max-Entropy": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6234913574225336,
+          "success": 0.6536007292616226,
+          "friction": 0.030109371839088826,
+          "questions": 0.5177757520510483,
+          "cost_mae": 0.02903705210853006
+        },
+        "AW-EVOI": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6909196640211042,
+          "success": 0.7092069279854147,
+          "friction": 0.018287263964311094,
+          "questions": 0.3099361896080219,
+          "cost_mae": 0.02903705210853006
+        },
+        "Uniform-Cost EVOI": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6929644783856176,
+          "success": 0.7110300820419325,
+          "friction": 0.018065603656315526,
+          "questions": 0.3099361896080219,
+          "cost_mae": 0.02903705210853006
+        },
+        "Depth-1": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6939170727606133,
+          "success": 0.7082953509571559,
+          "friction": 0.014378278196542872,
+          "questions": 0.2488605287146764,
+          "cost_mae": 0.02903705210853006
+        },
+        "No-Stop": {
+          "interactions_cap": 2.0,
+          "net_success": 0.32178917725505823,
+          "success": 0.422971741112124,
+          "friction": 0.10118256385706527,
+          "questions": 1.773928896991796,
+          "cost_mae": 0.02903705210853006
+        }
+      },
+      "123": {
+        "Max-Entropy": {
+          "interactions_cap": 2.0,
+          "net_success": 0.62764546944598,
+          "success": 0.659070191431176,
+          "friction": 0.03142472198519557,
+          "questions": 0.5214220601640839,
+          "cost_mae": 0.029207915292209483
+        },
+        "DialFRED Uniform-Cost": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6843949522311447,
+          "success": 0.7010027347310848,
+          "friction": 0.016607782499940493,
+          "questions": 0.2835004557885141,
+          "cost_mae": 0.029207915292209483
+        },
+        "KnowNo-Ask": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6259670964046977,
+          "success": 0.6572470373746582,
+          "friction": 0.031279940969960264,
+          "questions": 0.5378304466727438,
+          "cost_mae": 0.029207915292209483
+        },
+        "Budget-Aware KnowNo": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6322659142314724,
+          "success": 0.6636280765724704,
+          "friction": 0.03136216234099786,
+          "questions": 0.5378304466727438,
+          "cost_mae": 0.029207915292209483
+        },
+        "Cost-Aware Max-Entropy": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6304980040216335,
+          "success": 0.6618049225159526,
+          "friction": 0.0313069184943188,
+          "questions": 0.5214220601640839,
+          "cost_mae": 0.029207915292209483
+        },
+        "AW-EVOI": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6833720424489055,
+          "success": 0.7000911577028259,
+          "friction": 0.016719115253920832,
+          "questions": 0.284412032816773,
+          "cost_mae": 0.029207915292209483
+        },
+        "Uniform-Cost EVOI": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6843949522311447,
+          "success": 0.7010027347310848,
+          "friction": 0.016607782499940493,
+          "questions": 0.2835004557885141,
+          "cost_mae": 0.029207915292209483
+        },
+        "Depth-1": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6868428526277032,
+          "success": 0.7000911577028259,
+          "friction": 0.013248305075123137,
+          "questions": 0.2324521422060164,
+          "cost_mae": 0.029207915292209483
+        },
+        "No-Stop": {
+          "interactions_cap": 2.0,
+          "net_success": 0.33658825905827366,
+          "success": 0.43938012762078393,
+          "friction": 0.10279186856251045,
+          "questions": 1.7675478577939836,
+          "cost_mae": 0.029207915292209483
+        }
+      },
+      "2026": {
+        "Max-Entropy": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6344755196555432,
+          "success": 0.6654512306289881,
+          "friction": 0.030975710973445595,
+          "questions": 0.5405651777575206,
+          "cost_mae": 0.029276028365680745
+        },
+        "DialFRED Uniform-Cost": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6893162173440313,
+          "success": 0.7046490428441203,
+          "friction": 0.01533282550008899,
+          "questions": 0.2652689152233364,
+          "cost_mae": 0.029276028365680745
+        },
+        "KnowNo-Ask": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6398917215450675,
+          "success": 0.6700091157702825,
+          "friction": 0.030117394225215546,
+          "questions": 0.536007292616226,
+          "cost_mae": 0.029276028365680745
+        },
+        "Budget-Aware KnowNo": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6411881596337624,
+          "success": 0.6718322698268003,
+          "friction": 0.03064411019303823,
+          "questions": 0.5405651777575206,
+          "cost_mae": 0.029276028365680745
+        },
+        "Cost-Aware Max-Entropy": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6342499383517781,
+          "success": 0.6654512306289881,
+          "friction": 0.031201292277210555,
+          "questions": 0.5387420237010028,
+          "cost_mae": 0.029276028365680745
+        },
+        "AW-EVOI": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6893096903452636,
+          "success": 0.7046490428441203,
+          "friction": 0.015339352498856684,
+          "questions": 0.2634457611668186,
+          "cost_mae": 0.029276028365680745
+        },
+        "Uniform-Cost EVOI": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6893162173440313,
+          "success": 0.7046490428441203,
+          "friction": 0.01533282550008899,
+          "questions": 0.2652689152233364,
+          "cost_mae": 0.029276028365680745
+        },
+        "Depth-1": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6936903423634118,
+          "success": 0.7055606198723792,
+          "friction": 0.011870277508967143,
+          "questions": 0.211485870556062,
+          "cost_mae": 0.029276028365680745
+        },
+        "No-Stop": {
+          "interactions_cap": 2.0,
+          "net_success": 0.3471481745208243,
+          "success": 0.44849589790337285,
+          "friction": 0.10134772338254892,
+          "questions": 1.7666362807657248,
+          "cost_mae": 0.029276028365680745
+        }
+      },
+      "777": {
+        "Max-Entropy": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6237745054542433,
+          "success": 0.650865998176846,
+          "friction": 0.027091492722602577,
+          "questions": 0.4813126709206928,
+          "cost_mae": 0.029183888423943958
+        },
+        "DialFRED Uniform-Cost": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6939347800790522,
+          "success": 0.7101185050136737,
+          "friction": 0.01618372493462133,
+          "questions": 0.2670920692798541,
+          "cost_mae": 0.029183888423943958
+        },
+        "KnowNo-Ask": {
+          "interactions_cap": 2.0,
+          "net_success": 0.63139037168446,
+          "success": 0.6599817684594348,
+          "friction": 0.028591396774974867,
+          "questions": 0.5113947128532361,
+          "cost_mae": 0.029183888423943958
+        },
+        "Budget-Aware KnowNo": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6367433694427781,
+          "success": 0.6654512306289881,
+          "friction": 0.02870786118621011,
+          "questions": 0.5168641750227895,
+          "cost_mae": 0.029183888423943958
+        },
+        "Cost-Aware Max-Entropy": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6264505626666635,
+          "success": 0.6536007292616226,
+          "friction": 0.027150166594958704,
+          "questions": 0.4813126709206928,
+          "cost_mae": 0.029183888423943958
+        },
+        "AW-EVOI": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6926786385527633,
+          "success": 0.7092069279854147,
+          "friction": 0.016528289432651326,
+          "questions": 0.2716499544211486,
+          "cost_mae": 0.029183888423943958
+        },
+        "Uniform-Cost EVOI": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6939347800790522,
+          "success": 0.7101185050136737,
+          "friction": 0.01618372493462133,
+          "questions": 0.2670920692798541,
+          "cost_mae": 0.029183888423943958
+        },
+        "Depth-1": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6981525733110053,
+          "success": 0.7110300820419325,
+          "friction": 0.012877508730926933,
+          "questions": 0.21422060164083864,
+          "cost_mae": 0.029183888423943958
+        },
+        "No-Stop": {
+          "interactions_cap": 2.0,
+          "net_success": 0.337865187604882,
+          "success": 0.4412032816773017,
+          "friction": 0.10333809407242003,
+          "questions": 1.7730173199635368,
+          "cost_mae": 0.029183888423943958
+        }
+      },
+      "999": {
+        "Max-Entropy": {
+          "interactions_cap": 2.0,
+          "net_success": 0.599790196575157,
+          "success": 0.6326344576116681,
+          "friction": 0.03284426103651124,
+          "questions": 0.5788514129443938,
+          "cost_mae": 0.029232088221975247
+        },
+        "DialFRED Uniform-Cost": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6765151853292944,
+          "success": 0.6918869644484958,
+          "friction": 0.015371779119200919,
+          "questions": 0.24247948951686418,
+          "cost_mae": 0.029232088221975247
+        },
+        "KnowNo-Ask": {
+          "interactions_cap": 2.0,
+          "net_success": 0.5983754013401472,
+          "success": 0.6326344576116681,
+          "friction": 0.034259056271521274,
+          "questions": 0.5943482224247949,
+          "cost_mae": 0.029232088221975247
+        },
+        "Budget-Aware KnowNo": {
+          "interactions_cap": 2.0,
+          "net_success": 0.605058288653553,
+          "success": 0.6390154968094804,
+          "friction": 0.03395720815592781,
+          "questions": 0.5970829535095715,
+          "cost_mae": 0.029232088221975247
+        },
+        "Cost-Aware Max-Entropy": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6034792749096717,
+          "success": 0.6362807657247037,
+          "friction": 0.03280149081503211,
+          "questions": 0.5788514129443938,
+          "cost_mae": 0.029232088221975247
+        },
+        "AW-EVOI": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6764550035800884,
+          "success": 0.6918869644484958,
+          "friction": 0.015431960868406966,
+          "questions": 0.24247948951686418,
+          "cost_mae": 0.029232088221975247
+        },
+        "Uniform-Cost EVOI": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6765151853292944,
+          "success": 0.6918869644484958,
+          "friction": 0.015371779119200919,
+          "questions": 0.24247948951686418,
+          "cost_mae": 0.029232088221975247
+        },
+        "Depth-1": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6781875852178366,
+          "success": 0.6900638103919782,
+          "friction": 0.011876225174141058,
+          "questions": 0.19234275296262535,
+          "cost_mae": 0.029232088221975247
+        },
+        "No-Stop": {
+          "interactions_cap": 2.0,
+          "net_success": 0.3362375530967266,
+          "success": 0.43938012762078393,
+          "friction": 0.103142574524057,
+          "questions": 1.7493163172288058,
+          "cost_mae": 0.029232088221975247
+        }
+      }
+    },
+    "statistics": {
+      "Max-Entropy": {
+        "interactions_cap": {
+          "mean": 2.0,
+          "std": 0.0
+        },
+        "net_success": {
+          "mean": 0.6214692911595705,
+          "std": 0.013063699466109314
+        },
+        "success": {
+          "mean": 0.6519598906107567,
+          "std": 0.012321473465161888
+        },
+        "friction": {
+          "mean": 0.030490599451186116,
+          "std": 0.0021413363619244754
+        },
+        "questions": {
+          "mean": 0.5288969917958066,
+          "std": 0.03533698691039986
+        },
+        "cost_mae": {
+          "mean": 0.029187394482467897,
+          "std": 9.067761725562096e-05
+        }
+      },
+      "DialFRED Uniform-Cost": {
+        "interactions_cap": {
+          "mean": 2.0,
+          "std": 0.0
+        },
+        "net_success": {
+          "mean": 0.6874251226738279,
+          "std": 0.007156203708324631
+        },
+        "success": {
+          "mean": 0.7037374658158614,
+          "std": 0.007788517543589385
+        },
+        "friction": {
+          "mean": 0.01631234314203345,
+          "std": 0.0011204759011628086
+        },
+        "questions": {
+          "mean": 0.27365542388331815,
+          "std": 0.02499284222313146
+        },
+        "cost_mae": {
+          "mean": 0.029187394482467897,
+          "std": 9.067761725562096e-05
+        }
+      },
+      "KnowNo-Ask": {
+        "interactions_cap": {
+          "mean": 2.0,
+          "std": 0.0
+        },
+        "net_success": {
+          "mean": 0.6226911943078723,
+          "std": 0.015788769237020963
+        },
+        "success": {
+          "mean": 0.6536007292616226,
+          "std": 0.01407788989196035
+        },
+        "friction": {
+          "mean": 0.030909534953750345,
+          "std": 0.0021053156787574894
+        },
+        "questions": {
+          "mean": 0.5429352780309935,
+          "std": 0.030714870695536002
+        },
+        "cost_mae": {
+          "mean": 0.029187394482467897,
+          "std": 9.067761725562096e-05
+        }
+      },
+      "Budget-Aware KnowNo": {
+        "interactions_cap": {
+          "mean": 2.0,
+          "std": 0.0
+        },
+        "net_success": {
+          "mean": 0.6279182609582596,
+          "std": 0.014215210406497257
+        },
+        "success": {
+          "mean": 0.6588878760255241,
+          "std": 0.012719684763942822
+        },
+        "friction": {
+          "mean": 0.030969615067264616,
+          "std": 0.0019319647454117714
+        },
+        "questions": {
+          "mean": 0.5458523245214221,
+          "std": 0.030153777620046684
+        },
+        "cost_mae": {
+          "mean": 0.029187394482467897,
+          "std": 9.067761725562096e-05
+        }
+      },
+      "Cost-Aware Max-Entropy": {
+        "interactions_cap": {
+          "mean": 2.0,
+          "std": 0.0
+        },
+        "net_success": {
+          "mean": 0.6236338274744561,
+          "std": 0.011978929561690683
+        },
+        "success": {
+          "mean": 0.6541476754785779,
+          "std": 0.01124976172760247
+        },
+        "friction": {
+          "mean": 0.030513848004121796,
+          "std": 0.002110260863718195
+        },
+        "questions": {
+          "mean": 0.5276207839562443,
+          "std": 0.03545437026221541
+        },
+        "cost_mae": {
+          "mean": 0.029187394482467897,
+          "std": 9.067761725562096e-05
+        }
+      },
+      "AW-EVOI": {
+        "interactions_cap": {
+          "mean": 2.0,
+          "std": 0.0
+        },
+        "net_success": {
+          "mean": 0.6865470077896251,
+          "std": 0.006638493562500892
+        },
+        "success": {
+          "mean": 0.7030082041932544,
+          "std": 0.007275504079939809
+        },
+        "friction": {
+          "mean": 0.01646119640362938,
+          "std": 0.0011961820385808016
+        },
+        "questions": {
+          "mean": 0.27438468550592526,
+          "std": 0.025047642049287302
+        },
+        "cost_mae": {
+          "mean": 0.029187394482467897,
+          "std": 9.067761725562096e-05
+        }
+      },
+      "Uniform-Cost EVOI": {
+        "interactions_cap": {
+          "mean": 2.0,
+          "std": 0.0
+        },
+        "net_success": {
+          "mean": 0.6874251226738279,
+          "std": 0.007156203708324631
+        },
+        "success": {
+          "mean": 0.7037374658158614,
+          "std": 0.007788517543589385
+        },
+        "friction": {
+          "mean": 0.01631234314203345,
+          "std": 0.0011204759011628086
+        },
+        "questions": {
+          "mean": 0.27365542388331815,
+          "std": 0.02499284222313146
+        },
+        "cost_mae": {
+          "mean": 0.029187394482467897,
+          "std": 9.067761725562096e-05
+        }
+      },
+      "Depth-1": {
+        "interactions_cap": {
+          "mean": 2.0,
+          "std": 0.0
+        },
+        "net_success": {
+          "mean": 0.690158085256114,
+          "std": 0.007823079718654865
+        },
+        "success": {
+          "mean": 0.7030082041932544,
+          "std": 0.008289839594814672
+        },
+        "friction": {
+          "mean": 0.012850118937140229,
+          "std": 0.0010491819920009605
+        },
+        "questions": {
+          "mean": 0.21987237921604375,
+          "std": 0.02155643573944569
+        },
+        "cost_mae": {
+          "mean": 0.029187394482467897,
+          "std": 9.067761725562096e-05
+        }
+      },
+      "No-Stop": {
+        "interactions_cap": {
+          "mean": 2.0,
+          "std": 0.0
+        },
+        "net_success": {
+          "mean": 0.3359256703071529,
+          "std": 0.009084094048301234
+        },
+        "success": {
+          "mean": 0.43828623518687326,
+          "std": 0.009349776776633057
+        },
+        "friction": {
+          "mean": 0.10236056487972034,
+          "std": 0.0010206198583425682
+        },
+        "questions": {
+          "mean": 1.7660893345487694,
+          "std": 0.00991484078846219
+        },
+        "cost_mae": {
+          "mean": 0.029187394482467897,
+          "std": 9.067761725562096e-05
+        }
+      }
+    },
+    "paired": {
+      "Max-Entropy": {
+        "paired": [
+          0.06925889935417529,
+          0.055726573002925495,
+          0.05483417068972041,
+          0.06890413309852006,
+          0.07666480700493139
+        ],
+        "delta": 0.06507771663005453,
+        "std": 0.009470461127700246,
+        "ci95": [
+          0.053318586001400915,
+          0.07683684725870815
+        ],
+        "p": 0.00010466509469457509,
+        "holm": 0.0006279905681674505
+      },
+      "DialFRED Uniform-Cost": {
+        "paired": [
+          -0.0020448143645134254,
+          -0.0010229097822391786,
+          -6.526998767686365e-06,
+          -0.0012561415262888342,
+          -6.018174920607855e-05
+        ],
+        "delta": -0.0008781148842030406,
+        "std": 0.0008593220347087739,
+        "ci95": [
+          -0.0019451041175641305,
+          0.00018887434915804938
+        ],
+        "p": 0.0843232261297374,
+        "holm": 0.1686464522594748
+      },
+      "KnowNo-Ask": {
+        "paired": [
+          0.07308828345611507,
+          0.05740494604420776,
+          0.04941796880019611,
+          0.061288266868303354,
+          0.07807960223994115
+        ],
+        "delta": 0.06385581348175269,
+        "std": 0.01166417607273265,
+        "ci95": [
+          0.049372825983530794,
+          0.07833880097997459
+        ],
+        "p": 0.0002557099354763019,
+        "holm": 0.0010228397419052076
+      },
+      "Budget-Aware KnowNo": {
+        "paired": [
+          0.06658409119137199,
+          0.0511061282174331,
+          0.04812153071150116,
+          0.05593526910998525,
+          0.07139671492653532
+        ],
+        "delta": 0.05862874683136536,
+        "std": 0.010006931557692304,
+        "ci95": [
+          0.04620350018368971,
+          0.07105399347904101
+        ],
+        "p": 0.00019601464700076286,
+        "holm": 0.0009800732350038143
+      },
+      "Cost-Aware Max-Entropy": {
+        "paired": [
+          0.06742830659857058,
+          0.05287403842727201,
+          0.05505975199348545,
+          0.0662280758860998,
+          0.07297572867041668
+        ],
+        "delta": 0.0629131803151689,
+        "std": 0.008589098958157479,
+        "ci95": [
+          0.052248405361815305,
+          0.07357795526852251
+        ],
+        "p": 8.134271350160919e-05,
+        "holm": 0.0005693989945112643
+      },
+      "Uniform-Cost EVOI": {
+        "paired": [
+          -0.0020448143645134254,
+          -0.0010229097822391786,
+          -6.526998767686365e-06,
+          -0.0012561415262888342,
+          -6.018174920607855e-05
+        ],
+        "delta": -0.0008781148842030406,
+        "std": 0.0008593220347087739,
+        "ci95": [
+          -0.0019451041175641305,
+          0.00018887434915804938
+        ],
+        "p": 0.0843232261297374,
+        "holm": 0.1686464522594748
+      },
+      "Depth-1": {
+        "paired": [
+          -0.0029974087395091553,
+          -0.0034708101787976897,
+          -0.00438065201814819,
+          -0.005473934758241983,
+          -0.001732581637748254
+        ],
+        "delta": -0.0036110774664890543,
+        "std": 0.0014131076637206757,
+        "ci95": [
+          -0.005365682378116849,
+          -0.00185647255486126
+        ],
+        "p": 0.00463994802160727,
+        "holm": 0.013919844064821812
+      },
+      "No-Stop": {
+        "paired": [
+          0.36913048676604593,
+          0.3467837833906318,
+          0.34216151582443927,
+          0.35481345094788136,
+          0.34021745048336177
+        ],
+        "delta": 0.350621337482472,
+        "std": 0.01177602109258753,
+        "ci95": [
+          0.3359994760497179,
+          0.36524319891522605
+        ],
+        "p": 3.049293719173332e-07,
+        "holm": 2.4394349753386656e-06
+      }
+    },
+    "samples": {
+      "42": {
+        "primary_conditions": [
+          "error=0"
+        ],
+        "n": 1097,
+        "sample_digest": "0bf2eda90d38b2ac9248ae5eac5dac66af27c2ec9713adc9d794fbbdbf33d919",
+        "diagnostics": {
+          "qa_rows": 1998,
+          "actions": 11,
+          "train_rows": 49029,
+          "threshold": 0.9273586519247525
+        }
+      },
+      "123": {
+        "primary_conditions": [
+          "error=0"
+        ],
+        "n": 1097,
+        "sample_digest": "bdff7d4d27995b4504dea7fae390455debcb5ea86d29063e91e475b12e1c3153",
+        "diagnostics": {
+          "qa_rows": 1998,
+          "actions": 11,
+          "train_rows": 49029,
+          "threshold": 0.9273586519247525
+        }
+      },
+      "2026": {
+        "primary_conditions": [
+          "error=0"
+        ],
+        "n": 1097,
+        "sample_digest": "4bdd5332a93ca20b6b1dee92d11643a5910a7cdbe55ed7a413dfeb8882b1933c",
+        "diagnostics": {
+          "qa_rows": 1998,
+          "actions": 11,
+          "train_rows": 49029,
+          "threshold": 0.9273586519247525
+        }
+      },
+      "777": {
+        "primary_conditions": [
+          "error=0"
+        ],
+        "n": 1097,
+        "sample_digest": "bf28323b48101f1278e378bf7847b9c2141edaf022c046d123745f2979bd4c16",
+        "diagnostics": {
+          "qa_rows": 1998,
+          "actions": 11,
+          "train_rows": 49029,
+          "threshold": 0.9273586519247525
+        }
+      },
+      "999": {
+        "primary_conditions": [
+          "error=0"
+        ],
+        "n": 1097,
+        "sample_digest": "d03f259818bcb7e3f4ca1c3676ce767b447fe513b2cf05d99a24fa16bfdd4e79",
+        "diagnostics": {
+          "qa_rows": 1998,
+          "actions": 11,
+          "train_rows": 49029,
+          "threshold": 0.9273586519247525
+        }
+      }
+    }
+  },
+  "test": {
+    "raw": {
+      "42": {
+        "Max-Entropy": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6759656207525427,
+          "success": 0.7026291931097008,
+          "friction": 0.026663572357158733,
+          "questions": 0.4759746146872167,
+          "cost_mae": 0.027884218404122117
+        },
+        "DialFRED Uniform-Cost": {
+          "interactions_cap": 2.0,
+          "net_success": 0.729045897088113,
+          "success": 0.7452402538531279,
+          "friction": 0.016194356765015225,
+          "questions": 0.2828649138712602,
+          "cost_mae": 0.027884218404122117
+        },
+        "KnowNo-Ask": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6799532429099829,
+          "success": 0.7062556663644606,
+          "friction": 0.02630242345447844,
+          "questions": 0.47053490480507704,
+          "cost_mae": 0.027884218404122117
+        },
+        "Budget-Aware KnowNo": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6818931531494862,
+          "success": 0.7080689029918404,
+          "friction": 0.02617574984235492,
+          "questions": 0.46600181323662737,
+          "cost_mae": 0.027884218404122117
+        },
+        "Cost-Aware Max-Entropy": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6753206132506224,
+          "success": 0.7017225747960109,
+          "friction": 0.026401961545389114,
+          "questions": 0.4732547597461469,
+          "cost_mae": 0.027884218404122117
+        },
+        "AW-EVOI": {
+          "interactions_cap": 2.0,
+          "net_success": 0.7279595558726414,
+          "success": 0.7443336355394379,
+          "friction": 0.016374079666796663,
+          "questions": 0.28195829555757024,
+          "cost_mae": 0.027884218404122117
+        },
+        "Uniform-Cost EVOI": {
+          "interactions_cap": 2.0,
+          "net_success": 0.729045897088113,
+          "success": 0.7452402538531279,
+          "friction": 0.016194356765015225,
+          "questions": 0.2828649138712602,
+          "cost_mae": 0.027884218404122117
+        },
+        "Depth-1": {
+          "interactions_cap": 2.0,
+          "net_success": 0.7344721070817308,
+          "success": 0.7479601087941976,
+          "friction": 0.013488001712467218,
+          "questions": 0.22665457842248413,
+          "cost_mae": 0.027884218404122117
+        },
+        "No-Stop": {
+          "interactions_cap": 2.0,
+          "net_success": 0.33955424424920205,
+          "success": 0.4369900271985494,
+          "friction": 0.097435782949347,
+          "questions": 1.7760652765185856,
+          "cost_mae": 0.027884218404122117
+        }
+      },
+      "123": {
+        "Max-Entropy": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6641322439213421,
+          "success": 0.6917497733454215,
+          "friction": 0.0276175294240797,
+          "questions": 0.5031731640979148,
+          "cost_mae": 0.028247330090562153
+        },
+        "DialFRED Uniform-Cost": {
+          "interactions_cap": 2.0,
+          "net_success": 0.7343658325949441,
+          "success": 0.7506799637352675,
+          "friction": 0.016314131140323658,
+          "questions": 0.28558476881233,
+          "cost_mae": 0.028247330090562153
+        },
+        "KnowNo-Ask": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6657207935195453,
+          "success": 0.6926563916591115,
+          "friction": 0.026935598139566183,
+          "questions": 0.485947416137806,
+          "cost_mae": 0.028247330090562153
+        },
+        "Budget-Aware KnowNo": {
+          "interactions_cap": 2.0,
+          "net_success": 0.668305068282901,
+          "success": 0.6953762466001813,
+          "friction": 0.02707117831728022,
+          "questions": 0.4968268359020852,
+          "cost_mae": 0.028247330090562153
+        },
+        "Cost-Aware Max-Entropy": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6634769485207813,
+          "success": 0.6908431550317317,
+          "friction": 0.02736620651095036,
+          "questions": 0.4986400725294651,
+          "cost_mae": 0.028247330090562153
+        },
+        "AW-EVOI": {
+          "interactions_cap": 2.0,
+          "net_success": 0.7314685673209732,
+          "success": 0.7479601087941976,
+          "friction": 0.016491541473224854,
+          "questions": 0.28377153218495016,
+          "cost_mae": 0.028247330090562153
+        },
+        "Uniform-Cost EVOI": {
+          "interactions_cap": 2.0,
+          "net_success": 0.7343658325949441,
+          "success": 0.7506799637352675,
+          "friction": 0.016314131140323658,
+          "questions": 0.28558476881233,
+          "cost_mae": 0.028247330090562153
+        },
+        "Depth-1": {
+          "interactions_cap": 2.0,
+          "net_success": 0.7415633499236054,
+          "success": 0.7552130553037172,
+          "friction": 0.013649705380112308,
+          "questions": 0.23300090661831369,
+          "cost_mae": 0.028247330090562153
+        },
+        "No-Stop": {
+          "interactions_cap": 2.0,
+          "net_success": 0.34768566206058366,
+          "success": 0.4460562103354488,
+          "friction": 0.09837054827486455,
+          "questions": 1.757026291931097,
+          "cost_mae": 0.028247330090562153
+        }
+      },
+      "2026": {
+        "Max-Entropy": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6772911155940428,
+          "success": 0.7044424297370807,
+          "friction": 0.02715131414303757,
+          "questions": 0.4823209428830462,
+          "cost_mae": 0.02797940659807876
+        },
+        "DialFRED Uniform-Cost": {
+          "interactions_cap": 2.0,
+          "net_success": 0.7410064969206034,
+          "success": 0.7579329102447869,
+          "friction": 0.01692641332418401,
+          "questions": 0.28377153218495016,
+          "cost_mae": 0.02797940659807876
+        },
+        "KnowNo-Ask": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6750961826901494,
+          "success": 0.7026291931097008,
+          "friction": 0.02753301041955113,
+          "questions": 0.4932003626473255,
+          "cost_mae": 0.02797940659807876
+        },
+        "Budget-Aware KnowNo": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6785261545353907,
+          "success": 0.7053490480507706,
+          "friction": 0.026822893515379618,
+          "questions": 0.4904805077062557,
+          "cost_mae": 0.02797940659807876
+        },
+        "Cost-Aware Max-Entropy": {
+          "interactions_cap": 2.0,
+          "net_success": 0.676629557402127,
+          "success": 0.7035358114233907,
+          "friction": 0.026906254021263547,
+          "questions": 0.47778785131459656,
+          "cost_mae": 0.02797940659807876
+        },
+        "AW-EVOI": {
+          "interactions_cap": 2.0,
+          "net_success": 0.7373163259230627,
+          "success": 0.7543064369900272,
+          "friction": 0.016990111066964964,
+          "questions": 0.28377153218495016,
+          "cost_mae": 0.02797940659807876
+        },
+        "Uniform-Cost EVOI": {
+          "interactions_cap": 2.0,
+          "net_success": 0.7410064969206034,
+          "success": 0.7579329102447869,
+          "friction": 0.01692641332418401,
+          "questions": 0.28377153218495016,
+          "cost_mae": 0.02797940659807876
+        },
+        "Depth-1": {
+          "interactions_cap": 2.0,
+          "net_success": 0.7410493624712117,
+          "success": 0.7552130553037172,
+          "friction": 0.0141636928325059,
+          "questions": 0.23390752493200362,
+          "cost_mae": 0.02797940659807876
+        },
+        "No-Stop": {
+          "interactions_cap": 2.0,
+          "net_success": 0.3679288489063289,
+          "success": 0.4669084315503173,
+          "friction": 0.0989795826439881,
+          "questions": 1.786944696282865,
+          "cost_mae": 0.02797940659807876
+        }
+      },
+      "777": {
+        "Max-Entropy": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6396712744402664,
+          "success": 0.6699909338168631,
+          "friction": 0.030319659376597245,
+          "questions": 0.5367180417044425,
+          "cost_mae": 0.02796492784039114
+        },
+        "DialFRED Uniform-Cost": {
+          "interactions_cap": 2.0,
+          "net_success": 0.7242624965164843,
+          "success": 0.7416137805983681,
+          "friction": 0.01735128408188484,
+          "questions": 0.3109700815956482,
+          "cost_mae": 0.02796492784039114
+        },
+        "KnowNo-Ask": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6493383787713914,
+          "success": 0.6781504986400725,
+          "friction": 0.02881211986868154,
+          "questions": 0.5222121486854034,
+          "cost_mae": 0.02796492784039114
+        },
+        "Budget-Aware KnowNo": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6509209135355363,
+          "success": 0.6790571169537625,
+          "friction": 0.028136203418226684,
+          "questions": 0.5203989120580236,
+          "cost_mae": 0.02796492784039114
+        },
+        "Cost-Aware Max-Entropy": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6389767895917338,
+          "success": 0.6690843155031732,
+          "friction": 0.030107525911439902,
+          "questions": 0.5349048050770625,
+          "cost_mae": 0.02796492784039114
+        },
+        "AW-EVOI": {
+          "interactions_cap": 2.0,
+          "net_success": 0.723327036399363,
+          "success": 0.7407071622846781,
+          "friction": 0.017380125885315983,
+          "questions": 0.3082502266545784,
+          "cost_mae": 0.02796492784039114
+        },
+        "Uniform-Cost EVOI": {
+          "interactions_cap": 2.0,
+          "net_success": 0.7242624965164843,
+          "success": 0.7416137805983681,
+          "friction": 0.01735128408188484,
+          "questions": 0.3109700815956482,
+          "cost_mae": 0.02796492784039114
+        },
+        "Depth-1": {
+          "interactions_cap": 2.0,
+          "net_success": 0.7303838157923195,
+          "success": 0.7443336355394379,
+          "friction": 0.013949819747119481,
+          "questions": 0.25657298277425206,
+          "cost_mae": 0.02796492784039114
+        },
+        "No-Stop": {
+          "interactions_cap": 2.0,
+          "net_success": 0.3258151087584066,
+          "success": 0.42339075249320035,
+          "friction": 0.09757564373479319,
+          "questions": 1.7951042611060744,
+          "cost_mae": 0.02796492784039114
+        }
+      },
+      "999": {
+        "Max-Entropy": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6591083615964558,
+          "success": 0.6872166817769719,
+          "friction": 0.028108320180516275,
+          "questions": 0.5040797824116047,
+          "cost_mae": 0.02786150491992186
+        },
+        "DialFRED Uniform-Cost": {
+          "interactions_cap": 2.0,
+          "net_success": 0.7194380937778293,
+          "success": 0.7361740707162284,
+          "friction": 0.016735976938399254,
+          "questions": 0.31368993653671806,
+          "cost_mae": 0.02786150491992186
+        },
+        "KnowNo-Ask": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6630669847999098,
+          "success": 0.6908431550317317,
+          "friction": 0.02777617023182194,
+          "questions": 0.49229374433363554,
+          "cost_mae": 0.02786150491992186
+        },
+        "Budget-Aware KnowNo": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6655614161743578,
+          "success": 0.6926563916591115,
+          "friction": 0.02709497548475391,
+          "questions": 0.4959202175883953,
+          "cost_mae": 0.02786150491992186
+        },
+        "Cost-Aware Max-Entropy": {
+          "interactions_cap": 2.0,
+          "net_success": 0.6593326505555014,
+          "success": 0.6872166817769719,
+          "friction": 0.027884031221470634,
+          "questions": 0.5004533091568449,
+          "cost_mae": 0.02786150491992186
+        },
+        "AW-EVOI": {
+          "interactions_cap": 2.0,
+          "net_success": 0.7183202712793129,
+          "success": 0.7352674524025385,
+          "friction": 0.01694718112322592,
+          "questions": 0.31640979147778786,
+          "cost_mae": 0.02786150491992186
+        },
+        "Uniform-Cost EVOI": {
+          "interactions_cap": 2.0,
+          "net_success": 0.7194380937778293,
+          "success": 0.7361740707162284,
+          "friction": 0.016735976938399254,
+          "questions": 0.31368993653671806,
+          "cost_mae": 0.02786150491992186
+        },
+        "Depth-1": {
+          "interactions_cap": 2.0,
+          "net_success": 0.7244631118958819,
+          "success": 0.7379873073436083,
+          "friction": 0.013524195447726577,
+          "questions": 0.25294650951949227,
+          "cost_mae": 0.02786150491992186
+        },
+        "No-Stop": {
+          "interactions_cap": 2.0,
+          "net_success": 0.335861570464264,
+          "success": 0.43517679057116954,
+          "friction": 0.09931522010690537,
+          "questions": 1.757932910244787,
+          "cost_mae": 0.02786150491992186
+        }
+      }
+    },
+    "statistics": {
+      "Max-Entropy": {
+        "interactions_cap": {
+          "mean": 2.0,
+          "std": 0.0
+        },
+        "net_success": {
+          "mean": 0.66323372326093,
+          "std": 0.015270285161141267
+        },
+        "success": {
+          "mean": 0.6912058023572076,
+          "std": 0.013892280188125435
+        },
+        "friction": {
+          "mean": 0.027972079096277903,
+          "std": 0.001417854476878924
+        },
+        "questions": {
+          "mean": 0.500453309156845,
+          "std": 0.02378901498350306
+        },
+        "cost_mae": {
+          "mean": 0.02798747757061521,
+          "std": 0.00015380875075982834
+        }
+      },
+      "DialFRED Uniform-Cost": {
+        "interactions_cap": {
+          "mean": 2.0,
+          "std": 0.0
+        },
+        "net_success": {
+          "mean": 0.7296237633795949,
+          "std": 0.008439176801877848
+        },
+        "success": {
+          "mean": 0.7463281958295558,
+          "std": 0.008368435727444662
+        },
+        "friction": {
+          "mean": 0.0167044324499614,
+          "std": 0.0004693612451171552
+        },
+        "questions": {
+          "mean": 0.29537624660018136,
+          "std": 0.015537332537635654
+        },
+        "cost_mae": {
+          "mean": 0.02798747757061521,
+          "std": 0.00015380875075982834
+        }
+      },
+      "KnowNo-Ask": {
+        "interactions_cap": {
+          "mean": 2.0,
+          "std": 0.0
+        },
+        "net_success": {
+          "mean": 0.6666351165381957,
+          "std": 0.01185017740943591
+        },
+        "success": {
+          "mean": 0.6941069809610154,
+          "std": 0.011040660691474835
+        },
+        "friction": {
+          "mean": 0.027471864422819847,
+          "std": 0.0009417801260725079
+        },
+        "questions": {
+          "mean": 0.4928377153218495,
+          "std": 0.018762837823349452
+        },
+        "cost_mae": {
+          "mean": 0.02798747757061521,
+          "std": 0.00015380875075982834
+        }
+      },
+      "Budget-Aware KnowNo": {
+        "interactions_cap": {
+          "mean": 2.0,
+          "std": 0.0
+        },
+        "net_success": {
+          "mean": 0.6690413411355345,
+          "std": 0.012207913715370932
+        },
+        "success": {
+          "mean": 0.6961015412511333,
+          "std": 0.011528677685593342
+        },
+        "friction": {
+          "mean": 0.02706020011559907,
+          "std": 0.000706696480610118
+        },
+        "questions": {
+          "mean": 0.4939256572982774,
+          "std": 0.019396123636614134
+        },
+        "cost_mae": {
+          "mean": 0.02798747757061521,
+          "std": 0.00015380875075982834
+        }
+      },
+      "Cost-Aware Max-Entropy": {
+        "interactions_cap": {
+          "mean": 2.0,
+          "std": 0.0
+        },
+        "net_success": {
+          "mean": 0.6627473118641531,
+          "std": 0.015231830647846235
+        },
+        "success": {
+          "mean": 0.6904805077062557,
+          "std": 0.013832987215057579
+        },
+        "friction": {
+          "mean": 0.02773319584210271,
+          "std": 0.0014362184101666784
+        },
+        "questions": {
+          "mean": 0.49700815956482314,
+          "std": 0.024414812045639035
+        },
+        "cost_mae": {
+          "mean": 0.02798747757061521,
+          "std": 0.00015380875075982834
+        }
+      },
+      "AW-EVOI": {
+        "interactions_cap": {
+          "mean": 2.0,
+          "std": 0.0
+        },
+        "net_success": {
+          "mean": 0.7276783513590706,
+          "std": 0.007311685362661039
+        },
+        "success": {
+          "mean": 0.7445149592021758,
+          "std": 0.007207473042375981
+        },
+        "friction": {
+          "mean": 0.01683660784310568,
+          "std": 0.0004074937624437767
+        },
+        "questions": {
+          "mean": 0.29483227561196734,
+          "std": 0.01624846188012319
+        },
+        "cost_mae": {
+          "mean": 0.02798747757061521,
+          "std": 0.00015380875075982834
+        }
+      },
+      "Uniform-Cost EVOI": {
+        "interactions_cap": {
+          "mean": 2.0,
+          "std": 0.0
+        },
+        "net_success": {
+          "mean": 0.7296237633795949,
+          "std": 0.008439176801877848
+        },
+        "success": {
+          "mean": 0.7463281958295558,
+          "std": 0.008368435727444662
+        },
+        "friction": {
+          "mean": 0.0167044324499614,
+          "std": 0.0004693612451171552
+        },
+        "questions": {
+          "mean": 0.29537624660018136,
+          "std": 0.015537332537635654
+        },
+        "cost_mae": {
+          "mean": 0.02798747757061521,
+          "std": 0.00015380875075982834
+        }
+      },
+      "Depth-1": {
+        "interactions_cap": {
+          "mean": 2.0,
+          "std": 0.0
+        },
+        "net_success": {
+          "mean": 0.7343863494329499,
+          "std": 0.007252643516792591
+        },
+        "success": {
+          "mean": 0.7481414324569357,
+          "std": 0.00737655325722869
+        },
+        "friction": {
+          "mean": 0.013755083023986297,
+          "std": 0.0002918177147712888
+        },
+        "questions": {
+          "mean": 0.24061650045330912,
+          "std": 0.013271975554063686
+        },
+        "cost_mae": {
+          "mean": 0.02798747757061521,
+          "std": 0.00015380875075982834
+        }
+      },
+      "No-Stop": {
+        "interactions_cap": {
+          "mean": 2.0,
+          "std": 0.0
+        },
+        "net_success": {
+          "mean": 0.3433690868877571,
+          "std": 0.015818286150869946
+        },
+        "success": {
+          "mean": 0.4417044424297371,
+          "std": 0.016235810268861162
+        },
+        "friction": {
+          "mean": 0.09833535554197964,
+          "std": 0.0008310828076072684
+        },
+        "questions": {
+          "mean": 1.774614687216682,
+          "std": 0.017041048256532347
+        },
+        "cost_mae": {
+          "mean": 0.02798747757061521,
+          "std": 0.00015380875075982834
+        }
+      }
+    },
+    "paired": {
+      "Max-Entropy": {
+        "paired": [
+          0.051993935120098644,
+          0.06733632339963114,
+          0.06002521032901997,
+          0.08365576195909663,
+          0.059211909682857056
+        ],
+        "delta": 0.0644446280981407,
+        "std": 0.012034969017464935,
+        "ci95": [
+          0.04950124034965676,
+          0.07938801584662464
+        ],
+        "p": 0.00027881402388061483,
+        "holm": 0.001394070119403074
+      },
+      "DialFRED Uniform-Cost": {
+        "paired": [
+          -0.0010863412154715757,
+          -0.0028972652739709392,
+          -0.003690170997540654,
+          -0.0009354601171213117,
+          -0.0011178224985164409
+        ],
+        "delta": -0.0019454120205241842,
+        "std": 0.0012642308349540598,
+        "ci95": [
+          -0.003515161933705725,
+          -0.00037566210734264337
+        ],
+        "p": 0.026272451928687855,
+        "holm": 0.05254490385737571
+      },
+      "KnowNo-Ask": {
+        "paired": [
+          0.04800631296265845,
+          0.06574777380142793,
+          0.06222014323291336,
+          0.07398865762797158,
+          0.055253286479403085
+        ],
+        "delta": 0.061043234820874884,
+        "std": 0.009932102061227055,
+        "ci95": [
+          0.04871090126496386,
+          0.07337556837678591
+        ],
+        "p": 0.00016242378961801187,
+        "holm": 0.001136966527326083
+      },
+      "Budget-Aware KnowNo": {
+        "paired": [
+          0.04606640272315521,
+          0.06316349903807217,
+          0.05879017138767206,
+          0.07240612286382675,
+          0.05275885510495504
+        ],
+        "delta": 0.05863701022353625,
+        "std": 0.010033368112927788,
+        "ci95": [
+          0.046178938256988177,
+          0.07109508219008433
+        ],
+        "p": 0.00019794491151740878,
+        "holm": 0.0011876694691044527
+      },
+      "Cost-Aware Max-Entropy": {
+        "paired": [
+          0.05263894262201896,
+          0.06799161880019189,
+          0.060686768520935686,
+          0.08435024680762926,
+          0.058987620723811474
+        ],
+        "delta": 0.06493103949491745,
+        "std": 0.01215428388120824,
+        "ci95": [
+          0.04983950277567286,
+          0.08002257621416203
+        ],
+        "p": 0.00028138256507084433,
+        "holm": 0.001394070119403074
+      },
+      "Uniform-Cost EVOI": {
+        "paired": [
+          -0.0010863412154715757,
+          -0.0028972652739709392,
+          -0.003690170997540654,
+          -0.0009354601171213117,
+          -0.0011178224985164409
+        ],
+        "delta": -0.0019454120205241842,
+        "std": 0.0012642308349540598,
+        "ci95": [
+          -0.003515161933705725,
+          -0.00037566210734264337
+        ],
+        "p": 0.026272451928687855,
+        "holm": 0.05254490385737571
+      },
+      "Depth-1": {
+        "paired": [
+          -0.0065125512090894455,
+          -0.01009478260263219,
+          -0.003733036548148938,
+          -0.007056779392956458,
+          -0.006142840616569001
+        ],
+        "delta": -0.006707998073879206,
+        "std": 0.0022803484580663706,
+        "ci95": [
+          -0.009539424657619684,
+          -0.0038765714901387283
+        ],
+        "p": 0.0027651804121731657,
+        "holm": 0.008295541236519497
+      },
+      "No-Stop": {
+        "paired": [
+          0.38840531162343933,
+          0.38378290526038955,
+          0.36938747701673386,
+          0.39751192764095644,
+          0.38245870081504885
+        ],
+        "delta": 0.38430926447131364,
+        "std": 0.010215787998827438,
+        "ci95": [
+          0.37162468829988754,
+          0.39699384064273974
+        ],
+        "p": 1.1971987426099362e-07,
+        "holm": 9.57758994087949e-07
+      }
+    },
+    "samples": {
+      "42": {
+        "primary_conditions": [
+          "error=0"
+        ],
+        "n": 1103,
+        "sample_digest": "10114d9e7c876210e12d24da24d492696d681da157113f8b8065e59677146978",
+        "diagnostics": {
+          "qa_rows": 1977,
+          "actions": 11,
+          "train_rows": 49029,
+          "threshold": 0.9273586519247525
+        }
+      },
+      "123": {
+        "primary_conditions": [
+          "error=0"
+        ],
+        "n": 1103,
+        "sample_digest": "9c27a8bf5f47897f08c8af8f4f554b0be799c06c7fd729fb4ad9c1a4dc283a18",
+        "diagnostics": {
+          "qa_rows": 1977,
+          "actions": 11,
+          "train_rows": 49029,
+          "threshold": 0.9273586519247525
+        }
+      },
+      "2026": {
+        "primary_conditions": [
+          "error=0"
+        ],
+        "n": 1103,
+        "sample_digest": "7a1a217f2babeb4180c6df603d4a688ac6814c5f242fb9b699a43431469c7b31",
+        "diagnostics": {
+          "qa_rows": 1977,
+          "actions": 11,
+          "train_rows": 49029,
+          "threshold": 0.9273586519247525
+        }
+      },
+      "777": {
+        "primary_conditions": [
+          "error=0"
+        ],
+        "n": 1103,
+        "sample_digest": "b1f46390578ce8c750d2a534b77267a43df0302e1c98f136477e347c76a23ba7",
+        "diagnostics": {
+          "qa_rows": 1977,
+          "actions": 11,
+          "train_rows": 49029,
+          "threshold": 0.9273586519247525
+        }
+      },
+      "999": {
+        "primary_conditions": [
+          "error=0"
+        ],
+        "n": 1103,
+        "sample_digest": "91b6435ff535f62797a8280f87ea0d95f0b8e9b19b3018aa6ea1ef7006378684",
+        "diagnostics": {
+          "qa_rows": 1977,
+          "actions": 11,
+          "train_rows": 49029,
+          "threshold": 0.9273586519247525
+        }
+      }
+    }
+  },
+  "paired": {
+    "paired": [
+      -0.0010863412154715757,
+      -0.0028972652739709392,
+      -0.003690170997540654,
+      -0.0009354601171213117,
+      -0.0011178224985164409
+    ],
+    "delta": -0.0019454120205241842,
+    "std": 0.0012642308349540598,
+    "ci95": [
+      -0.003515161933705725,
+      -0.00037566210734264337
+    ],
+    "p": 0.026272451928687855,
+    "holm": 0.05254490385737571
+  }
 }
