@@ -46,6 +46,42 @@ def worker(cmd, deps, name):
     )
 
 
+def resume():
+    """Recover the long-running queue after a host restart. Never push from the CLI."""
+    from . import cifar
+    from .reports import audit
+    from .plots import plot
+
+    evidence = ROOT / "reproduction"
+    if not all(
+        (evidence / f"{part}_stella.json").is_file() for part in ("long", "gpu")
+    ):
+        worker(
+            [sys.executable, "-m", "embodied_shared.v1.long", "stella"],
+            ["long"],
+            "stella",
+        )
+    env = dict(
+        os.environ, PYTHONPATH=os.pathsep.join((str(ROOT), str(BASE / "envs/long")))
+    )
+    subprocess.run(
+        [sys.executable, "-m", "embodied_shared.v1.version_check"],
+        cwd=ROOT,
+        env=env,
+        check=True,
+    )
+    for method in cifar.TARGETS:
+        if not all(
+            (evidence / f"{part}_{method}.json").is_file() for part in ("cifar", "gpu")
+        ):
+            worker(
+                [sys.executable, "-m", "embodied_shared.v1.cifar", method], [], method
+            )
+    audit(write=True)
+    plot()
+    audit()
+
+
 def main():
     if Path.cwd() != ROOT or Path(os.environ["HOME"]) != BASE.parent:
         raise RuntimeError("Run through ./launch_embodied.sh v1")
@@ -58,7 +94,9 @@ def main():
     parser.add_argument("--batch", type=int)
     args = parser.parse_args()
     if args.stage == "reproduce":
-        if args.direction == "02" and args.method == "video":
+        if args.method == "resume" and not args.direction:
+            resume()
+        elif args.direction == "02" and args.method == "video":
             worker([sys.executable, "-m", "embodied_shared.v1.video"], [], "video")
         elif args.method == "checks":
             worker(

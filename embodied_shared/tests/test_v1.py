@@ -267,3 +267,41 @@ def test_stage_contracts():
         for row in values["original_task"].values():
             if row["value"] is not None:
                 assert row["difference"] == pytest.approx(row["value"] - row["target"])
+
+
+def test_resume_queue_completes_only_missing(monkeypatch, tmp_path):
+    from embodied_shared.v1 import __main__ as cli, reports, plots
+
+    evidence = tmp_path / "reproduction"
+    evidence.mkdir()
+    for key in (
+        "gpu_stella",
+        "long_stella",
+        "gpu_tent_wrn",
+        "cifar_tent_wrn",
+        "cifar_source",
+    ):
+        (evidence / f"{key}.json").write_text("{}")
+    events = []
+    monkeypatch.setattr(cli, "ROOT", tmp_path)
+    monkeypatch.setattr(cli, "worker", lambda cmd, deps, name: events.append(name))
+    monkeypatch.setattr(
+        cli.subprocess, "run", lambda *a, **kw: events.append("version")
+    )
+    monkeypatch.setattr(
+        reports,
+        "audit",
+        lambda write=False: events.append("render" if write else "audit"),
+    )
+    monkeypatch.setattr(plots, "plot", lambda: events.append("plot"))
+    cli.resume()
+    assert events == [
+        "version",
+        "source",
+        "norm",
+        "tent_continual",
+        "cotta",
+        "render",
+        "plot",
+        "audit",
+    ]

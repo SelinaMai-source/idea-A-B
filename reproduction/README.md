@@ -16,6 +16,7 @@ cat "$BASE/logs/pipeline_v1.status"
 
 | 实验 | 参数，接在 `./launch_embodied.sh v1` 后 |
 |---|---|
+| 恢复长任务队列并重建报告 | `reproduce --method resume` |
 | MMToM-QA 逐视频清点 | `reproduce --direction 02 --method video` |
 | LOLA-Ex 原始 IPD | `reproduce --direction 04 --method lola` |
 | BM25、Contriever、Stella 串行 | `reproduce --direction 06` |
@@ -68,7 +69,18 @@ python -m embodied_shared.v1.download cifar
 python -m embodied_shared.v1.cifar prepare
 ```
 
-运行作者的 `cifar10c.py`。CoTTA 依照论文的五次运行，用计划的五个种子。单个种子内 15 类损坏之间不得重新加载源模型。完整种子可复用，中断的种子从头重新运行，保留连续依赖。Tent 官方示例使用独立的 RobustBench v0.1，加上同一版 PyTorch 1.10.0，与示例要求的 1.8.1 不同。该 WRN 示例只能算衍生检查，和 Tent 原论文 R-26 分列。
+运行作者的 `cifar10c.py`。CoTTA 依照论文的五次运行，用计划的五个种子。单个种子内 15 类损坏之间不得重新加载源模型。每 25 个推理批次持久化学生、教师、锚定模型、优化器、Python、NumPy、PyTorch CPU 和单卡 CUDA 的随机状态，以及已生成的预测。重启后，官方评分函数按原始顺序读取这些预测，不重复更新模型。已经完整落盘的种子直接复用。每个种子完成后以逐类指标替换临时快照。Tent 官方示例使用独立的 RobustBench v0.1，加上同一版 PyTorch 1.10.0，与示例要求的 1.8.1 不同。该 WRN 示例只能算衍生检查，和 Tent 原论文 R-26 分列。
+
+## 断点恢复
+
+断开终端后，已用 `nohup + setsid` 启动的任务仍运行。若进程或主机重启，以下命令按顺序恢复 Stella、双版本计分和 CIFAR-10-C，并在结束后刷新报告与图表。并发启动会被全局锁拒绝。恢复命令不推送 Git 变更。
+
+```bash
+cd /root/autodl-tmp/workdir
+./launch_embodied.sh v1 reproduce --method resume
+```
+
+Stella 已提交的题目保存在 `$BASE/v1/artifacts/long/<指纹>/`。视觉快照在 `$BASE/v1/artifacts/cifar/<方法>/<指纹>/<种子>.pt`。快照经过 CRC、配置指纹、已处理批次数和 PyTorch 版本检查，仅加载本机产生的文件。批次状态先写临时文件，刷盘后原子替换。断点测试在 CPU 上分别调用两版 RobustBench 的原始计分函数，验证重启后模型、优化器、随机序列和分数均与不中断一致。GPU 浮点运算与 cuDNN 算法选择仍可能带来数值差异。
 
 ## 生成与校验
 
@@ -78,7 +90,7 @@ export PYTHONPATH="$PWD:$BASE/v1/envs/tools"
 PYTHONPATH="$PWD:$BASE/v1/envs/long" python -m embodied_shared.v1.version_check
 python -m embodied_shared.v1.reports
 python -m embodied_shared.v1.plots
-python -m pytest -q embodied_shared/tests/test_v1.py
+python -m pytest -q embodied_shared/tests [01][0-9]_*/tests
 ./launch_embodied.sh v1 audit
 ```
 

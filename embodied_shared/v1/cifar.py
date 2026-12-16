@@ -139,9 +139,10 @@ def run(key):
         else "cfgs/cifar10/" + ("tent" if key == "tent_continual" else key) + ".yaml"
     )
     env = dict(os.environ, PYTHONPATH=os.pathsep.join(map(str, paths)))
+    wrapper = Path(__file__).with_name("cifar_resume.py")
     cmd = [
         str(PYTHON),
-        "cifar10c.py",
+        str(wrapper),
         "--cfg",
         cfg,
         "DATA_DIR",
@@ -163,6 +164,7 @@ def run(key):
         batch=200,
         n_per_condition=10000,
         runner_sha256=sha(Path(__file__)),
+        resume_sha256=sha(wrapper),
         environment="Python 3.9.7 / torch 1.10.0+cu113 / torchvision 0.11.1+cu113 / numpy 1.19.5",
     )
     folder = BASE / "artifacts/cifar" / key / digest(sig)
@@ -171,7 +173,15 @@ def run(key):
         command = cmd + (["RNG_SEED", str(seed)] if key == "cotta" else [])
         path = folder / f"{seed}.json"
         if not path.exists():
-            save(path, run_seed(key, seed, command, env, directory))
+            checkpoint = path.with_suffix(".pt")
+            environment = dict(
+                env,
+                CIFAR_CHECKPOINT=str(checkpoint),
+                CIFAR_FINGERPRINT=digest([sig, command, seed]),
+                CIFAR_BATCHES=str(3750 if example else 750),
+            )
+            save(path, run_seed(key, seed, command, environment, directory))
+            checkpoint.unlink(missing_ok=True)
         run = json.loads(path.read_text())
         if run["command"] != command:
             raise ValueError("Changed upstream command")
@@ -195,13 +205,18 @@ def run_seed(key, seed, cmd, env, directory):
     ) as process:
         for line in process.stdout:
             log.append(line)
-            if "error %" in line:
+            if "error %" in line or line.startswith("checkpoint "):
                 print(key, line.rstrip(), flush=True)
         if process.wait():
             print("".join(log[-25:]))
             raise subprocess.CalledProcessError(process.returncode, cmd)
     result = parse(key, "".join(log))
-    return dict(**result, seed=seed, command=cmd, seconds=time.monotonic() - started)
+    (prior,) = [
+        float(line.split()[1]) for line in log if line.startswith("previous_seconds ")
+    ]
+    return dict(
+        **result, seed=seed, command=cmd, seconds=prior + time.monotonic() - started
+    )
 
 
 if __name__ == "__main__":
