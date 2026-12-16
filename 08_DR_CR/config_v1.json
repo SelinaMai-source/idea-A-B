@@ -1,6 +1,7 @@
 {
+  "protocol": "controlled-v1",
   "direction": "08",
-  "stage": "controlled",
+  "folder": "08_DR_CR",
   "seeds": [
     42,
     123,
@@ -8,8 +9,16 @@
     777,
     999
   ],
+  "metric": "attribution",
+  "sign": 1,
   "method": "DR-CR",
   "baselines": [
+    "Reflexion",
+    "Retroformer",
+    "Monte-Carlo",
+    "Earliest-Event"
+  ],
+  "fair": [
     "Reflexion",
     "Retroformer",
     "Monte-Carlo",
@@ -20,7 +29,21 @@
     "IPW-Only",
     "No-Cross-Fit"
   ],
-  "metric": "attribution",
   "budget": "每个候选 160 条独立日志，每个模板一次原因选择、一次冻结 Actor 反应。所有方法共享候选与日志。",
-  "status": "QUEUED"
+  "algorithm_code": {
+    "base.py": "134e9bd79a2f721d75509ee449e934c04939e8aef72b927cb987c30da29cc47d",
+    "language.py": "e09dfce2d9a672b0f59b538266ea95cb57bf58d3c89c2c9db6ff7777903906ff",
+    "state.py": "110611f0959972071716db5fba538947e321530eaa92c8da0409b11542aa4cb7",
+    "protocol.py": "f95629167593c808b12f8682c0408df9ef0657c139b8ce80189beb07ae37e222",
+    "grids.py": "4197671fd7296a959579a592cf13ab8b2a7edec402a18b8367ba22b973169463",
+    "prepare.py": "2656be8da1955075e2a5acf22575e13033ac7d7e83ef651f3eb60f958a2cb568",
+    "alfred.py": "53e725553b7205e604e0acc7da63a7e93a229cfbc84047ea49cff41986a6a8fc",
+    "d08.py": "ab6f26e873a3952c4d1b61074c1acb290b435927780935b0268ecf553db023cb",
+    "encoder": "999d42a23a875a06f9e592ec3b90c71dfa30f08fd51fe816d4701603f32b78c7"
+  },
+  "inputs": {
+    "controlled/alfred.json": "3c0ee5f443d305077a44ca220e546ae7fcf99c72d850d1b9f05921d5e1ead752",
+    "controlled/alfred_traces.json": "7cd9b9cbec52d1c05312fe5225bdedfbe3bb49afa0766dad6f034813728f3436"
+  },
+  "qwen_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
 }

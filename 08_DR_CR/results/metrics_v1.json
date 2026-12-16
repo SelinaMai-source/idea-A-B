@@ -1,6 +1,62 @@
 {
-  "direction": "08",
   "stage": "controlled",
+  "status": "MEASURED",
+  "direction": "08_DR_CR",
+  "lock": {
+    "design": {
+      "protocol": "controlled-v1",
+      "direction": "08",
+      "folder": "08_DR_CR",
+      "seeds": [
+        42,
+        123,
+        2026,
+        777,
+        999
+      ],
+      "metric": "attribution",
+      "sign": 1,
+      "method": "DR-CR",
+      "baselines": [
+        "Reflexion",
+        "Retroformer",
+        "Monte-Carlo",
+        "Earliest-Event"
+      ],
+      "fair": [
+        "Reflexion",
+        "Retroformer",
+        "Monte-Carlo",
+        "Earliest-Event"
+      ],
+      "ablations": [
+        "Outcome-Only",
+        "IPW-Only",
+        "No-Cross-Fit"
+      ],
+      "budget": "每个候选 160 条独立日志，每个模板一次原因选择、一次冻结 Actor 反应。所有方法共享候选与日志。",
+      "algorithm_code": {
+        "base.py": "134e9bd79a2f721d75509ee449e934c04939e8aef72b927cb987c30da29cc47d",
+        "language.py": "e09dfce2d9a672b0f59b538266ea95cb57bf58d3c89c2c9db6ff7777903906ff",
+        "state.py": "110611f0959972071716db5fba538947e321530eaa92c8da0409b11542aa4cb7",
+        "protocol.py": "f95629167593c808b12f8682c0408df9ef0657c139b8ce80189beb07ae37e222",
+        "grids.py": "4197671fd7296a959579a592cf13ab8b2a7edec402a18b8367ba22b973169463",
+        "prepare.py": "2656be8da1955075e2a5acf22575e13033ac7d7e83ef651f3eb60f958a2cb568",
+        "alfred.py": "53e725553b7205e604e0acc7da63a7e93a229cfbc84047ea49cff41986a6a8fc",
+        "d08.py": "ab6f26e873a3952c4d1b61074c1acb290b435927780935b0268ecf553db023cb",
+        "encoder": "999d42a23a875a06f9e592ec3b90c71dfa30f08fd51fe816d4701603f32b78c7"
+      },
+      "inputs": {
+        "controlled/alfred.json": "3c0ee5f443d305077a44ca220e546ae7fcf99c72d850d1b9f05921d5e1ead752",
+        "controlled/alfred_traces.json": "7cd9b9cbec52d1c05312fe5225bdedfbe3bb49afa0766dad6f034813728f3436"
+      },
+      "qwen_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+    },
+    "dev_digest": "27c866a46ada07451cdb713d8af9f8347674d6f3406c494590806a99f4553e56",
+    "selected": "Monte-Carlo",
+    "locked_at": "2026-12-16T09:30:36.898986+00:00"
+  },
+  "lock_digest": "79695ab5b1f54379c77502589ecc6665a010d9ab6c443fbb29074823216f6ecb",
   "seeds": [
     42,
     123,
@@ -8,21 +64,1423 @@
     777,
     999
   ],
-  "method": "DR-CR",
   "baselines": [
     "Reflexion",
     "Retroformer",
     "Monte-Carlo",
     "Earliest-Event"
   ],
-  "ablations": [
-    "Outcome-Only",
-    "IPW-Only",
-    "No-Cross-Fit"
-  ],
-  "metric": "attribution",
-  "budget": "每个候选 160 条独立日志，每个模板一次原因选择、一次冻结 Actor 反应。所有方法共享候选与日志。",
-  "status": "QUEUED",
-  "dev": null,
-  "test": null
+  "dev": {
+    "raw": {
+      "42": {
+        "Reflexion": {
+          "attribution": 0.22916666666666666,
+          "actor_repair": 0.21875,
+          "late_selection": 0.8854166666666666,
+          "interactions": 1.0
+        },
+        "Retroformer": {
+          "attribution": 0.625,
+          "actor_repair": 0.3020833333333333,
+          "late_selection": 0.6979166666666666,
+          "interactions": 1.0
+        },
+        "Monte-Carlo": {
+          "attribution": 0.7083333333333334,
+          "actor_repair": 0.3125,
+          "late_selection": 0.84375,
+          "interactions": 1.0
+        },
+        "Earliest-Event": {
+          "attribution": 0.5625,
+          "actor_repair": 0.34375,
+          "late_selection": 0.59375,
+          "interactions": 1.0
+        },
+        "DR-CR": {
+          "attribution": 0.875,
+          "actor_repair": 0.3333333333333333,
+          "late_selection": 0.6354166666666666,
+          "interactions": 1.0
+        },
+        "Outcome-Only": {
+          "attribution": 0.9583333333333334,
+          "actor_repair": 0.34375,
+          "late_selection": 0.6145833333333334,
+          "interactions": 1.0
+        },
+        "IPW-Only": {
+          "attribution": 0.90625,
+          "actor_repair": 0.3541666666666667,
+          "late_selection": 0.625,
+          "interactions": 1.0
+        },
+        "No-Cross-Fit": {
+          "attribution": 0.9583333333333334,
+          "actor_repair": 0.34375,
+          "late_selection": 0.6145833333333334,
+          "interactions": 1.0
+        }
+      },
+      "123": {
+        "Reflexion": {
+          "attribution": 0.2604166666666667,
+          "actor_repair": 0.2708333333333333,
+          "late_selection": 0.8854166666666666,
+          "interactions": 1.0
+        },
+        "Retroformer": {
+          "attribution": 0.5416666666666666,
+          "actor_repair": 0.3333333333333333,
+          "late_selection": 0.7708333333333334,
+          "interactions": 1.0
+        },
+        "Monte-Carlo": {
+          "attribution": 0.84375,
+          "actor_repair": 0.40625,
+          "late_selection": 0.7083333333333334,
+          "interactions": 1.0
+        },
+        "Earliest-Event": {
+          "attribution": 0.5520833333333334,
+          "actor_repair": 0.3645833333333333,
+          "late_selection": 0.59375,
+          "interactions": 1.0
+        },
+        "DR-CR": {
+          "attribution": 0.90625,
+          "actor_repair": 0.4270833333333333,
+          "late_selection": 0.65625,
+          "interactions": 1.0
+        },
+        "Outcome-Only": {
+          "attribution": 0.9583333333333334,
+          "actor_repair": 0.4375,
+          "late_selection": 0.6145833333333334,
+          "interactions": 1.0
+        },
+        "IPW-Only": {
+          "attribution": 0.8958333333333334,
+          "actor_repair": 0.4166666666666667,
+          "late_selection": 0.625,
+          "interactions": 1.0
+        },
+        "No-Cross-Fit": {
+          "attribution": 0.9583333333333334,
+          "actor_repair": 0.4375,
+          "late_selection": 0.6145833333333334,
+          "interactions": 1.0
+        }
+      },
+      "2026": {
+        "Reflexion": {
+          "attribution": 0.3125,
+          "actor_repair": 0.3125,
+          "late_selection": 0.8854166666666666,
+          "interactions": 1.0
+        },
+        "Retroformer": {
+          "attribution": 0.59375,
+          "actor_repair": 0.375,
+          "late_selection": 0.6666666666666666,
+          "interactions": 1.0
+        },
+        "Monte-Carlo": {
+          "attribution": 0.7916666666666666,
+          "actor_repair": 0.4166666666666667,
+          "late_selection": 0.7604166666666666,
+          "interactions": 1.0
+        },
+        "Earliest-Event": {
+          "attribution": 0.5833333333333334,
+          "actor_repair": 0.375,
+          "late_selection": 0.59375,
+          "interactions": 1.0
+        },
+        "DR-CR": {
+          "attribution": 0.8541666666666666,
+          "actor_repair": 0.4479166666666667,
+          "late_selection": 0.6354166666666666,
+          "interactions": 1.0
+        },
+        "Outcome-Only": {
+          "attribution": 0.9479166666666666,
+          "actor_repair": 0.4583333333333333,
+          "late_selection": 0.59375,
+          "interactions": 1.0
+        },
+        "IPW-Only": {
+          "attribution": 0.8645833333333334,
+          "actor_repair": 0.4375,
+          "late_selection": 0.6354166666666666,
+          "interactions": 1.0
+        },
+        "No-Cross-Fit": {
+          "attribution": 0.9479166666666666,
+          "actor_repair": 0.4583333333333333,
+          "late_selection": 0.59375,
+          "interactions": 1.0
+        }
+      },
+      "777": {
+        "Reflexion": {
+          "attribution": 0.19791666666666666,
+          "actor_repair": 0.20833333333333334,
+          "late_selection": 0.8854166666666666,
+          "interactions": 1.0
+        },
+        "Retroformer": {
+          "attribution": 0.8333333333333334,
+          "actor_repair": 0.3541666666666667,
+          "late_selection": 0.59375,
+          "interactions": 1.0
+        },
+        "Monte-Carlo": {
+          "attribution": 0.78125,
+          "actor_repair": 0.3645833333333333,
+          "late_selection": 0.78125,
+          "interactions": 1.0
+        },
+        "Earliest-Event": {
+          "attribution": 0.5729166666666666,
+          "actor_repair": 0.3541666666666667,
+          "late_selection": 0.59375,
+          "interactions": 1.0
+        },
+        "DR-CR": {
+          "attribution": 0.9375,
+          "actor_repair": 0.3958333333333333,
+          "late_selection": 0.625,
+          "interactions": 1.0
+        },
+        "Outcome-Only": {
+          "attribution": 0.96875,
+          "actor_repair": 0.3958333333333333,
+          "late_selection": 0.6041666666666666,
+          "interactions": 1.0
+        },
+        "IPW-Only": {
+          "attribution": 0.9375,
+          "actor_repair": 0.3958333333333333,
+          "late_selection": 0.6354166666666666,
+          "interactions": 1.0
+        },
+        "No-Cross-Fit": {
+          "attribution": 0.9791666666666666,
+          "actor_repair": 0.3958333333333333,
+          "late_selection": 0.59375,
+          "interactions": 1.0
+        }
+      },
+      "999": {
+        "Reflexion": {
+          "attribution": 0.28125,
+          "actor_repair": 0.2604166666666667,
+          "late_selection": 0.8854166666666666,
+          "interactions": 1.0
+        },
+        "Retroformer": {
+          "attribution": 0.7083333333333334,
+          "actor_repair": 0.3854166666666667,
+          "late_selection": 0.6458333333333334,
+          "interactions": 1.0
+        },
+        "Monte-Carlo": {
+          "attribution": 0.7604166666666666,
+          "actor_repair": 0.375,
+          "late_selection": 0.8125,
+          "interactions": 1.0
+        },
+        "Earliest-Event": {
+          "attribution": 0.5625,
+          "actor_repair": 0.3645833333333333,
+          "late_selection": 0.59375,
+          "interactions": 1.0
+        },
+        "DR-CR": {
+          "attribution": 0.90625,
+          "actor_repair": 0.3958333333333333,
+          "late_selection": 0.6145833333333334,
+          "interactions": 1.0
+        },
+        "Outcome-Only": {
+          "attribution": 0.9270833333333334,
+          "actor_repair": 0.3854166666666667,
+          "late_selection": 0.6145833333333334,
+          "interactions": 1.0
+        },
+        "IPW-Only": {
+          "attribution": 0.9166666666666666,
+          "actor_repair": 0.3854166666666667,
+          "late_selection": 0.6145833333333334,
+          "interactions": 1.0
+        },
+        "No-Cross-Fit": {
+          "attribution": 0.9479166666666666,
+          "actor_repair": 0.3854166666666667,
+          "late_selection": 0.6041666666666666,
+          "interactions": 1.0
+        }
+      }
+    },
+    "statistics": {
+      "Reflexion": {
+        "attribution": {
+          "mean": 0.25625,
+          "std": 0.04456093674209883
+        },
+        "actor_repair": {
+          "mean": 0.25416666666666665,
+          "std": 0.04205547757955489
+        },
+        "late_selection": {
+          "mean": 0.8854166666666666,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "Retroformer": {
+        "attribution": {
+          "mean": 0.6604166666666667,
+          "std": 0.11401373577093442
+        },
+        "actor_repair": {
+          "mean": 0.35,
+          "std": 0.03343084694975254
+        },
+        "late_selection": {
+          "mean": 0.675,
+          "std": 0.06563326667509736
+        },
+        "interactions": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "Monte-Carlo": {
+        "attribution": {
+          "mean": 0.7770833333333333,
+          "std": 0.04919049563798997
+        },
+        "actor_repair": {
+          "mean": 0.375,
+          "std": 0.041010457677144854
+        },
+        "late_selection": {
+          "mean": 0.78125,
+          "std": 0.05155986946151908
+        },
+        "interactions": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "Earliest-Event": {
+        "attribution": {
+          "mean": 0.5666666666666667,
+          "std": 0.011876827344782685
+        },
+        "actor_repair": {
+          "mean": 0.36041666666666666,
+          "std": 0.011876827344782683
+        },
+        "late_selection": {
+          "mean": 0.59375,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "DR-CR": {
+        "attribution": {
+          "mean": 0.8958333333333333,
+          "std": 0.032106322932130095
+        },
+        "actor_repair": {
+          "mean": 0.39999999999999997,
+          "std": 0.04332632154809464
+        },
+        "late_selection": {
+          "mean": 0.6333333333333333,
+          "std": 0.015450413514782615
+        },
+        "interactions": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "Outcome-Only": {
+        "attribution": {
+          "mean": 0.9520833333333334,
+          "std": 0.015797657175107394
+        },
+        "actor_repair": {
+          "mean": 0.4041666666666666,
+          "std": 0.045045308980082605
+        },
+        "late_selection": {
+          "mean": 0.6083333333333334,
+          "std": 0.009316949906249147
+        },
+        "interactions": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "IPW-Only": {
+        "attribution": {
+          "mean": 0.9041666666666668,
+          "std": 0.026962873136551616
+        },
+        "actor_repair": {
+          "mean": 0.3979166666666667,
+          "std": 0.03159531435021479
+        },
+        "late_selection": {
+          "mean": 0.6270833333333333,
+          "std": 0.008715208609729923
+        },
+        "interactions": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "No-Cross-Fit": {
+        "attribution": {
+          "mean": 0.9583333333333334,
+          "std": 0.01275775907699572
+        },
+        "actor_repair": {
+          "mean": 0.4041666666666666,
+          "std": 0.045045308980082605
+        },
+        "late_selection": {
+          "mean": 0.6041666666666667,
+          "std": 0.010416666666666685
+        },
+        "interactions": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      }
+    },
+    "paired": {
+      "Reflexion": {
+        "paired": [
+          0.6458333333333334,
+          0.6458333333333333,
+          0.5416666666666666,
+          0.7395833333333334,
+          0.625
+        ],
+        "delta": 0.6395833333333333,
+        "std": 0.07049551798203599,
+        "ci95": [
+          0.5520515866203132,
+          0.7271150800463534
+        ],
+        "p": 3.485511074107109e-05,
+        "holm": 0.00024398577518749764
+      },
+      "Retroformer": {
+        "paired": [
+          0.25,
+          0.36458333333333337,
+          0.26041666666666663,
+          0.10416666666666663,
+          0.19791666666666663
+        ],
+        "delta": 0.23541666666666666,
+        "std": 0.09507170174253865,
+        "ci95": [
+          0.11736955736499036,
+          0.353463775968343
+        ],
+        "p": 0.005200834154576042,
+        "holm": 0.023101243043241182
+      },
+      "Monte-Carlo": {
+        "paired": [
+          0.16666666666666663,
+          0.0625,
+          0.0625,
+          0.15625,
+          0.14583333333333337
+        ],
+        "delta": 0.11875,
+        "std": 0.05187458165828638,
+        "ci95": [
+          0.05433919953302449,
+          0.1831608004669755
+        ],
+        "p": 0.006892108752733014,
+        "holm": 0.023101243043241182
+      },
+      "Earliest-Event": {
+        "paired": [
+          0.3125,
+          0.35416666666666663,
+          0.27083333333333326,
+          0.36458333333333337,
+          0.34375
+        ],
+        "delta": 0.32916666666666666,
+        "std": 0.037988713601688505,
+        "ci95": [
+          0.28199744864937637,
+          0.37633588468395696
+        ],
+        "p": 4.183046612204721e-05,
+        "holm": 0.00025098279673228325
+      },
+      "Outcome-Only": {
+        "paired": [
+          -0.08333333333333337,
+          -0.05208333333333337,
+          -0.09375,
+          -0.03125,
+          -0.02083333333333337
+        ],
+        "delta": -0.05625000000000002,
+        "std": 0.03176656392078522,
+        "ci95": [
+          -0.09569339876707764,
+          -0.016806601232922408
+        ],
+        "p": 0.01668502037395059,
+        "holm": 0.03337004074790118
+      },
+      "IPW-Only": {
+        "paired": [
+          -0.03125,
+          0.01041666666666663,
+          -0.01041666666666674,
+          0.0,
+          -0.01041666666666663
+        ],
+        "delta": -0.008333333333333349,
+        "std": 0.01545041351478262,
+        "ci95": [
+          -0.02751755555199981,
+          0.010850888885333112
+        ],
+        "p": 0.29425636802442506,
+        "holm": 0.29425636802442506
+      },
+      "No-Cross-Fit": {
+        "paired": [
+          -0.08333333333333337,
+          -0.05208333333333337,
+          -0.09375,
+          -0.04166666666666663,
+          -0.04166666666666663
+        ],
+        "delta": -0.0625,
+        "std": 0.02442924874908038,
+        "ci95": [
+          -0.09283291867489744,
+          -0.032167081325102556
+        ],
+        "p": 0.004620248608648236,
+        "holm": 0.023101243043241182
+      }
+    },
+    "samples": {
+      "42": {
+        "primary_conditions": [
+          "both"
+        ],
+        "n": 96,
+        "sample_digest": "e8222bfddf1290eacb0ffba1b2f2ba3553b139ae54ead8c26ebd94b558724b15",
+        "diagnostics": {
+          "aipw": {
+            "both": {
+              "bias": -0.01164978176235304,
+              "mae": 0.06968131214739122
+            },
+            "outcome_only": {
+              "bias": 0.01995361255725107,
+              "mae": 0.0596784025706891
+            },
+            "propensity_only": {
+              "bias": -0.04625917029071061,
+              "mae": 0.08389828198372214
+            },
+            "neither": {
+              "bias": 0.34332385754053196,
+              "mae": 0.34332385754053196
+            }
+          },
+          "horizon": [
+            16,
+            25
+          ],
+          "distractors": [
+            2,
+            4
+          ]
+        }
+      },
+      "123": {
+        "primary_conditions": [
+          "both"
+        ],
+        "n": 96,
+        "sample_digest": "e8222bfddf1290eacb0ffba1b2f2ba3553b139ae54ead8c26ebd94b558724b15",
+        "diagnostics": {
+          "aipw": {
+            "both": {
+              "bias": 0.0015261784042942903,
+              "mae": 0.07437408828510787
+            },
+            "outcome_only": {
+              "bias": 0.030902697823912164,
+              "mae": 0.06275690112192163
+            },
+            "propensity_only": {
+              "bias": -0.03486447428885887,
+              "mae": 0.08425945062767853
+            },
+            "neither": {
+              "bias": 0.3518968681385266,
+              "mae": 0.3518968681385266
+            }
+          },
+          "horizon": [
+            16,
+            25
+          ],
+          "distractors": [
+            2,
+            4
+          ]
+        }
+      },
+      "2026": {
+        "primary_conditions": [
+          "both"
+        ],
+        "n": 96,
+        "sample_digest": "e8222bfddf1290eacb0ffba1b2f2ba3553b139ae54ead8c26ebd94b558724b15",
+        "diagnostics": {
+          "aipw": {
+            "both": {
+              "bias": -0.008382787549671976,
+              "mae": 0.07244856582191825
+            },
+            "outcome_only": {
+              "bias": 0.027260402252425778,
+              "mae": 0.059523169259616815
+            },
+            "propensity_only": {
+              "bias": -0.04545594869178567,
+              "mae": 0.09042879557393417
+            },
+            "neither": {
+              "bias": 0.35075196650934265,
+              "mae": 0.35075196650934265
+            }
+          },
+          "horizon": [
+            16,
+            25
+          ],
+          "distractors": [
+            2,
+            4
+          ]
+        }
+      },
+      "777": {
+        "primary_conditions": [
+          "both"
+        ],
+        "n": 96,
+        "sample_digest": "e8222bfddf1290eacb0ffba1b2f2ba3553b139ae54ead8c26ebd94b558724b15",
+        "diagnostics": {
+          "aipw": {
+            "both": {
+              "bias": -0.011010671177648404,
+              "mae": 0.06973167800280973
+            },
+            "outcome_only": {
+              "bias": 0.02493686547899468,
+              "mae": 0.05682619751792229
+            },
+            "propensity_only": {
+              "bias": -0.04220355821946112,
+              "mae": 0.08280842033393103
+            },
+            "neither": {
+              "bias": 0.35128543626368564,
+              "mae": 0.35128543626368564
+            }
+          },
+          "horizon": [
+            16,
+            25
+          ],
+          "distractors": [
+            2,
+            4
+          ]
+        }
+      },
+      "999": {
+        "primary_conditions": [
+          "both"
+        ],
+        "n": 96,
+        "sample_digest": "e8222bfddf1290eacb0ffba1b2f2ba3553b139ae54ead8c26ebd94b558724b15",
+        "diagnostics": {
+          "aipw": {
+            "both": {
+              "bias": -0.01085367664676896,
+              "mae": 0.07535794727028554
+            },
+            "outcome_only": {
+              "bias": 0.022542304382324786,
+              "mae": 0.060869934841526606
+            },
+            "propensity_only": {
+              "bias": -0.04510521823773512,
+              "mae": 0.09106579385020595
+            },
+            "neither": {
+              "bias": 0.34667526257492615,
+              "mae": 0.34667526257492615
+            }
+          },
+          "horizon": [
+            16,
+            25
+          ],
+          "distractors": [
+            2,
+            4
+          ]
+        }
+      }
+    }
+  },
+  "test": {
+    "raw": {
+      "42": {
+        "Reflexion": {
+          "attribution": 0.21875,
+          "actor_repair": 0.2708333333333333,
+          "late_selection": 0.9270833333333334,
+          "interactions": 1.0
+        },
+        "Retroformer": {
+          "attribution": 0.59375,
+          "actor_repair": 0.34375,
+          "late_selection": 0.78125,
+          "interactions": 1.0
+        },
+        "Monte-Carlo": {
+          "attribution": 0.8125,
+          "actor_repair": 0.375,
+          "late_selection": 0.8333333333333334,
+          "interactions": 1.0
+        },
+        "Earliest-Event": {
+          "attribution": 0.53125,
+          "actor_repair": 0.3125,
+          "late_selection": 0.6979166666666666,
+          "interactions": 1.0
+        },
+        "DR-CR": {
+          "attribution": 0.9166666666666666,
+          "actor_repair": 0.3854166666666667,
+          "late_selection": 0.7291666666666666,
+          "interactions": 1.0
+        },
+        "Outcome-Only": {
+          "attribution": 0.96875,
+          "actor_repair": 0.3854166666666667,
+          "late_selection": 0.71875,
+          "interactions": 1.0
+        },
+        "IPW-Only": {
+          "attribution": 0.9166666666666666,
+          "actor_repair": 0.3854166666666667,
+          "late_selection": 0.71875,
+          "interactions": 1.0
+        },
+        "No-Cross-Fit": {
+          "attribution": 0.96875,
+          "actor_repair": 0.3854166666666667,
+          "late_selection": 0.71875,
+          "interactions": 1.0
+        }
+      },
+      "123": {
+        "Reflexion": {
+          "attribution": 0.2708333333333333,
+          "actor_repair": 0.3125,
+          "late_selection": 0.9270833333333334,
+          "interactions": 1.0
+        },
+        "Retroformer": {
+          "attribution": 0.6145833333333334,
+          "actor_repair": 0.3958333333333333,
+          "late_selection": 0.84375,
+          "interactions": 1.0
+        },
+        "Monte-Carlo": {
+          "attribution": 0.8229166666666666,
+          "actor_repair": 0.3958333333333333,
+          "late_selection": 0.8333333333333334,
+          "interactions": 1.0
+        },
+        "Earliest-Event": {
+          "attribution": 0.4791666666666667,
+          "actor_repair": 0.2708333333333333,
+          "late_selection": 0.6979166666666666,
+          "interactions": 1.0
+        },
+        "DR-CR": {
+          "attribution": 0.90625,
+          "actor_repair": 0.3958333333333333,
+          "late_selection": 0.7083333333333334,
+          "interactions": 1.0
+        },
+        "Outcome-Only": {
+          "attribution": 0.9375,
+          "actor_repair": 0.4270833333333333,
+          "late_selection": 0.7083333333333334,
+          "interactions": 1.0
+        },
+        "IPW-Only": {
+          "attribution": 0.9166666666666666,
+          "actor_repair": 0.4166666666666667,
+          "late_selection": 0.6979166666666666,
+          "interactions": 1.0
+        },
+        "No-Cross-Fit": {
+          "attribution": 0.9375,
+          "actor_repair": 0.4270833333333333,
+          "late_selection": 0.6979166666666666,
+          "interactions": 1.0
+        }
+      },
+      "2026": {
+        "Reflexion": {
+          "attribution": 0.3125,
+          "actor_repair": 0.3333333333333333,
+          "late_selection": 0.9270833333333334,
+          "interactions": 1.0
+        },
+        "Retroformer": {
+          "attribution": 0.6145833333333334,
+          "actor_repair": 0.3958333333333333,
+          "late_selection": 0.78125,
+          "interactions": 1.0
+        },
+        "Monte-Carlo": {
+          "attribution": 0.8541666666666666,
+          "actor_repair": 0.4375,
+          "late_selection": 0.8020833333333334,
+          "interactions": 1.0
+        },
+        "Earliest-Event": {
+          "attribution": 0.5416666666666666,
+          "actor_repair": 0.3645833333333333,
+          "late_selection": 0.6979166666666666,
+          "interactions": 1.0
+        },
+        "DR-CR": {
+          "attribution": 0.8854166666666666,
+          "actor_repair": 0.4375,
+          "late_selection": 0.7291666666666666,
+          "interactions": 1.0
+        },
+        "Outcome-Only": {
+          "attribution": 0.9166666666666666,
+          "actor_repair": 0.4375,
+          "late_selection": 0.7291666666666666,
+          "interactions": 1.0
+        },
+        "IPW-Only": {
+          "attribution": 0.8958333333333334,
+          "actor_repair": 0.4166666666666667,
+          "late_selection": 0.71875,
+          "interactions": 1.0
+        },
+        "No-Cross-Fit": {
+          "attribution": 0.9375,
+          "actor_repair": 0.4270833333333333,
+          "late_selection": 0.71875,
+          "interactions": 1.0
+        }
+      },
+      "777": {
+        "Reflexion": {
+          "attribution": 0.2604166666666667,
+          "actor_repair": 0.3229166666666667,
+          "late_selection": 0.9270833333333334,
+          "interactions": 1.0
+        },
+        "Retroformer": {
+          "attribution": 0.7604166666666666,
+          "actor_repair": 0.4166666666666667,
+          "late_selection": 0.75,
+          "interactions": 1.0
+        },
+        "Monte-Carlo": {
+          "attribution": 0.7916666666666666,
+          "actor_repair": 0.3854166666666667,
+          "late_selection": 0.84375,
+          "interactions": 1.0
+        },
+        "Earliest-Event": {
+          "attribution": 0.4270833333333333,
+          "actor_repair": 0.3229166666666667,
+          "late_selection": 0.6979166666666666,
+          "interactions": 1.0
+        },
+        "DR-CR": {
+          "attribution": 0.9270833333333334,
+          "actor_repair": 0.3854166666666667,
+          "late_selection": 0.71875,
+          "interactions": 1.0
+        },
+        "Outcome-Only": {
+          "attribution": 0.9375,
+          "actor_repair": 0.40625,
+          "late_selection": 0.7083333333333334,
+          "interactions": 1.0
+        },
+        "IPW-Only": {
+          "attribution": 0.9270833333333334,
+          "actor_repair": 0.3958333333333333,
+          "late_selection": 0.7083333333333334,
+          "interactions": 1.0
+        },
+        "No-Cross-Fit": {
+          "attribution": 0.9166666666666666,
+          "actor_repair": 0.3958333333333333,
+          "late_selection": 0.7083333333333334,
+          "interactions": 1.0
+        }
+      },
+      "999": {
+        "Reflexion": {
+          "attribution": 0.2708333333333333,
+          "actor_repair": 0.3020833333333333,
+          "late_selection": 0.9270833333333334,
+          "interactions": 1.0
+        },
+        "Retroformer": {
+          "attribution": 0.71875,
+          "actor_repair": 0.3958333333333333,
+          "late_selection": 0.7708333333333334,
+          "interactions": 1.0
+        },
+        "Monte-Carlo": {
+          "attribution": 0.8125,
+          "actor_repair": 0.4166666666666667,
+          "late_selection": 0.8229166666666666,
+          "interactions": 1.0
+        },
+        "Earliest-Event": {
+          "attribution": 0.53125,
+          "actor_repair": 0.3541666666666667,
+          "late_selection": 0.6979166666666666,
+          "interactions": 1.0
+        },
+        "DR-CR": {
+          "attribution": 0.9166666666666666,
+          "actor_repair": 0.4270833333333333,
+          "late_selection": 0.7083333333333334,
+          "interactions": 1.0
+        },
+        "Outcome-Only": {
+          "attribution": 0.9583333333333334,
+          "actor_repair": 0.4375,
+          "late_selection": 0.6979166666666666,
+          "interactions": 1.0
+        },
+        "IPW-Only": {
+          "attribution": 0.9166666666666666,
+          "actor_repair": 0.4270833333333333,
+          "late_selection": 0.7083333333333334,
+          "interactions": 1.0
+        },
+        "No-Cross-Fit": {
+          "attribution": 0.9270833333333334,
+          "actor_repair": 0.4375,
+          "late_selection": 0.7083333333333334,
+          "interactions": 1.0
+        }
+      }
+    },
+    "statistics": {
+      "Reflexion": {
+        "attribution": {
+          "mean": 0.26666666666666666,
+          "std": 0.03343084694975253
+        },
+        "actor_repair": {
+          "mean": 0.3083333333333333,
+          "std": 0.023980967569211125
+        },
+        "late_selection": {
+          "mean": 0.9270833333333334,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "Retroformer": {
+        "attribution": {
+          "mean": 0.6604166666666667,
+          "std": 0.0742438736716894
+        },
+        "actor_repair": {
+          "mean": 0.3895833333333333,
+          "std": 0.027163343355011037
+        },
+        "late_selection": {
+          "mean": 0.7854166666666667,
+          "std": 0.035016117320774184
+        },
+        "interactions": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "Monte-Carlo": {
+        "attribution": {
+          "mean": 0.81875,
+          "std": 0.022821773229381916
+        },
+        "actor_repair": {
+          "mean": 0.4020833333333333,
+          "std": 0.02508665537248395
+        },
+        "late_selection": {
+          "mean": 0.8270833333333334,
+          "std": 0.01579765717510739
+        },
+        "interactions": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "Earliest-Event": {
+        "attribution": {
+          "mean": 0.5020833333333334,
+          "std": 0.04852422791188381
+        },
+        "actor_repair": {
+          "mean": 0.325,
+          "std": 0.037121936835844714
+        },
+        "late_selection": {
+          "mean": 0.6979166666666666,
+          "std": 0.0
+        },
+        "interactions": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "DR-CR": {
+        "attribution": {
+          "mean": 0.9104166666666667,
+          "std": 0.015797657175107414
+        },
+        "actor_repair": {
+          "mean": 0.40625,
+          "std": 0.02442924874908035
+        },
+        "late_selection": {
+          "mean": 0.71875,
+          "std": 0.01041666666666663
+        },
+        "interactions": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "Outcome-Only": {
+        "attribution": {
+          "mean": 0.94375,
+          "std": 0.020305821551685362
+        },
+        "actor_repair": {
+          "mean": 0.41875,
+          "std": 0.022582795196540408
+        },
+        "late_selection": {
+          "mean": 0.7125,
+          "std": 0.01187682734478268
+        },
+        "interactions": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "IPW-Only": {
+        "attribution": {
+          "mean": 0.9145833333333334,
+          "std": 0.011410886614690951
+        },
+        "actor_repair": {
+          "mean": 0.4083333333333333,
+          "std": 0.017116329922036436
+        },
+        "late_selection": {
+          "mean": 0.7104166666666667,
+          "std": 0.008715208609729963
+        },
+        "interactions": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "No-Cross-Fit": {
+        "attribution": {
+          "mean": 0.9375,
+          "std": 0.019487798889447617
+        },
+        "actor_repair": {
+          "mean": 0.4145833333333333,
+          "std": 0.022582795196540408
+        },
+        "late_selection": {
+          "mean": 0.7104166666666667,
+          "std": 0.008715208609729963
+        },
+        "interactions": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      }
+    },
+    "paired": {
+      "Reflexion": {
+        "paired": [
+          0.6979166666666666,
+          0.6354166666666667,
+          0.5729166666666666,
+          0.6666666666666667,
+          0.6458333333333333
+        ],
+        "delta": 0.64375,
+        "std": 0.04623404379410864,
+        "ci95": [
+          0.5863428523294791,
+          0.701157147670521
+        ],
+        "p": 6.341745962311193e-06,
+        "holm": 4.439222173617835e-05
+      },
+      "Retroformer": {
+        "paired": [
+          0.32291666666666663,
+          0.29166666666666663,
+          0.27083333333333326,
+          0.16666666666666674,
+          0.19791666666666663
+        ],
+        "delta": 0.25,
+        "std": 0.06546773484362775,
+        "ci95": [
+          0.16871107060071727,
+          0.33128892939928273
+        ],
+        "p": 0.0010324250833625393,
+        "holm": 0.005162125416812696
+      },
+      "Monte-Carlo": {
+        "paired": [
+          0.10416666666666663,
+          0.08333333333333337,
+          0.03125,
+          0.13541666666666674,
+          0.10416666666666663
+        ],
+        "delta": 0.09166666666666667,
+        "std": 0.03855574067358699,
+        "ci95": [
+          0.043793391548193165,
+          0.13953994178514018
+        ],
+        "p": 0.0060206647200058356,
+        "holm": 0.024082658880023342
+      },
+      "Earliest-Event": {
+        "paired": [
+          0.38541666666666663,
+          0.4270833333333333,
+          0.34375,
+          0.5,
+          0.38541666666666663
+        ],
+        "delta": 0.4083333333333333,
+        "std": 0.05910942066296295,
+        "ci95": [
+          0.33493929374145054,
+          0.4817273729252161
+        ],
+        "p": 0.00010250405647236763,
+        "holm": 0.0006150243388342057
+      },
+      "Outcome-Only": {
+        "paired": [
+          -0.05208333333333337,
+          -0.03125,
+          -0.03125,
+          -0.01041666666666663,
+          -0.04166666666666674
+        ],
+        "delta": -0.03333333333333335,
+        "std": 0.015450413514782666,
+        "ci95": [
+          -0.05251755555199986,
+          -0.01414911111466683
+        ],
+        "p": 0.008497137711682737,
+        "holm": 0.025491413135048213
+      },
+      "IPW-Only": {
+        "paired": [
+          0.0,
+          -0.01041666666666663,
+          -0.01041666666666674,
+          0.0,
+          0.0
+        ],
+        "delta": -0.004166666666666674,
+        "std": 0.00570544330734549,
+        "ci95": [
+          -0.011250910215190184,
+          0.002917576881856835
+        ],
+        "p": 0.17780780835622123,
+        "holm": 0.17932503404069078
+      },
+      "No-Cross-Fit": {
+        "paired": [
+          -0.05208333333333337,
+          -0.03125,
+          -0.05208333333333337,
+          0.01041666666666674,
+          -0.01041666666666674
+        ],
+        "delta": -0.027083333333333348,
+        "std": 0.027163343355011065,
+        "ci95": [
+          -0.060811078848098034,
+          0.0066444121814313375
+        ],
+        "p": 0.08966251702034539,
+        "holm": 0.17932503404069078
+      }
+    },
+    "samples": {
+      "42": {
+        "primary_conditions": [
+          "both"
+        ],
+        "n": 96,
+        "sample_digest": "af758c7dbc3d9b99846f53ff5c053e6cb1cd45de37c9c8fa3304bc8122bf765b",
+        "diagnostics": {
+          "aipw": {
+            "both": {
+              "bias": -0.013904468862112362,
+              "mae": 0.06880115936227472
+            },
+            "outcome_only": {
+              "bias": 0.02520935792898071,
+              "mae": 0.05672967647156927
+            },
+            "propensity_only": {
+              "bias": -0.048007415684689636,
+              "mae": 0.08526157313886541
+            },
+            "neither": {
+              "bias": 0.35329050027402537,
+              "mae": 0.35329050027402537
+            }
+          },
+          "horizon": [
+            16,
+            25
+          ],
+          "distractors": [
+            2,
+            4
+          ]
+        }
+      },
+      "123": {
+        "primary_conditions": [
+          "both"
+        ],
+        "n": 96,
+        "sample_digest": "af758c7dbc3d9b99846f53ff5c053e6cb1cd45de37c9c8fa3304bc8122bf765b",
+        "diagnostics": {
+          "aipw": {
+            "both": {
+              "bias": -0.008104989427583293,
+              "mae": 0.07001488248193137
+            },
+            "outcome_only": {
+              "bias": 0.02663167249887238,
+              "mae": 0.05990996643154734
+            },
+            "propensity_only": {
+              "bias": -0.03985528557156545,
+              "mae": 0.08477230980182865
+            },
+            "neither": {
+              "bias": 0.35836877187534627,
+              "mae": 0.35836877187534627
+            }
+          },
+          "horizon": [
+            16,
+            25
+          ],
+          "distractors": [
+            2,
+            4
+          ]
+        }
+      },
+      "2026": {
+        "primary_conditions": [
+          "both"
+        ],
+        "n": 96,
+        "sample_digest": "af758c7dbc3d9b99846f53ff5c053e6cb1cd45de37c9c8fa3304bc8122bf765b",
+        "diagnostics": {
+          "aipw": {
+            "both": {
+              "bias": -0.014373807342159498,
+              "mae": 0.07437922220482221
+            },
+            "outcome_only": {
+              "bias": 0.020518991711883164,
+              "mae": 0.0622928072642114
+            },
+            "propensity_only": {
+              "bias": -0.049826077598213586,
+              "mae": 0.09364543564414274
+            },
+            "neither": {
+              "bias": 0.3534809588132945,
+              "mae": 0.3534809588132945
+            }
+          },
+          "horizon": [
+            16,
+            25
+          ],
+          "distractors": [
+            2,
+            4
+          ]
+        }
+      },
+      "777": {
+        "primary_conditions": [
+          "both"
+        ],
+        "n": 96,
+        "sample_digest": "af758c7dbc3d9b99846f53ff5c053e6cb1cd45de37c9c8fa3304bc8122bf765b",
+        "diagnostics": {
+          "aipw": {
+            "both": {
+              "bias": -0.0018332201437035206,
+              "mae": 0.07430136637233226
+            },
+            "outcome_only": {
+              "bias": 0.02963776033764408,
+              "mae": 0.06255448432999153
+            },
+            "propensity_only": {
+              "bias": -0.042718210239787384,
+              "mae": 0.08821942460492362
+            },
+            "neither": {
+              "bias": 0.35474228263071544,
+              "mae": 0.35474228263071544
+            }
+          },
+          "horizon": [
+            16,
+            25
+          ],
+          "distractors": [
+            2,
+            4
+          ]
+        }
+      },
+      "999": {
+        "primary_conditions": [
+          "both"
+        ],
+        "n": 96,
+        "sample_digest": "af758c7dbc3d9b99846f53ff5c053e6cb1cd45de37c9c8fa3304bc8122bf765b",
+        "diagnostics": {
+          "aipw": {
+            "both": {
+              "bias": -0.013653156638481727,
+              "mae": 0.07741333287347324
+            },
+            "outcome_only": {
+              "bias": 0.020645456596963103,
+              "mae": 0.06283090821304013
+            },
+            "propensity_only": {
+              "bias": -0.04785953398328622,
+              "mae": 0.09346629619759372
+            },
+            "neither": {
+              "bias": 0.35207992469740895,
+              "mae": 0.3522823789769108
+            }
+          },
+          "horizon": [
+            16,
+            25
+          ],
+          "distractors": [
+            2,
+            4
+          ]
+        }
+      }
+    }
+  },
+  "paired": {
+    "paired": [
+      0.10416666666666663,
+      0.08333333333333337,
+      0.03125,
+      0.13541666666666674,
+      0.10416666666666663
+    ],
+    "delta": 0.09166666666666667,
+    "std": 0.03855574067358699,
+    "ci95": [
+      0.043793391548193165,
+      0.13953994178514018
+    ],
+    "p": 0.0060206647200058356,
+    "holm": 0.024082658880023342
+  }
 }
