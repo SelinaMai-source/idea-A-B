@@ -1,0 +1,60 @@
+{
+  "design": {
+    "protocol": "controlled-v1",
+    "direction": "01",
+    "folder": "01_RA_ACP",
+    "seeds": [
+      42,
+      123,
+      2026,
+      777,
+      999
+    ],
+    "metric": "worst_coverage",
+    "sign": 1,
+    "method": "RA-ACP",
+    "baselines": [
+      "KnowNo",
+      "IntroPlan",
+      "Standard ACI"
+    ],
+    "fair": [
+      "KnowNo",
+      "IntroPlan",
+      "Standard ACI"
+    ],
+    "ablations": [
+      "No-Discount",
+      "No-Restart",
+      "Single-Expert"
+    ],
+    "budget": "每条指令一次预测和一次延迟反馈，候选 A–H。初始校准 240 条，四段与六段突变，目标覆盖 80%、90%、95%。",
+    "algorithm_code": {
+      "base.py": "134e9bd79a2f721d75509ee449e934c04939e8aef72b927cb987c30da29cc47d",
+      "language.py": "e09dfce2d9a672b0f59b538266ea95cb57bf58d3c89c2c9db6ff7777903906ff",
+      "state.py": "110611f0959972071716db5fba538947e321530eaa92c8da0409b11542aa4cb7",
+      "protocol.py": "f95629167593c808b12f8682c0408df9ef0657c139b8ce80189beb07ae37e222",
+      "grids.py": "4197671fd7296a959579a592cf13ab8b2a7edec402a18b8367ba22b973169463",
+      "prepare.py": "2656be8da1955075e2a5acf22575e13033ac7d7e83ef651f3eb60f958a2cb568",
+      "alfred.py": "53e725553b7205e604e0acc7da63a7e93a229cfbc84047ea49cff41986a6a8fc",
+      "d01.py": "5b63aa9456873f4d7d5da4a03c525fb7304da8d7672843b4737328d4bafdf739",
+      "encoder": "999d42a23a875a06f9e592ec3b90c71dfa30f08fd51fe816d4701603f32b78c7"
+    },
+    "inputs": {
+      "controlled/alfred.json": "3c0ee5f443d305077a44ca220e546ae7fcf99c72d850d1b9f05921d5e1ead752",
+      "../cache/embodied/full-train.npz": "538aa557f5b0ffaa2e7899417e4f9a2ea6bf50bbfd5caeb348e6b5900efc65a9",
+      "../cache/embodied/short-train.npz": "d5c81d1c96495d7fda30f7129479c6e26fbe633e80ae43868d197b731c733345",
+      "../cache/embodied/refuse-train.npz": "403e6cd6a8a725dbb195afcfc037a94825b95ac0439847d917c03899b730761d",
+      "../cache/embodied/full-dev.npz": "6c424f75e39a9aa7f3892bc8ce0d3a04e5f0ae6ec718c70f15b03cd06189d9aa",
+      "../cache/embodied/short-dev.npz": "faa7dbad67e4abaed2611fb03004885abf52a4500e7fe6b201e9ed469f2184df",
+      "../cache/embodied/refuse-dev.npz": "bb320dacae1f98afd428350e9894e51ad8061b8ce9c70ddbbed1dce390310d2b",
+      "../cache/embodied/full-test.npz": "49f42816cb1a0a78b993288ee077923993eec7c4b9ff66230013c4f676c27e70",
+      "../cache/embodied/short-test.npz": "b747d5adf53ef1182accca8cf9539aa776fd005a62b2091fa3c32d3943702eb5",
+      "../cache/embodied/refuse-test.npz": "891f3b52a4aed2782c0daffe59544f9b92beb60c9d51a36e27c3709405457d89"
+    },
+    "qwen_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  },
+  "dev_digest": "3818f27f2d951102dc2e11c3b148f61e0510d3d16e73fe525d63afdd550b32bf",
+  "selected": "Standard ACI",
+  "locked_at": "2026-12-16T09:38:49.980026+00:00"
+}

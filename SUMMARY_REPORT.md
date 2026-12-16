@@ -1,6 +1,6 @@
 # 十方向同骨干评测 · 12.12_v1
 
-已核验 9/10 个方向。每个方向使用五个种子，最强公平基线按开发集选择。差值为完整方法减该基线。各方向量纲不同，不按差值跨任务排名。
+已核验 10/10 个方向。每个方向使用五个种子，最强公平基线按开发集选择。差值为完整方法减该基线。各方向量纲不同，不按差值跨任务排名。
 
 | 阶段 | 方向 | 指标 | 测试均值 ± 标准差 | 基线 | 差值 | 95% 区间 | Holm p | 均值更好的消融 |
 |---|---|---|---:|---|---:|---:|---:|---|
@@ -13,6 +13,6 @@
 | B | [08_DR_CR](08_DR_CR/REPORT.md) | attribution | 0.9104 ± 0.0158 | Monte-Carlo | 0.0917 | [0.0438, 0.1395] | 0.0241 | Outcome-Only、IPW-Only、No-Cross-Fit |
 | B | [03_NG_CVaR_SI](03_NG_CVaR_SI/REPORT.md) | tail_utility | -0.2612 ± 0.0569 | PPO-Lagrangian | 0.7155 | [0.4646, 0.9665] | 0.0041 | CVaR-no-Huber-Gate、Single-Critic |
 | C | [09_DE_TTA](09_DE_TTA/REPORT.md) | accuracy | 0.5678 ± 0.0000 | CoTTA | -0.0589 | [-0.0612, -0.0565] | 1.65e-06 | No-Temporal、No-Aleatoric |
-| C | 01_RA_ACP | 等待受控评测 | — | — | — | — | — | — |
+| C | [01_RA_ACP](01_RA_ACP/REPORT.md) | worst_coverage | 0.8200 ± 0.0183 | Standard ACI | -2.22e-17 | [-0.0146, 0.0146] | 1.0000 | 无 |
 
 [原任务复现](REPRODUCTION_REPORT.md) · [证据与限制](NEXT_STEP_AUDIT.md) · [执行与恢复](controlled/README.md)
