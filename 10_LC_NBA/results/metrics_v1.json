@@ -1,7 +1,6 @@
 {
-  "direction": "10_LC_NBA",
-  "status": "BLOCKED",
-  "stage": "reproduction",
+  "direction": "10",
+  "stage": "controlled",
   "seeds": [
     42,
     123,
@@ -9,55 +8,22 @@
     777,
     999
   ],
-  "baselines": {
-    "maxmin": "BLOCKED",
-    "singlerm": "BLOCKED",
-    "online": "BLOCKED",
-    "small": "BLOCKED"
-  },
+  "method": "LC-NBA",
+  "baselines": [
+    "MaxMin-RLHF",
+    "Single-RM",
+    "Online-DPO",
+    "Linear-RLHF"
+  ],
+  "ablations": [
+    "No-IPW",
+    "No-Nash",
+    "No-Projection",
+    "No-Normalization"
+  ],
+  "metric": "nsw",
+  "budget": "每个家庭 60 轮，所有方法共享同一组反馈者与可见评分向量。3 至 5 人，罕见成员约束风险上限 0.30。",
+  "status": "QUEUED",
   "dev": null,
-  "test": null,
-  "paired": null,
-  "ablations": null,
-  "stress_test": null,
-  "history_v0": {},
-  "original_task": {
-    "maxmin": {
-      "status": "BLOCKED",
-      "metric": "P3 平均胜率 (%)",
-      "target": 56.67,
-      "value": null,
-      "difference": null,
-      "artifact": null,
-      "artifact_sha256": null
-    },
-    "singlerm": {
-      "status": "BLOCKED",
-      "metric": "P3 平均胜率 (%)",
-      "target": 54.24,
-      "value": null,
-      "difference": null,
-      "artifact": null,
-      "artifact_sha256": null
-    },
-    "online": {
-      "status": "BLOCKED",
-      "metric": "TL;DR 胜率 (%)",
-      "target": 63.74,
-      "value": null,
-      "difference": null,
-      "artifact": null,
-      "artifact_sha256": null
-    },
-    "small": {
-      "status": "BLOCKED",
-      "metric": "IMDb 情感与简洁度联合偏好",
-      "target": null,
-      "value": null,
-      "difference": null,
-      "artifact": null,
-      "artifact_sha256": null
-    }
-  },
-  "supplemental": {}
+  "test": null
 }

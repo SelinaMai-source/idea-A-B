@@ -93,6 +93,11 @@ def main():
     parser.add_argument("--step", type=int)
     parser.add_argument("--batch", type=int)
     args = parser.parse_args()
+    if args.stage == "reproduce" and (ROOT / "historical_v1").is_dir():
+        from .reports import audit
+        audit()
+        print("Historical run archived. Use launch_controlled.sh to continue the controlled queue.")
+        return
     if args.stage == "reproduce":
         if args.method == "resume" and not args.direction:
             resume()
@@ -128,8 +133,10 @@ def main():
             parser.error("See REPRODUCTION_REPORT.md for supported official runs")
     elif args.stage == "audit":
         from .reports import audit
+        from controlled.report import audit as controlled_audit
 
         audit()
+        controlled_audit()
     else:
         from .protocol import execute
 

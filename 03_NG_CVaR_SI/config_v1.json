@@ -1,6 +1,6 @@
 {
   "direction": "03",
-  "stage": "design_only",
+  "stage": "controlled",
   "seeds": [
     42,
     123,
@@ -8,34 +8,18 @@
     777,
     999
   ],
-  "split_unit": "environment trajectory",
-  "outcome": [
-    "lower_cvar_05",
-    "policy_retention",
-    "catastrophic_failure_rate",
-    "gate_false_rejections"
+  "method": "NG-CVaR-SI",
+  "baselines": [
+    "Reflexion",
+    "Online-DPO",
+    "PPO-Lagrangian"
   ],
-  "axes": {
-    "noisy_feedback_fraction": [
-      0,
-      0.3,
-      0.4
-    ],
-    "tail_state_fraction": [
-      0.05
-    ],
-    "critics": [
-      5
-    ]
-  },
   "ablations": [
-    "huber_gate",
-    "quantile_ensemble",
-    "exact_weighted_tail"
+    "CVaR-no-Huber-Gate",
+    "Mean-Only",
+    "Single-Critic"
   ],
-  "required_baselines": [
-    "online",
-    "reflexion",
-    "ppolag"
-  ]
+  "metric": "tail_utility",
+  "budget": "每轮 200 个场景，各两次采样，共 20 轮更新。每条件评测 4000 个独立留出场景，尾部质量 0.10，PPO 成本上限 0.025。",
+  "status": "QUEUED"
 }

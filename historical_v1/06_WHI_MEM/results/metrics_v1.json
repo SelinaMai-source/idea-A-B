@@ -1,0 +1,122 @@
+{
+  "direction": "06_WHI_MEM",
+  "status": "BLOCKED",
+  "stage": "reproduction",
+  "seeds": [
+    42,
+    123,
+    2026,
+    777,
+    999
+  ],
+  "baselines": {
+    "bm25": "MISMATCH",
+    "contriever": "MISMATCH",
+    "stella": "MISMATCH",
+    "memorybank": "BLOCKED",
+    "ga": "BLOCKED"
+  },
+  "dev": null,
+  "test": null,
+  "paired": null,
+  "ablations": null,
+  "stress_test": null,
+  "history_v0": {
+    "dev/hard/Generative-Agents": {
+      "long_recall": 0.26799999999999985,
+      "probes": 0.0
+    },
+    "dev/hard/MemoryBank": {
+      "long_recall": 0.09847619047619048,
+      "probes": 0.0
+    },
+    "dev/hard/RAG-Recency": {
+      "long_recall": 0.07669841269841272,
+      "probes": 0.0
+    },
+    "dev/hard/corrected_ablation": {
+      "long_recall": 0.6051428571428576,
+      "probes": 1.0
+    },
+    "dev/hard/corrected_v0": {
+      "long_recall": 0.595428571428572,
+      "probes": 1.0
+    },
+    "dev/hard/original_ablation": {
+      "long_recall": 0.6089523809523815,
+      "probes": 1.0
+    },
+    "dev/hard/original_v0": {
+      "long_recall": 0.6025396825396832,
+      "probes": 1.0
+    },
+    "test/hard/Generative-Agents": {
+      "long_recall": 0.2503492063492062,
+      "probes": 0.0
+    },
+    "test/hard/MemoryBank": {
+      "long_recall": 0.09847619047619048,
+      "probes": 0.0
+    },
+    "test/hard/RAG-Recency": {
+      "long_recall": 0.07930158730158732,
+      "probes": 0.0
+    },
+    "test/hard/corrected_v0": {
+      "long_recall": 0.5960634920634926,
+      "probes": 1.0
+    },
+    "test/hard/original_v0": {
+      "long_recall": 0.6019682539682545,
+      "probes": 1.0
+    }
+  },
+  "original_task": {
+    "bm25": {
+      "status": "MISMATCH",
+      "metric": "LongMemEval_M session K=V Recall@5",
+      "target": 0.634,
+      "value": 0.568019093078759,
+      "difference": -0.06598090692124103,
+      "artifact": "reproduction/long_bm25.json",
+      "artifact_sha256": "ff2a011aa970b833bcd5c263d6a330d8df202a603a5c34948d0e6eb5433b1950"
+    },
+    "contriever": {
+      "status": "MISMATCH",
+      "metric": "LongMemEval_M session K=V Recall@5",
+      "target": 0.723,
+      "value": 0.6897374701670644,
+      "difference": -0.03326252983293554,
+      "artifact": "reproduction/long_contriever.json",
+      "artifact_sha256": "478342f7e567ba1c6aa7f38cf512401b1d3100b9840c762a79fd230623a6cc9a"
+    },
+    "stella": {
+      "status": "MISMATCH",
+      "metric": "LongMemEval_M session K=V Recall@5",
+      "target": 0.72,
+      "value": 0.6706443914081146,
+      "difference": -0.04935560859188537,
+      "artifact": "reproduction/long_stella.json",
+      "artifact_sha256": "f12f697d68fe45edcfb0e0ab2cd6a387d15ef8192c2723159bacfb76573747ab"
+    },
+    "memorybank": {
+      "status": "BLOCKED",
+      "metric": "英文人工判定检索准确率",
+      "target": 0.809,
+      "value": null,
+      "difference": null,
+      "artifact": null,
+      "artifact_sha256": null
+    },
+    "ga": {
+      "status": "BLOCKED",
+      "metric": "Smallville 可信度排序",
+      "target": null,
+      "value": null,
+      "difference": null,
+      "artifact": null,
+      "artifact_sha256": null
+    }
+  },
+  "supplemental": {}
+}

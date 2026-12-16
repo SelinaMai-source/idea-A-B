@@ -1,7 +1,6 @@
 {
-  "direction": "02_CS_BToM",
-  "status": "BLOCKED",
-  "stage": "reproduction",
+  "direction": "02",
+  "stage": "controlled",
   "seeds": [
     42,
     123,
@@ -9,75 +8,21 @@
     777,
     999
   ],
-  "baselines": {
-    "gptj": "BLOCKED",
-    "llama": "BLOCKED",
-    "instructblip": "BLOCKED",
-    "videollama": "BLOCKED",
-    "llava": "BLOCKED",
-    "gpt4v": "BLOCKED"
-  },
+  "method": "CS-BToM",
+  "baselines": [
+    "Pure-VLM-CoT",
+    "BIP-ALM",
+    "Naive-Fusion"
+  ],
+  "ablations": [
+    "No-Reliability",
+    "No-JS",
+    "No-Debias",
+    "No-Rejection"
+  ],
+  "metric": "welfare",
+  "budget": "每题一次选择。共享冻结 Qwen2.5-VL-7B NF4 的场景、证词、动作与推理缓存。没有额外交互。",
+  "status": "QUEUED",
   "dev": null,
-  "test": null,
-  "paired": null,
-  "ablations": null,
-  "stress_test": null,
-  "history_v0": {},
-  "original_task": {
-    "gptj": {
-      "status": "BLOCKED",
-      "metric": "MMToM-QA Multimodal Acc (%)",
-      "target": 75.3,
-      "value": null,
-      "difference": null,
-      "artifact": null,
-      "artifact_sha256": null
-    },
-    "llama": {
-      "status": "BLOCKED",
-      "metric": "MMToM-QA Multimodal Acc (%)",
-      "target": 76.7,
-      "value": null,
-      "difference": null,
-      "artifact": null,
-      "artifact_sha256": null
-    },
-    "instructblip": {
-      "status": "BLOCKED",
-      "metric": "MMToM-QA Multimodal Acc (%)",
-      "target": 46.7,
-      "value": null,
-      "difference": null,
-      "artifact": null,
-      "artifact_sha256": null
-    },
-    "videollama": {
-      "status": "BLOCKED",
-      "metric": "MMToM-QA Multimodal Acc (%)",
-      "target": 40.2,
-      "value": null,
-      "difference": null,
-      "artifact": null,
-      "artifact_sha256": null
-    },
-    "llava": {
-      "status": "BLOCKED",
-      "metric": "MMToM-QA Multimodal Acc (%)",
-      "target": 43.5,
-      "value": null,
-      "difference": null,
-      "artifact": null,
-      "artifact_sha256": null
-    },
-    "gpt4v": {
-      "status": "BLOCKED",
-      "metric": "MMToM-QA Multimodal Acc (%)",
-      "target": 44.0,
-      "value": null,
-      "difference": null,
-      "artifact": null,
-      "artifact_sha256": null
-    }
-  },
-  "supplemental": {}
+  "test": null
 }

@@ -1,6 +1,6 @@
 {
   "direction": "08",
-  "stage": "design_only",
+  "stage": "controlled",
   "seeds": [
     42,
     123,
@@ -8,40 +8,19 @@
     777,
     999
   ],
-  "split_unit": "whole trajectory and task instance",
-  "outcome": [
-    "attribution_accuracy",
-    "attribution_bias",
-    "effective_sample_size",
-    "overlap",
-    "action_success"
+  "method": "DR-CR",
+  "baselines": [
+    "Reflexion",
+    "Retroformer",
+    "Monte-Carlo",
+    "Earliest-Event"
   ],
-  "axes": {
-    "trajectory_length_range": [
-      16,
-      25
-    ],
-    "distractors": [
-      2,
-      3,
-      4
-    ],
-    "nuisance_models": [
-      "both_correct",
-      "outcome_only_correct",
-      "propensity_only_correct",
-      "both_wrong"
-    ]
-  },
   "ablations": [
-    "outcome_regression",
-    "propensity_correction",
-    "cross_fitting",
-    "counterfactual_dpo"
+    "Outcome-Only",
+    "IPW-Only",
+    "No-Cross-Fit"
   ],
-  "required_baselines": [
-    "react",
-    "reflexion",
-    "retroformer"
-  ]
+  "metric": "attribution",
+  "budget": "每个候选 160 条独立日志，每个模板一次原因选择、一次冻结 Actor 反应。所有方法共享候选与日志。",
+  "status": "QUEUED"
 }

@@ -1,6 +1,6 @@
 {
   "direction": "05",
-  "stage": "design_only",
+  "stage": "controlled",
   "seeds": [
     42,
     123,
@@ -8,36 +8,20 @@
     777,
     999
   ],
-  "split_unit": "scene and entire trajectory",
-  "outcome": [
-    "single_frame_accuracy",
-    "autonomy_safety_auc",
-    "timing_regret",
-    "premature_interruption",
-    "dual_gap"
+  "method": "A-DOS",
+  "baselines": [
+    "Fixed-Threshold",
+    "Binary-Classifier",
+    "Sliding-Window",
+    "ReAct-Proactive"
   ],
-  "axes": {
-    "observations": [
-      "single_frame",
-      "sliding_window",
-      "recurrent_history"
-    ],
-    "controls": [
-      "Fixed-Threshold",
-      "Binary-Classifier",
-      "Sliding-Window",
-      "ReAct-Proactive"
-    ]
-  },
   "ablations": [
-    "belief_state",
-    "wait_cost",
-    "discount",
-    "snell_head"
+    "No-History",
+    "No-Wait-Cost",
+    "Myopic",
+    "Exact-Belief"
   ],
-  "required_baselines": [
-    "hybrid",
-    "hp",
-    "react"
-  ]
+  "metric": "utility",
+  "budget": "每条轨迹最多 12 步、一次干预。相同观察、折扣 0.97 与等待代价。",
+  "status": "QUEUED"
 }

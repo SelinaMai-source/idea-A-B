@@ -1,7 +1,6 @@
 {
-  "direction": "05_A_DOS",
-  "status": "BLOCKED",
-  "stage": "reproduction",
+  "direction": "05",
+  "stage": "controlled",
   "seeds": [
     42,
     123,
@@ -9,45 +8,22 @@
     777,
     999
   ],
-  "baselines": {
-    "hybrid": "BLOCKED",
-    "hp": "BLOCKED",
-    "react": "BLOCKED"
-  },
+  "method": "A-DOS",
+  "baselines": [
+    "Fixed-Threshold",
+    "Binary-Classifier",
+    "Sliding-Window",
+    "ReAct-Proactive"
+  ],
+  "ablations": [
+    "No-History",
+    "No-Wait-Cost",
+    "Myopic",
+    "Exact-Belief"
+  ],
+  "metric": "utility",
+  "budget": "每条轨迹最多 12 步、一次干预。相同观察、折扣 0.97 与等待代价。",
+  "status": "QUEUED",
   "dev": null,
-  "test": null,
-  "paired": null,
-  "ablations": null,
-  "stress_test": null,
-  "history_v0": {},
-  "original_task": {
-    "hybrid": {
-      "status": "BLOCKED",
-      "metric": "Watch-And-Help 成功率与加速",
-      "target": null,
-      "value": null,
-      "difference": null,
-      "artifact": null,
-      "artifact_sha256": null
-    },
-    "hp": {
-      "status": "BLOCKED",
-      "metric": "Watch-And-Help 成功率与加速",
-      "target": null,
-      "value": null,
-      "difference": null,
-      "artifact": null,
-      "artifact_sha256": null
-    },
-    "react": {
-      "status": "BLOCKED",
-      "metric": "ALFWorld 六次最佳 SR (%)",
-      "target": 71,
-      "value": null,
-      "difference": null,
-      "artifact": null,
-      "artifact_sha256": null
-    }
-  },
-  "supplemental": {}
+  "test": null
 }

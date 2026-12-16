@@ -1,0 +1,55 @@
+{
+  "direction": "06",
+  "stage": "design_only",
+  "seeds": [
+    42,
+    123,
+    2026,
+    777,
+    999
+  ],
+  "split_unit": "complete conversation history",
+  "outcome": [
+    "long_recall",
+    "taboo_backward_transfer",
+    "adaptation_lag",
+    "probes_used"
+  ],
+  "axes": {
+    "probes_per_episode": [
+      0,
+      0.2,
+      0.5,
+      1
+    ],
+    "context_slots": [
+      3,
+      5,
+      10,
+      20
+    ],
+    "estimator": [
+      "approximate_index",
+      "exact_subsidy",
+      "regularized_drift"
+    ],
+    "matched_controls": [
+      "MemoryBank",
+      "Generative-Agents",
+      "RAG-Recency"
+    ]
+  },
+  "ablations": [
+    "drift_estimation",
+    "index_denominator",
+    "posterior_variance_update",
+    "active_probing"
+  ],
+  "required_baselines": [
+    "bm25",
+    "contriever",
+    "stella",
+    "memorybank",
+    "ga"
+  ]
+}

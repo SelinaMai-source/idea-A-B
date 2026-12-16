@@ -1,7 +1,6 @@
 {
-  "direction": "08_DR_CR",
-  "status": "BLOCKED",
-  "stage": "reproduction",
+  "direction": "08",
+  "stage": "controlled",
   "seeds": [
     42,
     123,
@@ -9,45 +8,21 @@
     777,
     999
   ],
-  "baselines": {
-    "react": "BLOCKED",
-    "reflexion": "BLOCKED",
-    "retroformer": "BLOCKED"
-  },
+  "method": "DR-CR",
+  "baselines": [
+    "Reflexion",
+    "Retroformer",
+    "Monte-Carlo",
+    "Earliest-Event"
+  ],
+  "ablations": [
+    "Outcome-Only",
+    "IPW-Only",
+    "No-Cross-Fit"
+  ],
+  "metric": "attribution",
+  "budget": "每个候选 160 条独立日志，每个模板一次原因选择、一次冻结 Actor 反应。所有方法共享候选与日志。",
+  "status": "QUEUED",
   "dev": null,
-  "test": null,
-  "paired": null,
-  "ablations": null,
-  "stress_test": null,
-  "history_v0": {},
-  "original_task": {
-    "react": {
-      "status": "BLOCKED",
-      "metric": "ALFWorld 六次最佳 SR (%)",
-      "target": 71,
-      "value": null,
-      "difference": null,
-      "artifact": null,
-      "artifact_sha256": null
-    },
-    "reflexion": {
-      "status": "BLOCKED",
-      "metric": "ALFWorld 解出任务数 / 134",
-      "target": 130,
-      "value": null,
-      "difference": null,
-      "artifact": null,
-      "artifact_sha256": null
-    },
-    "retroformer": {
-      "status": "BLOCKED",
-      "metric": "ALFWorld GPT-4 r=1 N=1 SR (%)",
-      "target": 95.62,
-      "value": null,
-      "difference": null,
-      "artifact": null,
-      "artifact_sha256": null
-    }
-  },
-  "supplemental": {}
+  "test": null
 }

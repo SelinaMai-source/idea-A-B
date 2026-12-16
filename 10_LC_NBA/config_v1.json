@@ -1,6 +1,6 @@
 {
   "direction": "10",
-  "stage": "design_only",
+  "stage": "controlled",
   "seeds": [
     42,
     123,
@@ -8,44 +8,20 @@
     777,
     999
   ],
-  "split_unit": "household and user",
-  "outcome": [
-    "minimum_utility",
-    "nash_gain",
-    "safety_violation",
-    "policy_shift"
+  "method": "LC-NBA",
+  "baselines": [
+    "MaxMin-RLHF",
+    "Single-RM",
+    "Online-DPO",
+    "Linear-RLHF"
   ],
-  "axes": {
-    "members": [
-      3,
-      4,
-      5
-    ],
-    "rating_multiplier": [
-      1,
-      5,
-      10
-    ],
-    "feedback": [
-      "uniform",
-      "asymmetric"
-    ],
-    "objectives": [
-      "Nash",
-      "MaxMin",
-      "linear"
-    ]
-  },
   "ablations": [
-    "inverse_frequency",
-    "affine_scaling",
-    "nash_objective",
-    "safety_projection"
+    "No-IPW",
+    "No-Nash",
+    "No-Projection",
+    "No-Normalization"
   ],
-  "required_baselines": [
-    "maxmin",
-    "singlerm",
-    "online",
-    "small"
-  ]
+  "metric": "nsw",
+  "budget": "每个家庭 60 轮，所有方法共享同一组反馈者与可见评分向量。3 至 5 人，罕见成员约束风险上限 0.30。",
+  "status": "QUEUED"
 }

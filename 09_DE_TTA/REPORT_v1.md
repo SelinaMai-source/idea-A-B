@@ -1,28 +1,7 @@
-# 09_DE_TTA · 12.12_v1
+# 09_DE_TTA · 等待同骨干评测
 
-**BLOCKED**　缺少通过验收的必要基线。自研训练、锁定测试、消融和压力实验均未启动。
+使用 MELD 全部台词。按说话人分块，块内保留原顺序，另设交错流。冻结 Qwen，训练集拟合 LayerNorm 和线性头。在线只更新归一化参数。TENT 做熵最小化，CoTTA 使用 EMA 教师、低置信预测的特征扰动集成和随机恢复，EATA 使用熵与冗余筛选及 Fisher 正则，SAR 两次筛选并使用 SAM 和塌缩复位。迁移时将图像增强替换为特征噪声。DE-TTA 用训练集五票熵学习可靠性，切换说话人即清空 Dirichlet 历史。评估标签始终为 MELD。额外的人类熵来自 EmotionX 2019 Friends 五人票数，按说话人和台词归一化后唯一匹配。仅对匹配样本报告熵，未把外部投票当作 MELD 官方原始票数。
 
-[总清单](../REPRODUCTION_REPORT.md) · [本方向记录](results/metrics_v1.json) · [v0 报告](REPORT.md) · [优化记录](results/optimization_log_v1.md) · [设计](config_v1.json)
+每条台词一次在线预测，批次至多 32 条，仅适配共享头的归一化参数。评估投票与真实类别不进入在线更新。
 
-| 原任务基线 | 状态 | 本机指标 | 范围或缺口 |
-|---|---|---|---|
-| Tent | BLOCKED | — | 缺 ResNet-26 同版训练权重。作者示例为 WRN-28-10，单列为 ADAPTED。 |
-| CoTTA | CHECKPOINT_VERIFIED | 16.282000 | 仅检验最高强度的标准顺序。未进行情绪任务迁移。 |
-| EATA | BLOCKED | — | 缺 ImageNet 验证集及完整 ImageNet-C。 |
-| SAR | BLOCKED | — | 缺完整 ImageNet-C 及论文权重。 |
-
-## C1 · 09_DE_TTA
-
-保留 v0 HARD STOP。MELD 聚合标签无法提供逐人投票熵。
-
-**待验证的设计**
-
-对齐 CREMA-D 原始投票与音视频，分说话人分组并在边界重置。只做一次真实分布变更，和冻结源模型比较。
-
-**理论范围**
-
-投票熵同时反映项目难度与评审差异。未识别独立噪声模型前，不能把总熵视为纯偶然不确定性。
-
-**下一步**
-
-补齐 Tent 原始 R-26、ImageNet-C 与相应预训练网络。保留一次说话人变化检验的上限。
+[原任务复现附录](../REPRODUCTION_REPORT.md) · [v0 结果](REPORT_v0.md)

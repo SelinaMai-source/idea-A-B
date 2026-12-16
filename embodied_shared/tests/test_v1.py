@@ -133,7 +133,7 @@ def test_denominators():
 
 
 def test_no_v0_fallback():
-    with pytest.raises(SystemExit, match="BLOCKED"):
+    with pytest.raises(ValueError, match="method absent"):
         execute(SimpleNamespace(direction="06", seed=42, method="whi", stage="train"))
 
 
@@ -251,7 +251,7 @@ def test_stage_contracts():
     from embodied_shared.v1.long import ROOT
 
     for k, (_, direction, *_) in hypotheses().items():
-        folder = ROOT / direction
+        folder = ROOT / "historical_v1" / direction
         cfg = load(folder / "config_v1.json")
         assert cfg["seeds"] == list(SEEDS)
         assert cfg["direction"] == k

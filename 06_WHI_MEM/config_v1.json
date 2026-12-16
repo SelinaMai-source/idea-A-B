@@ -1,6 +1,6 @@
 {
   "direction": "06",
-  "stage": "design_only",
+  "stage": "controlled",
   "seeds": [
     42,
     123,
@@ -8,48 +8,21 @@
     777,
     999
   ],
-  "split_unit": "complete conversation history",
-  "outcome": [
-    "long_recall",
-    "taboo_backward_transfer",
-    "adaptation_lag",
-    "probes_used"
+  "method": "WHI-MEM",
+  "baselines": [
+    "MemoryBank",
+    "Generative-Agents",
+    "RAG-Recency",
+    "RAG-Rank"
   ],
-  "axes": {
-    "probes_per_episode": [
-      0,
-      0.2,
-      0.5,
-      1
-    ],
-    "context_slots": [
-      3,
-      5,
-      10,
-      20
-    ],
-    "estimator": [
-      "approximate_index",
-      "exact_subsidy",
-      "regularized_drift"
-    ],
-    "matched_controls": [
-      "MemoryBank",
-      "Generative-Agents",
-      "RAG-Recency"
-    ]
-  },
   "ablations": [
-    "drift_estimation",
-    "index_denominator",
-    "posterior_variance_update",
-    "active_probing"
+    "Shared-Drift",
+    "No-Index",
+    "Approximate-Index",
+    "Unregularized",
+    "Coupled-Index"
   ],
-  "required_baselines": [
-    "bm25",
-    "contriever",
-    "stella",
-    "memorybank",
-    "ga"
-  ]
+  "metric": "recall",
+  "budget": "每条流 50 步。每步上下文 3、5、10、20 项，整条流严格分配 0、10、25、50 次探测。相同时间表和刷新噪声。",
+  "status": "QUEUED"
 }

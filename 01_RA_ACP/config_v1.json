@@ -1,6 +1,6 @@
 {
   "direction": "01",
-  "stage": "design_only",
+  "stage": "controlled",
   "seeds": [
     42,
     123,
@@ -8,32 +8,18 @@
     777,
     999
   ],
-  "split_unit": "chronological regime",
-  "outcome": [
-    "worst_window_coverage",
-    "mean_set_size",
-    "recovery_lag"
+  "method": "RA-ACP",
+  "baselines": [
+    "KnowNo",
+    "IntroPlan",
+    "Standard ACI"
   ],
-  "axes": {
-    "shift": [
-      "abrupt"
-    ],
-    "controls": [
-      "ACI",
-      "discounted_experts",
-      "adaptive_restart"
-    ],
-    "max_pivot_rounds": [
-      1
-    ]
-  },
   "ablations": [
-    "adaptive_restart",
-    "discounting"
+    "No-Discount",
+    "No-Restart",
+    "Single-Expert"
   ],
-  "required_baselines": [
-    "knowno",
-    "aci",
-    "introplan"
-  ]
+  "metric": "worst_coverage",
+  "budget": "每条指令一次预测和一次延迟反馈，候选 A–H。初始校准 240 条，四段与六段突变，目标覆盖 80%、90%、95%。",
+  "status": "QUEUED"
 }

@@ -1,6 +1,6 @@
 {
   "direction": "02",
-  "stage": "design_only",
+  "stage": "controlled",
   "seeds": [
     42,
     123,
@@ -8,40 +8,19 @@
     777,
     999
   ],
-  "split_unit": "MMToM episode",
-  "outcome": [
-    "task_welfare",
-    "rejection_rate",
-    "log_likelihood_ratio",
-    "calibration_error"
+  "method": "CS-BToM",
+  "baselines": [
+    "Pure-VLM-CoT",
+    "BIP-ALM",
+    "Naive-Fusion"
   ],
-  "axes": {
-    "conflict": [
-      "deceptive_speech",
-      "impaired_vision",
-      "aligned_channels",
-      "independent_rejection"
-    ],
-    "rejection_penalty": [
-      0.1,
-      0.5,
-      1,
-      2,
-      5
-    ]
-  },
   "ablations": [
-    "prior_correction",
-    "reliability_calibration",
-    "channel_cost",
-    "adaptive_kappa"
+    "No-Reliability",
+    "No-JS",
+    "No-Debias",
+    "No-Rejection"
   ],
-  "required_baselines": [
-    "gptj",
-    "llama",
-    "instructblip",
-    "videollama",
-    "llava",
-    "gpt4v"
-  ]
+  "metric": "welfare",
+  "budget": "每题一次选择。共享冻结 Qwen2.5-VL-7B NF4 的场景、证词、动作与推理缓存。没有额外交互。",
+  "status": "QUEUED"
 }

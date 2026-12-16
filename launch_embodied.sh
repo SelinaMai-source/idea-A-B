@@ -29,7 +29,7 @@ export PYTHONUNBUFFERED=1
 printf '\n%s pid=%s %s\n' "$(date -u +%FT%TZ)" "$$" "$*"
 if [[ "$prefix" == pipeline_v1 ]]; then
   shift
-  export PYTHONPATH="$BASE/workdir:$BASE/v1/envs/tools"
+  export PYTHONPATH="$BASE/workdir:$BASE/v1/envs/tools:$BASE/v1/envs/cook:$BASE/v1/repos/overcooked_ai/src"
   export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
   flock -n "$BASE/tmp/embodied.lock" python -m embodied_shared.v1 "$@"
 else

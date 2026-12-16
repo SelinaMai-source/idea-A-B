@@ -1,7 +1,6 @@
 {
-  "direction": "04_BASC",
-  "status": "BLOCKED",
-  "stage": "reproduction",
+  "direction": "04",
+  "stage": "controlled",
   "seeds": [
     42,
     123,
@@ -9,65 +8,27 @@
     777,
     999
   ],
-  "baselines": {
-    "cole": "BLOCKED",
-    "mep": "BLOCKED",
-    "fcp": "BLOCKED",
-    "lola": "REPRODUCED",
-    "ppo": "BLOCKED"
-  },
+  "method": "BASC",
+  "baselines": [
+    "FCP",
+    "MEP",
+    "COLE",
+    "Myopic-PPO",
+    "LOLA-Ex",
+    "FCP-Lag",
+    "MEP-Lag",
+    "COLE-Lag",
+    "Myopic-PPO-Lag",
+    "LOLA-Ex-Lag"
+  ],
+  "ablations": [
+    "No-Inertia",
+    "No-Response",
+    "No-Dual"
+  ],
+  "metric": "return",
+  "budget": "每个布局与代理 40 轮，每轮 32 次伙伴选择。约束上限 0.23。统一二元策略和观测通道。",
+  "status": "QUEUED",
   "dev": null,
-  "test": null,
-  "paired": null,
-  "ablations": null,
-  "stress_test": null,
-  "history_v0": {},
-  "original_task": {
-    "cole": {
-      "status": "BLOCKED",
-      "metric": "Overcooked Cramped Room 1:3 专家组平均回报",
-      "target": 212.8,
-      "value": null,
-      "difference": null,
-      "artifact": null,
-      "artifact_sha256": null
-    },
-    "mep": {
-      "status": "BLOCKED",
-      "metric": "Overcooked HProxy 回报",
-      "target": null,
-      "value": null,
-      "difference": null,
-      "artifact": null,
-      "artifact_sha256": null
-    },
-    "fcp": {
-      "status": "BLOCKED",
-      "metric": "Overcooked 留出策略及真人合作",
-      "target": null,
-      "value": null,
-      "difference": null,
-      "artifact": null,
-      "artifact_sha256": null
-    },
-    "lola": {
-      "status": "REPRODUCED",
-      "metric": "IPD 最终归一化折扣回报",
-      "target": -1.06,
-      "value": -1.0196782470703134,
-      "difference": 0.04032175292968665,
-      "artifact": "reproduction/lola.json",
-      "artifact_sha256": "578536aba6ac23b30cd082c5c093da2d36056fbf5bc2e0a9a0a6cec577ffc514"
-    },
-    "ppo": {
-      "status": "BLOCKED",
-      "metric": "原始连续控制任务",
-      "target": null,
-      "value": null,
-      "difference": null,
-      "artifact": null,
-      "artifact_sha256": null
-    }
-  },
-  "supplemental": {}
+  "test": null
 }

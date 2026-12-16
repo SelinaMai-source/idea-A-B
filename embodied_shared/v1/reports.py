@@ -622,6 +622,8 @@ def reports():
 
 def audit(write=False):
     for path, content in reports():
+        if (ROOT / "historical_v1").is_dir() and path.parent != EVIDENCE and path.name != "REPRODUCTION_REPORT.md":
+            path = ROOT / "historical_v1" / path.relative_to(ROOT)
         content = content.rstrip() + "\n"
         if write:
             path.write_text(content)

@@ -130,47 +130,6 @@ class Checkpoint:
 
 
 def execute(args):
-    from .reports import inventory
+    from controlled.protocol import execute as controlled_execute
 
-    records = [r for r in inventory() if args.direction in r["directions"]]
-    if (
-        not records
-        or args.seed not in SEEDS
-        or not args.method
-        or not args.method.isidentifier()
-    ):
-        raise ValueError("Specify direction, method and one of the five seeds")
-    pending = [r["key"] for r in records if r["status"] not in PASS]
-    if pending:
-        raise SystemExit(f"BLOCKED {args.direction}: {', '.join(pending)}")
-    folder = next(ROOT.glob(args.direction + "_*"))
-    cfg = json.loads((folder / "config_v1.json").read_text())
-    ident = digest(
-        dict(config=cfg, seed=args.seed, method=args.method, stage=args.stage)
-    )
-    work = BASE / "artifacts" / folder.name / args.method / str(args.seed)
-    cp = Checkpoint(work / (args.stage + ".json"), ident)
-    state = cp.read()
-    cursor = state["cursor"] if state else 0
-    requested = args.step if args.stage == "train" else args.batch
-    if requested is not None and requested != cursor:
-        raise ValueError(
-            "Cannot jump past uncommitted training steps or inference batches"
-        )
-    if state and state["finished"]:
-        print("Already complete")
-        return
-    if args.stage == "evaluate":
-        lock = json.loads((work.parents[1] / "test.lock").read_text())
-        if lock["config"] != digest(cfg) or args.method not in [
-            lock["ours"],
-            *lock["family"],
-        ]:
-            raise ValueError("Test configuration not frozen")
-    from importlib import import_module
-
-    module = import_module(folder.name + ".run_exp")
-    runner = getattr(module, "run_v1", None)
-    if runner is None:
-        raise SystemExit("BLOCKED: no validated v1 training/evaluation adapter")
-    runner(args, cfg, cp)
+    return controlled_execute(args)

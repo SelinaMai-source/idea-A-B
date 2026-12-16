@@ -1,6 +1,6 @@
 {
   "direction": "09",
-  "stage": "design_only",
+  "stage": "controlled",
   "seeds": [
     42,
     123,
@@ -8,28 +8,20 @@
     777,
     999
   ],
-  "split_unit": "speaker",
-  "outcome": [
-    "shift_accuracy",
-    "error_vs_source",
-    "vote_entropy_bits"
+  "method": "DE-TTA",
+  "baselines": [
+    "Source-Only",
+    "TENT",
+    "CoTTA",
+    "EATA",
+    "SAR"
   ],
-  "axes": {
-    "shifts": [
-      "speaker_change"
-    ],
-    "max_pivot_rounds": [
-      1
-    ]
-  },
   "ablations": [
-    "speaker_reset",
-    "temporal_filter"
+    "No-Reset",
+    "No-Temporal",
+    "No-Aleatoric"
   ],
-  "required_baselines": [
-    "tent",
-    "cotta",
-    "eata",
-    "sar"
-  ]
+  "metric": "accuracy",
+  "budget": "每条台词一次在线预测，批次至多 32 条，仅适配共享头的归一化参数。评估投票与真实类别不进入在线更新。",
+  "status": "QUEUED"
 }

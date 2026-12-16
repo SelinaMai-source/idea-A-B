@@ -1,0 +1,47 @@
+{
+  "direction": "08",
+  "stage": "design_only",
+  "seeds": [
+    42,
+    123,
+    2026,
+    777,
+    999
+  ],
+  "split_unit": "whole trajectory and task instance",
+  "outcome": [
+    "attribution_accuracy",
+    "attribution_bias",
+    "effective_sample_size",
+    "overlap",
+    "action_success"
+  ],
+  "axes": {
+    "trajectory_length_range": [
+      16,
+      25
+    ],
+    "distractors": [
+      2,
+      3,
+      4
+    ],
+    "nuisance_models": [
+      "both_correct",
+      "outcome_only_correct",
+      "propensity_only_correct",
+      "both_wrong"
+    ]
+  },
+  "ablations": [
+    "outcome_regression",
+    "propensity_correction",
+    "cross_fitting",
+    "counterfactual_dpo"
+  ],
+  "required_baselines": [
+    "react",
+    "reflexion",
+    "retroformer"
+  ]
+}
