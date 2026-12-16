@@ -479,7 +479,7 @@ def summary(order, check=False):
         "## 范围",
         "验证使用 MELD 文本及 ALFRED 轨迹注释。B 级使用受控输入变化，C 级使用真实模型输出驱动数学环境。没有官方仿真榜单成绩。三个种子无法刻画跨任务、跨人群和模型版本的变异。每组区间基于配对样本标准差和自由度为二的双侧 t 分位数。详见 [复现说明](EMBODIED.md)。",
     ]
-    path = Path("SUMMARY_REPORT.md")
+    path = Path("SUMMARY_REPORT_v0.md")
     text = "\n\n".join(content) + "\n"
     if check:
         assert path.read_text() == text

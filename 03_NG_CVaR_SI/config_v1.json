@@ -1,0 +1,41 @@
+{
+  "direction": "03",
+  "stage": "design_only",
+  "seeds": [
+    42,
+    123,
+    2026,
+    777,
+    999
+  ],
+  "split_unit": "environment trajectory",
+  "outcome": [
+    "lower_cvar_05",
+    "policy_retention",
+    "catastrophic_failure_rate",
+    "gate_false_rejections"
+  ],
+  "axes": {
+    "noisy_feedback_fraction": [
+      0,
+      0.3,
+      0.4
+    ],
+    "tail_state_fraction": [
+      0.05
+    ],
+    "critics": [
+      5
+    ]
+  },
+  "ablations": [
+    "huber_gate",
+    "quantile_ensemble",
+    "exact_weighted_tail"
+  ],
+  "required_baselines": [
+    "online",
+    "reflexion",
+    "ppolag"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "direction": "05",
+  "stage": "design_only",
+  "seeds": [
+    42,
+    123,
+    2026,
+    777,
+    999
+  ],
+  "split_unit": "scene and entire trajectory",
+  "outcome": [
+    "single_frame_accuracy",
+    "autonomy_safety_auc",
+    "timing_regret",
+    "premature_interruption",
+    "dual_gap"
+  ],
+  "axes": {
+    "observations": [
+      "single_frame",
+      "sliding_window",
+      "recurrent_history"
+    ],
+    "controls": [
+      "Fixed-Threshold",
+      "Binary-Classifier",
+      "Sliding-Window",
+      "ReAct-Proactive"
+    ]
+  },
+  "ablations": [
+    "belief_state",
+    "wait_cost",
+    "discount",
+    "snell_head"
+  ],
+  "required_baselines": [
+    "hybrid",
+    "hp",
+    "react"
+  ]
+}

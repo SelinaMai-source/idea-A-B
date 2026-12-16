@@ -1,0 +1,101 @@
+# Registered comparisons. Every axis is a prospective design, never a result.
+"02":
+  group: MMToM episode
+  outcome: [task_welfare, rejection_rate, log_likelihood_ratio, calibration_error]
+  ablations: [prior_correction, reliability_calibration, channel_cost, adaptive_kappa]
+  axes:
+    conflict: [deceptive_speech, impaired_vision, aligned_channels, independent_rejection]
+    rejection_penalty: [0.1, 0.5, 1, 2, 5]
+  audit: 核对问题、表征、原始推断和仓库解析代码。保留逐视频提取模块与访问失败记录。没有把作者提供的表征当作独立感知结果。
+  next: 核对可访问的视频和 LoRA 权重，按 episode 验证标签映射。先恢复未修改的端到端推理，再训练独立拒绝模型。
+"04":
+  group: layout and partner policy origin
+  outcome: [return, violation_rate, gradient_error, milliseconds_per_step]
+  ablations: [inertia_estimator, opponent_response, higher_order_terms, dual_update]
+  axes:
+    layouts: [cramped_room, asymmetric_advantages, coordination_ring, counter_circuit, forced_coordination]
+    partners: [proximal_best_response, q_learning, noisy_fictitious_play, frozen_qwen]
+    constrained_controls: [FCP-Lag, MEP-Lag, COLE-Lag, Myopic-PPO-Lag, LOLA-Lag]
+    neumann_depth: [0, 1, 2, 3, 5]
+  audit: 在官方模拟器上检查联合动作。对照 COLE 训练和评测分支，缺失伙伴标识时没有随机填补。隔离旧版 TensorFlow 依赖，独立运行 LOLA 的 IPD 训练。
+  next: 取得专家池标识与对应参数，复核交叉对局矩阵。随后对相同预算下的在线惯性估计和响应误设分别评估。
+"06":
+  group: complete conversation history
+  outcome: [long_recall, taboo_backward_transfer, adaptation_lag, probes_used]
+  ablations: [drift_estimation, index_denominator, posterior_variance_update, active_probing]
+  axes:
+    probes_per_episode: [0, 0.2, 0.5, 1]
+    context_slots: [3, 5, 10, 20]
+    estimator: [approximate_index, exact_subsidy, regularized_drift]
+    matched_controls: [MemoryBank, Generative-Agents, RAG-Recency]
+  audit: 分开核查官方两版汇总脚本与全量诊断。复核 v0 的探测次数，保留消融超过完整方法的结果。没有选择能提高命中率的过滤条件。
+  next: 确认作者表格分母和日志版本。在开发集上逐一固定漂移估计、后验方差和排序公式，分离探测刷新带来的收益。
+"07":
+  group: task and trial
+  outcome: [success, questions, realized_cost, predicted_cost_error, planning_regret]
+  ablations: [estimated_cost, second_step, stop_option, decision_value]
+  axes:
+    relative_cost_error: [-0.4, -0.2, 0, 0.2, 0.4]
+    depth: [1, 2]
+    matched_controls: [Budget-Aware-KnowNo, Cost-Aware-Max-Entropy]
+  audit: 检查原始 CSV 的任务划分，分别探测 Questioner 和 Performer 的下载端点。复核旧代码的两步收益、费用归一化与停止动作。
+  next: 恢复原始 Performer 和 Questioner。先用穷举小树核验停止值和预算递推，再让所有方法共用训练集学得的费用。
+"10":
+  group: household and user
+  outcome: [minimum_utility, nash_gain, safety_violation, policy_shift]
+  ablations: [inverse_frequency, affine_scaling, nash_objective, safety_projection]
+  axes:
+    members: [3, 4, 5]
+    rating_multiplier: [1, 5, 10]
+    feedback: [uniform, asymmetric]
+    objectives: [Nash, MaxMin, linear]
+  audit: 分开审阅 Tulu 训练和 GPT-4 评审、GPT-2 偏好生成与 PRISM 数据入口。没有把 PRISM 迁移当作原任务结果。
+  next: 确认原始小模型偏好生成代码和可复算的评审。单独分析评分放大后的参考点与归一化尺度。
+"05":
+  group: scene and entire trajectory
+  outcome: [single_frame_accuracy, autonomy_safety_auc, timing_regret, premature_interruption, dual_gap]
+  ablations: [belief_state, wait_cost, discount, snell_head]
+  axes:
+    observations: [single_frame, sliding_window, recurrent_history]
+    controls: [Fixed-Threshold, Binary-Classifier, Sliding-Window, ReAct-Proactive]
+  audit: 分别验证官方模拟器、模型包和演示数据入口。保留 v0 单帧分类器饱和问题，没有人为调高任务难度制造收益。
+  next: 恢复同版模拟器与数据。将同一轨迹的各帧放在同一划分中，先报告单帧辨识，再检查对偶过程的鞅残差。
+"08":
+  group: whole trajectory and task instance
+  outcome: [attribution_accuracy, attribution_bias, effective_sample_size, overlap, action_success]
+  ablations: [outcome_regression, propensity_correction, cross_fitting, counterfactual_dpo]
+  axes:
+    trajectory_length_range: [16, 25]
+    distractors: [2, 3, 4]
+    nuisance_models: [both_correct, outcome_only_correct, propensity_only_correct, both_wrong]
+  audit: 校验作者日志的任务数与累计成功数。保留论文轮次和延后轮次的不同结果，未将日志复算当作独立模型推理。
+  next: 确认原版 Actor、回顾权重和评测条件。按完整轨迹交叉拟合，并同步检查重叠不足与权重极端值。
+"03":
+  group: environment trajectory
+  outcome: [lower_cvar_05, policy_retention, catastrophic_failure_rate, gate_false_rejections]
+  ablations: [huber_gate, quantile_ensemble, exact_weighted_tail]
+  axes:
+    noisy_feedback_fraction: [0, 0.3, 0.4]
+    tail_state_fraction: [0.05]
+    critics: [5]
+  audit: 对照 Safety Gym 与官方优化程序，保留旧实验中未见预期基线退化的结论。没有预设噪声一定导致显著退化。
+  next: 恢复原版运行环境与完整任务集合。先报告基线诊断及置信区间，再检查真实低回报是否被异常值门控错误滤除。
+"09":
+  group: speaker
+  outcome: [shift_accuracy, error_vs_source, vote_entropy_bits]
+  ablations: [speaker_reset, temporal_filter]
+  axes:
+    shifts: [speaker_change]
+    max_pivot_rounds: [1]
+  audit: 区分原论文与示例网络。核对 CREMA-D 三种呈现条件的多人投票，保留逐行票数检查。尚未以情绪标签替代原视觉评测。
+  next: 补齐 Tent 原始 R-26、ImageNet-C 与相应预训练网络。保留一次说话人变化检验的上限。
+"01":
+  group: chronological regime
+  outcome: [worst_window_coverage, mean_set_size, recovery_lag]
+  ablations: [adaptive_restart, discounting]
+  axes:
+    shift: [abrupt]
+    controls: [ACI, discounted_experts, adaptive_restart]
+    max_pivot_rounds: [1]
+  audit: 对照原任务的有序输入、语言模型和可用仓库。未将其他模型或其他任务上的覆盖率当作原论文复现。
+  next: 补齐原始时序与模型条件。保留一次突变检验，同时锁定窗口宽度和预测集大小评价。

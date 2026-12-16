@@ -1,3 +1,9 @@
+# 12.12_v1 · 独立复现
+
+[复现清单及结果](REPRODUCTION_REPORT.md) · [方向总表](SUMMARY_REPORT.md) · [审计](NEXT_STEP_AUDIT.md) · [运行说明](reproduction/README.md) · [v0 历史](SUMMARY_REPORT_v0.md)
+
+以下保留最初的烟测说明。
+
 # Idea A / Idea B 可行性烟测 v1
 
 本地根目录：`/Users/grantwright/Research/idea-A-B`。目标分支：`v1`。远程：https://github.com/SelinaMai-source/idea-A-B.git

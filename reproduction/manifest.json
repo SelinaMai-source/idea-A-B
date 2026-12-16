@@ -1,0 +1,862 @@
+[
+  {
+    "key": "gptj",
+    "directions": [
+      "02"
+    ],
+    "method": "BIP-ALM GPT-J",
+    "code": "MMToM-QA",
+    "paper": "https://aclanthology.org/2024.acl-long.851.pdf",
+    "locator": "Table 1",
+    "metric": "MMToM-QA Multimodal Acc (%)",
+    "target": 75.3,
+    "model": "EleutherAI/gpt-j-6B + LoRA",
+    "command": "visual_perception.py → text_parsing.py --type multimodal → inverse_symbolic_planner.py --load_lora 1",
+    "limitation": "视频分段请求 HTTP 403，官方解析脚本语法错误且依赖 GPT-4，缺论文 LoRA。",
+    "repository": {
+      "url": "https://github.com/chuanyangjin/MMToM-QA",
+      "sha": "9db1ffd8f460736f8d9f4de5ff5339a52893edfe"
+    },
+    "status": "BLOCKED",
+    "value": null,
+    "difference": null,
+    "artifact": null
+  },
+  {
+    "key": "llama",
+    "directions": [
+      "02"
+    ],
+    "method": "BIP-ALM LLaMA 2",
+    "code": "MMToM-QA",
+    "paper": "https://aclanthology.org/2024.acl-long.851.pdf",
+    "locator": "Table 1",
+    "metric": "MMToM-QA Multimodal Acc (%)",
+    "target": 76.7,
+    "model": "meta-llama/Llama-2-7b-hf + LoRA",
+    "command": "visual_perception.py → text_parsing.py --type multimodal → inverse_symbolic_planner.py --load_lora 1",
+    "limitation": "视频分段请求 HTTP 403，官方解析脚本语法错误且依赖 GPT-4，缺论文 LoRA。",
+    "repository": {
+      "url": "https://github.com/chuanyangjin/MMToM-QA",
+      "sha": "9db1ffd8f460736f8d9f4de5ff5339a52893edfe"
+    },
+    "status": "BLOCKED",
+    "value": null,
+    "difference": null,
+    "artifact": null
+  },
+  {
+    "key": "instructblip",
+    "directions": [
+      "02"
+    ],
+    "method": "InstructBLIP",
+    "code": "MMToM-QA",
+    "paper": "https://aclanthology.org/2024.acl-long.851.pdf",
+    "locator": "Table 1",
+    "metric": "MMToM-QA Multimodal Acc (%)",
+    "target": 46.7,
+    "model": "InstructBLIP",
+    "command": null,
+    "limitation": "视频 ZIP 尾部 Range 请求 HTTP 403，官方 HF 仅提供问题及训练资源。",
+    "repository": {
+      "url": "https://github.com/chuanyangjin/MMToM-QA",
+      "sha": "9db1ffd8f460736f8d9f4de5ff5339a52893edfe"
+    },
+    "status": "BLOCKED",
+    "value": null,
+    "difference": null,
+    "artifact": null
+  },
+  {
+    "key": "videollama",
+    "directions": [
+      "02"
+    ],
+    "method": "Video-LLaMA 2",
+    "code": "MMToM-QA",
+    "paper": "https://aclanthology.org/2024.acl-long.851.pdf",
+    "locator": "Table 1",
+    "metric": "MMToM-QA Multimodal Acc (%)",
+    "target": 40.2,
+    "model": "Video-LLaMA 2",
+    "command": null,
+    "limitation": "视频 ZIP 尾部 Range 请求 HTTP 403，官方 HF 仅提供问题及训练资源。",
+    "repository": {
+      "url": "https://github.com/chuanyangjin/MMToM-QA",
+      "sha": "9db1ffd8f460736f8d9f4de5ff5339a52893edfe"
+    },
+    "status": "BLOCKED",
+    "value": null,
+    "difference": null,
+    "artifact": null
+  },
+  {
+    "key": "llava",
+    "directions": [
+      "02"
+    ],
+    "method": "LLaVA",
+    "code": "MMToM-QA",
+    "paper": "https://aclanthology.org/2024.acl-long.851.pdf",
+    "locator": "Table 1",
+    "metric": "MMToM-QA Multimodal Acc (%)",
+    "target": 43.5,
+    "model": "LLaVA",
+    "command": null,
+    "limitation": "视频 ZIP 尾部 Range 请求 HTTP 403，官方 HF 仅提供问题及训练资源。",
+    "repository": {
+      "url": "https://github.com/chuanyangjin/MMToM-QA",
+      "sha": "9db1ffd8f460736f8d9f4de5ff5339a52893edfe"
+    },
+    "status": "BLOCKED",
+    "value": null,
+    "difference": null,
+    "artifact": null
+  },
+  {
+    "key": "gpt4v",
+    "directions": [
+      "02"
+    ],
+    "method": "GPT-4V",
+    "code": "MMToM-QA",
+    "paper": "https://aclanthology.org/2024.acl-long.851.pdf",
+    "locator": "Table 1",
+    "metric": "MMToM-QA Multimodal Acc (%)",
+    "target": 44.0,
+    "model": "GPT-4V",
+    "command": "python testing_gpt.py --gpt_choice gpt-4v",
+    "limitation": "视频不可读且需原版收费模型。",
+    "repository": {
+      "url": "https://github.com/chuanyangjin/MMToM-QA",
+      "sha": "9db1ffd8f460736f8d9f4de5ff5339a52893edfe"
+    },
+    "status": "BLOCKED",
+    "value": null,
+    "difference": null,
+    "artifact": null
+  },
+  {
+    "key": "cole",
+    "directions": [
+      "04"
+    ],
+    "method": "COLE-SV 1:3",
+    "code": "COLE_training",
+    "paper": "https://arxiv.org/pdf/2302.04831",
+    "locator": "Table 1",
+    "metric": "Overcooked Cramped Room 1:3 专家组平均回报",
+    "target": 212.8,
+    "model": "COLE-SV",
+    "command": "python test/cross_evaluation.py",
+    "limitation": "官方交叉评测的 SP/PBT/MEP/FCP 专家种子为 TBD。公开 Web 模型未给出表中完整伙伴映射。",
+    "repository": {
+      "url": "https://github.com/liyang619/COLE-Platform",
+      "sha": "33e89fab71fa1932fbee173c61d9d96eadbd9c2a"
+    },
+    "status": "BLOCKED",
+    "value": null,
+    "difference": null,
+    "artifact": null
+  },
+  {
+    "key": "mep",
+    "directions": [
+      "04"
+    ],
+    "method": "MEP",
+    "code": "Baseline_training",
+    "paper": "https://arxiv.org/pdf/2112.11701",
+    "locator": "Fig. 4a",
+    "metric": "Overcooked HProxy 回报",
+    "target": null,
+    "model": "MEP",
+    "command": "bash experiments/mep_train.sh && bash experiments/mep_train_s2.sh",
+    "limitation": "COLE 实现为第三方版本，缺原论文同版 HProxy、完整种群和数值验收区间。",
+    "repository": {
+      "url": "https://github.com/liyang619/COLE-Platform",
+      "sha": "3e388e005a8ffe53fc41e902548990fa832cd8c2"
+    },
+    "status": "BLOCKED",
+    "value": null,
+    "difference": null,
+    "artifact": null
+  },
+  {
+    "key": "fcp",
+    "directions": [
+      "04"
+    ],
+    "method": "FCP",
+    "code": "Baseline_training",
+    "paper": "https://arxiv.org/pdf/2110.08176",
+    "locator": "Fig. 5–6",
+    "metric": "Overcooked 留出策略及真人合作",
+    "target": null,
+    "model": "FCP",
+    "command": "bash experiments/fcp_train.sh",
+    "limitation": "COLE 移植缺原始独立训练伙伴群与真人实验条件。",
+    "repository": {
+      "url": "https://github.com/liyang619/COLE-Platform",
+      "sha": "3e388e005a8ffe53fc41e902548990fa832cd8c2"
+    },
+    "status": "BLOCKED",
+    "value": null,
+    "difference": null,
+    "artifact": null
+  },
+  {
+    "key": "lola",
+    "directions": [
+      "04"
+    ],
+    "method": "LOLA-Ex",
+    "code": "lola",
+    "paper": "https://arxiv.org/pdf/1709.04326",
+    "locator": "Table 3",
+    "metric": "IPD 最终归一化折扣回报",
+    "target": -1.06,
+    "model": "记忆一步的表格策略",
+    "command": "./launch_embodied.sh v1 reproduce --direction 04 --method lola",
+    "limitation": "只验收 IPD 的 R 列，不外推到 TFT、IMP 或 Overcooked。",
+    "repository": {
+      "url": "https://github.com/alshedivat/lola",
+      "sha": "0e8b13e480d6483007549ddf1f660c2f45460fda"
+    },
+    "status": "REPRODUCED",
+    "value": -1.0196782470703134,
+    "difference": 0.04032175292968665,
+    "artifact": "reproduction/lola.json",
+    "spread": 0.19,
+    "sample_std": 0.08022958641202488,
+    "gpu": {
+      "before_MiB": 24131,
+      "after_MiB": 24131
+    },
+    "artifact_sha256": "578536aba6ac23b30cd082c5c093da2d36056fbf5bc2e0a9a0a6cec577ffc514"
+  },
+  {
+    "key": "ppo",
+    "directions": [
+      "04"
+    ],
+    "method": "PPO",
+    "code": "safety-starter-agents",
+    "paper": "https://arxiv.org/pdf/1707.06347",
+    "locator": "§5",
+    "metric": "原始连续控制任务",
+    "target": null,
+    "model": "PPO",
+    "command": null,
+    "limitation": "Overcooked SP 与 Safety Gym 版本均为迁移，未锁定原论文环境和策略。",
+    "repository": {
+      "url": "https://github.com/openai/safety-starter-agents",
+      "sha": "4151a283967520ee000f03b3a79bf35262ff3509"
+    },
+    "status": "BLOCKED",
+    "value": null,
+    "difference": null,
+    "artifact": null
+  },
+  {
+    "key": "bm25",
+    "directions": [
+      "06"
+    ],
+    "method": "BM25",
+    "code": "LongMemEval",
+    "paper": "https://arxiv.org/pdf/2410.10813",
+    "locator": "Table 9",
+    "metric": "LongMemEval_M session K=V Recall@5",
+    "target": 0.634,
+    "model": "rank-bm25 0.2.2",
+    "command": "./launch_embodied.sh v1 reproduce --direction 06 --method bm25",
+    "limitation": "当前作者脚本的 419 题口径未达论文精度。不同分母见下表。",
+    "repository": {
+      "url": "https://github.com/xiaowu0162/LongMemEval",
+      "sha": "9e0b455f4ef0e2ab8f2e582289761153549043fc"
+    },
+    "status": "MISMATCH",
+    "value": 0.568019093078759,
+    "difference": -0.06598090692124103,
+    "artifact": "reproduction/long_bm25.json",
+    "model_revision": null,
+    "checksums": {},
+    "dataset_sha256": "fb5413e3b077c62927daab794836991a2fcfa61ceacab57dc679fb02daaff2d9",
+    "release": {
+      "source": "6a92d1ab7a7f8815525e43048f752f59e1d711a9",
+      "n": 470,
+      "value": 0.6148936170212767,
+      "difference": -0.019106382978723357,
+      "within_precision": false,
+      "evidence": "reproduction/long_version_audit.json"
+    },
+    "gpu": {
+      "before_MiB": 24131,
+      "after_MiB": 24131
+    },
+    "artifact_sha256": "ff2a011aa970b833bcd5c263d6a330d8df202a603a5c34948d0e6eb5433b1950"
+  },
+  {
+    "key": "contriever",
+    "directions": [
+      "06"
+    ],
+    "method": "Contriever",
+    "code": "LongMemEval",
+    "paper": "https://arxiv.org/pdf/2410.10813",
+    "locator": "Table 9",
+    "metric": "LongMemEval_M session K=V Recall@5",
+    "target": 0.723,
+    "model": "facebook/contriever",
+    "command": "./launch_embodied.sh v1 reproduce --direction 06 --method contriever",
+    "limitation": "当前作者脚本的 419 题口径未达论文精度。不同分母见下表。",
+    "repository": {
+      "url": "https://github.com/xiaowu0162/LongMemEval",
+      "sha": "9e0b455f4ef0e2ab8f2e582289761153549043fc"
+    },
+    "status": "MISMATCH",
+    "value": 0.6897374701670644,
+    "difference": -0.03326252983293554,
+    "artifact": "reproduction/long_contriever.json",
+    "model_revision": [
+      "facebook/contriever",
+      "2bd46a25019aeea091fd42d1f0fd4801675cf699"
+    ],
+    "checksums": {
+      "models/facebook/contriever/config.json": "56dc991b1bc2b4c52208e2c4c88e46b9e4a31a4bbaa335f2319e3dcdb8ed33be",
+      "models/facebook/contriever/pytorch_model.bin": "d0b6e2516913f812360475154323f50e2b1e1da0ce6a435175e08f218784c6fb",
+      "models/facebook/contriever/special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+      "models/facebook/contriever/tokenizer.json": "5fd1c882abbd30517dced455a2c9768945ec726b96727927e4959348d9de550b",
+      "models/facebook/contriever/tokenizer_config.json": "9a8ed9b01c8a56b555dcdc31cd526ba9e488cfc16ee5a101b3ce64af81d34f3d",
+      "models/facebook/contriever/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+    },
+    "dataset_sha256": "fb5413e3b077c62927daab794836991a2fcfa61ceacab57dc679fb02daaff2d9",
+    "release": {
+      "source": "6a92d1ab7a7f8815525e43048f752f59e1d711a9",
+      "n": 470,
+      "value": 0.723404255319149,
+      "difference": 0.00040425531914900503,
+      "within_precision": true,
+      "evidence": "reproduction/long_version_audit.json"
+    },
+    "gpu": {
+      "before_MiB": 24131,
+      "after_MiB": 24131
+    },
+    "artifact_sha256": "478342f7e567ba1c6aa7f38cf512401b1d3100b9840c762a79fd230623a6cc9a"
+  },
+  {
+    "key": "stella",
+    "directions": [
+      "06"
+    ],
+    "method": "Stella V5",
+    "code": "LongMemEval",
+    "paper": "https://arxiv.org/pdf/2410.10813",
+    "locator": "Table 9",
+    "metric": "LongMemEval_M session K=V Recall@5",
+    "target": 0.72,
+    "model": "NovaSearch/stella_en_1.5B_v5 + 1024 维投影",
+    "command": "./launch_embodied.sh v1 reproduce --direction 06 --method stella",
+    "limitation": null,
+    "repository": {
+      "url": "https://github.com/xiaowu0162/LongMemEval",
+      "sha": "9e0b455f4ef0e2ab8f2e582289761153549043fc"
+    },
+    "status": "PENDING",
+    "value": null,
+    "difference": null,
+    "artifact": null
+  },
+  {
+    "key": "memorybank",
+    "directions": [
+      "06"
+    ],
+    "method": "MemoryBank",
+    "code": "MemoryBank-SiliconFriend",
+    "paper": "https://arxiv.org/pdf/2305.10250",
+    "locator": "Table 2",
+    "metric": "英文人工判定检索准确率",
+    "target": 0.809,
+    "model": "SiliconFriend ChatGLM",
+    "command": null,
+    "limitation": "中英文问题可读，缺原始人工评分协议所需评审与完整评测程序。",
+    "repository": {
+      "url": "https://github.com/zhongwanjun/MemoryBank-SiliconFriend",
+      "sha": "cf61c4196e4cfdb0f2b7a0316249fa40312dc3a9"
+    },
+    "status": "BLOCKED",
+    "value": null,
+    "difference": null,
+    "artifact": null
+  },
+  {
+    "key": "ga",
+    "directions": [
+      "06"
+    ],
+    "method": "Generative Agents",
+    "code": "generative_agents",
+    "paper": "https://arxiv.org/pdf/2304.03442",
+    "locator": "Fig. 8",
+    "metric": "Smallville 可信度排序",
+    "target": null,
+    "model": "ChatGPT",
+    "command": "python reverie.py",
+    "limitation": "原始模型服务及真人排序评审不可用。",
+    "repository": {
+      "url": "https://github.com/joonspk-research/generative_agents",
+      "sha": "fe05a71d3e4ed7d10bf68aa4eda6dd995ec070f4"
+    },
+    "status": "BLOCKED",
+    "value": null,
+    "difference": null,
+    "artifact": null
+  },
+  {
+    "key": "questioner",
+    "directions": [
+      "07"
+    ],
+    "method": "RL anytime",
+    "code": "DialFRED",
+    "paper": "https://arxiv.org/pdf/2202.13330",
+    "locator": "Table I",
+    "metric": "DialFRED valid unseen SR (%)",
+    "target": 33.6,
+    "model": "Questioner + E.T.",
+    "command": "python train_eval.py --mode eval",
+    "limitation": "Questioner 对象和 Performer 目录均返回 S3 AccessDenied，E.T. 链接超时。",
+    "repository": {
+      "url": "https://github.com/xfgao/DialFRED",
+      "sha": "40a8d36845b18648549de1d48cccb1628214825b"
+    },
+    "status": "BLOCKED",
+    "value": null,
+    "difference": null,
+    "artifact": null
+  },
+  {
+    "key": "knowno",
+    "directions": [
+      "07",
+      "01"
+    ],
+    "method": "KnowNo",
+    "code": "google-research",
+    "paper": "https://arxiv.org/pdf/2307.01928",
+    "locator": "Table 1",
+    "metric": "真实桌面重排 Task Succ",
+    "target": 0.74,
+    "model": "PaLM 2-L",
+    "command": "KnowNo-TableSim.ipynb",
+    "limitation": "未提供论文设备与 PaLM 2-L。作者 Colab 的模型不同。",
+    "repository": {
+      "url": "https://github.com/google-research/google-research",
+      "sha": "4f8b1d34ffe4f6440b4ed5a14af16b22699e8546"
+    },
+    "status": "BLOCKED",
+    "value": null,
+    "difference": null,
+    "artifact": null
+  },
+  {
+    "key": "entropy",
+    "directions": [
+      "07"
+    ],
+    "method": "Max-Entropy",
+    "code": "DialFRED",
+    "paper": null,
+    "locator": null,
+    "metric": "DialFRED 问题选择",
+    "target": null,
+    "model": "E.T.",
+    "command": null,
+    "limitation": "计划未给出独立论文锚点，移植需同一 Performer 权重，S3 返回 403。",
+    "repository": {
+      "url": "https://github.com/xfgao/DialFRED",
+      "sha": "40a8d36845b18648549de1d48cccb1628214825b"
+    },
+    "status": "BLOCKED",
+    "value": null,
+    "difference": null,
+    "artifact": null
+  },
+  {
+    "key": "maxmin",
+    "directions": [
+      "10"
+    ],
+    "method": "MaxMin-RLHF",
+    "code": "MaxMinRLHF",
+    "paper": "https://arxiv.org/pdf/2402.08925",
+    "locator": "Table 2",
+    "metric": "P3 平均胜率 (%)",
+    "target": 56.67,
+    "model": "Tulu-2-7B",
+    "command": "jobrrlhf.slurm → GPT4_evaluation.py",
+    "limitation": "官方脚本指定 gpu80 并要求 GPT-4 评审，未调用。PRISM 迁移不替代 P3。",
+    "repository": {
+      "url": "https://github.com/CharlesQ9/MaxMinRLHF",
+      "sha": "c2d4613fd4a2676e4ab1066136061a82e7c494a1"
+    },
+    "status": "BLOCKED",
+    "value": null,
+    "difference": null,
+    "artifact": null
+  },
+  {
+    "key": "singlerm",
+    "directions": [
+      "10"
+    ],
+    "method": "Single-RM RLHF 1:1",
+    "code": "MaxMinRLHF",
+    "paper": "https://arxiv.org/pdf/2402.08925",
+    "locator": "Table 2",
+    "metric": "P3 平均胜率 (%)",
+    "target": 54.24,
+    "model": "Tulu-2-7B",
+    "command": "jobrlhf.slurm → GPT4_evaluation.py",
+    "limitation": "官方脚本指定 gpu80 并要求 GPT-4 评审，未调用。PRISM 迁移不替代 P3。",
+    "repository": {
+      "url": "https://github.com/CharlesQ9/MaxMinRLHF",
+      "sha": "c2d4613fd4a2676e4ab1066136061a82e7c494a1"
+    },
+    "status": "BLOCKED",
+    "value": null,
+    "difference": null,
+    "artifact": null
+  },
+  {
+    "key": "online",
+    "directions": [
+      "10",
+      "03"
+    ],
+    "method": "Online DPO",
+    "code": null,
+    "paper": "https://arxiv.org/pdf/2402.04792",
+    "locator": "Table 2",
+    "metric": "TL;DR 胜率 (%)",
+    "target": 63.74,
+    "model": "PaLM 2-XS",
+    "command": null,
+    "limitation": "缺论文 PaLM 系列训练和反馈模型。",
+    "repository": null,
+    "status": "BLOCKED",
+    "value": null,
+    "difference": null,
+    "artifact": null
+  },
+  {
+    "key": "hybrid",
+    "directions": [
+      "05"
+    ],
+    "method": "Hybrid",
+    "code": "watch_and_help",
+    "paper": "https://arxiv.org/pdf/2010.09890",
+    "locator": "Fig. 5",
+    "metric": "Watch-And-Help 成功率与加速",
+    "target": null,
+    "model": "hybrid policy",
+    "command": "sh scripts/download_ckpts.sh",
+    "limitation": "官方 Linux 模拟器、Watch 数据和模型压缩包均返回 HTTP 403。",
+    "repository": {
+      "url": "https://github.com/xavierpuigf/watch_and_help",
+      "sha": "21f5ab7416111d22a2ebc8d0d2427c799d01398a"
+    },
+    "status": "BLOCKED",
+    "value": null,
+    "difference": null,
+    "artifact": null
+  },
+  {
+    "key": "hp",
+    "directions": [
+      "05"
+    ],
+    "method": "Hierarchical Planner",
+    "code": "watch_and_help",
+    "paper": "https://arxiv.org/pdf/2010.09890",
+    "locator": "Fig. 5",
+    "metric": "Watch-And-Help 成功率与加速",
+    "target": null,
+    "model": "HP",
+    "command": null,
+    "limitation": "官方 Linux 模拟器、Watch 数据和模型压缩包均返回 HTTP 403。",
+    "repository": {
+      "url": "https://github.com/xavierpuigf/watch_and_help",
+      "sha": "21f5ab7416111d22a2ebc8d0d2427c799d01398a"
+    },
+    "status": "BLOCKED",
+    "value": null,
+    "difference": null,
+    "artifact": null
+  },
+  {
+    "key": "react",
+    "directions": [
+      "05",
+      "08"
+    ],
+    "method": "ReAct",
+    "code": "ReAct",
+    "paper": "https://arxiv.org/pdf/2210.03629",
+    "locator": "Table 3",
+    "metric": "ALFWorld 六次最佳 SR (%)",
+    "target": 71,
+    "model": "PaLM-540B",
+    "command": "alfworld.ipynb",
+    "limitation": "原版 PaLM 不可用，公开 GPT-3 脚本也需收费调用。",
+    "repository": {
+      "url": "https://github.com/ysymyth/ReAct",
+      "sha": "6bdb3a1fd38b8188fc7ba4102969fe483df8fdc9"
+    },
+    "status": "BLOCKED",
+    "value": null,
+    "difference": null,
+    "artifact": null
+  },
+  {
+    "key": "reflexion",
+    "directions": [
+      "08",
+      "03"
+    ],
+    "method": "Reflexion",
+    "code": "reflexion",
+    "paper": "https://arxiv.org/pdf/2303.11366",
+    "locator": "Fig. 3a",
+    "metric": "ALFWorld 解出任务数 / 134",
+    "target": 130,
+    "model": "ReAct + Reflexion",
+    "command": "cd alfworld_runs && bash run_reflexion.sh",
+    "limitation": "作者日志仅作复算。缺原始闭源推理服务。",
+    "repository": {
+      "url": "https://github.com/noahshinn/reflexion",
+      "sha": "218cf0ef1df84b05ce379dd4a8e47f17766733a0"
+    },
+    "status": "BLOCKED",
+    "value": null,
+    "difference": null,
+    "artifact": null
+  },
+  {
+    "key": "retroformer",
+    "directions": [
+      "08"
+    ],
+    "method": "Retroformer",
+    "code": "Retroformer",
+    "paper": "https://arxiv.org/pdf/2308.02151",
+    "locator": "Table 2",
+    "metric": "ALFWorld GPT-4 r=1 N=1 SR (%)",
+    "target": 95.62,
+    "model": "GPT-4 + LoRA",
+    "command": "experiments/alfworld_runs/run_reflexion.sh",
+    "limitation": "开源回顾模型不能替代 GPT-4 Actor。",
+    "repository": {
+      "url": "https://github.com/weirayao/Retroformer",
+      "sha": "9e4f1b1a38ff399e2858eb80a85dcc3a980db673"
+    },
+    "status": "BLOCKED",
+    "value": null,
+    "difference": null,
+    "artifact": null
+  },
+  {
+    "key": "ppolag",
+    "directions": [
+      "03"
+    ],
+    "method": "PPO-Lagrangian",
+    "code": "safety-starter-agents",
+    "paper": "https://cdn.openai.com/safexp-short.pdf",
+    "locator": "Table 1",
+    "metric": "SG18 平均归一化回报",
+    "target": 0.24,
+    "model": "官方 MLP",
+    "command": "python experiment.py --algo ppo_lagrangian --task goal1 --robot point --seed 0",
+    "limitation": "缺同版 MuJoCo / mujoco_py 运行环境和完整任务对照。",
+    "repository": {
+      "url": "https://github.com/openai/safety-starter-agents",
+      "sha": "4151a283967520ee000f03b3a79bf35262ff3509"
+    },
+    "status": "BLOCKED",
+    "value": null,
+    "difference": null,
+    "artifact": null
+  },
+  {
+    "key": "tent",
+    "directions": [
+      "09"
+    ],
+    "method": "Tent",
+    "code": "tent",
+    "paper": "https://arxiv.org/pdf/2006.10726",
+    "locator": "Table 2",
+    "metric": "CIFAR-10-C severity 5 error (%)",
+    "target": 14.3,
+    "model": "ResNet-26",
+    "command": null,
+    "limitation": "缺 ResNet-26 同版训练权重。作者示例为 WRN-28-10，单列为 ADAPTED。",
+    "repository": {
+      "url": "https://github.com/DequanWang/tent",
+      "sha": "e9e926a668d85244c66a6d5c006efbd2b82e83e8"
+    },
+    "status": "BLOCKED",
+    "value": null,
+    "difference": null,
+    "artifact": null
+  },
+  {
+    "key": "cotta",
+    "directions": [
+      "09"
+    ],
+    "method": "CoTTA",
+    "code": "cotta",
+    "paper": "https://arxiv.org/pdf/2203.13591",
+    "locator": "Table 2",
+    "metric": "CIFAR-10-C 连续平均误差 (%)",
+    "target": 16.2,
+    "model": "WRN-28",
+    "command": "./launch_embodied.sh v1 reproduce --direction 09 --method cotta",
+    "limitation": null,
+    "repository": {
+      "url": "https://github.com/qinenergy/cotta",
+      "sha": "c212a204b32be4005092e4323105a24a29ad2952"
+    },
+    "status": "PENDING",
+    "value": null,
+    "difference": null,
+    "artifact": null,
+    "spread": 0.1,
+    "dataset_sha256": "c72763e101c723b7c507b96205f7e938912a5d587376173b825850cf3cb876a7",
+    "checksums": {
+      "Standard.pt": "6ed1c75dad63e8ebdbef365020dd1a7eee5e79cf8a1438bd3bdc3b9c7aab3d44"
+    }
+  },
+  {
+    "key": "eata",
+    "directions": [
+      "09"
+    ],
+    "method": "EATA",
+    "code": "EATA",
+    "paper": "https://arxiv.org/pdf/2204.02610",
+    "locator": "Table 2",
+    "metric": "ImageNet-C Gaussian error (%)",
+    "target": 65.0,
+    "model": "ResNet-50 BN",
+    "command": "python main.py --algorithm eata",
+    "limitation": "缺 ImageNet 验证集及完整 ImageNet-C。",
+    "repository": {
+      "url": "https://github.com/mr-eggplant/EATA",
+      "sha": "f739b3668cc7617e9b9f1979c1a358497a3472c3"
+    },
+    "status": "BLOCKED",
+    "value": null,
+    "difference": null,
+    "artifact": null
+  },
+  {
+    "key": "sar",
+    "directions": [
+      "09"
+    ],
+    "method": "SAR",
+    "code": "SAR",
+    "paper": "https://arxiv.org/pdf/2302.12400",
+    "locator": "Table 2",
+    "metric": "ImageNet-C 在线混合平均准确率 (%)",
+    "target": 37.2,
+    "model": "ResNet-50 GN",
+    "command": null,
+    "limitation": "缺完整 ImageNet-C 及论文权重。",
+    "repository": {
+      "url": "https://github.com/mr-eggplant/SAR",
+      "sha": "20f6e24b17525f34503510afccedc0629b67b7c4"
+    },
+    "status": "BLOCKED",
+    "value": null,
+    "difference": null,
+    "artifact": null
+  },
+  {
+    "key": "aci",
+    "directions": [
+      "01"
+    ],
+    "method": "ACI",
+    "code": "AdaptiveConformal",
+    "paper": "https://arxiv.org/pdf/2106.00170",
+    "locator": "Fig. 2",
+    "metric": "原始分县顺序预测",
+    "target": null,
+    "model": "quantreg",
+    "command": "ACCode.R runElectionNightPred",
+    "limitation": "仓库只含函数和说明，未附原始有序输入和划分。",
+    "repository": {
+      "url": "https://github.com/isgibbs/AdaptiveConformal",
+      "sha": "b7fff0cbd2d3a1e954bc9c426327e355a402d2cd"
+    },
+    "status": "BLOCKED",
+    "value": null,
+    "difference": null,
+    "artifact": null
+  },
+  {
+    "key": "introplan",
+    "directions": [
+      "01"
+    ],
+    "method": "IntroPlan Conformal",
+    "code": "IntroPlan",
+    "paper": "https://arxiv.org/pdf/2402.06529",
+    "locator": "Table 1",
+    "metric": "Safe Mobile Manipulation SR (%)",
+    "target": 87.5,
+    "model": "GPT-4",
+    "command": null,
+    "limitation": "缺原始 GPT-4 及当时的 logit_bias 行为，作者 Llama 版单列。",
+    "repository": {
+      "url": "https://github.com/kevinliang888/IntroPlan",
+      "sha": "443075e14bdda0dc97b67fed1f7bae0a14918d5f"
+    },
+    "status": "BLOCKED",
+    "value": null,
+    "difference": null,
+    "artifact": null
+  },
+  {
+    "key": "small",
+    "directions": [
+      "10"
+    ],
+    "method": "MaxMin-RLHF GPT-2",
+    "code": "MaxMinRLHF",
+    "paper": "https://arxiv.org/pdf/2402.08925",
+    "locator": "Fig. 5",
+    "metric": "IMDb 情感与简洁度联合偏好",
+    "target": null,
+    "model": "GPT-2",
+    "command": null,
+    "limitation": "官方仓库提供 Tulu 训练脚本，未发现论文小模型的原始数据生成和评测入口。",
+    "repository": {
+      "url": "https://github.com/CharlesQ9/MaxMinRLHF",
+      "sha": "c2d4613fd4a2676e4ab1066136061a82e7c494a1"
+    },
+    "status": "BLOCKED",
+    "value": null,
+    "difference": null,
+    "artifact": null
+  }
+]

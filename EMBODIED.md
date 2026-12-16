@@ -1,6 +1,6 @@
 # 具身交互单卡实验
 
-[汇总与证据](SUMMARY_REPORT.md) · [运行入口](run_pipeline.py) · [统计协议](embodied_shared/experiment.py)
+[汇总与证据](SUMMARY_REPORT_v0.md) · [运行入口](run_pipeline.py) · [统计协议](embodied_shared/experiment.py)
 
 ## 环境和数据
 
