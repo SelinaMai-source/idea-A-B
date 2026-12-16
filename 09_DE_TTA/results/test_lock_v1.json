@@ -1,0 +1,61 @@
+{
+  "design": {
+    "protocol": "controlled-v1",
+    "direction": "09",
+    "folder": "09_DE_TTA",
+    "seeds": [
+      42,
+      123,
+      2026,
+      777,
+      999
+    ],
+    "metric": "accuracy",
+    "sign": 1,
+    "method": "DE-TTA",
+    "baselines": [
+      "Source-Only",
+      "TENT",
+      "CoTTA",
+      "EATA",
+      "SAR"
+    ],
+    "fair": [
+      "Source-Only",
+      "TENT",
+      "CoTTA",
+      "EATA",
+      "SAR"
+    ],
+    "ablations": [
+      "No-Reset",
+      "No-Temporal",
+      "No-Aleatoric"
+    ],
+    "budget": "每条台词一次在线预测，批次至多 32 条，仅适配共享头的归一化参数。评估投票与真实类别不进入在线更新。",
+    "algorithm_code": {
+      "base.py": "134e9bd79a2f721d75509ee449e934c04939e8aef72b927cb987c30da29cc47d",
+      "language.py": "e09dfce2d9a672b0f59b538266ea95cb57bf58d3c89c2c9db6ff7777903906ff",
+      "state.py": "110611f0959972071716db5fba538947e321530eaa92c8da0409b11542aa4cb7",
+      "protocol.py": "f95629167593c808b12f8682c0408df9ef0657c139b8ce80189beb07ae37e222",
+      "grids.py": "4197671fd7296a959579a592cf13ab8b2a7edec402a18b8367ba22b973169463",
+      "prepare.py": "2656be8da1955075e2a5acf22575e13033ac7d7e83ef651f3eb60f958a2cb568",
+      "alfred.py": "53e725553b7205e604e0acc7da63a7e93a229cfbc84047ea49cff41986a6a8fc",
+      "d09.py": "83d6cd35226e4206aa33ca25367adf987fdeb8306174a81230b53aba4416ee29",
+      "encoder": "999d42a23a875a06f9e592ec3b90c71dfa30f08fd51fe816d4701603f32b78c7"
+    },
+    "inputs": {
+      "repos/emotionx/2019_Train_Friends.zip": "10c913483f67862c70b78a58e54566d0449f9f221f7a3d64c652763e13755fbb",
+      "../datasets/meld/train.csv": "d2fa2d6529cf03cac2989efec05c9b27d8fd2f4c8fc5974c7ae88aa537fa02db",
+      "../datasets/meld/dev.csv": "2e89c6f8aa182d6f62f8c6331aece905ac7273ca4999660bfb5213e1d0370c1c",
+      "../datasets/meld/test.csv": "8d37103938f7067600839fe29d5a114a6cd1bcdafb75bec101e06464c5006888",
+      "controlled/votes-train.npz": "f5d7eb856561dd7f5e710ddbe46c5ce731bac9d09eaa5b4df2757ce56af71612",
+      "controlled/votes-dev.npz": "29f7055d7dd81a44c03975e0a553d43558ab0a64b79fd0892238d6740f46cd99",
+      "controlled/votes-test.npz": "e83b4a199e7beb79a0b37cda90f637693f707fc6a8d9f9e3c6dcfb01f5075f08"
+    },
+    "qwen_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  },
+  "dev_digest": "82dd5f29e575b401d053235c52c85c77ab9ac841dd7a691fc9b30a80e1d46cda",
+  "selected": "CoTTA",
+  "locked_at": "2026-12-16T09:34:22.401870+00:00"
+}
