@@ -8,7 +8,7 @@
 |---|---|---|---|
 | BM25 | MISMATCH | 0.568019 | 当前作者脚本的 419 题口径未达论文精度。不同分母见下表。 |
 | Contriever | MISMATCH | 0.689737 | 当前作者脚本的 419 题口径未达论文精度。不同分母见下表。 |
-| Stella V5 | PENDING | — | 待运行 |
+| Stella V5 | MISMATCH | 0.670644 | 当前作者脚本的 419 题口径未达论文精度。不同分母见下表。 |
 | MemoryBank | BLOCKED | — | 中英文问题可读，缺原始人工评分协议所需评审与完整评测程序。 |
 | Generative Agents | BLOCKED | — | 原始模型服务及真人排序评审不可用。 |
 

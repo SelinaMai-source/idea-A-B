@@ -1,0 +1,133 @@
+{
+  "source": {
+    "cotta-code": "c212a204b32be4005092e4323105a24a29ad2952",
+    "autoattack-code": "9b264b52bb65c373373727f532865a5551ab9c02"
+  },
+  "config_sha256": "fe6eea6d62d920f929b8518e49d88dd52b31ba43a4a7cd71eb53d742f542a670",
+  "dataset_sha256": "c72763e101c723b7c507b96205f7e938912a5d587376173b825850cf3cb876a7",
+  "model_sha256": "6ed1c75dad63e8ebdbef365020dd1a7eee5e79cf8a1438bd3bdc3b9c7aab3d44",
+  "files": {
+    "gaussian_noise.npy": "269c7f8f1b896cb96cf194814171d0cfc6d73a1546cd718ba629756a906ecaf1",
+    "shot_noise.npy": "645936b5a5cf0b72151289c598b61b59429c917b346256e63d399a8c3a5ed078",
+    "impulse_noise.npy": "9eaebc6e508ebe05382c2631177ca1503f6f3aea68090c509d24506f86b1164f",
+    "defocus_blur.npy": "6140f9954d10d5c606d598ca6e26d5d94a301894e94493035f03182f551b745e",
+    "glass_blur.npy": "ec1586616c585b8f8742dc0003d9bebe07d822ed3c997b6215003d5afd66bdfa",
+    "motion_blur.npy": "34baad18726fabefeb69b5cbedefda41ee7969dbed1562740ef9e1095d5dd954",
+    "zoom_blur.npy": "a3af830b0759addce9ac555f938643f3dcf2b9fef9df7f4479750a568c62006f",
+    "snow.npy": "84d3fdf8b17e18b7657804321dc13dd260ea1151c9bc91e55e13656e5f5410f2",
+    "frost.npy": "8be9ab8d9095b3fb3ebf4dd60f0a83651be115c3ac77c8adc5b3e0d3add5ad8c",
+    "fog.npy": "48f8f040b3aa25850119400ac2afacf72affdaaa3fcdd5daff425e876f996e50",
+    "brightness.npy": "3bb5990e41b0212b62bc0b4385f4f95d68ecb94da627eacba4552381228a17c3",
+    "contrast.npy": "cb5e3765f52a172a380ce8c8c3096b78669d2f01f4f6e958ee30729f680bb9fb",
+    "elastic_transform.npy": "664626e48ed03abec17614d2c7a2cf827bc82778e2319573c73a49a99ca0b21a",
+    "pixelate.npy": "6657f75ac66c907ad8206248bc1f48bef0dac219a1617f4dfd1b15e46ccf5ac7",
+    "jpeg_compression.npy": "60bd735b9bba513df1f22adc460942de6ef03f9e5870340464db1fc7e6331d51",
+    "labels.npy": "e6d972b1238665d8ef54aae5affe8e292dda1eb88a6840bf0f5988cdb649da7b"
+  },
+  "reference": 20.7,
+  "batch": 200,
+  "n_per_condition": 10000,
+  "runner_sha256": "78b184a8e40f40cbce49788c7528ab1ed54e0e955978ebe08a0c99dbe4b74720",
+  "resume_sha256": "75c0a63af41e7e34349a2e30d93e9816c351863fb18cf60f8a23ee4d0a8b5274",
+  "environment": "Python 3.9.7 / torch 1.10.0+cu113 / torchvision 0.11.1+cu113 / numpy 1.19.5",
+  "mean": 20.522666666666666,
+  "sample_std": null,
+  "seconds": 113.78744316205848,
+  "n": 150000,
+  "runs": [
+    {
+      "rows": [
+        {
+          "corruption": "gaussian_noise",
+          "severity": 5,
+          "error_pct": 24.8
+        },
+        {
+          "corruption": "shot_noise",
+          "severity": 5,
+          "error_pct": 20.55
+        },
+        {
+          "corruption": "impulse_noise",
+          "severity": 5,
+          "error_pct": 28.55
+        },
+        {
+          "corruption": "defocus_blur",
+          "severity": 5,
+          "error_pct": 14.51
+        },
+        {
+          "corruption": "glass_blur",
+          "severity": 5,
+          "error_pct": 31.95
+        },
+        {
+          "corruption": "motion_blur",
+          "severity": 5,
+          "error_pct": 17.62
+        },
+        {
+          "corruption": "zoom_blur",
+          "severity": 5,
+          "error_pct": 15.27
+        },
+        {
+          "corruption": "snow",
+          "severity": 5,
+          "error_pct": 19.45
+        },
+        {
+          "corruption": "frost",
+          "severity": 5,
+          "error_pct": 18.08
+        },
+        {
+          "corruption": "fog",
+          "severity": 5,
+          "error_pct": 18.44
+        },
+        {
+          "corruption": "brightness",
+          "severity": 5,
+          "error_pct": 11.61
+        },
+        {
+          "corruption": "contrast",
+          "severity": 5,
+          "error_pct": 14.88
+        },
+        {
+          "corruption": "elastic_transform",
+          "severity": 5,
+          "error_pct": 23.67
+        },
+        {
+          "corruption": "pixelate",
+          "severity": 5,
+          "error_pct": 21.5
+        },
+        {
+          "corruption": "jpeg_compression",
+          "severity": 5,
+          "error_pct": 26.96
+        }
+      ],
+      "mean": 20.522666666666666,
+      "seed": 1,
+      "command": [
+        "/root/autodl-tmp/v1/envs/py39/bin/python",
+        "/root/autodl-tmp/workdir/embodied_shared/v1/cifar_resume.py",
+        "--cfg",
+        "cfgs/cifar10/tent.yaml",
+        "DATA_DIR",
+        "/root/autodl-tmp/v1/data",
+        "CKPT_DIR",
+        "/root/autodl-tmp/v1/models/robustbench",
+        "SAVE_DIR",
+        "/root/autodl-tmp/v1/artifacts/cifar/tent_continual"
+      ],
+      "seconds": 113.78744316205848
+    }
+  ]
+}

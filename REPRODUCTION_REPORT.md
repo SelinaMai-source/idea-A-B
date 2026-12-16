@@ -19,7 +19,7 @@
 | 04 | PPO | [§5](https://arxiv.org/pdf/1707.06347) | 原始连续控制任务 | — | — | — | BLOCKED | Overcooked SP 与 Safety Gym 版本均为迁移，未锁定原论文环境和策略。 |
 | 06 | [BM25](reproduction/long_bm25.json) | [Table 9](https://arxiv.org/pdf/2410.10813) | LongMemEval_M session K=V Recall@5 | 0.634 | 0.568019 | -0.065981 | MISMATCH | 当前作者脚本的 419 题口径未达论文精度。不同分母见下表。 |
 | 06 | [Contriever](reproduction/long_contriever.json) | [Table 9](https://arxiv.org/pdf/2410.10813) | LongMemEval_M session K=V Recall@5 | 0.723 | 0.689737 | -0.033263 | MISMATCH | 当前作者脚本的 419 题口径未达论文精度。不同分母见下表。 |
-| 06 | Stella V5 | [Table 9](https://arxiv.org/pdf/2410.10813) | LongMemEval_M session K=V Recall@5 | 0.720 | — | — | PENDING | — |
+| 06 | [Stella V5](reproduction/long_stella.json) | [Table 9](https://arxiv.org/pdf/2410.10813) | LongMemEval_M session K=V Recall@5 | 0.720 | 0.670644 | -0.049356 | MISMATCH | 当前作者脚本的 419 题口径未达论文精度。不同分母见下表。 |
 | 06 | MemoryBank | [Table 2](https://arxiv.org/pdf/2305.10250) | 英文人工判定检索准确率 | 0.809 | — | — | BLOCKED | 中英文问题可读，缺原始人工评分协议所需评审与完整评测程序。 |
 | 06 | Generative Agents | [Fig. 8](https://arxiv.org/pdf/2304.03442) | Smallville 可信度排序 | — | — | — | BLOCKED | 原始模型服务及真人排序评审不可用。 |
 | 07 | RL anytime | [Table I](https://arxiv.org/pdf/2202.13330) | DialFRED valid unseen SR (%) | 33.6 | — | — | BLOCKED | Questioner 对象和 Performer 目录均返回 S3 AccessDenied，E.T. 链接超时。 |
@@ -36,7 +36,7 @@
 | 08 | Retroformer | [Table 2](https://arxiv.org/pdf/2308.02151) | ALFWorld GPT-4 r=1 N=1 SR (%) | 95.62 | — | — | BLOCKED | 开源回顾模型不能替代 GPT-4 Actor。 |
 | 03 | PPO-Lagrangian | [Table 1](https://cdn.openai.com/safexp-short.pdf) | SG18 平均归一化回报 | 0.24 | — | — | BLOCKED | 缺同版 MuJoCo / mujoco_py 运行环境和完整任务对照。 |
 | 09 | Tent | [Table 2](https://arxiv.org/pdf/2006.10726) | CIFAR-10-C severity 5 error (%) | 14.3 | — | — | BLOCKED | 缺 ResNet-26 同版训练权重。作者示例为 WRN-28-10，单列为 ADAPTED。 |
-| 09 | CoTTA | [Table 2](https://arxiv.org/pdf/2203.13591) | CIFAR-10-C 连续平均误差 (%) | 16.2 ± 0.1 | — | — | PENDING | — |
+| 09 | [CoTTA](reproduction/cifar_cotta.json) | [Table 2](https://arxiv.org/pdf/2203.13591) | CIFAR-10-C 连续平均误差 (%) | 16.2 ± 0.1 | 16.282000 | 0.082000 | CHECKPOINT_VERIFIED | 仅检验最高强度的标准顺序。未进行情绪任务迁移。 |
 | 09 | EATA | [Table 2](https://arxiv.org/pdf/2204.02610) | ImageNet-C Gaussian error (%) | 65.0 | — | — | BLOCKED | 缺 ImageNet 验证集及完整 ImageNet-C。 |
 | 09 | SAR | [Table 2](https://arxiv.org/pdf/2302.12400) | ImageNet-C 在线混合平均准确率 (%) | 37.2 | — | — | BLOCKED | 缺完整 ImageNet-C 及论文权重。 |
 | 01 | ACI | [Fig. 2](https://arxiv.org/pdf/2106.00170) | 原始分县顺序预测 | — | — | — | BLOCKED | 仓库只含函数和说明，未附原始有序输入和划分。 |
@@ -56,6 +56,9 @@
 | Contriever | 官方当前 | 419 | 0.689737 | 0.711307 | 0.801909 | 0.743102 |
 | Contriever | 2024 发布脚本 | 470 | 0.723404 | 0.634123 | 0.823404 | 0.662467 |
 | Contriever | 全量诊断 ADAPTED | 500 | 0.736000 | 0.608337 | 0.834000 | 0.636250 |
+| Stella V5 | 官方当前 | 419 | 0.670644 | 0.692641 | 0.756563 | 0.715999 |
+| Stella V5 | 2024 发布脚本 | 470 | 0.706383 | 0.617482 | 0.782979 | 0.638306 |
+| Stella V5 | 全量诊断 ADAPTED | 500 | 0.720000 | 0.594433 | 0.794000 | 0.614720 |
 
 对 [两版程序逐项复算](reproduction/long_version_audit.json) 时，核对了原始数据、题号、检索目录差异及脚本哈希，并分别运行两版未改动的汇总代码。Contriever 在 2024 版本为 340/470，按三位小数为 0.723，与 Table 9 的 Recall@5 一致。该项历史版本结果独立保留。当前版本为 289/419，仍记为 MISMATCH。按逐题二元命中求均值，419 题无法产生舍入为 0.634 的值，500 题也无法产生 0.723。仅凭表中数字无法推断作者实际采用的全部筛选条件。
 
@@ -76,6 +79,22 @@
 
 ## 开销与执行记录
 
+**CIFAR-10-C 权重复评**
+
+使用 [公开镜像](https://huggingface.co/datasets/torch-uncertainty/CIFAR-C/blob/main/CIFAR-10-C.tar)，核对 [TensorFlow Datasets 原包摘要](https://github.com/tensorflow/datasets/blob/master/tensorflow_datasets/url_checksums/cifar10_corrupted.txt)。作者 [Tent 示例](https://github.com/DequanWang/tent) 每次改变损坏类型或强度都重置。其参照值来自 README。其余为 [CoTTA 表 2](https://arxiv.org/pdf/2203.13591) 的连续顺序。这里报告强度 5 的 15 类宏平均。CoTTA 论文报告五次随机运行的波动，未找到五个编号。此处依计划用 42、123、2026、777、999 分别从源模型开始连续适应。其余脚本保留默认种子 1。对照方法不计入新增的必要基线数。
+
+| 运行 | 总样本量 | 参考误差 % | 实测误差 % | 耗时 s | 状态 |
+|---|---|---|---|---|---|
+| [Tent WRN 示例](reproduction/cifar_tent_wrn.json) | 750000 | 18.6 | 18.580667 | 528.0 | ADAPTED |
+| [Source](reproduction/cifar_source.json) | 150000 | 43.5 | 43.519333 | 70.4 | CHECKPOINT_VERIFIED |
+| [BN](reproduction/cifar_norm.json) | 150000 | 20.4 | 20.436667 | 67.3 | CHECKPOINT_VERIFIED |
+| [Tent continual](reproduction/cifar_tent_continual.json) | 150000 | 20.7 | 20.522667 | 113.8 | MISMATCH |
+| [CoTTA](reproduction/cifar_cotta.json) | 750000 | 16.2 | 16.282000 | 9032.5 | CHECKPOINT_VERIFIED |
+
+[逐类误差图](09_DE_TTA/results/plot_cifar_reproduction_v1.png) 中 CoTTA 的误差棒表示五个种子的样本标准差。
+
 - LOLA-Ex 进程前后空闲显存 24131 / 24131 MiB。使用作者随机初始化的 50 次训练，每次 200 次更新。两人的末步回报先取平均，跨次样本标准差 0.080230。
 - BM25 进程前后空闲显存 24131 / 24131 MiB。检索及评分合计 22.74 秒，PyTorch 峰值分配 0.0 MiB。时间不含数据读取及模型加载。
 - Contriever 进程前后空闲显存 24131 / 24131 MiB。检索及评分合计 1084.43 秒，PyTorch 峰值分配 2884.6 MiB。时间不含数据读取及模型加载。
+- Stella V5 进程前后空闲显存 24131 / 24131 MiB。检索及评分合计 10616.54 秒，PyTorch 峰值分配 15877.8 MiB。时间不含数据读取及模型加载。
+- CoTTA 进程前后空闲显存 24131 / 24131 MiB。五次完整评测的平均误差 16.282000%，样本标准差 0.019206 个百分点。

@@ -7,7 +7,7 @@
 | 原任务基线 | 状态 | 本机指标 | 范围或缺口 |
 |---|---|---|---|
 | Tent | BLOCKED | — | 缺 ResNet-26 同版训练权重。作者示例为 WRN-28-10，单列为 ADAPTED。 |
-| CoTTA | PENDING | — | 待运行 |
+| CoTTA | CHECKPOINT_VERIFIED | 16.282000 | 仅检验最高强度的标准顺序。未进行情绪任务迁移。 |
 | EATA | BLOCKED | — | 缺 ImageNet 验证集及完整 ImageNet-C。 |
 | SAR | BLOCKED | — | 缺完整 ImageNet-C 及论文权重。 |
 

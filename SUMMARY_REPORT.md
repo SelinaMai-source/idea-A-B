@@ -14,5 +14,5 @@
 | [05_A_DOS](05_A_DOS/REPORT_v1.md) | B2 | C → — | 0/3 | BLOCKED | 未运行 | 未验证 | 未评定 |
 | [08_DR_CR](08_DR_CR/REPORT_v1.md) | B3 | C → — | 0/3 | BLOCKED | 未运行 | 未验证 | 未评定 |
 | [03_NG_CVaR_SI](03_NG_CVaR_SI/REPORT_v1.md) | B4 | C → — | 0/3 | BLOCKED | 未运行 | 未验证 | 未评定 |
-| [09_DE_TTA](09_DE_TTA/REPORT_v1.md) | C1 | B → — | 0/4 | BLOCKED | 未运行 | 未验证 | 保留 HARD STOP |
+| [09_DE_TTA](09_DE_TTA/REPORT_v1.md) | C1 | B → — | 1/4 | BLOCKED | 未运行 | 未验证 | 保留 HARD STOP |
 | [01_RA_ACP](01_RA_ACP/REPORT_v1.md) | C2 | B → — | 0/3 | BLOCKED | 未运行 | 未验证 | 保留 HARD STOP |

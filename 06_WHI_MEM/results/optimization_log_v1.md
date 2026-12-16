@@ -8,7 +8,7 @@
 |---|---|---|
 | BM25 | MISMATCH | [实测](../../reproduction/long_bm25.json) |
 | Contriever | MISMATCH | [实测](../../reproduction/long_contriever.json) |
-| Stella V5 | PENDING | 等待完整评测 |
+| Stella V5 | MISMATCH | [实测](../../reproduction/long_stella.json) |
 | MemoryBank | BLOCKED | 中英文问题可读，缺原始人工评分协议所需评审与完整评测程序。 |
 | Generative Agents | BLOCKED | 原始模型服务及真人排序评审不可用。 |
 

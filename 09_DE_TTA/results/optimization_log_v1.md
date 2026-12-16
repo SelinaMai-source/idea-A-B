@@ -7,7 +7,7 @@
 | 方法 | 状态 | 证据或限制 |
 |---|---|---|
 | Tent | BLOCKED | 缺 ResNet-26 同版训练权重。作者示例为 WRN-28-10，单列为 ADAPTED。 |
-| CoTTA | PENDING | 等待完整评测 |
+| CoTTA | CHECKPOINT_VERIFIED | [实测](../../reproduction/cifar_cotta.json) |
 | EATA | BLOCKED | 缺 ImageNet 验证集及完整 ImageNet-C。 |
 | SAR | BLOCKED | 缺完整 ImageNet-C 及论文权重。 |
 
