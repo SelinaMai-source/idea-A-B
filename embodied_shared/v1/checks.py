@@ -142,6 +142,54 @@ def check_crema():
     )
 
 
+def check_prism():
+    root = BASE / "repos/prism-alignment-code/data"
+
+    def rows(name):
+        with (root / (name + ".jsonl")).open() as f:
+            for line in f:
+                yield json.loads(line)
+
+    ids = [r["user_id"] for r in rows("survey")]
+    users = set(ids)
+    conversations = {}
+    for row in rows("conversations"):
+        key = row["conversation_id"]
+        if key in conversations:
+            raise ValueError("Duplicate conversation id")
+        conversations[key] = row["user_id"]
+    utterances = set()
+    scores = Counter()
+    per_user = Counter()
+    foreign_keys = 0
+    for row in rows("utterances"):
+        key = row["utterance_id"]
+        if key in utterances:
+            raise ValueError("Duplicate utterance id")
+        utterances.add(key)
+        per_user[row["user_id"]] += 1
+        scores[row["score"]] += 1
+        foreign_keys += int(conversations.get(row["conversation_id"]) != row["user_id"])
+    return dict(
+        files={
+            key: sha(root / (key + ".jsonl"))
+            for key in ["survey", "conversations", "utterances"]
+        },
+        survey_rows=len(ids),
+        unique_survey_users=len(users),
+        conversations=len(conversations),
+        conversation_users=len(set(conversations.values())),
+        utterance_users=len(per_user),
+        utterances=len(utterances),
+        unlinked_conversations=sum(uid not in users for uid in conversations.values()),
+        unlinked_utterances=foreign_keys,
+        score_histogram={str(k): v for k, v in scores.items()},
+        user_response_count_histogram={
+            str(n): v for n, v in sorted(Counter(per_user.values()).items())
+        },
+    )
+
+
 def collect():
     checks = {}
     for name, function in [
@@ -149,6 +197,7 @@ def collect():
         ("04", check_cook),
         ("06", check_memorybank),
         ("07", check_dialfred),
+        ("10", check_prism),
         ("09", check_crema),
     ]:
         checks[name] = function()

@@ -144,6 +144,86 @@ def plot():
         )
         finish(fig, ROOT / "04_BASC/results/plot_lola_reproduction_v1.png")
 
+    checks = load(EVIDENCE / "checks.json")
+    mm = checks["02"]
+    fig, ax = plt.subplots(figsize=(6.9, 3.1))
+    labels = ["Episode", "Start time", "End time", "Question type", "Answer"]
+    ix = np.arange(len(labels))
+    for offset, group, color, caption in [
+        (
+            -0.18,
+            [mm["representation_alignment"]] * len(labels),
+            teal,
+            "Multimodal representation",
+        ),
+        (
+            0.18,
+            [mm["raw_matches"][field] for field in mm["fields"]],
+            blue,
+            "Raw inference",
+        ),
+    ]:
+        bars = ax.barh(ix + offset, group, height=0.32, color=color, label=caption)
+        ax.bar_label(bars, padding=3, fontsize=8)
+    ax.set_yticks(ix, labels)
+    ax.set_xlim(0, 660)
+    ax.invert_yaxis()
+    ax.set_xlabel("Matching fields in the same row (600 questions)")
+    ax.legend(
+        loc="lower left", bbox_to_anchor=(-0.02, 1.0), ncol=2, frameon=False, fontsize=9
+    )
+    ax.set_title(
+        "MMToM-QA   /   Alignment of released files", weight="bold", loc="left", pad=30
+    )
+    finish(fig, ROOT / "02_CS_BToM/results/plot_alignment_audit_v1.png")
+    fig, ax = plt.subplots(figsize=(6.6, 2.7))
+    checksums = checks["07"]
+    bars = ax.barh(
+        ["Training", "Validation, seen", "Validation, unseen"],
+        [checksums["split"][g] for g in ["train", "valid_seen", "valid_unseen"]],
+        color=[blue, teal, teal],
+        height=0.5,
+    )
+    ax.bar_label(
+        bars, padding=4, labels=[f"{bar.get_width():,}" for bar in bars], fontsize=9
+    )
+    ax.set_xlim(0, 56000)
+    ax.invert_yaxis()
+    ax.set_xlabel("Human question and answer pairs")
+    ax.set_title(
+        "DialFRED   /   Official partition sizes", weight="bold", loc="left", pad=10
+    )
+    finish(fig, ROOT / "07_AW_EVOI/results/plot_split_audit_v1.png")
+    prism = checks["10"]
+    counts = np.array(
+        [
+            int(k)
+            for k, v in prism["user_response_count_histogram"].items()
+            for _ in range(v)
+        ]
+    )
+    fig, ax = plt.subplots(figsize=(6.6, 3.2))
+    ax.hist(
+        counts,
+        bins=np.arange(0, max(counts) + 6, 5),
+        color=blue,
+        edgecolor="white",
+        linewidth=0.7,
+    )
+    ax.axvline(
+        np.median(counts), lw=1.5, color=orange, label=f"Median {np.median(counts):g}"
+    )
+    ax.legend(frameon=False)
+    ax.set_xlabel("Scored responses per participant")
+    ax.set_ylabel("Participants")
+    ax.set_title(
+        f"PRISM   /   Feedback volume across {len(counts):,} participants",
+        weight="bold",
+        loc="left",
+        pad=10,
+    )
+    finish(fig, ROOT / "10_LC_NBA/results/plot_feedback_audit_v1.png")
+
     if (EVIDENCE / "cifar_cotta.json").exists():
         fig, ax = plt.subplots(figsize=(8, 4.4))
         for key, name, color in [

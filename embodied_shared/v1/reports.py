@@ -285,6 +285,19 @@ def reports():
     dial = checks["07"]
     logs = load(EVIDENCE / "reflexion_log_audit.json")
     cre = checks["09"]
+    prism = checks["10"]
+    model = load(EVIDENCE / "qwen_files.json")
+    shards = [v for k, v in model["files"].items() if k.endswith(".safetensors")]
+    if (
+        len(shards) != 5
+        or any(len(v["sha256"]) != 64 for v in shards)
+        or prism["utterances"] != sum(prism["score_histogram"].values())
+        or prism["utterances"]
+        != sum(int(k) * v for k, v in prism["user_response_count_histogram"].items())
+        or prism["utterance_users"]
+        != sum(prism["user_response_count_histogram"].values())
+    ):
+        raise ValueError("Resource audit inconsistent")
     doc = [
         "# 论文复现与资源审计 · 12.12_v1",
         "",
@@ -362,10 +375,12 @@ def reports():
         "",
         "## 阶段检查与作者日志复算",
         "",
-        f"- MMToM-QA 的 {mm['questions']} 题涉及 {mm['episodes']} 个视频。问题与多模态表示在时段、视频、题型和答案上对齐 {mm['representation_alignment']} 题。抽取作者名称替换表后，题干完全一致 {mm['normalized_matches']} 题。inference_raw 按行仅 {mm['raw_matches']['answer']} 个答案一致，不能直接拼接。Python 解析 text_parsing.py 时在第 {mm['parser_error']['line']} 行起的提示语报错。HTTP 后缀 Range 返回 403，HTTPS 的证书主机名不符。未下载完整视频。",
+        f"- [MMToM-QA](02_CS_BToM/results/plot_alignment_audit_v1.png) 的 {mm['questions']} 题涉及 {mm['episodes']} 个视频。问题与多模态表示在时段、视频、题型和答案上对齐 {mm['representation_alignment']} 题。抽取作者名称替换表后，题干完全一致 {mm['normalized_matches']} 题。inference_raw 按行仅 {mm['raw_matches']['answer']} 个答案一致，不能直接拼接。Python 解析 text_parsing.py 时在第 {mm['parser_error']['line']} 行起的提示语报错。HTTP 后缀 Range 返回 403，HTTPS 的证书主机名不符。未下载完整视频。另见 [视频开放问题](https://github.com/chuanyangjin/MMToM-QA/issues/6)。",
+        f"- [{model['model']}](reproduction/qwen_files.json) 的 {len(shards)} 个分片已对照版本 `{model['revision']}` 的 LFS 哈希核验，共 {sum(v['bytes'] for v in shards):,} 字节。没有调用 Qwen 替换原论文模型。",
         f"- Overcooked-AI 在 {len(checks['04']['start_state_action_pairs'])} 个布局的初始状态检查 {sum(checks['04']['start_state_action_pairs'].values())} 组动作。只验证转移接口。COLE 训练分支 cross_evaluation.py 留有多组 TBD，网页模型和 BC 文件夹可读。",
         f"- MemoryBank 英文和中文各核到 {checks['06']['en']['probes']}、{checks['06']['cn']['probes']} 个问题。人工打分未执行。",
-        f"- DialFRED 人工问答按 train、valid_seen、valid_unseen 划分为 {dial['split']['train']}、{dial['split']['valid_seen']}、{dial['split']['valid_unseen']} 行。跨集合重复 (task, trial) 数为 {dial['overlapping_trials']}。S3 对象和目录分别实测 403。",
+        f"- [DialFRED](07_AW_EVOI/results/plot_split_audit_v1.png) 人工问答按 train、valid_seen、valid_unseen 划分为 {dial['split']['train']}、{dial['split']['valid_seen']}、{dial['split']['valid_unseen']} 行。跨集合重复 (task, trial) 数为 {dial['overlapping_trials']}。S3 对象和目录分别实测 403。另见 [权重问题](https://github.com/xfgao/DialFRED/issues/19)。[E.T. 社区备份](https://github.com/alexpashevich/E.T./issues/13) 的 ZIP 目录可读取，仅有通用模型，缺专用权重。",
+        f"- [PRISM](10_LC_NBA/results/plot_feedback_audit_v1.png) 有 {prism['survey_rows']:,} 份问卷，{prism['conversation_users']:,} 人参与 {prism['conversations']:,} 段对话。逐条检查 {prism['utterances']:,} 个评分与对话及用户的关联，未关联对话和评分分别有 {prism['unlinked_conversations']}、{prism['unlinked_utterances']} 条。没有推断家庭关系。",
         f"- [Reflexion 日志](reproduction/reflexion_log_audit.json) 第 12 轮累计解出 {logs[11]['solved']}/134，第 15 轮为 {logs[14]['solved']}/134。后续轮次未用于替换论文轮次。日志复算不算独立复现。",
         f"- CREMA-D 的 {cre['actors']} 位说话人、{cre['clips']} 个片段共 {cre['votes_rows']} 行投票。逐行检查六类票数与总票数，行平均熵 {cre['mean_entropy_bits']:.6f} bit。没有将多种呈现条件拼成单一标签，也未开展迁移实验。",
         "",
@@ -381,7 +396,7 @@ def reports():
         doc += [
             "**CIFAR-10-C 权重复评**",
             "",
-            "使用 [公开镜像](https://huggingface.co/datasets/torch-uncertainty/CIFAR-C/blob/main/CIFAR-10-C.tar)，核对 [TensorFlow Datasets 原包摘要](https://github.com/tensorflow/datasets/blob/master/tensorflow_datasets/url_checksums/cifar10_corrupted.txt)。作者 [Tent 示例](https://github.com/DequanWang/tent) 每次改变损坏类型或强度都重置。其参照值来自 README。其余为 [CoTTA 表 2](https://arxiv.org/pdf/2203.13591) 的连续顺序。这里报告强度 5 的 15 类宏平均。CoTTA 论文报告五次随机训练的波动，未找到五个编号。此处依计划用 42、123、2026、777、999 分别从源模型开始连续适应。其余脚本保留默认种子 1。对照方法不计入新增的必要基线数。",
+            "使用 [公开镜像](https://huggingface.co/datasets/torch-uncertainty/CIFAR-C/blob/main/CIFAR-10-C.tar)，核对 [TensorFlow Datasets 原包摘要](https://github.com/tensorflow/datasets/blob/master/tensorflow_datasets/url_checksums/cifar10_corrupted.txt)。作者 [Tent 示例](https://github.com/DequanWang/tent) 每次改变损坏类型或强度都重置。其参照值来自 README。其余为 [CoTTA 表 2](https://arxiv.org/pdf/2203.13591) 的连续顺序。这里报告强度 5 的 15 类宏平均。CoTTA 论文报告五次随机运行的波动，未找到五个编号。此处依计划用 42、123、2026、777、999 分别从源模型开始连续适应。其余脚本保留默认种子 1。对照方法不计入新增的必要基线数。",
             "",
         ]
         names = dict(
@@ -405,6 +420,11 @@ def reports():
                 for k, v in controls.items()
             ],
         )
+    if "cotta" in controls:
+        doc += [
+            "[逐类误差图](09_DE_TTA/results/plot_cifar_reproduction_v1.png) 中 CoTTA 的误差棒表示五个种子的样本标准差。",
+            "",
+        ]
     measured = [r for r in info if r["artifact"]]
     for r in measured:
         gpu = r["gpu"]

@@ -47,7 +47,9 @@ python -m embodied_shared.v1.download long contriever stella
 
 LOLA 使用 `$BASE/v1/envs/py37/bin/python`，在 `$BASE/v1/repos/lola-code` 检出 [sources.json](sources.json) 记录的 LOLA 版本。可用该解释器将 [LOLA 依赖](lola-requirements.txt) 安装到 `$BASE/v1/envs/tfsupport`。本机把 gym、tensorflow 和其余依赖分别放在 oldgym、tf37、tfsupport 目录，避免改变 v0 的 Python 环境。LOLA 只用 CPU，也遵循同一把锁。
 
-数据检查另需同一仓库锁定表中的 MMToM-QA、overcooked_ai、MemoryBank-SiliconFriend-code、DialFRED-code、reflexion-code 和 CREMA-D-code 目录，以及 gymnasium 1.1.1 和作者发布的三个 Cramped Room 模型参数文件。未提供访问凭据，未请求模型计费接口。
+数据检查另需同一仓库锁定表中的 MMToM-QA、overcooked_ai、MemoryBank-SiliconFriend-code、DialFRED-code、prism-alignment-code、reflexion-code 和 CREMA-D-code 目录，以及 gymnasium 1.1.1 和作者发布的三个 Cramped Room 模型参数文件。PRISM 的 data 目录需包含 survey、conversations 和 utterances 三份 JSONL。仅保留总数、分布和文件摘要。未请求模型计费接口。
+
+若需复查已有的 Qwen2.5-VL-7B，可在本机运行 `python -m embodied_shared.v1.qwen`。该命令将 `$BASE/models/qwen` 对照 `$BASE/models/metadata.json` 中锁定的仓库与版本逐文件核验。
 
 ## CIFAR-10-C
 

@@ -65,10 +65,12 @@
 
 ## 阶段检查与作者日志复算
 
-- MMToM-QA 的 600 题涉及 134 个视频。问题与多模态表示在时段、视频、题型和答案上对齐 600 题。抽取作者名称替换表后，题干完全一致 478 题。inference_raw 按行仅 300 个答案一致，不能直接拼接。Python 解析 text_parsing.py 时在第 210 行起的提示语报错。HTTP 后缀 Range 返回 403，HTTPS 的证书主机名不符。未下载完整视频。
+- [MMToM-QA](02_CS_BToM/results/plot_alignment_audit_v1.png) 的 600 题涉及 134 个视频。问题与多模态表示在时段、视频、题型和答案上对齐 600 题。抽取作者名称替换表后，题干完全一致 478 题。inference_raw 按行仅 300 个答案一致，不能直接拼接。Python 解析 text_parsing.py 时在第 210 行起的提示语报错。HTTP 后缀 Range 返回 403，HTTPS 的证书主机名不符。未下载完整视频。另见 [视频开放问题](https://github.com/chuanyangjin/MMToM-QA/issues/6)。
+- [Qwen/Qwen2.5-VL-7B-Instruct](reproduction/qwen_files.json) 的 5 个分片已对照版本 `cc594898137f460bfe9f0759e9844b3ce807cfb5` 的 LFS 哈希核验，共 16,584,414,560 字节。没有调用 Qwen 替换原论文模型。
 - Overcooked-AI 在 5 个布局的初始状态检查 180 组动作。只验证转移接口。COLE 训练分支 cross_evaluation.py 留有多组 TBD，网页模型和 BC 文件夹可读。
 - MemoryBank 英文和中文各核到 100、100 个问题。人工打分未执行。
-- DialFRED 人工问答按 train、valid_seen、valid_unseen 划分为 49029、1998、1977 行。跨集合重复 (task, trial) 数为 0。S3 对象和目录分别实测 403。
+- [DialFRED](07_AW_EVOI/results/plot_split_audit_v1.png) 人工问答按 train、valid_seen、valid_unseen 划分为 49029、1998、1977 行。跨集合重复 (task, trial) 数为 0。S3 对象和目录分别实测 403。另见 [权重问题](https://github.com/xfgao/DialFRED/issues/19)。[E.T. 社区备份](https://github.com/alexpashevich/E.T./issues/13) 的 ZIP 目录可读取，仅有通用模型，缺专用权重。
+- [PRISM](10_LC_NBA/results/plot_feedback_audit_v1.png) 有 1,500 份问卷，1,396 人参与 8,011 段对话。逐条检查 68,371 个评分与对话及用户的关联，未关联对话和评分分别有 0、0 条。没有推断家庭关系。
 - [Reflexion 日志](reproduction/reflexion_log_audit.json) 第 12 轮累计解出 130/134，第 15 轮为 134/134。后续轮次未用于替换论文轮次。日志复算不算独立复现。
 - CREMA-D 的 91 位说话人、7442 个片段共 22326 行投票。逐行检查六类票数与总票数，行平均熵 1.042778 bit。没有将多种呈现条件拼成单一标签，也未开展迁移实验。
 
