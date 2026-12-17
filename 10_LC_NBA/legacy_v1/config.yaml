@@ -1,0 +1,54 @@
+id: 10_LC_NBA
+grade: C
+primary: nsw
+sign: 1
+baselines:
+- Online-DPO
+- MaxMin-RLHF
+- Linear-RLHF
+diagnostic: Linear-RLHF
+measure: member_bias
+adverse: 1
+kinds:
+- full
+hypothesis: 相同家庭样本从均衡、如实反馈变为八二频率且间歇夸大，比较偏向高频成员的程度。
+ablation: 取消身份均衡
+disable: identity
+adjustments:
+- 加快安全约束乘子响应
+- 削弱 KL 惩罚对分歧点的拖拽
+params:
+  dual: &id001
+  - 0.3
+  - 0.6
+  - 0.6
+  kl: &id002
+  - 0.05
+  - 0.05
+  - 0.01
+  eps: 0.02
+  steps: 80
+  limit: 0.25
+correction: 原式采用固定 ε。修正版通过成员增益尺度归一化后再加 ε。
+seeds:
+- 42
+- 123
+- 2026
+version: 12.12_v0
+variants:
+  original:
+    corrected: false
+    params:
+      dual: *id001
+      kl: *id002
+      eps: 0.02
+      steps: 80
+      limit: 0.25
+  corrected:
+    corrected: true
+    params:
+      dual: *id001
+      kl: *id002
+      eps: 0.02
+      steps: 80
+      limit: 0.25

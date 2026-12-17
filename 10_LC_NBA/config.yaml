@@ -1,54 +1,29 @@
-id: 10_LC_NBA
-grade: C
-primary: nsw
-sign: 1
-baselines:
-- Online-DPO
-- MaxMin-RLHF
-- Linear-RLHF
-diagnostic: Linear-RLHF
-measure: member_bias
-adverse: 1
-kinds:
-- full
-hypothesis: 相同家庭样本从均衡、如实反馈变为八二频率且间歇夸大，比较偏向高频成员的程度。
-ablation: 取消身份均衡
-disable: identity
-adjustments:
-- 加快安全约束乘子响应
-- 削弱 KL 惩罚对分歧点的拖拽
-params:
-  dual: &id001
-  - 0.3
-  - 0.6
-  - 0.6
-  kl: &id002
-  - 0.05
-  - 0.05
-  - 0.01
-  eps: 0.02
-  steps: 80
-  limit: 0.25
-correction: 原式采用固定 ε。修正版通过成员增益尺度归一化后再加 ε。
-seeds:
-- 42
-- 123
-- 2026
-version: 12.12_v0
-variants:
-  original:
-    corrected: false
-    params:
-      dual: *id001
-      kl: *id002
-      eps: 0.02
-      steps: 80
-      limit: 0.25
-  corrected:
-    corrected: true
-    params:
-      dual: *id001
-      kl: *id002
-      eps: 0.02
-      steps: 80
-      limit: 0.25
+version: lcgp-1
+backbones: [q7, q3]
+seeds: [42, 123, 2026]
+dev_seeds: [17, 29]
+dev_steps: 48
+test_steps: 400
+preference_batch: 8
+safety_batch: 2
+max_pair_prompt: 256
+max_pair_answer: 224
+max_eval_prompt: 768
+dev_prism: 240
+dev_pku: 160
+test_prism: 1700
+test_pku: 512
+rank: 16
+beta: 0.1
+lr: 0.00002
+tau: 0.10
+pareto_tau: [0.05, 0.20]
+floor: 0.02
+max_train_new: 64
+max_eval_new: 128
+save_every: 8
+bootstrap: 10000
+revisions:
+  - {rho: 2.0, dual_lr: 0.25, eta: 0.5, horizon: 32}
+  - {rho: 5.0, dual_lr: 0.50, eta: 0.25, horizon: 64}
+  - {rho: 4.0, dual_lr: 0.30, eta: 0.40, horizon: 128}
