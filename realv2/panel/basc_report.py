@@ -381,6 +381,15 @@ def products(report, out):
     ratios = [x["hvp"] / x["lola"] for x in probe["rows"] if x["lola"] > 1e-10]
     if len(probe["rows"]) != 1800 or np.median(ratios) != c.CONFIG["probe_ratio"]:
         raise ValueError("Calibration changed")
+    archive = out / "archive_f218930"
+    for line in (archive / "SHA256SUMS").read_text().splitlines():
+        expected, name = line.split("  ", 1)
+        if hashlib.sha256((archive / name).read_bytes()).hexdigest() != expected:
+            raise ValueError("Changed archived file " + name)
+    old = read(archive / "metrics_v2.json")
+    metrics["historical_dev"] = {
+        m: {k: old["means"][m][k] for k in c.METRICS} for m in c.METHODS
+    }
     metrics["probe"] = probe["stats"]
     metrics["training"] = {k: v["training"] for k, v in stress.items() if k != "split"}
     return {"metrics": metrics, "ablations": abl, "stress_test": stress}
@@ -540,7 +549,30 @@ def diagnostic_sections(metrics, ablation, stress):
                 )
                 + " |"
             )
-    return [*notes, "\n".join(table)]
+    notes.extend(
+        [
+            "\n".join(table),
+            "### Historical context",
+            "Previously published development means are from [f218930](results/archive_f218930/REPORT.md). The primary budget changed from 1.00 to 0.35 and response estimation changed. Only the contemporary comparisons enter the decision. The table is descriptive.",
+        ]
+    )
+    headings = ["E1 reward", "E1 drift", "E1 soups", "Total reward"]
+    historical = [
+        "| Method | " + " | ".join(name + " · old → new" for name in headings) + " |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for m in (*ABL, "LOLA-DiCE", "LOLA-DiCE-Lag"):
+        old = metrics["historical_dev"][m]
+        current = metrics["dev"]["means"][m]
+        historical.append(
+            f"| {m} | "
+            + " | ".join(
+                f"{old[k]:.3f} → {current[k]:.3f}"
+                for k in ("reward", "drift", "soups", "long_horizon_reward")
+            )
+            + " |"
+        )
+    return [*notes, "\n".join(historical)]
 
 
 def log_text(metrics):
