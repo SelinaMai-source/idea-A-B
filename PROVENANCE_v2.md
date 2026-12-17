@@ -80,3 +80,11 @@ The [ordered protocol](realv2/panel/README.md) identifies adaptations, budgets, 
 ## Resumption from e8ff701
 
 The new launcher follows 04 → 10 → 03 → 05 → 06 → 08. The old rank-8 procedure above is retired. The [61 historical aggregates](reports/v2/previous_runs.json) and final adapter hashes are provided for audit only. The rank-8 archive tree is unchanged. The [new split counts and digests](reports/v2/lcgp_splits.json) and [additional model digests](reports/v2/lcgp_assets.json) describe prepared inputs, without any new test outcomes. The new protocol requires an independent development decision per direction before locked testing. A negative development result is published as such.
+
+## BASC development snapshot
+
+[Round 0](reports/v2/BASC_dev_round0.json) contains all five seeds and 12 methods across the five layouts. BASC-v2 averaged 4.317 sparse reward and 1.065 drift. No-Implicit and No-Barrier had lower drift, at 1.062 and 0.977. Both checks failed. Further development was required before test access. The direction report will retain every decision.
+
+## Storage and handoff
+
+This machine has an explicit one-time cleanup request. Its [retirement check](realv2/retire.py) waits for the whole queue to exit successfully, including publication of negative findings. It requires all six matching reports and verified GitHub HEAD. Failures preserve scratch for restart. The private host inventory, backups, model states and logs stay outside Git. The host keeps a local verified checkout and private compressed records under `/root/icml-recovery/<commit>/` before deleting inventoried scratch and generated run files. Platform databases, network settings and credentials are outside this operation. After retirement, a fresh training run requires rebuilding the inputs and environments.

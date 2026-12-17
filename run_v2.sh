@@ -45,3 +45,7 @@ for stage in 04 10 03 05 06 08; do
   done
 done
 stage=finished
+# This host explicitly requested cleanup. No action on a fresh checkout.
+if [[ -s /root/icml-recovery/requested-cleanup-v2.json ]]; then
+  nohup setsid -f /root/miniconda3/bin/python -u realv2/retire.py wait 7>&- 8>&- </dev/null >>/root/icml-recovery/cleanup.log 2>&1
+fi
