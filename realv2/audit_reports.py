@@ -28,6 +28,10 @@ def check(name):
         not series["dev"][-1]["failed"] or "locked" not in series["status"]
     ):
         raise ValueError("Missing negative decision")
+    if stage == "04" and "config" in series:
+        from .panel.basc_report import verify
+
+        return verify(out, series)
     data = series["test"] if tested else series["dev"][-1]["seeds"]
     expected = (
         (17, 29)

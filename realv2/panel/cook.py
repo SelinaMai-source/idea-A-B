@@ -1,26 +1,29 @@
-"""Full 400-step Overcooked episodes. BC from observed human actions. The barrier
-uses loss of partner ingredient and dish work per 100 steps between episode
-halves. Report sparse environment reward and signed drift separately. Compact
-population and opponent-shaping reimplementations use the same network."""
+"""Official Overcooked-AI 2.0.0, six actions, 400 steps. All leaders use the
+same supervised warm start and PPO budget. The human starts from gameplay BC.
+Training shaping decays to zero at 65%. Evaluation and online evaluation-time
+human learning receive sparse reward only. Drift is the decline in partner pot
+additions and dish pickups per 100 steps between halves, a behavioral proxy.
+Each fixed-seat five-episode deployment keeps one adapting partner."""
 
 import ast
 import copy
 import json
-from dataclasses import replace
+from dataclasses import dataclass
 from functools import lru_cache
 
 import numpy as np
 import pandas as pd
 import torch
 import torch.nn.functional as F
-from overcooked_ai_py.mdp.actions import Action
+from overcooked_ai_py.mdp.actions import Action, Direction
 from overcooked_ai_py.mdp.overcooked_env import OvercookedEnv
 from overcooked_ai_py.mdp.overcooked_mdp import OvercookedGridworld, OvercookedState
 from torch import nn
 
-from realv2.core import LAB
+from realv2.core import LAB, read, write
 
-from .common import average, restore, save, seed_all
+from .common import restore, save, seed_all
+from .kitchen import DIM, Kitchen, net, warmup
 
 LAYOUTS = (
     "cramped_room",
@@ -34,11 +37,40 @@ FULL = "BASC-v2"
 BASELINES = ("FCP", "MEP", "COLE", "LOLA-DiCE") + tuple(
     m + "-Lag" for m in ("FCP", "MEP", "COLE", "LOLA-DiCE")
 )
-OPTIONAL = ("Inertia", "Implicit", "Barrier")
-METRICS = {"reward": 1, "drift": -1, "soups": 1, "reward_fast": 1, "reward_slow": 1}
-METRICS.update(
-    {f"{name}/{k}": d for name in LAYOUTS for k, d in (("reward", 1), ("drift", -1))}
-)
+OPTIONAL = ("Implicit", "Barrier")
+METHODS = (FULL, "No-Implicit", "No-Barrier", *BASELINES)
+CONSTRAINED = (FULL, *BASELINES[4:])
+BUDGETS = (0.0, 1.0, 2.0)
+PRIMARY = 1.0
+HORIZON = 5
+METRICS = {
+    "reward": 1,
+    "soups": 1,
+    "drift": -1,
+    "long_horizon_reward": 1,
+    "final_ep_reward": 1,
+    "final_ep_soups": 1,
+    "final_ep_drift": -1,
+}
+CONFIG = {
+    "dev": 72,
+    "test": 144,
+    "anneal": 0.65,
+    "epochs": 3,
+    "lr": 0.00015,
+    "entropy": 0.01,
+    "discount": 0.99,
+    "gae": 0.95,
+    "clip": 0.2,
+    "lag_rate": 0.025,
+    "lag_max": 0.5,
+    "neumann": 8,
+    "horizon": HORIZON,
+    "budgets": list(BUDGETS),
+    "primary": PRIMARY,
+    "dev_pairs": 1,
+    "test_pairs": 2,
+}
 LOGS = LAB / "src/overcooked/src/human_aware_rl/static/human_data/cleaned"
 
 
@@ -74,12 +106,6 @@ def examples(mdp, name):
             raise ValueError("incomplete human log")
         save(path, (torch.from_numpy(np.vstack(x)), torch.tensor(y).flatten()))
     return restore(path)
-
-
-def net(n):
-    return nn.Sequential(
-        nn.Linear(n, 128), nn.ReLU(), nn.Linear(128, 64), nn.ReLU(), nn.Linear(64, 6)
-    )
 
 
 def clone(job, mdp, name):
@@ -151,118 +177,201 @@ def adapt(human, anchor, kind, rho, x, a, reward, own, robot, next_x, done):
     update(human, loss, 0.02 * rho)
 
 
-def episode(mdp, robot, partner, seed, kind=None, rho=0.0, seat=0):
-    seed_all(seed)
-    env = OvercookedEnv.from_mdp(mdp, horizon=400, info_level=0)
-    human = copy.deepcopy(partner)
-    obs, act, rs, shaped, work = [], [], [], [], []
-    roles = [seat, 1 - seat]
+def shaping(t, total):
+    return max(0.0, 1 - t / (CONFIG["anneal"] * (total - 1)))
+
+
+def human_input(kit, state, i):
+    # Single-view equivalent of the official 26-map lossless encoding. Check
+    # against upstream at actual rollout start and in the integration test.
+    mdp = kit.mdp
+    if not hasattr(kit, "static"):
+        kit.static = (
+            encode(mdp, mdp.get_standard_start_state())[0]
+            .reshape(*mdp.shape, 26)
+            .copy()
+        )
+        kit.static[:, :, :10] = 0
+        kit.pots = set(mdp.get_pot_locations())
+    z = kit.static.copy()
+    if state.timestep > 360:
+        z[:, :, 25] = 1
+    for j in (0, 1):
+        a = state.players[i ^ j]
+        cell = z[a.position]
+        cell[j] = 1
+        cell[2 + 4 * j + Direction.DIRECTION_TO_INDEX[a.orientation]] = 1
+    for o in state.all_objects_list:
+        cell = z[o.position]
+        if o.name == "soup":
+            pot = o.position in kit.pots
+            ix = 16 if pot and o.is_idle else 18
+            cell[ix] += o.ingredients.count("onion")
+            cell[ix + 1] += o.ingredients.count("tomato")
+            if ix == 18:
+                if pot:
+                    cell[20] += o.cook_time - o._cooking_tick
+                cell[21] += float(not pot or o.is_ready)
+        else:
+            cell[{"dish": 22, "onion": 23, "tomato": 24}[o.name]] += 1
+    return z.ravel()
+
+
+def fast_policy(model):
+    # Pre-extract CPU parameters, with single-thread BLAS, for 400 small forwards.
+    w, b, u, c, v, d = [p.detach().numpy() for p in model.parameters()]
+
+    def logits(x):
+        return v @ np.maximum(0, u @ np.maximum(0, w @ x + b) + c) + d
+
+    return logits
+
+
+def sample(logits, unif):
+    c = np.exp(logits - logits.max()).cumsum()
+    return min(5, int(np.searchsorted(c, unif * c[-1])))
+
+
+@dataclass
+class Trajectory:
+    x: torch.Tensor
+    partner: torch.Tensor
+    actions: torch.Tensor
+    reward: torch.Tensor
+    work: torch.Tensor
+
+
+def episode(
+    kit, robot, partner, seed, kind=None, rho=0.0, seat=0, weight=0.0, human=None
+):
+    env = OvercookedEnv.from_mdp(kit.mdp, horizon=400, info_level=0)
+    if human is None:
+        human = copy.deepcopy(partner) if kind else partner
+    roles = (seat, 1 - seat)
+    bot_fn, h_fn = fast_policy(robot), fast_policy(human)
+    rnd = np.random.default_rng(seed).random((400, 2))
+    x = np.empty((400, DIM), np.float32)
+    h = np.empty((400, human[0].in_features), np.float32)
+    a = np.empty((400, 2), np.int64)
+    r = np.empty(400, np.float32)
+    sparse = 0.0
+    work = np.zeros((400, 2), np.float32)
     for t in range(400):
-        x = torch.from_numpy(encode(mdp, env.state)[roles])
-        with torch.no_grad():
-            logits = torch.stack([robot(x[0]), human(x[1])])
-            a = torch.multinomial(logits.softmax(1), 1).flatten()
-        _, r, done, info = env.step(
-            tuple(Action.ALL_ACTIONS[int(a[idx])] for idx in roles)
+        x[t] = kit.describe(env.state, seat)[0]
+        h[t] = (
+            human_input(kit, env.state, 1 - seat)
+            if kind
+            else kit.describe(env.state, 1 - seat)[0]
         )
-        obs.append(x)
-        act.append(a)
-        rs.append(float(r))
-        shaped.append(sum(info["shaped_r_by_agent"]))
-        work.append(
-            [
-                sum(
-                    bool(env.game_stats[k][i]) and env.game_stats[k][i][-1] == t
-                    for k in ("potting_onion", "potting_tomato", "dish_pickup")
-                )
-                for i in roles
-            ]
+        if t == 0 and kind and not hasattr(kit, "checked"):
+            np.testing.assert_array_equal(h[t], encode(kit.mdp, env.state)[1 - seat])
+            kit.checked = True
+        a[t] = (sample(bot_fn(x[t]), rnd[t, 0]), sample(h_fn(h[t]), rnd[t, 1]))
+        _, reward, done, info = env.step(
+            tuple(Action.ALL_ACTIONS[a[t, i]] for i in roles)
         )
+        sparse += float(reward)
+        r[t] = reward + weight * sum(info["shaped_r_by_agent"])
+        for j, i in enumerate(roles):
+            work[t, j] = sum(
+                bool(env.game_stats[k][i]) and env.game_stats[k][i][-1] == t
+                for k in ("potting_onion", "potting_tomato", "dish_pickup")
+            )
         if kind and (t + 1) % 40 == 0:
-            w = torch.tensor(work[-40:], dtype=torch.float32)
+            sl = slice(t - 39, t + 1)
             adapt(
                 human,
                 partner,
                 kind,
                 rho,
-                torch.stack(obs[-40:])[:, 1],
-                torch.stack(act[-40:])[:, 1],
-                (torch.tensor(rs[-40:]) + 0.25 * torch.tensor(shaped[-40:])) / 20,
-                w[:, 1],
-                w[:, 0],
-                torch.from_numpy(encode(mdp, env.state)[1 - seat]),
+                torch.from_numpy(h[sl]),
+                torch.from_numpy(a[sl, 1]),
+                torch.from_numpy(r[sl]) / 20,
+                torch.from_numpy(work[sl, 1]),
+                torch.from_numpy(work[sl, 0]),
+                torch.from_numpy(human_input(kit, env.state, 1 - seat)),
                 done,
             )
-    assert done and info["episode"]["ep_length"] == 400
-    assert np.isclose(sum(rs), info["episode"]["ep_sparse_r"])
-    w = torch.tensor(work, dtype=torch.float32)
-    drift = float((w[:200, 1].sum() - w[200:, 1].sum()) / 2)
-    stats = {
-        "reward": sum(rs),
-        "drift": drift,
-        "soups": sum(map(len, env.game_stats["soup_delivery"])),
-    }
-    return stats, (
-        torch.stack(obs),
-        torch.stack(act),
-        torch.tensor(rs) + 0.25 * torch.tensor(shaped),
-        w,
+    assert (
+        done
+        and info["episode"]["ep_length"] == 400
+        and np.isclose(sparse, info["episode"]["ep_sparse_r"])
     )
+    stats = {
+        "reward": sparse,
+        "soups": sum(map(len, env.game_stats["soup_delivery"])),
+        "drift": float((work[:200, 1].sum() - work[200:, 1].sum()) / 2),
+    }
+    return stats, Trajectory(*map(torch.from_numpy, (x, h, a, r, work)))
 
 
 def magic(z):
     return (z - z.detach()).exp()
 
 
-def leader_step(bot, human, batch, method, rho, removed, lag, rev):
-    x, a, reward, w = batch
-    rlog = logprob(bot, x[:, 0], a[:, 0])
-    hlog = logprob(human, x[:, 1], a[:, 1])
-    cost = w[:, 1].clone()
+def response_term(bot, human, batch, utility, lola):
+    # Estimate the local response at the anchor using real joint trajectories.
+    rlog = logprob(bot, batch.x, batch.actions[:, 0])
+    hlog = logprob(human, batch.partner, batch.actions[:, 1])
+    joint = magic((rlog + hlog).view(-1, 20).cumsum(1)).flatten()
+    phi = tuple(human[-1].parameters())
+    leader = torch.autograd.grad(-(joint * utility).mean(), phi, retain_graph=True)
+    follower = torch.autograd.grad(
+        -(joint * batch.reward / 20).mean(), phi, create_graph=True
+    )
+    vec = [u.detach() for u in leader]
+    if lola:
+        response = [0.02 * u for u in vec]
+    else:
+        logits = human(batch.partner)
+        kl = F.kl_div(
+            logits.log_softmax(1), logits.detach().softmax(1), reduction="batchmean"
+        )
+        grad = torch.autograd.grad(kl, phi, create_graph=True)
+        # Conservative step based on the output-layer Fisher trace bound.
+        features = human[:-1](batch.partner).detach()
+        eta = 1.0 / (1.0 + float(features.square().sum(1).mean()))
+        response = [torch.zeros_like(u) for u in vec]
+        for _ in range(CONFIG["neumann"]):
+            hv = torch.autograd.grad(grad, phi, grad_outputs=vec, retain_graph=True)
+            response = [s + eta * u for s, u in zip(response, vec, strict=True)]
+            vec = [u - eta * (v + 0.5 * u) for u, v in zip(vec, hv, strict=True)]
+    return -sum((g * v.detach()).sum() for g, v in zip(follower, response, strict=True))
+
+
+def leader_step(bot, critic, opt, human, batch, method, lag):
+    cost = batch.work[:, 1].clone() * 0.5
     cost[200:] *= -1
-    utility = reward / 20 - lag * cost
-    r_obj = -(rlog * norm(discount(utility))).mean()
-    if method.startswith("LOLA") or (
-        method not in BASELINES and "Implicit" not in removed
-    ):
-        # Truncated DiCE preserves cross derivatives of joint action probabilities.
-        z = (rlog + hlog).view(-1, 20).cumsum(1)
-        joint = magic(z).flatten()
-        h_obj = -(joint * (reward / 20)).mean()
-        phi = tuple(human[-1].parameters())
-        leader_h = torch.autograd.grad(
-            -(joint * utility).mean(), phi, retain_graph=True
-        )
-        follower = torch.autograd.grad(h_obj, phi, create_graph=True)
-        vec = [u.detach() for u in leader_h]
-        if method.startswith("LOLA"):
-            response = [0.02 * u for u in vec]
-        else:
-            # Damped Gauss-Newton curvature of the human policy. Hessian-vector
-            # products are evaluated on actual visited states, never a payoff table.
-            kl = F.kl_div(
-                human(x[:, 1]).log_softmax(1),
-                human(x[:, 1]).detach().softmax(1),
-                reduction="batchmean",
-            )
-            grad = torch.autograd.grad(kl, phi, create_graph=True)
-            eta = 0.01
-            response = [torch.zeros_like(u) for u in vec]
-            for _ in range((4, 8, 12)[rev]):
-                hv = torch.autograd.grad(grad, phi, grad_outputs=vec, retain_graph=True)
-                response = [s + eta * u for s, u in zip(response, vec, strict=True)]
-                vec = [u - eta * (v + 0.5 * u) for u, v in zip(vec, hv, strict=True)]
-            gamma = (0.95, 0.9, 0.8)[rev]
-            scale = 1.0 if "Inertia" in removed else rho / (1 - gamma * (1 - rho))
-            response = [scale * u for u in response]
-        r_obj = r_obj - sum(
-            (g * v.detach()).sum() for g, v in zip(follower, response, strict=True)
-        )
-    update(bot, r_obj, 0.007)
+    utility = batch.reward / 20 - lag * cost
+    x = batch.x
+    a = batch.actions[:, 0]
+    with torch.no_grad():
+        old = logprob(bot, x, a)
+        v = critic(x).flatten()
+        td = utility + CONFIG["discount"] * F.pad(v[1:], (0, 1)) - v
+        adv = discount(td, CONFIG["discount"] * CONFIG["gae"])
+        target = v + adv
+        adv = norm(adv)
+    for _ in range(CONFIG["epochs"]):
+        logits = bot(x)
+        log = logits.log_softmax(1)
+        ratio = (log.gather(1, a[:, None]).flatten() - old).exp()
+        clip = CONFIG["clip"]
+        loss = -torch.minimum(ratio * adv, ratio.clamp(1 - clip, 1 + clip) * adv).mean()
+        loss += CONFIG["entropy"] * (log.exp() * log).sum(1).mean()
+        loss += 0.5 * F.mse_loss(critic(x).flatten(), target)
+        if method in (FULL, "No-Barrier") or method.startswith("LOLA"):
+            loss += response_term(bot, human, batch, utility, method.startswith("LOLA"))
+        opt.zero_grad(set_to_none=True)
+        loss.backward()
+        for model in (bot, critic):
+            nn.utils.clip_grad_norm_(model.parameters(), 0.5, error_if_nonfinite=True)
+        opt.step()
 
 
-def population(job, mdp, layout, base, kind):
-    path = job.base / job.key / job.phase / f"{layout}-{job.seed}-{kind}-pop.pt"
+def population(job, kit, base, kind):
+    layout = kit.mdp.layout_name
+    path = job.folder / layout / f"{kind}-pop.pt"
     if not path.exists():
         pop = []
         for i in range(3):
@@ -274,25 +383,30 @@ def population(job, mdp, layout, base, kind):
             for t in range(12):
                 if t in (0, 6):
                     snapshots.append(copy.deepcopy(policy))
-                _, (x, a, r, _w) = episode(
-                    mdp, policy, policy, job.rng(f"{layout}-pop-{i}-{t}")
+                _, b = episode(
+                    kit,
+                    policy,
+                    policy,
+                    job.rng(f"{layout}-pop-{i}-{t}"),
+                    weight=shaping(t, 12),
                 )
+                r = b.reward
                 if kind == "MEP":
                     with torch.no_grad():
                         prob = torch.stack(
-                            [m(x[:, 0]).softmax(-1) for m in pop + [policy]]
+                            [m(b.x).softmax(-1) for m in pop + [policy]]
                         ).mean(0)
                         r = (
                             r
                             - 0.1
-                            * prob.gather(1, a[:, 0, None])
+                            * prob.gather(1, b.actions[:, 0, None])
                             .flatten()
                             .clamp_min(1e-7)
                             .log()
                         )
                 loss = -sum(
-                    (logprob(policy, x[:, k], a[:, k]) * norm(discount(r))).mean()
-                    for k in (0, 1)
+                    (logprob(policy, x, b.actions[:, k]) * norm(discount(r))).mean()
+                    for k, x in enumerate([b.x, b.partner])
                 )
                 update(policy, loss, 0.01)
             pop.extend(snapshots + [policy] if kind == "FCP" else [policy])
@@ -305,47 +419,57 @@ def population(job, mdp, layout, base, kind):
     return result
 
 
-def train(job, name, mdp, base, method, removed):
+def train(job, kit, base, anchor, method, budget, path):
+    layout = kit.mdp.layout_name
+    total = CONFIG[job.phase]
+    seed_all(job.rng(f"{layout}/critic"))
     bot = copy.deepcopy(base)
-    path = job.folder / name / f"{method}.pt"
-    family = method.removesuffix("-Lag")
-    lagged = method.endswith("-Lag") or (
-        method not in BASELINES and "Barrier" not in removed
+    critic = nn.Sequential(
+        nn.Linear(DIM, 128), nn.Tanh(), nn.Linear(128, 64), nn.Tanh(), nn.Linear(64, 1)
     )
+    opt = torch.optim.Adam(
+        [
+            {"params": bot.parameters(), "lr": CONFIG["lr"]},
+            {"params": critic.parameters(), "lr": 0.001},
+        ]
+    )
+    family = method.removesuffix("-Lag")
     pool = (
-        population(job, mdp, name, base, "MEP" if family == "MEP" else "FCP")
+        population(job, kit, base, "MEP" if family == "MEP" else "FCP")
         if family in ("FCP", "MEP", "COLE")
         else []
     )
     if family == "COLE":
         pool = pool[2::3]
-    total = 60 if job.testing else 24
-    start = 0
     lag = 0.0
+    start = 0
     payoff = np.zeros(len(pool))
+    trace = []
     if path.exists():
-        prior = restore(path)
-        bot.load_state_dict(prior["bot"])
-        start, lag = prior["step"], prior["lag"]
-        payoff = np.array(prior["payoff"])
-        for member in prior["new"]:
-            p = copy.deepcopy(base)
-            p.load_state_dict(member)
-            pool.append(p)
+        ck = restore(path)
+        bot.load_state_dict(ck["bot"])
+        critic.load_state_dict(ck["critic"])
+        opt.load_state_dict(ck["opt"])
+        lag, start, trace = ck["lag"], ck["step"], ck["trace"]
+        payoff = np.asarray(ck["payoff"])
+        for state in ck["members"]:
+            member = copy.deepcopy(base)
+            member.load_state_dict(state)
+            pool.append(member)
     for t in range(start, total):
-        seed = job.rng(f"{name}-train-{t}")
+        seed = job.rng(f"{layout}/train/{t}")
         rho = (0.2, 0.8)[(t // 3) % 2]
         kind = HUMANS[t % 3]
-        partner = base
+        partner = anchor
         if pool:
-            if family == "COLE" and t % 12 == 0:
+            if family == "COLE" and t % 24 == 0:
                 if t:
                     pool.append(copy.deepcopy(bot))
                 game = np.zeros((len(pool), len(pool)))
-                for i, h in enumerate(pool):
-                    for k in range(i, len(pool)):
-                        game[i, k] = game[k, i] = episode(
-                            mdp, h, pool[k], seed + i * 100 + k
+                for i in range(len(pool)):
+                    for j in range(i + 1, len(pool)):
+                        game[i, j] = game[j, i] = episode(
+                            kit, pool[i], pool[j], seed + 100 * i + j
                         )[0]["reward"]
                 np.fill_diagonal(game, -np.inf)
                 payoff = np.bincount(game.argmax(1), minlength=len(pool)).astype(float)
@@ -355,93 +479,158 @@ def train(job, name, mdp, base, method, removed):
             )
             partner = pool[idx] if family != "COLE" or t % 4 else copy.deepcopy(bot)
             kind = None
-        stats, batch = episode(mdp, bot, partner, seed, kind, rho, seat=t % 2)
+        alpha = shaping(t, total)
+        stats, b = episode(kit, bot, partner, seed, kind, rho, (t // 6) % 2, alpha)
         if family == "MEP":
             payoff[idx] = 0.8 * payoff[idx] + 0.2 * stats["reward"]
-        if lagged:
-            lag = max(0.0, lag + 0.05 * (stats["drift"] - 0.25))
-        leader_step(bot, partner, batch, method, rho, removed, lag, job.rev)
-        if (t + 1) % 6 == 0:
+        leader_step(bot, critic, opt, partner, b, method, lag)
+        if method in CONSTRAINED or method == "No-Implicit":
+            lag = float(
+                np.clip(
+                    lag + CONFIG["lag_rate"] * (stats["drift"] - budget),
+                    0,
+                    CONFIG["lag_max"],
+                )
+            )
+        trace.append([stats["reward"], stats["soups"], stats["drift"], alpha, lag])
+        if (t + 1) % 12 == 0 or t + 1 == total:
             save(
                 path,
                 {
                     "step": t + 1,
                     "bot": bot.state_dict(),
+                    "critic": critic.state_dict(),
+                    "opt": opt.state_dict(),
                     "payoff": payoff.tolist(),
-                    "lag": lag,
-                    "new": [p.state_dict() for p in pool[3:]]
+                    "members": [m.state_dict() for m in pool[3:]]
                     if family == "COLE"
                     else [],
+                    "lag": lag,
+                    "trace": trace,
                 },
             )
-    return bot
+    return bot.eval(), trace
 
 
-def run(job):
-    results = {}
-    methods = [FULL, *["No-" + k for k in OPTIONAL if k not in job.removed], *BASELINES]
-    for layout in LAYOUTS:
-        mdp = OvercookedGridworld.from_layout_name(layout)
-        base = clone(job, mdp, layout)
-        for method in methods:
-            removed = set(job.removed) | {method.removeprefix("No-")}
-            job.event(layout + "/" + method)
-            # Baseline training and evaluation are invariant across revisions.
-            current = replace(job, rev=0, removed=()) if method in BASELINES else job
-            policy = train(current, layout, mdp, base, method, removed)
-            blocks = []
-            for kind in HUMANS:
-                for rho in (0.2, 0.8):
-                    trials = []
-                    for i in range(6 if job.testing else 2):
-                        label = f"{layout}/{kind}-{rho}-{i}"
-                        trials.append(
-                            current.cached(
-                                method + "/" + label,
-                                lambda mdp=mdp, policy=policy, base=base, label=label, kind=kind, rho=rho, i=i: (
-                                    episode(
-                                        mdp,
-                                        policy,
-                                        base,
-                                        job.rng(label),
-                                        kind,
-                                        rho,
-                                        i % 2,
-                                    )[0]
-                                ),
-                            )
-                        )
-                    blocks.append((kind, rho, average(trials)))
-            results.setdefault(method, []).append((layout, blocks))
-    out = {}
-    for method, layouts in results.items():
-        flat = [v for _, b in layouts for _, _, v in b]
-        row = average(flat)
-        for name, rate in [("slow", 0.2), ("fast", 0.8)]:
-            for k, v in average(
-                v for _, b in layouts for _, r, v in b if r == rate
-            ).items():
-                row[k + "_" + name] = v
-        for name, blocks in layouts:
-            for k, v in average(x for _, _, x in blocks).items():
-                row[name + "/" + k] = v
-            for kind, rate, x in blocks:
-                for k, v in x.items():
-                    row[f"{name}/{kind}/{rate}/{k}"] = v
-        out[method] = row
-    return out
+def deploy(job, kit, bot, anchor, kind, rho, seat, trial):
+    # One deepcopy per chain. A fresh environment does not reset the human.
+    human = copy.deepcopy(anchor)
+    rows = []
+    for e in range(HORIZON):
+        seed = job.rng(f"{kit.mdp.layout_name}/deploy/{kind}/{rho}/{seat}/{trial}/{e}")
+        stats, _ = episode(
+            kit, bot, anchor, seed, kind, rho, seat, weight=0.0, human=human
+        )
+        rows.append(stats)
+    return rows
 
 
-def gate(means, removed):
-    full = means[FULL]
-    failed = []
-    for component in OPTIONAL:
-        if component in removed:
+def specs():
+    for budget in [PRIMARY, *[b for b in BUDGETS if b != PRIMARY]]:
+        for m in METHODS if budget == PRIMARY else CONSTRAINED:
+            yield m, budget
+
+
+def cell(job, layout, method, budget):
+    return job.folder / layout / f"{method}-{budget}"
+
+
+def run_layout(job, layout):
+    if job.testing:
+        from .basc_study import check_lock
+
+        check_lock(job)
+    mdp = OvercookedGridworld.from_layout_name(layout)
+    kit = Kitchen(mdp)
+    anchor = clone(job, mdp, layout)
+    warm = job.folder / layout / "initial.pt"
+    if not warm.exists():
+        save(warm, warmup(layout, job.seed).state_dict())
+    base = net(DIM)
+    base.load_state_dict(restore(warm))
+    for method, budget in specs():
+        folder = cell(job, layout, method, budget)
+        if (folder / "complete.json").exists():
             continue
-        alt = means["No-" + component]
-        good = full["reward"] > alt["reward"] and full["drift"] < alt["drift"]
-        if component == "Inertia":
-            good &= all(full[k] > alt[k] for k in ("reward_fast", "reward_slow"))
-        if not good:
-            failed.append(component)
+        print(job.phase, job.seed, layout, method, budget, flush=True)
+        write(
+            job.folder / layout / "progress.json",
+            {
+                "seed": job.seed,
+                "layout": layout,
+                "method": method,
+                "budget": budget,
+                "phase": job.phase,
+            },
+        )
+        bot, trace = train(job, kit, base, anchor, method, budget, folder / "train.pt")
+        records = {}
+        for kind in HUMANS:
+            for rho in (0.2, 0.8):
+                for seat in (0, 1):
+                    for trial in range(CONFIG[job.phase + "_pairs"]):
+                        label = f"{kind}-{rho}-{seat}-{trial}"
+                        file = folder / (label + ".json")
+                        if not file.exists():
+                            write(
+                                file,
+                                deploy(job, kit, bot, anchor, kind, rho, seat, trial),
+                            )
+                        records[label] = read(file)
+        write(folder / "complete.json", {"records": records, "trace": trace})
+        print(
+            "completed",
+            job.seed,
+            layout,
+            method,
+            budget,
+            "soups",
+            np.mean([v[0]["soups"] for v in records.values()]),
+            flush=True,
+        )
+
+
+def gate(means, sweep):
+    """Predeclared dev decision, including a drift-matched envelope comparison."""
+    failed = []
+    full = means[FULL]
+    implicit = means["No-Barrier"]
+    for layout in LAYOUTS[:4]:
+        if full[layout + "/soups"] <= 0.6:
+            failed.append("skill/" + layout)
+    for other in ("No-Implicit", *BASELINES[:4]):
+        for k in ("reward", "soups"):
+            if implicit[k] <= means[other][k]:
+                failed.append("mechanism/" + other + "/" + k)
+    if full["drift"] > PRIMARY:
+        failed.append("primary drift budget")
+    for other in BASELINES[4:]:
+        if (
+            means[other]["drift"] <= PRIMARY
+            and full["reward"] <= means[other]["reward"]
+        ):
+            failed.append("primary feasible reward/" + other)
+        # Require each competing point to be weakly dominated, with a strict
+        # improvement somewhere against that baseline. No extrapolation.
+        strict = False
+        for target in sweep[other].values():
+            margin = [
+                p
+                for p in sweep[FULL].values()
+                if p["drift"] <= target["drift"] and p["reward"] >= target["reward"]
+            ]
+            if not margin:
+                failed.append("frontier/" + other)
+                break
+            strict |= any(
+                p["drift"] < target["drift"] or p["reward"] > target["reward"]
+                for p in margin
+            )
+        else:
+            if not strict:
+                failed.append("frontier tie/" + other)
+    for other in ("No-Barrier", *BASELINES[4:]):
+        for k in ("long_horizon_reward", "final_ep_soups", "final_ep_drift"):
+            if METRICS[k] * (full[k] - means[other][k]) <= 0:
+                failed.append("persistent/" + other + "/" + k)
     return failed

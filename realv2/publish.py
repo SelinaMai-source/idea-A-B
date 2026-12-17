@@ -138,6 +138,10 @@ def document(stage, obj):
 
 
 def render(stage, report, root=ROOT):
+    if stage == "04" and "config" in report:
+        from .panel.basc_report import render_basc
+
+        return render_basc(report, root)
     import matplotlib
 
     matplotlib.use("Agg")
@@ -285,6 +289,13 @@ def publish_report(stage, report):
     paths = [str(f.relative_to(ROOT)) for f in files]
     git("add", "--", *paths)
     if git("diff", "--cached", "--name-only", "--", *paths):
+        message = f"feat(v2): ICML 2027 real-benchmark & algo redesign for {direction} ({report['status']})"
+        if stage == "04" and "config" in report:
+            message = (
+                "feat(v2): fix under-training & Barrier gate, unlock 5-seed Overcooked-AI test for 04_BASC"
+                if "test" in report
+                else "feat(v2): fix under-training & Barrier gate for 04_BASC (negative dev, test locked)"
+            )
         git(
             "-c",
             "user.name=Codex",
@@ -293,7 +304,7 @@ def publish_report(stage, report):
             "commit",
             "--only",
             "-m",
-            f"feat(v2): ICML 2027 real-benchmark & algo redesign for {direction} ({report['status']})",
+            message,
             "--",
             *paths,
         )

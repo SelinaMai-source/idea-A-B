@@ -119,6 +119,16 @@ def check():
                 "plot_stress_v2.png",
             ]
         ]
+        if k == "04" and "config" in read(report):
+            paths.extend(
+                out / filename
+                for filename in (
+                    "episodes_v2.csv",
+                    "training_v2.csv",
+                    "plot_pareto_v2.png",
+                    "plot_long_horizon_v2.png",
+                )
+            )
         paths.append(ROOT / name / "REPORT.md")
         if k in ("10", "08"):
             paths.append(out / "qualitative_examples_v2.json")

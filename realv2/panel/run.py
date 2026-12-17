@@ -1,12 +1,12 @@
 """Isolate seeds, lock test, and publish aggregates."""
 
 import dataclasses
-from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import importlib
 import json
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from realv2.core import LAB, ROOT, SEEDS, digest, read, write
@@ -38,6 +38,8 @@ def fingerprint(stage):
     files.extend(
         [ROOT / "reports/v2/panel_inputs.json", src.parent / "setup/panel_audit.py"]
     )
+    if stage == "04":
+        files.extend([src / "kitchen.py", src / "basc_study.py"])
     if stage == "03":
         files.append(src / "physics.py")
     if stage == "05":
@@ -113,6 +115,10 @@ def publish(stage, report):
 
 
 def run(stage):
+    if stage == "04":
+        from .basc_study import run_study
+
+        return run_study()
     base = LAB / "runs" / stage
     if (base / "done.json").exists():
         if (
@@ -159,13 +165,6 @@ def run(stage):
             if removed:
                 break
             removed = sorted(set(failed) & set(alg.OPTIONAL))
-            if stage == "04" and "Inertia" in removed:
-                # Check the prespecified two-component reduction exactly once.
-                removed = ["Inertia"]
-            if stage == "04" and removed != ["Inertia"]:
-                # Inertia multiplies the implicit term. Removing the latter
-                # would leave no Stackelberg sensitivity to validate.
-                break
             if not removed or set(removed) == set(alg.OPTIONAL):
                 break
     if failed:

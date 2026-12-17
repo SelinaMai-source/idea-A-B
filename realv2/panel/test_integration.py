@@ -8,7 +8,7 @@ from unittest.mock import patch
 import numpy as np
 import torch
 
-from realv2.core import LAB, chat, digest, read, tokenizer, write
+from realv2.core import LAB, chat, digest, tokenizer, write
 
 from . import cook, memory, reflection, risk, run, stop
 from .common import Job, seed_all
@@ -24,10 +24,44 @@ class Interfaces(unittest.TestCase):
             x, y = cook.examples(mdp, name)
             self.assertEqual(y.unique().tolist(), list(range(6)))
             self.assertEqual(x.shape[0], y.shape[0])
-            bot, human = cook.net(x.size(1)), cook.net(x.size(1))
-            _, batch = cook.episode(mdp, bot, human, 17, cook.HUMANS[i % 3], 0.2, i % 2)
-            self.assertEqual(tuple(batch[1].shape), (400, 2))
-            cook.leader_step(bot, human, batch, cook.FULL, 0.2, [], 0.1, 0)
+            kit = cook.Kitchen(mdp)
+            bot, human = cook.net(cook.DIM), cook.net(x.size(1))
+            import copy
+
+            partner = copy.deepcopy(human)
+            before = [v.clone() for v in partner.parameters()]
+            state = mdp.get_standard_start_state()
+            for seat in (0, 1):
+                np.testing.assert_array_equal(
+                    cook.human_input(kit, state, seat), cook.encode(mdp, state)[seat]
+                )
+            kind = cook.HUMANS[i % 3]
+            with patch.object(cook, "adapt", wraps=cook.adapt) as updates:
+                stats, batch = cook.episode(
+                    kit, bot, human, 17, kind, 0.2, i % 2, human=partner
+                )
+            self.assertEqual(tuple(batch.actions.shape), (400, 2))
+            self.assertEqual(float(batch.reward.sum()), stats["reward"])
+            self.assertEqual(updates.call_count, 10)
+            self.assertTrue(
+                all(call.args[0] is partner for call in updates.call_args_list)
+            )
+            # An untrained PG policy can have zero sparse return and zero gradient.
+            if kind == "dqn" or stats["reward"] > 0:
+                self.assertTrue(
+                    any(
+                        not torch.equal(p, q)
+                        for p, q in zip(partner.parameters(), before)
+                    )
+                )
+            self.assertTrue(
+                all(torch.equal(p, q) for p, q in zip(human.parameters(), before))
+            )
+            critic = torch.nn.Linear(cook.DIM, 1)
+            opt = torch.optim.Adam(
+                [*bot.parameters(), *critic.parameters()], lr=0.00015
+            )
+            cook.leader_step(bot, critic, opt, human, batch, cook.FULL, 0.1)
             self.assertTrue(all(torch.isfinite(p).all() for p in bot.parameters()))
 
     def test_streams_and_dual(self):
@@ -177,20 +211,31 @@ class Interfaces(unittest.TestCase):
             job = Job("04", "dev", 17, 0, (), "probe")
             self.assertEqual(job.cached("test", lambda: 42), 42)
             self.assertEqual(job.cached("test", lambda: self.fail("cache miss")), 42)
-            # Exercise the controller in isolation. No test data or publication.
+            from . import basc_study as study
+
+            key = study.key_for(study.sources())
+            test = study.jobs("test", key)[0]
             with (
-                patch("realv2.setup.panel_audit.main"),
-                patch.object(run, "panel", return_value={}) as panel,
-                patch.object(run, "publish"),
-                patch.object(cook, "gate", return_value=list(cook.OPTIONAL)),
+                patch.object(study, "BASE", job.base),
+                patch.object(study, "LOCK", job.base / "freeze.json"),
             ):
-                run.run("04")
-                self.assertEqual(panel.call_count, 4)
-                self.assertEqual(panel.call_args.args[-1], ["Inertia"])
-                self.assertFalse((job.base / "freeze.json").exists())
-                self.assertEqual(
-                    read(job.base / "done.json")["status"], "negative dev, test locked"
+                with self.assertRaisesRegex(RuntimeError, "locked"):
+                    study.check_lock(test)
+                write(
+                    job.base / "development.json", {"dev": [{"failed": ["mechanism"]}]}
                 )
+                write(study.LOCK, study.decision(study.sources()))
+                with self.assertRaisesRegex(RuntimeError, "gate failed"):
+                    study.check_lock(test)
+                write(job.base / "development.json", {"dev": [{"failed": []}]})
+                with self.assertRaisesRegex(RuntimeError, "locked"):
+                    study.check_lock(test)
+            self.assertEqual(len(set(cook.specs())), 21)
+            for n in [cook.CONFIG["dev"], cook.CONFIG["test"]]:
+                a = [cook.shaping(i, n) for i in range(n)]
+                self.assertEqual(a[0], 1.0)
+                self.assertEqual(a[-1], 0.0)
+                self.assertTrue(0.60 < a.index(0.0) / n < 0.70)
 
     def test_lock(self):
         import json

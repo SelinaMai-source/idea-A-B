@@ -12,6 +12,12 @@ from realv2.panel.cook import BASELINES, HUMANS, LAYOUTS
 
 def main():
     report = read(LAB / "runs/04/development.json")
+    if "config" in report:
+        from realv2.audit_reports import check
+
+        if not check("04_BASC"):
+            raise RuntimeError("Waiting for BASC exports")
+        return
     key = digest(json.dumps(report["sources"], sort_keys=True))[:16]
     dest = ROOT / "reports/v2/basc_dev_episodes.csv"
     tmp = dest.with_suffix(".partial")
