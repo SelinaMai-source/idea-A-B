@@ -1,97 +1,42 @@
-# 04_BASC · 同骨干受控比较
+# 04_BASC · dev
 
-在锁定测试集上，BASC 的 return 为 **1.0297 ± 0.0100**。开发集选定的 LOLA-Ex-Lag 为 0.9591 ± 0.0151。配对差值 0.0706，95% 区间 [0.0626, 0.0786]，Holm 校正 p 为 0.000212。
+negative dev, test locked
 
-## 实验边界
+Full 400-step Overcooked episodes. BC from observed human actions. The barrier
+uses loss of partner ingredient and dish work per 100 steps between episode
+halves. Report sparse environment reward and signed drift separately. Compact
+population and opponent-shaping reimplementations use the same network.
 
-五个 Overcooked-AI 布局中的真实移动与受阻记录用于构建双动作 HRI 协调博弈。指标是宏动作团队收益，不等同于烹饪得分。FCP 从自博弈早中晚策略取样，MEP 最大化种群熵并按回报逆序抽样，COLE 在小型支付图上枚举 Shapley 边际并逆向加权。PPO 使用截断代理更新，LOLA 对对方的一步更新求导。全部为相同标量策略上的迁移实现。每轮所有策略看到相同长度的伙伴动作样本。Lag 与 BASC 共用负担上限及对偶更新。另保留无约束对照，不把其收益当作安全结论。
+Revision 2. Removed components Inertia.
 
-每个布局与代理 40 轮，每轮 32 次伙伴选择。约束上限 0.23。统一二元策略和观测通道。
+Values are arithmetic means across training or decoding seeds. See [per-seed metrics](results/metrics_v2.json) and the [development history](results/optimization_log_v2.md).
 
-主指标等权汇总以下条件中的种子内均值。全部 20 个条件。五个种子依次为 42、123、2026、777、999。方法之间共用同一批输入与环境随机量。给定开发集选择后才解锁测试，报告种子间样本标准差和双侧配对 t 区间。校正族为同一条件下完整方法相对所有预先声明基线和消融的比较，未跨压力条件校正。方差为零时不报告显著性。固定数据的种子变异不能代表新数据集的不确定性。
+| Method | Seeds | reward | drift | reward_slow | reward_fast | soups |
+|---|---|---:|---:|---:|---:|---:|
+| BASC-v2 | 5 | 4.160000 | 0.965000 | 4.206667 | 4.113333 | 0.293333 |
+| COLE | 5 | 3.600000 | 0.996667 | 2.653333 | 4.546667 | 0.276667 |
+| COLE-Lag | 5 | 4.390000 | 1.026667 | 4.853333 | 3.926667 | 0.333333 |
+| FCP | 5 | 4.473333 | 0.981667 | 4.333333 | 4.613333 | 0.333333 |
+| FCP-Lag | 5 | 3.743333 | 1.103333 | 3.520000 | 3.966667 | 0.316667 |
+| LOLA-DiCE | 5 | 3.826667 | 0.976667 | 2.993333 | 4.660000 | 0.286667 |
+| LOLA-DiCE-Lag | 5 | 4.063333 | 1.073333 | 4.066667 | 4.060000 | 0.310000 |
+| MEP | 5 | 5.166667 | 1.068333 | 4.646667 | 5.686667 | 0.350000 |
+| MEP-Lag | 5 | 4.880000 | 1.060000 | 3.840000 | 5.920000 | 0.286667 |
+| No-Barrier | 5 | 5.596667 | 1.013333 | 5.120000 | 6.073333 | 0.320000 |
+| No-Implicit | 5 | 3.836667 | 1.061667 | 4.066667 | 3.606667 | 0.310000 |
 
-## 主比较与组件消融
+Failed checks on this split include Barrier.
 
-| 方法 | 开发集 return | 测试集 return | 完整方法减该项 | 95% 配对区间 | p | Holm p |
-|---|---:|---:|---:|---:|---:|---:|
-| BASC | 1.0343 ± 0.0073 | 1.0297 ± 0.0100 | — | — | — | — |
-| FCP | 0.8318 ± 0.0479 | 0.7871 ± 0.0454 | 0.2426 | [0.1741, 0.3112] | 0.000601 | 0.0024 |
-| MEP | 0.7497 ± 0.0450 | 0.7247 ± 0.0228 | 0.3050 | [0.2647, 0.3453] | 3.04e-05 | 0.000295 |
-| COLE | 0.9507 ± 0.0548 | 0.8603 ± 0.1034 | 0.1694 | [0.0317, 0.3071] | 0.0269 | 0.0537 |
-| Myopic-PPO | 0.8852 ± 0.0242 | 0.8811 ± 0.0236 | 0.1487 | [0.1291, 0.1682] | 2.95e-05 | 0.000295 |
-| LOLA-Ex | 0.9136 ± 0.0147 | 0.9051 ± 0.0249 | 0.1247 | [0.1053, 0.1440] | 5.78e-05 | 0.000321 |
-| FCP-Lag | 0.8686 ± 0.0399 | 0.8401 ± 0.0352 | 0.1897 | [0.1338, 0.2455] | 0.000705 | 0.0024 |
-| MEP-Lag | 0.8026 ± 0.0425 | 0.7831 ± 0.0207 | 0.2466 | [0.2090, 0.2842] | 5.36e-05 | 0.000321 |
-| COLE-Lag | 0.9685 ± 0.0456 | 0.8982 ± 0.0835 | 0.1315 | [0.0189, 0.2442] | 0.0316 | 0.0537 |
-| Myopic-PPO-Lag | 0.9419 ± 0.0181 | 0.9390 ± 0.0158 | 0.0907 | [0.0786, 0.1029] | 3.21e-05 | 0.000295 |
-| LOLA-Ex-Lag | 0.9689 ± 0.0106 | 0.9591 ± 0.0151 | 0.0706 | [0.0626, 0.0786] | 1.63e-05 | 0.000212 |
-| No-Inertia | 1.0774 ± 0.0058 | 1.0761 ± 0.0072 | -0.0464 | [-0.0518, -0.0409] | 1.93e-05 | 0.000232 |
-| No-Response | 0.9419 ± 0.0181 | 0.9390 ± 0.0158 | 0.0907 | [0.0786, 0.1029] | 3.21e-05 | 0.000295 |
-| No-Dual | 0.9893 ± 0.0266 | 0.9870 ± 0.0106 | 0.0427 | [0.0372, 0.0481] | 2.65e-05 | 0.000292 |
+The test set remains closed. Development results are exploratory and include model selection.
 
-均值高于完整方法的消融有 No-Inertia。差值的符号不能单独证明因果机制。
+The first row refers to the reduced design. No benefit is claimed for removed components.
 
-## 压力条件
+On reward, MEP had the best baseline mean of 5.166667. The signed method-minus-baseline difference was -1.006667.
 
-| 条件 | BASC | LOLA-Ex-Lag | 配对差值 |
-|---|---:|---:|---:|
-| cramped_room/proximal | 1.1344 ± 0.0728 | 1.0626 ± 0.0992 | 0.0718 |
-| cramped_room/Q-learning | 1.1267 ± 0.0294 | 1.0868 ± 0.0411 | 0.0399 |
-| cramped_room/fictitious-play | 0.9310 ± 0.0664 | 0.8365 ± 0.0521 | 0.0945 |
-| cramped_room/Qwen | 0.9588 ± 0.0121 | 0.9072 ± 0.0131 | 0.0516 |
-| asymmetric_advantages/proximal | 1.1696 ± 0.0969 | 1.0658 ± 0.1081 | 0.1038 |
-| asymmetric_advantages/Q-learning | 1.1868 ± 0.0268 | 1.1452 ± 0.0426 | 0.0416 |
-| asymmetric_advantages/fictitious-play | 0.9734 ± 0.0552 | 0.8204 ± 0.0924 | 0.1531 |
-| asymmetric_advantages/Qwen | 1.0240 ± 0.0338 | 0.9863 ± 0.0383 | 0.0378 |
-| coordination_ring/proximal | 1.0862 ± 0.0743 | 0.9945 ± 0.1049 | 0.0917 |
-| coordination_ring/Q-learning | 1.1010 ± 0.0243 | 1.0716 ± 0.0344 | 0.0294 |
-| coordination_ring/fictitious-play | 0.8677 ± 0.0250 | 0.7604 ± 0.0550 | 0.1073 |
-| coordination_ring/Qwen | 0.9804 ± 0.0161 | 0.9481 ± 0.0150 | 0.0323 |
-| counter_circuit/proximal | 1.1429 ± 0.0412 | 1.0245 ± 0.1015 | 0.1184 |
-| counter_circuit/Q-learning | 1.1520 ± 0.0331 | 1.1138 ± 0.0453 | 0.0382 |
-| counter_circuit/fictitious-play | 0.9179 ± 0.0617 | 0.7758 ± 0.0666 | 0.1422 |
-| counter_circuit/Qwen | 1.1093 ± 0.0206 | 1.0752 ± 0.0250 | 0.0341 |
-| forced_coordination/proximal | 1.0156 ± 0.0838 | 0.9088 ± 0.1084 | 0.1068 |
-| forced_coordination/Q-learning | 1.0278 ± 0.0182 | 0.9912 ± 0.0204 | 0.0366 |
-| forced_coordination/fictitious-play | 0.8125 ± 0.0325 | 0.7496 ± 0.0237 | 0.0629 |
-| forced_coordination/Qwen | 0.8769 ± 0.0262 | 0.8584 ± 0.0274 | 0.0185 |
+On drift, LOLA-DiCE had the best baseline mean of 0.976667. The signed method-minus-baseline difference was -0.011667.
 
-## 辅助指标
+![Seed estimates](results/plot_main_v2.png)
 
-| 方法 | burden | rho_hat | truncation_error | violation |
-|---|---:|---:|---:|---:|
-| BASC | 0.0584 ± 0.0036 | 0.5158 ± 0.0035 | 0.0066 ± 4.46e-05 | 0.0000 ± 0.0000 |
-| FCP | 0.2661 ± 0.0582 | 0.4958 ± 0.0090 | 0.0063 ± 0.000116 | 0.0993 ± 0.0354 |
-| MEP | 0.3772 ± 0.0547 | 0.4740 ± 0.0059 | 0.0061 ± 7.61e-05 | 0.1728 ± 0.0420 |
-| COLE | 0.2146 ± 0.0997 | 0.5005 ± 0.0142 | 0.0064 ± 0.000182 | 0.0807 ± 0.0486 |
-| Myopic-PPO | 0.2465 ± 0.0290 | 0.5258 ± 0.0035 | 0.0067 ± 4.48e-05 | 0.1304 ± 0.0182 |
-| LOLA-Ex | 0.2120 ± 0.0198 | 0.5258 ± 0.0034 | 0.0067 ± 4.41e-05 | 0.1059 ± 0.0108 |
-| FCP-Lag | 0.1575 ± 0.0256 | 0.4944 ± 0.0110 | 0.0063 ± 0.000141 | 0.0033 ± 0.0020 |
-| MEP-Lag | 0.2113 ± 0.0204 | 0.4733 ± 0.0097 | 0.0061 ± 0.000124 | 0.0172 ± 0.0051 |
-| COLE-Lag | 0.1310 ± 0.0514 | 0.4992 ± 0.0154 | 0.0064 ± 0.000198 | 0.0053 ± 0.0035 |
-| Myopic-PPO-Lag | 0.1003 ± 0.0094 | 0.5171 ± 0.0043 | 0.0066 ± 5.52e-05 | 0.000337 ± 0.000465 |
-| LOLA-Ex-Lag | 0.0892 ± 0.0072 | 0.5172 ± 0.0036 | 0.0066 ± 4.67e-05 | 0.00013 ± 0.00029 |
+![Ablations](results/plot_ablation_v2.png)
 
-### 响应近似与对偶步长
-
-| 参数 | 团队收益 | 超额负担 | 导数误差 |
-|---|---:|---:|---:|
-| K=0 | 1.0004 ± 0.0125 | 0.0000 ± 0.0000 | 0.1035 ± 0.00074 |
-| K=1 | 1.0200 ± 0.0115 | 0.0000 ± 0.0000 | 0.0413 ± 0.000283 |
-| K=2 | 1.0269 ± 0.0107 | 0.0000 ± 0.0000 | 0.0165 ± 0.000112 |
-| K=3 | 1.0297 ± 0.0100 | 0.0000 ± 0.0000 | 0.0066 ± 4.46e-05 |
-| K=5 | 1.0311 ± 0.0101 | 0.0000 ± 0.0000 | 0.0011 ± 6.41e-06 |
-| dual=.1 | 1.0023 ± 0.0072 | 0.0057 ± 0.0033 | 0.0066 ± 4.53e-05 |
-| dual=1 | 1.0408 ± 0.0102 | 0.0000 ± 0.0000 | 0.0066 ± 3.68e-05 |
-
-## 理论与限制
-
-惯性乘子作用在整个响应导数上。若标量响应求解的迭代因子为 q 且 |q|<1，截断到 K 的导数误差等于 |q|^(K+1) 乘精确导数绝对值。此界只针对内部近端模型，Q 学习、虚拟博弈与语言模型没有收缩保证。
-
-本表是共用任务上的迁移评测。原作者实现与历史表格的对照保存在[复现附录](../REPRODUCTION_REPORT.md)。所有条件和种子明细见[主结果](results/metrics_v1.json)、[消融](results/ablations_v1.json)和[压力测试](results/stress_test_v1.json)。
-
-![主比较](results/plot_main_v1.png)
-
-![消融](results/plot_ablation_v1.png)
-
-![压力与效率](results/plot_stress_or_pareto_v1.png)
+![Conditions](results/plot_stress_v2.png)

@@ -96,3 +96,5 @@ The [checkpoint replay](reports/v2/basc_resume.json) used the real cramped-room 
 The [backbone checks](realv2/setup/check_backbones.py) exercised frozen VL text features on gameplay and MELD training records, one legal Qwen-selected action and feedback in a training game, and QA generation on the training text. No benchmark endpoint is inferred from these checks.
 
 [BASC development episodes](reports/v2/basc_dev_episodes.csv) include the official sparse score, soup count, partner work drift, layout, human proxy, response rate, training seed, seat and episode seed. [The export](realv2/setup/basc_trials.py) reconciles every layout aggregate with its twelve paired episodes per training seed. Baselines are stored once and shared across revisions. The second revision had mean reward 4.500 and mean drift 1.032. It exceeded No-Inertia on both response-rate rewards but had higher drift. The prespecified reduced design removes inertia.
+
+- [04_BASC](04_BASC/REPORT.md) · negative dev, test locked · metrics SHA-256 `96db0d17554202d8367b1064faeae770b0c2745c8d407ada5e918cbb88b9cf81`
