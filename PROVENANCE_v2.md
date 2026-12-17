@@ -76,3 +76,7 @@ The [panel manifest](reports/v2/panel_inputs.json) contains Git blob IDs for the
 The [Overcooked installer](realv2/setup/cook.sh) completed under Python 3.10.10 with overcooked-ai 2.0.0, pandas 2.2.3, numpy 1.26.4, gymnasium 1.1.1 and opencv-python 4.11.0.86. The series loads the same pinned source directly in the ML interpreter for sharing PyTorch tensors. Its [isolated dependency path](realv2/setup/game_libraries.sh) supplies gymnasium 1.1.1, pygame 2.6.1, opencv-python-headless 4.11.0.86, ijson 3.4.0, rank-bm25 0.2.2, cloudpickle 3.1.1 and farama-notifications 0.0.4. ALFWorld and MuJoCo run in separate interpreters without this path.
 
 The [ordered protocol](realv2/panel/README.md) identifies adaptations, budgets, estimands and checks. The official LongMemEval rubric is pinned by digest. Local Qwen judgments must be labeled as proxy QA scores. No external API calls are used for grading.
+
+## Resumption from e8ff701
+
+The new launcher follows 04 → 10 → 03 → 05 → 06 → 08. The old rank-8 procedure above is retired. The [61 historical aggregates](reports/v2/previous_runs.json) and final adapter hashes are provided for audit only. The rank-8 archive tree is unchanged. The [new split counts and digests](reports/v2/lcgp_splits.json) and [additional model digests](reports/v2/lcgp_assets.json) describe prepared inputs, without any new test outcomes. The new protocol requires an independent development decision per direction before locked testing. A negative development result is published as such.

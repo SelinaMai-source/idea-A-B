@@ -14,7 +14,7 @@ def seed_all(seed):
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
-    torch.set_num_threads(2)
+    torch.set_num_threads(1)
 
 
 def save(path, obj):
@@ -79,7 +79,7 @@ class Job:
             "task": name,
             "key": self.key,
         }
-        write(self.base / "progress.json", item)
+        write(self.base / f"progress-{self.seed}.json", item)
         print(item, flush=True)
 
     def cached(self, label, fn):

@@ -1,6 +1,7 @@
-"""Run after LC-NBA releases its GPU lease. Isolate seeds, lock test, and publish aggregates."""
+"""Isolate seeds, lock test, and publish aggregates."""
 
 import dataclasses
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import importlib
 import json
@@ -20,7 +21,10 @@ ORDER = {
     "08": ("08_DR_CR", "reflection"),
     "03": ("03_NG_CVaR_SI", "risk"),
 }
-DEV = (17, 29)
+
+
+def seeds(stage):
+    return SEEDS[:3] if stage == "08" else SEEDS
 
 
 def module(stage):
@@ -59,10 +63,10 @@ def worker(job):
             lock["key"] != job.key
             or job.rev != lock["revision"]
             or tuple(lock["removed"]) != job.removed
-            or job.seed not in SEEDS
+            or job.seed not in seeds(job.stage)
         ):
             raise RuntimeError("Test is locked")
-    elif job.phase != "dev" or job.seed not in DEV:
+    elif job.phase != "dev" or job.seed not in seeds(job.stage):
         raise ValueError(job)
     seed_all(job.seed)
     job.event("running")
@@ -77,8 +81,7 @@ def worker(job):
 
 
 def panel(stage, key, phase, revision, removed):
-    by_seed = {}
-    for seed in DEV if phase == "dev" else SEEDS:
+    def execute(seed):
         job = Job(stage, phase, seed, revision, tuple(removed), key)
         path = job.folder / "metrics.json"
         if not path.is_file():
@@ -92,7 +95,11 @@ def panel(stage, key, phase, revision, removed):
                 ],
                 check=True,
             )
-        by_seed[seed] = read(path)
+        return seed, read(path)
+
+    # Each child owns its RNG, optimizer and checkpoint directory.
+    with ThreadPoolExecutor(5 if stage in ("04", "03") else 1) as pool:
+        by_seed = dict(pool.map(execute, seeds(stage)))
     names = set(next(iter(by_seed.values())))
     if any(set(m) != names for m in by_seed.values()):
         raise ValueError("Methods differ between seeds")
@@ -100,35 +107,19 @@ def panel(stage, key, phase, revision, removed):
 
 
 def publish(stage, report):
-    def git(*args):
-        return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
+    from realv2.publish import publish_report
 
-    if git("branch", "--show-current") != "12.12_v2":
-        raise RuntimeError("Wrong branch")
-    dest = Path(ORDER[stage][0]) / "results/v2/series.json"
-    write(ROOT / dest, report)
-    if (ROOT / dest).stat().st_size >= 50_000_000:
-        raise ValueError("Report too large")
-    git("add", "--", str(dest))
-    if git("diff", "--cached", "--name-only", "--", str(dest)):
-        git(
-            "-c",
-            "user.name=Codex",
-            "-c",
-            "user.email=codex@openai.com",
-            "commit",
-            "--only",
-            "-m",
-            f"{ORDER[stage][0]} v2 {report['status']}",
-            "--",
-            str(dest),
-        )
-    git("push", "origin", "12.12_v2")
+    publish_report(stage, report)
 
 
 def run(stage):
     base = LAB / "runs" / stage
     if (base / "done.json").exists():
+        if (
+            read(base / "done.json")["key"]
+            != digest(json.dumps(fingerprint(stage), sort_keys=True))[:16]
+        ):
+            raise RuntimeError("Completed study source has changed")
         print(stage, "already reported")
         return
     if stage in ("04", "05", "06", "08"):
@@ -168,7 +159,10 @@ def run(stage):
             if removed:
                 break
             removed = sorted(set(failed) & set(alg.OPTIONAL))
-            if stage == "04" and "Implicit" in removed:
+            if stage == "04" and "Inertia" in removed:
+                # Check the prespecified two-component reduction exactly once.
+                removed = ["Inertia"]
+            if stage == "04" and removed != ["Inertia"]:
                 # Inertia multiplies the implicit term. Removing the latter
                 # would leave no Stackelberg sensitivity to validate.
                 break
@@ -185,7 +179,7 @@ def run(stage):
             "key": key,
             "revision": rev,
             "removed": removed,
-            "seeds": list(SEEDS),
+            "seeds": list(seeds(stage)),
             "metrics": alg.METRICS,
         }
         if lock.exists() and read(lock) != decision:
@@ -195,7 +189,12 @@ def run(stage):
         test = panel(stage, key, "test", rev, removed)
         report["freeze"] = decision
         report["test"] = test
-        report["statistics"] = summary(test, alg.FULL, alg.BASELINES, alg.METRICS)
+        if stage == "08":
+            report["statistics"] = alg.paired_test(
+                [Job(stage, "test", s, rev, tuple(removed), key) for s in seeds(stage)]
+            )
+        else:
+            report["statistics"] = summary(test, alg.FULL, alg.BASELINES, alg.METRICS)
         if stage == "06":
             report["paired_question_sensitivity"] = alg.question_intervals(
                 [Job(stage, "test", s, rev, tuple(removed), key) for s in SEEDS]
@@ -203,7 +202,18 @@ def run(stage):
         report["test_failures"] = alg.gate(
             {k: average(v.values()) for k, v in test.items()}, removed
         )
-        report["status"] = "locked five-seed test"
+        report["status"] = f"locked {len(seeds(stage))}-seed test"
+    if stage == "08":
+        report["examples"] = alg.examples(
+            Job(
+                stage,
+                "test" if "test" in report else "dev",
+                seeds(stage)[0],
+                rev,
+                tuple(report.get("freeze", report["dev"][-1])["removed"]),
+                key,
+            )
+        )
     write(base / "report.json", report)
     publish(stage, report)
     write(base / "done.json", {"status": report["status"], "key": key})

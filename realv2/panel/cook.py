@@ -6,6 +6,7 @@ population and opponent-shaping reimplementations use the same network."""
 import ast
 import copy
 import json
+from dataclasses import replace
 from functools import lru_cache
 
 import numpy as np
@@ -261,7 +262,7 @@ def leader_step(bot, human, batch, method, rho, removed, lag, rev):
 
 
 def population(job, mdp, layout, base, kind):
-    path = job.base / job.key / f"{layout}-{job.seed}-{kind}-pop.pt"
+    path = job.base / job.key / job.phase / f"{layout}-{job.seed}-{kind}-pop.pt"
     if not path.exists():
         pop = []
         for i in range(3):
@@ -385,7 +386,9 @@ def run(job):
         for method in methods:
             removed = set(job.removed) | {method.removeprefix("No-")}
             job.event(layout + "/" + method)
-            policy = train(job, layout, mdp, base, method, removed)
+            # Baseline training and evaluation are invariant across revisions.
+            current = replace(job, rev=0, removed=()) if method in BASELINES else job
+            policy = train(current, layout, mdp, base, method, removed)
             blocks = []
             for kind in HUMANS:
                 for rho in (0.2, 0.8):
@@ -393,7 +396,7 @@ def run(job):
                     for i in range(6 if job.testing else 2):
                         label = f"{layout}/{kind}-{rho}-{i}"
                         trials.append(
-                            job.cached(
+                            current.cached(
                                 method + "/" + label,
                                 lambda mdp=mdp, policy=policy, base=base, label=label, kind=kind, rho=rho, i=i: (
                                     episode(
@@ -436,12 +439,9 @@ def gate(means, removed):
         if component in removed:
             continue
         alt = means["No-" + component]
-        if component == "Barrier":
-            good = full["drift"] < alt["drift"] and full["reward"] >= alt["reward"]
-        elif component == "Inertia":
-            good = all(full[k] > alt[k] for k in ("reward_fast", "reward_slow"))
-        else:
-            good = full["reward"] > alt["reward"]
+        good = full["reward"] > alt["reward"] and full["drift"] < alt["drift"]
+        if component == "Inertia":
+            good &= all(full[k] > alt[k] for k in ("reward_fast", "reward_slow"))
         if not good:
             failed.append(component)
     return failed
