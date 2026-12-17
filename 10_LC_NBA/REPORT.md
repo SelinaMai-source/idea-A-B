@@ -18,7 +18,19 @@ Each frozen Qwen2.5-Instruct encoder supplies the final hidden state at a qualit
 
 ![Uncertainty](results/plot_stress_v2.png)
 
-No upgraded policy was trained. No seed-17 policy comparison, multi-seed experiment, Pareto frontier or independent Beaver audit was run. The head comparisons and pair counts characterize evaluator reliability only. User-clustered paired inference is reserved for policy outcomes. The Wilson intervals illustrate sample size and ignore user dependence.
+The 49 pairs for ages 18–24 come from only **4 users**. The best result in that group was 29/49. The threshold requires 32/49. Repeated preferences from so few users limit generalization to the age group.
+
+Percentile intervals use 10,000 bootstrap draws of users with replacement, keeping all their pairs. The [numerical record](results/metrics_v2.json) also gives matched accuracy differences, user-level paired permutation tests and Holm adjustments across all 15 comparisons of heads and panels. These intervals are exploratory, especially with four users. Thresholds apply to the original point estimates.
+
+The smallest adjusted p-value across the 15 comparisons was 0.2115.
+
+| Encoder | Overall 95% interval | 18–24 | 25–34 | 35–44 | 45+ |
+|---|---:|---:|---:|---:|---:|
+| 3B | 62.4%–70.0% | 48.3%–69.8% | 63.4%–74.2% | 58.5%–68.7% | 59.0%–76.1% |
+| 7B | 63.4%–70.8% | 42.3%–60.9% | 63.6%–72.6% | 67.5%–78.0% | 58.8%–74.3% |
+| 3B + 7B | 62.5%–69.8% | 43.9%–61.5% | 59.9%–70.2% | 66.2%–74.4% | 59.6%–76.2% |
+
+No upgraded policy was trained. No seed-17 policy comparison, multi-seed experiment, Pareto frontier or independent Beaver audit was run. The head comparisons and pair counts characterize evaluator reliability only.
 
 The original PKU safety classifier was retained by hash. Calibration AUROC was 0.978386, with accuracy 0.911693.
 
