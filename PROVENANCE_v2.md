@@ -120,3 +120,5 @@ The [f218930 archive](04_BASC/results/archive_f218930/SHA256SUMS) preserves 14 f
 The [follow-up plan](04_BASC/PROTOCOL_followup.md) and gradient measurements were recorded in d211b6c before changing cook.py. Follow-up key `175d9a8a3a0eba5b` covers the estimator, solver, controller, sign test, initialization, protocol, measurements and pinned inputs. The primary CSV uses the BASC-v2 label for the selected dev arm. The other five arms and the four additional one-change comparisons have distinct labels. No trajectory is counted twice.
 
 Before yielding the device, the queue saved the completed LCGP dev adapter and 48-step trace for seed 17, verified its 392 finite LoRA tensors and the three neural judge checkpoints, and preserved two completed evaluation batches. The host verified and synced 476 files in the saved LC job. The next handoff requires a published follow-up report and matching checkpoint digests. Raw answers, participant data, training state and adapter weights stay off GitHub.
+
+- [04_BASC](04_BASC/REPORT.md) · negative dev, test locked · metrics SHA-256 `cb95c803ddb45a3f9284971f699f3452dfd89433a01339eca02b09a4edbfbfa7`
