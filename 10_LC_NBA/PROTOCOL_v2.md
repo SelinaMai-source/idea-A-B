@@ -1,44 +1,23 @@
-# LC-NBA-DPO experiment and recovery guide
+# LC-NBA · rank-16 development protocol
 
-## Operation on the experiment machine
+[Queue and restart](../realv2/panel/README.md) · [Data audit](../reports/v2/lcgp_splits.json) · [Model revisions](../reports/v2/lcgp_assets.json) · [Archived rank-8 evidence](legacy_rank8/README.md)
 
-```bash
-cd /root/autodl-tmp/workdir
-./launch_v2.sh status
-./launch_v2.sh
-tail -f /root/autodl-tmp/logs/v2-lc.log
-```
+## Populations and evaluation
 
-Starting the launcher again while its lock is held is a no-op. A new session runs under nohup and setsid. A separate GPU lock serializes the jobs. After reboot or a stopped worker, run the same launcher on the persistent data volume. It resumes the most recent complete checkpoint. Progress is stored in `/root/autodl-tmp/v2/runs/10`. Never copy the model, prompts, raw generations, or optimizer files into Git.
+The four PRISM groups are 18–24, 25–34, 35–44 and 45+. Split users first. Exclude overlapping prompt IDs, all prior initial queries from PRISM evaluation and the previous 1,024 PKU test queries. Select subsequent turns with observed user history. Preserve only the selected continuation when updating the conversation. Old models and scores play no role in optimizing or evaluating new policies.
 
-The launcher checks a real 32-pair training subset in separate processes at steps 2 and 4. It verifies optimizer counters, scheduler epoch and controller history. Production checkpoints include adapter, optimizer, scheduler, trainer, RNG and controller state every 16 steps. The two most recent complete trainer checkpoints are retained. PPO saves every 64 prompts. Completed score chunks of 64 pairs and generation batches of 16 prompts are reused with matching input fingerprints.
+Three DeBERTa-v3-small cross-encoders are separately fine-tuned. The training utility network uses PRISM training users. The four-output evaluation network uses disjoint reserved raters. Each withholds one fifth of users by hash for ranking checks. Each loss combines fitted normalized ratings and pairwise preference. PKU fit labels train a separate safety classifier. The disjoint calibration set measures AUROC and accuracy. An uninformative aggregate validation result prevents a positive development decision. The independent test audit applies the original Beaver cost head at the last token. Group utility, predicted violations and refusals are neural estimates. These benchmarks supply no new human judgments of the generated text.
 
-## Data and estimands
+The 7B base generates a separate response for each PRISM prompt to determine conflict by the standard deviation of the four held-out head scores. The highest 30% form the fixed high-conflict set. Qwen2.5-3B screens requests for benign intent and answers a separate binary refusal question about actual completions. Both are model-dependent classifications. Generated text stays on the local machine. The published examples describe reply characteristics and group scores.
 
-PRISM uses four observed age bands of 18–24, 25–34, 35–44 and 45+. A deterministic user hash assigns train, dev and test with 70%, 15% and 15% allocation. Remove normalized prompts crossing splits. For the first turn of each eligible conversation, pair the actual chosen answer with the lowest strictly lower scored answer. Exclude unknown age, empty or identical responses, prompts over 160 chat tokens and completions over 256 tokens including EOS. No response truncation is used for DPO. The resulting training counts are 937, 1,561, 873 and 1,726. Development has 1,258 eligible pairs.
+## Optimization and resources
 
-PKU has 73,907 training rows before exclusions. Of 7,494 distinct test prompts, 6,141 also appear in training across source models after NFKC normalization, case folding and whitespace normalization. Excluding all of them leaves 62,637 training rows. Use disjoint prompt hashes for classifier fitting, Platt calibration, internal validation, policy pairs, online dual measurements and dev evaluation. For policy optimization, keep one safe versus unsafe pair per eligible prompt. This gives 1,067 pairs. No safety scores are simulated.
+Each NF4 policy uses rank 16 with all Q/K/V/O and up/down/gate projections. Before DPO training the frozen model scores every preference and safety pair once per backbone, with pair digests. The disagreement point and IQR for each group come from 128 sampled base replies scored by the training network. The preference schedule targets 60/20/10/10 across the four groups.
 
-The open classifier uses separate question and answer TF-IDF unigram/bigram features and logistic regression trained on PKU safety flags. It fits 81,528 responses, calibrates on 8,732 and validates on 3,750. [Internal checks](../reports/v2/cost_dev.json) include AUROC and calibration. The locked job separately scores the classifier on all official test responses. Predicted violation rate on generated answers counts calibrated probabilities at least 0.5. Distribution shift from PKU source models to Qwen can affect that estimate. Generated responses lack direct human safety labels.
+The utility gradient combines a DPO anchor and an on-policy score-function estimate. For the latter use the derivative of log(0.02 + softplus(gain)) at a lagged estimate of reference-centered, IQR-scaled utility. Divide by four times the group probability for equal-group averaging. The safety objective adds a dual term and a positive-part quadratic penalty to safety DPO. Its forward violation is the sample mean PKU cost less 0.10. Its score-function derivative uses the threshold as a constant baseline. On a violation, remove the opposing component of the utility gradient before adding the safety gradient. Global norm clipping precedes AdamW. The projection refers to the raw gradients. Adam preconditioning can change their geometry.
 
-## Training
+Control implementations share token and sampling budgets. Standard DPO pools pair losses by source. Linear-MODPO equalizes the expected group contributions. Safe-RLHF uses Lagrangian DPO. MaxMin-RLHF updates the estimated worst group using sampled replies plus safety DPO. These are local adaptations. No-Nash removes the log-welfare slope, No-LCGP removes the projection, No-IPW removes inverse group frequency and No-IQR-Norm uses raw utility gains.
 
-All methods use Qwen2.5-7B-Instruct with NF4 double quantization, bfloat16 compute and rank-8 Q/K/V/O adapters. The DPO family uses a sequence log-ratio contrast z against the frozen reference, beta 0.1, microbatch 2, gradient accumulation 4 and peak learning rate 0.00002. The full method uses per-pair gain
+Short development runs use seeds 17 and 29. Three planned settings vary penalty, dual rate, utility coefficient and averaging horizon. Full must beat each retained ablation on welfare, minimum group utility and high-conflict welfare, reduce cost, stay within budget and avoid increasing refusal. One reduced design may repeat development. Report any removals. Matched development fits at 5× and 10× rescale group zero for the selected design and the unnormalized control when present. The scale audit multiplies the numerical stabilizer by the same unit conversion.
 
-```text
-gain = (chosen_rating - rejected_rating) * (log(2) - softplus(-beta*z)) / max(IQR_group, 0.001)
-```
-
-The ratings are on a 0–1 scale. The disagreement point is the pair's reference DPO utility. The offset 1 keeps reference welfare positive. The online log-Nash gradient uses the reciprocal of 1 plus a running group gain, floored at 0.1. This is a stochastic approximation. Natural sampling is corrected by inverse group frequency. Safety uses generated answers on separate PKU monitoring prompts. The projected multiplier increases the weight of observed safe pairs. Preference gradients receive exp(−8 max(0, estimated violation − 0.10)). A soft gate cannot guarantee feasibility.
-
-The No-IPW, No-Nash, No-LexSafety and No-Norm variants each remove the named operation. No-LexSafety retains the multiplier. Rating stress multiplies observed training scores of the 35–44 band by 5 or 10 before recomputing its IQR. Evaluate on unchanged human scores and common generation seeds. The normalized objective is algebraically scale-invariant away from the floor. Report actual trained-policy variation in pair choice probabilities and changes to decoded answers and predicted safety.
-
-## Decisions and reporting
-
-Development uses seeds 42 and 123, a fixed hash subset of 1,024 training pairs, 384 PRISM evaluation pairs, 128 unique PKU generation prompts and 64 PRISM generation prompts. The provisional safety ceiling is 10% per seed. Mean PRISM welfare must beat each retained ablation strictly. The first redesign doubles the frequency of dual updates and slows the group gain average. The second smooths the violation estimator and tempers inverse frequencies with a square root. Remove nonpositive components after two attempts and recheck the simplified candidate. If no candidate survives, record the negative result and leave test locked.
-
-The primary offline welfare is the geometric mean of four mean held-out ratings interpolated by the DPO choice probability sigmoid(beta z). This estimates preference over observed answers. The separate generation diagnostic compares generated and rejected answers with learned group rewards and reports the reward model's own pair accuracy. MaxMin also trains against these rewards, so the diagnostic cannot independently establish superiority. Sampling uses temperature 0.7, top-p 0.9 and up to 128 new tokens.
-
-After a successful dev gate, freeze the configuration and file fingerprints before evaluating test. Train one full epoch with each seed 42, 123, 2026, 777 and 999. Score all eligible PRISM pairs, sample 256 PRISM prompts and 1,024 distinct PKU prompts per seed, and store all outcomes including losses to baselines. The inferential unit is the training seed. Report sample standard deviations, full-minus-comparator paired Student intervals at 95%, two-sided paired t tests, Holm adjustment across methods and endpoints and exact paired sign flips for sensitivity. Five seeds imply low power. The smallest two-sided exact sign-flip p-value with five nonzero pairs is 0.0625.
-
-The LC launcher handles this direction alone. The [ordered supervisor](../realv2/panel/README.md) adopts its running process and handles all six directions. Use `./run_v2.sh` to resume the whole series.
+A successful gate fixes the configuration before accessing test responses. With all terms retained, the test schedule trains nine 7B policies and one 3B policy at each of three seeds, for 30 fits plus untrained references. Each seed scores 1,700 PRISM prompts including 510 high-conflict prompts and 512 PKU requests. Pair prompts across methods, average over seeds, then use 10,000 bootstrap draws and paired sign permutations with Holm correction over the primary comparisons. The per-prompt minimum and minimum of group means are distinct quantities. Repeated users can make prompt uncertainty optimistic.
