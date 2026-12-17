@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+unset PYTHONOPTIMIZE
 cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 BASE="${BASE:-/root/autodl-tmp}"
 export LAB="${BASC_HOME:-$BASE/v3_basc}"

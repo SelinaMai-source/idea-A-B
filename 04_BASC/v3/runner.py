@@ -56,6 +56,14 @@ class Population:
         self.payoff = np.zeros(self.initial)
 
     def choose(self, step, actor, seed):
+        if self.name == "COLE":
+            # The static COLE actor always receives zero history. Project it
+            # exactly to the public board space before adding to the population.
+            peer = copy.deepcopy(self.base)
+            weights = actor.state_dict()
+            weights["0.weight"] = weights["0.weight"][:, : c.DIM].contiguous()
+            peer.load_state_dict(weights)
+            actor = peer
         if self.name == "COLE" and step % 5 == 0:
             if step:
                 self.pool.append(copy.deepcopy(actor))
@@ -90,6 +98,12 @@ class Population:
 
 def task(args):
     seed, layout, name, rev, phase = args
+    if phase not in ("dev", "test"):
+        raise ValueError(phase)
+    if phase == "test":
+        from .gate import verify_weight
+
+        verify_weight(seed, layout, name, rev)
     ck, folder = paths(seed, layout, name, rev)
     result = folder / f"{phase}.json"
     if result.exists():

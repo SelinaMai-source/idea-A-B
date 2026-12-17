@@ -23,9 +23,11 @@ def adapt(model, anchor, kind, cost, x, a, r, work, tail, done):
     else:
         advantage = c.norm(c.discount(payoff))
         if kind == "slack":
-            # Asymmetric sensitivity to losses while the partner is ahead.
+            # Advantage-weighted imitation with loss aversion while behind.
             behind = work[:, 0].cumsum(0) > work[:, 1].cumsum(0)
             advantage = advantage * (1 + behind * (advantage < 0) * cost)
+            advantage = torch.exp(advantage.clamp(-3, 2))
+            advantage = advantage / advantage.mean()
         elif kind != "pg":
             raise ValueError(kind)
         loss = -(advantage * p.log_softmax(-1).gather(1, a[:, None]).flatten()).mean()
