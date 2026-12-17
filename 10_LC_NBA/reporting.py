@@ -11,6 +11,69 @@ def name(r):
     return " + ".join({"q3": "3B", "q7": "7B"}[k] for k in r["encoders"])
 
 
+def cluster_audit(attempts):
+    """Replay the fixed heads without model selection or additional training."""
+    from itertools import combinations
+    import torch
+    from realv2.inference import holm
+    from . import preference
+    from .env_data import sid, load
+    from .evaluation import inference
+
+    rows = preference.data()
+    hold = np.array([sid("validation", r["user"]) % 5 == 0 for r in rows])
+    users = np.array([r["user"] for r in rows])[hold]
+    group = np.array([r["group"] for r in rows])[hold]
+    folder = preference.folder()
+    wins, hashes = {}, {}
+    for attempt in attempts:
+        f = folder / f"head-{attempt['revision']}.pt"
+        hashes[name(attempt)] = sha(f)
+        vectors = torch.cat(
+            [load(folder / k / "vectors.pt")[hold] for k in attempt["encoders"]], dim=-1
+        )
+        scores = preference.predict(vectors, load(f))[np.arange(len(users)), :, group]
+        for key, value in preference.rank_metrics(scores, group).items():
+            if attempt[key] != value:
+                raise ValueError("Saved judge does not reproduce validation results")
+        wins[name(attempt)] = (scores[:, 0] > scores[:, 1]).astype(float)
+
+    comparisons, summaries = {}, {}
+    for label, mask in [
+        ("overall", np.ones(len(users), dtype=bool)),
+        *[(f"G{g}", group == g) for g in range(4)],
+    ]:
+        counts = np.unique(users[mask], return_counts=True)[1]
+        intervals = {}
+        for key, result in wins.items():
+            stats = inference(
+                result[mask], np.zeros(mask.sum()), users[mask], n=C["bootstrap"]
+            )
+            intervals[key] = stats["bootstrap95"]
+        summaries[label] = dict(
+            users=len(counts), pairs=int(mask.sum()), accuracy95=intervals
+        )
+        for a, b in combinations(wins, 2):
+            stats = inference(
+                wins[a][mask], wins[b][mask], users[mask], n=C["bootstrap"]
+            )
+            stats["pairs"] = stats.pop("prompts")
+            comparisons[f"{label}/{a} minus {b}"] = stats
+    for row, adjusted in zip(
+        comparisons.values(),
+        holm([x["permutation_p"] for x in comparisons.values()]),
+        strict=True,
+    ):
+        row["holm_p"] = adjusted
+    return dict(
+        unit="PRISM user",
+        resamples=C["bootstrap"],
+        head_sha256=hashes,
+        panels=summaries,
+        paired_comparisons=comparisons,
+    )
+
+
 def plots(rpt):
     import matplotlib
 
@@ -81,28 +144,24 @@ def plots(rpt):
     fig, ax = plt.subplots(figsize=(7.1, 3.4), layout="constrained")
     for i, x in enumerate(attempts):
         p = np.array(x["by_group"])
-        n = np.array(x["n_group"])
-        z = 1.96
-        mid = (p + z * z / (2 * n)) / (1 + z * z / n)
-        half = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
-        ax.errorbar(
-            np.arange(4) + 0.18 * (i - 1),
-            100 * p,
-            yerr=100 * np.array([p - mid + half, mid + half - p]),
-            fmt="os^"[i],
-            color=colors[i],
-            capsize=3,
-            label=labels[i],
-        )
+        panels = rpt["judge_uncertainty"]["panels"]
+        bounds = np.array([panels[f"G{g}"]["accuracy95"][name(x)] for g in range(4)])
+        pos = np.arange(4) + 0.18 * (i - 1)
+        ax.vlines(pos, 100 * bounds[:, 0], 100 * bounds[:, 1], color=colors[i], lw=1.3)
+        ax.scatter(pos, 100 * p, marker="os^"[i], color=colors[i], label=labels[i])
     ax.set(
         xticks=range(4),
-        xticklabels=[f"{g}  (n={n})" for g, n in zip(groups, attempts[0]["n_group"])],
-        ylim=(30, 95),
-        title="C    Descriptive pair-level Wilson intervals",
+        xticklabels=[
+            f"{age}  ({panels[f'G{g}']['users']} users)" for g, age in enumerate(groups)
+        ],
+        ylim=(-1, 101),
+        title="C    95% intervals from resampling PRISM users",
         ylabel="Pair accuracy (%)",
     )
-    ax.legend(ncol=3, frameon=False)
-    ax.set_xlabel("Repeated raters make these nominal intervals optimistic.")
+    ax.legend(ncol=3, frameon=False, loc="lower right")
+    ax.set_xlabel(
+        "Each draw keeps all pairs from each sampled user. Group 0 has very few users."
+    )
     end(fig, "stress")
     fig, ax = plt.subplots(figsize=(6.7, 3.3), layout="constrained")
     if rpt["smoke"]:
@@ -174,9 +233,36 @@ def report_text(r):
             "![Uncertainty](results/plot_stress_v2.png)",
         ]
     )
+    stats = r["judge_uncertainty"]
+    panel = stats["panels"]
+    lines.append(
+        f"The {panel['G0']['pairs']} pairs for ages 18–24 come from only **{panel['G0']['users']} users**. The best result in that group was {max(x['correct'][0] for x in r['judge_attempts'])}/49. The threshold requires 32/49. Repeated preferences from so few users limit generalization to the age group."
+    )
+    lines.append(
+        f"Percentile intervals use {stats['resamples']:,} bootstrap draws of users with replacement, keeping all their pairs. The [numerical record](results/metrics_v2.json) also gives matched accuracy differences, user-level paired permutation tests and Holm adjustments across all {len(stats['paired_comparisons'])} comparisons of heads and panels. These intervals are exploratory, especially with four users. Thresholds apply to the original point estimates."
+    )
+    pairs = stats["paired_comparisons"]
+    if pairs:
+        smallest = min(v["holm_p"] for v in pairs.values())
+        lines.append(
+            f"The smallest adjusted p-value across the {len(pairs)} comparisons was {smallest:.4f}."
+        )
+    lines.append(
+        "| Encoder | Overall 95% interval | 18–24 | 25–34 | 35–44 | 45+ |\n|---|---:|---:|---:|---:|---:|"
+    )
+    for x in r["judge_attempts"]:
+        limits = [
+            panel[label]["accuracy95"][name(x)]
+            for label in ("overall", "G0", "G1", "G2", "G3")
+        ]
+        lines[-1] += (
+            f"\n| {name(x)} | "
+            + " | ".join(f"{lo:.1%}–{hi:.1%}" for lo, hi in limits)
+            + " |"
+        )
     if not r["smoke"]:
         lines.append(
-            "No upgraded policy was trained. No seed-17 policy comparison, multi-seed experiment, Pareto frontier or independent Beaver audit was run. The head comparisons and pair counts characterize evaluator reliability only. User-clustered paired inference is reserved for policy outcomes. The Wilson intervals illustrate sample size and ignore user dependence."
+            "No upgraded policy was trained. No seed-17 policy comparison, multi-seed experiment, Pareto frontier or independent Beaver audit was run. The head comparisons and pair counts characterize evaluator reliability only."
         )
     else:
         lines.append(
@@ -215,6 +301,21 @@ def validate():
     assert all(judge_pass(m) == m["passed"] for m in r["judge_attempts"])
     assert not r["smoke"] or judge_pass(r["judge_attempts"][-1])
     assert r["smoke"] or not any(judge_pass(m) for m in r["judge_attempts"])
+    audit = r["judge_uncertainty"]
+    assert audit["unit"] == "PRISM user" and audit["resamples"] == 10000
+    assert (
+        sum(audit["panels"][f"G{g}"]["users"] for g in range(4))
+        == audit["panels"]["overall"]["users"]
+        == 47
+    )
+    assert (
+        len(audit["paired_comparisons"])
+        == 5 * len(r["judge_attempts"]) * (len(r["judge_attempts"]) - 1) // 2
+    )
+    assert all(
+        0 <= x["permutation_p"] <= x["holm_p"] <= 1
+        for x in audit["paired_comparisons"].values()
+    )
     assert (HERE / "REPORT.md").read_text() == report_text(r)
     for key in ("main", "ablation", "stress", "screen"):
         with Image.open(RESULTS / f"plot_{key}_v2.png") as img:
@@ -239,6 +340,7 @@ def publish_early(root, r):
         )
     }
     r["legacy_stop"] = read(HERE / "results/archive_ded18c1/stop.json")
+    r["judge_uncertainty"] = cluster_audit(r["judge_attempts"])
     files = plots(r)
     write(root / "report.json", r)
     for name_, data in {

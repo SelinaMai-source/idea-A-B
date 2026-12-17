@@ -1,5 +1,7 @@
 """PRISM age groups and PKU. Qwen NF4 rank-16 adapters, 60/20/10/10 preference sampling.
-Group utility uses a separate DeBERTa model trained on held-out raters. NSW averages
+Independent group utility requires a validated Qwen2.5 preference head fitted on
+separate PRISM users. DeBERTa scores training utility and PKU safety. The following
+policy protocol applies only after successful judge validation. NSW averages
 per-prompt geometric means. Minimum is the lowest group mean. Cost is mean predicted
 unsafe probability. Refusal uses Qwen-3B on a fixed model-screened benign subset.
 All are model-based estimates. Conflict uses cross-group dispersion on a separate

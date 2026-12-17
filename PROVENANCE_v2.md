@@ -125,4 +125,4 @@ Before yielding the device, the queue saved the completed LCGP dev adapter and 4
 
 [LCGP continuation after the BASC follow-up](reports/v2/basc_lc_resume_175d9a8a.json) records the confirmed publication at `89fd370`. Seed 17 resumed evaluation of the completed 48-step adapter. The first new batch started at response index 16. All 476 saved files and the frozen LC sources still matched after 16 new responses. The receipt describes a running queue and contains no responses.
 
-- [10_LC_NBA](10_LC_NBA/REPORT.md) · independent judge gate failed, test locked · metrics SHA-256 `ac98b8dbd0f91b92e9ca2076792ad25cac5958eb9f516677a007bfc293ff5b15`
+- [10_LC_NBA initial validation at 0516138](https://github.com/SelinaMai-source/idea-A-B/blob/0516138cfebbe194831206a44f4e105a43006e09/10_LC_NBA/results/metrics_v2.json) · before adding rater intervals and correcting the legacy protocol description · metrics SHA-256 `ac98b8dbd0f91b92e9ca2076792ad25cac5958eb9f516677a007bfc293ff5b15`

@@ -19,6 +19,10 @@ Utility and safety gradients are normalized over all trainable LoRA tensors. A p
 
 Average common evaluation draws over seeds first. For PRISM use 10,000 paired resamples of whole users with replacement, retaining all their prompts and dividing by the number of sampled prompts in each draw. Cluster sizes can differ. Recompute the minimum across group means inside every draw. Paired swaps use one sign per user. PKU has prompt identifiers only. Apply Holm correction across reported policy contrasts. Do not count repeated prompts as new training seeds.
 
+## Validation uncertainty
+
+The three fitted heads and their feature caches are replayed on the original validation users to verify all counts. Clustered intervals and paired contrasts for the heads were added after observing the validation outcomes. The resampling unit is a user within each reported panel. Paired swaps and Holm correction cover all head pairs across the overall and age panels. This descriptive follow-up does not change selection or authorize additional training.
+
 ## Commands
 
 In the v2 worktree use the following commands with the provisioned data and models. The validation and diagnostic jobs run independently from policy optimization and cache each completed shard.
