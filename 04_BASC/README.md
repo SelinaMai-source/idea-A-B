@@ -1,5 +1,11 @@
 # 04_BASC
 
+## v3 · Overcooked-AI 2.0.0
+
+本分支的实验使用官方五张地图、五个训练种子、六个基线和三个消融版本。详见 [v3 报告](REPORT_v3.md)、[实验协议](v3/PROTOCOL.md)、[复现与核验](v3/README.md) 和 [逐轮记录](results/optimization_log_v3.md)。[v2 报告](https://github.com/SelinaMai-source/idea-A-B/blob/dc415326f3e334a47e25e72be777add1cebf486b/04_BASC/REPORT.md) 保留在原分支历史中。
+
+## 早期网格原型
+
 在相同的协作网格起点、请求和随机数下切换固定与可塑伙伴，验证短视妥协是否提高利用漂移。
 
 ## 数据与配对

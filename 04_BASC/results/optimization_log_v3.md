@@ -1,15 +1,29 @@
 # BASC-v3 development log
 
-The 150 baseline fits and 18,000 development episodes were verified before launching the 100 stage 2 fits. The frozen comparison criteria and candidate settings are in 369785f and 4386fb0. No locked deployment has been generated.
+The original protocol is in commit 369785f. A failed engineering launch found that static COLE snapshots received a 121-dimensional actor instead of the 105-dimensional board network. Projecting out the always-zero context reproduced its logits. The slack learner was also differentiated from PG using advantage-weighted imitation before the complete restart. No outcome from the failed run was used. Commit 4386fb0 fixes the three candidate configurations before stage 1 completed. Each development round uses all five seeds and the identical six-baseline panel. The high-cost requirement is strict. Zero-cost ties with ablations are allowed.
+
+| Round | Context gain | IC steps | 0.6 points / E5 | 1.0 points / E5 | Misses 0.6 /18 | Misses 1.0 /18 | Misses 0 /6 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | 1.0 | 80 | 663.127 / 5.2133 | 652.740 / 5.2333 | 9 | 6 | 4 |
+| 1 | 4.0 | 80 | 622.093 / 4.9333 | 624.927 / 5.0267 | 16 | 12 | 6 |
+| 2 | 4.0 | 200 | 619.360 / 4.9067 | 616.807 / 5.0000 | 17 | 14 | 6 |
 
 ## Round 0
 
-Unit context gain and 80-step IC aggregation produced 19 failed inequalities. At costs 0.6 and 1.0 the full policy scored 663.13 and 652.74. The Markov ablation scored 676.37 and 692.57. Both high-cost cumulative outcomes also trailed the IC-free control.
+Start with unit gain and an 80-step behavioral yield window.
 
-## Round 1 decision
+The full model averages a context norm of 1.79475, a public threshold prediction of 0.52766 and an IC debit of 2.34784 per training chain. The gate recorded 19 failed inequalities. See [all comparisons](dev_r0_decision_v3.json).
 
-Increase only the policy context gain to four to test whether the zero-initialized context channels in the warm-start policy can exploit a stronger input. Keep the IC accounting window, all baselines, seeds and the gate fixed. A Markov control with identically zero context should reproduce round 0 exactly.
+## Round 1
 
-## Round 1 result and round 2 decision
+Test whether a stronger recurrent input helps the warm-start actor use history. Raise the context gain from one to four, leaving the Markov control unchanged.
 
-There were 34 missed comparisons after amplification. The IC-free control still scored below the full model on both high-cost cumulative means, while both trailed the Markov variant. Run the final prespecified contrast at gain four to isolate the effect of IC timing. Extend yield accounting from 80 to 200 steps and keep total possible penalty fixed. Preserve the negative result for amplification. No further tuning is planned.
+The full model averages a context norm of 6.29366, a public threshold prediction of 0.52083 and an IC debit of 2.37893 per training chain. The gate recorded 34 failed inequalities. See [all comparisons](dev_r1_decision_v3.json).
+
+## Round 2
+
+Test whether short, sparse exposure windows mismeasure contribution. Extend IC accounting from 80 to 200 steps, keeping the 40-step filter and the total penalty weight fixed. The IC-free control is unchanged.
+
+The full model averages a context norm of 6.32480, a public threshold prediction of 0.52137 and an IC debit of 1.35063 per training chain. The gate recorded 37 failed inequalities. See [all comparisons](dev_r2_decision_v3.json).
+
+No development round passed. The locked split remains unopened. The report uses the final predeclared round, including all of its failures.

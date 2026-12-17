@@ -246,7 +246,7 @@ def audit_text(probes):
     return "\n\n".join(
         [
             "### Does the history channel distinguish private costs?",
-            "This post hoc dev diagnostic replays the 600 original full-policy chains per round, using the same action uniforms. Every recorded game must match before an estimate is logged. Cost labels enter the offline comparison only after predictions. For each chain we average the 50 threshold estimates. We also compare action distributions at the same visited states with the recurrent input present and zeroed. TV is mean total variation. The last column measures how often the most likely action changes.",
+            "This post hoc dev diagnostic replays the 600 original full-policy chains per round, using the same action uniforms. Every recorded game must match before an estimate is logged. The simulator uses cost during adaptation. The analyst joins those labels to predictions only after inference. For each chain we average the 50 threshold estimates. We also compare action distributions at the same visited states with the recurrent input present and zeroed. TV is mean total variation. The last column measures how often the most likely action changes.",
             table(
                 [
                     "Round",
@@ -263,6 +263,29 @@ def audit_text(probes):
             f"The final estimate changes by {spread:+.4f} between the extreme cost conditions. A constant 0.5 estimate has mean absolute error {final['constant_mae']:.4f}. The filter is trained against a public proxy, so this check measures its usefulness for recovering cost. Masking context measures local action sensitivity. It cannot identify how a different policy would have changed the partner learning trajectory. Replays add no independent observations.",
         ]
     )
+
+
+def adjustments(rounds, probes):
+    def full(r, c):
+        return means(rounds[r], FULL, c)["cumulative"]
+
+    sentences = []
+    if len(rounds) > 1:
+        change = ", ".join(f"{full(1, c) - full(0, c):+.2f} at c = {c}" for c in HIGH)
+        sentences.append(
+            f"Amplifying the context shifted five-game points by {change}. Local action sensitivity changed from {probes[0]['tv']:.4f} to {probes[1]['tv']:.4f} in mean TV. The Markov control reproduced all 3,000 scores and work counts exactly across these rounds."
+        )
+    if len(rounds) > 2:
+        change = ", ".join(f"{full(2, c) - full(1, c):+.2f} at c = {c}" for c in HIGH)
+        sentences.append(
+            f"Lengthening the IC accounting interval at fixed gain shifted points by {change}. The IC-free control reproduced all 3,000 records across rounds 1 and 2. The last contrast isolates timing under high gain. It does not test a longer interval at unit gain."
+        )
+    if any(x["mae"] >= x["constant_mae"] for x in probes):
+        mistakes = sum(x["mae"] >= x["constant_mae"] for x in probes)
+        sentences.append(
+            f"In {mistakes} of {len(probes)} rounds the public estimator failed to improve on a constant 0.5 cost estimate by mean absolute error. Sensitivity to past interactions provides limited evidence about recovery of the private cost."
+        )
+    return " ".join(sentences)
 
 
 def report(d, rounds, gap, opened, probes):
@@ -316,6 +339,7 @@ def report(d, rounds, gap, opened, probes):
         "## Stage 2 · Development and selection",
         "There are 18 inequalities at each high cost, plus six zero-cost non-degradation checks against the ablations. Each high-cost endpoint must increase strictly for every comparison. Decisions use unrounded five-seed means. The same baseline panel is reused throughout. See the [optimization log](results/optimization_log_v3.md).",
         rounds_table(rounds),
+        adjustments(rounds, probes),
         f"### {split} comparison",
         "![High-cost comparison](results/plot_main_v3.png)",
         summary(d, ALL, HIGH),
@@ -446,6 +470,7 @@ def run(check):
         else:
             path.write_text(body)
     if not check:
+        plots.gap(gap)
         plots.main(d["aggregate"], d["split"])
         plots.trajectory(d["aggregate"], d["split"])
         plots.ablation(d["aggregate"], d["split"])

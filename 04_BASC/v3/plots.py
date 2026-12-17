@@ -132,7 +132,7 @@ def gap(d):
     fig.text(
         0.5,
         0.028,
-        "Private cost per work event (soup units)     ·     Shading marks the two high-cost conditions",
+        "Private cost per work event (points / 20)     ·     Shading marks the two high-cost conditions",
         ha="center",
     )
     save(fig, "gap_diagnosis")
