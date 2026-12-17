@@ -1,3 +1,22 @@
+# 12.12_v2 · 单卡真实环境实验
+
+[实验与发布记录](PROVENANCE_v2.md) · [六方向协议和断点恢复](realv2/panel/README.md) · [LCGP 方案](10_LC_NBA/PROTOCOL_v2.md) · [BASC 第一轮开发集](reports/v2/BASC_dev_round0.json) · [BASC 断点验证](reports/v2/basc_resume.json)
+
+从 `e8ff701` 接续，按 04 → 10 → 03 → 05 → 06 → 08 串行执行。每个方向结束后自动发布报告、逐种子指标、消融、压力测试、图和开发记录。只把带 `metrics_v2.json` 且由发布记录列出的报告视为本轮结果。开发集未通过时，报告会注明测试集继续锁定。模型与个人对话留在本地。
+
+在原 AutoDL 环境中查看进度和恢复任务可使用以下命令。再次启动会检查进程锁，已有任务运行时不会重复启动。主机停机期间没有计算，重启后重新运行启动器即可从最近的有效断点继续。
+
+```bash
+cd /root/autodl-tmp/workdir
+./run_v2.sh status
+tail -n 20 ../logs/priority.log
+./run_v2.sh
+```
+
+下方为历史实验记录。
+
+---
+
 # 12.12_v1 · 独立复现
 
 [复现清单及结果](REPRODUCTION_REPORT.md) · [方向总表](SUMMARY_REPORT.md) · [审计](NEXT_STEP_AUDIT.md) · [运行说明](reproduction/README.md) · [v0 历史](SUMMARY_REPORT_v0.md)

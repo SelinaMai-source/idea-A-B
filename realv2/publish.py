@@ -3,6 +3,8 @@
 import hashlib
 import subprocess
 
+import numpy as np
+
 from .core import ROOT, read, write
 from .panel.common import average
 
@@ -23,6 +25,58 @@ def ablation(k):
         "CVaR-no-Gate",
         "Outcome-Only",
     )
+
+
+def conditions(stage, means):
+    if stage == "03":
+        keys = [k for k in next(iter(means.values())) if k.endswith("/cvar5")]
+        return "CVaR return", {
+            k.replace("Safety", "").replace("1-v0", "").removesuffix("/cvar5") + "%": k
+            for k in keys
+        }
+    return {
+        "04": (
+            "Sparse reward",
+            {"Slow (0.2)": "reward_slow", "Fast (0.8)": "reward_fast"},
+        ),
+        "05": ("Timing utility", {"Gameplay": "cook/utility", "MELD": "meld/utility"}),
+        "06": ("QA accuracy", {f"P = {b}": f"all/{b}/qa" for b in (0, 0.2, 0.5, 1.0)}),
+        "08": ("Cumulative success", {f"R{n}": f"sr{n}" for n in range(6)}),
+        "10": ("Nash welfare", {"Overall": "nsw", "High conflict": "conflict_nsw"}),
+    }[stage]
+
+
+def stress_figure(plt, stage, names, means, split, path):
+    title, mapping = conditions(stage, means)
+    values = np.array([[means[k][m] for m in mapping.values()] for k in names])
+    fig, ax = plt.subplots(
+        figsize=(max(5.1, 2.1 + 0.76 * len(mapping)), 1.5 + 0.33 * len(names)),
+        layout="constrained",
+    )
+    heat = ax.imshow(values, cmap="viridis", aspect="auto")
+    ax.set_xticks(
+        range(len(mapping)),
+        list(mapping),
+        rotation=45 if stage == "03" else 0,
+        ha="right" if stage == "03" else "center",
+    )
+    ax.set_yticks(range(len(names)), names)
+    ax.get_yticklabels()[0].set_weight("bold")
+    for (y, x), v in np.ndenumerate(values):
+        ax.text(
+            x,
+            y,
+            f"{v:.3f}",
+            ha="center",
+            va="center",
+            fontsize=8,
+            color="white" if heat.norm(v) < 0.55 else "#121621",
+        )
+    ax.tick_params(length=0, pad=6)
+    ax.spines[:].set_visible(False)
+    ax.set_title(title + "   /   " + split + "   /   seed means", loc="left", pad=10)
+    fig.savefig(path, dpi=300)
+    plt.close(fig)
 
 
 def document(stage, obj):
@@ -59,6 +113,27 @@ def document(stage, obj):
         parts.append(
             "The frozen configuration was evaluated once. Statistical comparisons are in the metrics file."
         )
+    if obj["removed"]:
+        parts.append(
+            "The first row refers to the reduced design. No benefit is claimed for removed components."
+        )
+    baseline = [
+        name
+        for name in data
+        if name != target and not ablation(name) and not name.startswith("q3-")
+    ]
+    if baseline:
+        for k, direction in [
+            (columns[0], 1),
+            (columns[1], 1 if stage in ("06", "08") else -1),
+        ]:
+            best = max(baseline, key=lambda x: direction * data[x][k])
+            parts.append(
+                f"On {k}, {best} had the best baseline mean of {data[best][k]:.6f}. The signed method-minus-baseline difference was {data[target][k] - data[best][k]:+.6f}."
+            )
+    parts.append(
+        "![Seed estimates](results/plot_main_v2.png)\n\n![Ablations](results/plot_ablation_v2.png)\n\n![Conditions](results/plot_stress_v2.png)"
+    )
     return "\n\n".join(parts) + "\n"
 
 
@@ -155,7 +230,6 @@ def render(stage, report, root=ROOT):
     for role, labels, metric in [
         ("main", names, main),
         ("ablation", abl, main),
-        ("stress", names, secondary),
     ]:
         fig, ax = plt.subplots(
             figsize=(6.6, 1.5 + 0.32 * len(labels)), layout="constrained"
@@ -177,6 +251,9 @@ def render(stage, report, root=ROOT):
         fig.savefig(file, dpi=300)
         plt.close(fig)
         files.append(file)
+    file = out / "plot_stress_v2.png"
+    stress_figure(plt, stage, names, means, split, file)
+    files.append(file)
     return files
 
 

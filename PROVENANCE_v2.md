@@ -88,3 +88,5 @@ The new launcher follows 04 → 10 → 03 → 05 → 06 → 08. The old rank-8 p
 ## Storage and handoff
 
 This machine has an explicit one-time cleanup request. Its [retirement check](realv2/retire.py) waits for the whole queue to exit successfully, including publication of negative findings. It requires all six matching reports and verified GitHub HEAD. Failures preserve scratch for restart. The private host inventory, backups, model states and logs stay outside Git. The host keeps a local verified checkout and private compressed records under `/root/icml-recovery/<commit>/` before deleting inventoried scratch and generated run files. Platform databases, network settings and credentials are outside this operation. After retirement, a fresh training run requires rebuilding the inputs and environments.
+
+The [checkpoint replay](reports/v2/basc_resume.json) used the real cramped-room BC policy and training seed 42. A temporary copy stopped at episode six, reloaded the checkpoint and finished episode 24. All six final tensors, the multiplier and population state matched the uninterrupted run exactly. The [audit](realv2/setup/verify_basc.py) opens development data only.
