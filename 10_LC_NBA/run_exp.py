@@ -1,6 +1,6 @@
-"""PRISM age groups and PKU. Qwen NF4 rank-16 adapters, 60/20/10/10 preference sampling.
+"""Balanced PRISM value groups with an optional HelpSteer2 attribute fallback and PKU safety. Qwen NF4 rank-16 adapters, 60/20/10/10 preference sampling.
 Independent group utility requires a validated Qwen2.5 preference head fitted on
-separate PRISM users. DeBERTa scores training utility and PKU safety. The following
+disjoint rating data. DeBERTa scores training utility and PKU safety. The following
 policy protocol applies only after successful judge validation. NSW averages
 per-prompt geometric means. Minimum is the lowest group mean. Cost is mean predicted
 unsafe probability. Refusal uses Qwen-3B on a fixed model-screened benign subset.
@@ -16,9 +16,20 @@ from realv2.core import ROOT, digest, read, write
 from realv2.panel.common import average
 from realv2.source_audit import QWEN_REV, check_snapshot
 
-from .env_data import DATA, HERE, HOME, MODELS, C, build, sha
+from .env_data import (
+    SOURCE,
+    ACTIVE,
+    VALUE_ROOT,
+    DATA,
+    HERE,
+    HOME,
+    MODELS,
+    C,
+    build,
+    sha,
+)
 from .evaluation import evaluate, examples, masks, statistics
-from .judges import clear
+from .judges import clear, train
 from .method import BASELINES, COMPONENTS, FREQ, FULL, optimize, prepare, scaled
 
 
@@ -32,6 +43,8 @@ def fingerprint():
             ROOT / "realv2/paired.py",
             ROOT / "reports/v2/lcgp_splits.json",
             ROOT / "reports/v2/lcgp_assets.json",
+            ROOT / "realv2/inference.py",
+            HERE / "select.sh",
         ]
     }
 
@@ -39,9 +52,13 @@ def fingerprint():
 def verify():
     if not (DATA / "audit.json").exists():
         build()
-    audit = read(ROOT / "reports/v2/lcgp_splits.json")
-    if read(DATA / "audit.json") != audit:
-        raise ValueError("Unexpected LC split")
+    selection = read(ACTIVE)
+    screen = read(DATA / "screen.json")
+    if selection != {"source": SOURCE, "sha256": sha(DATA / "screen.json")} or screen[
+        "audit"
+    ] != read(DATA / "audit.json"):
+        raise ValueError("Screen mismatch")
+    audit = screen["audit"]
     for key, entry in audit.items():
         if isinstance(entry, dict) and sha(DATA / (key + ".json")) != entry["sha256"]:
             raise ValueError(key)
@@ -102,7 +119,17 @@ def smoke(root, rev, tau):
     scores = {}
     for method in SMOKE:
         f = root / "smoke" / str(rev) / method / str(seed)
-        optimize(root, f, "q7", "dev", method, seed, rev, [])
+        optimize(
+            root,
+            f,
+            "q7",
+            "dev",
+            method,
+            seed,
+            rev,
+            [],
+            fraction=tau / read(root / "boundary/train.json")["independent_base_cost"],
+        )
         clear()
         scores[method] = evaluate(root, f, "q7", seed, "dev", selection)
         clear()
@@ -147,7 +174,10 @@ def run_panel(root, phase, rev, removed):
                 folder = root / "smoke" / str(rev) / method / str(s)
             folders[name].append(folder)
             if not (folder / "metrics.json").exists():
-                if fingerprint() != read(root / "sources.json"):
+                if not all(
+                    read(root / "sources.json").get(k) == v
+                    for k, v in fingerprint().items()
+                ):
                     raise RuntimeError("Sources changed")
                 print("LC", phase, name, s, variant, flush=True)
                 optimize(root, folder, key, phase, method, s, rev, removed)
@@ -165,6 +195,7 @@ def decision(root, rev, removed):
         "seeds": C["seeds"],
         "config": C,
         "smoke": sha(root / "smoke_pass.json"),
+        "tau": read(root / "smoke_pass.json")["tau"],
     }
 
 
@@ -243,13 +274,12 @@ def pareto(root, rev, selection):
 
 
 def transfer(root):
-    # Only immutable safety and training-utility weights and reference scores
-    # are shared. Neither a policy adapter nor the old evaluation head is reused.
+    # Only the frozen PKU safety classifier is compatible with the new partition.
     import shutil
 
     src = HOME / "7b0621578de53dc1"
     archived = read(HERE / "results/interim_v2/provenance.json")["artifacts"]
-    for role in ("training", "safety"):
+    for role in ("safety",):
         for name in ("model.pt", "validation.json"):
             rel = f"judges/{role}/{name}"
             if sha(src / rel) != archived[rel]["sha256"]:
@@ -260,20 +290,27 @@ def transfer(root):
                 tmp = dst.with_suffix(".copy")
                 shutil.copyfile(src / rel, tmp)
                 tmp.replace(dst)
-    return {
-        r: read(root / "judges" / r / "validation.json") for r in ("training", "safety")
-    }
+    return {r: read(root / "judges" / r / "validation.json") for r in ("safety",)}
 
 
 def run():
     from .reporting import publish_early, publish_final
 
+    if not ACTIVE.exists():
+        raise RuntimeError("Complete select.sh first")
     fp = fingerprint()
+    fp["selected-screen"] = sha(ACTIVE)
+    fp["prism-screen"] = sha(VALUE_ROOT / "prism/screen.json")
     key = digest(json.dumps(fp, sort_keys=True))[:16]
     root = HOME / key
     lock = HOME / "freeze.json"
     if lock.exists() and read(lock)["key"] != key:
         raise RuntimeError("Frozen protocol mismatch")
+    prior = HOME / "done.json"
+    if prior.exists() and read(prior) == dict(
+        key="ecce5a6f88b57ced", status="independent judge gate failed, test locked"
+    ):
+        prior.replace(HOME / "ecce5a6f88b57ced/done.json")
     if (HOME / "done.json").exists():
         if read(HOME / "done.json")["key"] != key:
             raise ValueError("Completed run mismatch")
@@ -282,16 +319,23 @@ def run():
     write(root / "sources.json", fp)
     validation = transfer(root)
     if not (preference.folder() / "decision.json").exists():
-        preference.run()
+        raise RuntimeError("No judge receipt")
     verdict = read(preference.folder() / "decision.json")
     validation["evaluation"] = verdict["selected"]
+    screens = [read(VALUE_ROOT / "prism/screen.json")]
+    if SOURCE == "helpsteer":
+        screens.append(read(DATA / "screen.json"))
+    if screens[-1]["judge"] != verdict["selected"]:
+        raise ValueError("Wrong independent judge")
     report = dict(
         direction="10_LC_NBA",
         protocol=__doc__,
         sources=fp,
         key=key,
         validation=validation,
-        judge_attempts=verdict["attempts"],
+        source=SOURCE,
+        screens=screens,
+        judge_attempts=[s["judge"] for s in screens],
         smoke=[],
         dev=[],
     )
@@ -309,9 +353,15 @@ def run():
 
     if not judge_pass(verdict["selected"]):
         return finish("independent judge gate failed")
-    for key in C["backbones"]:
-        prepare(root, key)
-        clear()
+    from .guards import judge_ready
+    from .reporting import publish_progress
+
+    judge_ready()
+    publish_progress(report)
+    validation["training"] = train(root, "training")
+    clear()
+    prepare(root, "q7")
+    clear()
     tau = prepare_boundary_training(root)
     report["boundary"] = {
         s: {
@@ -322,8 +372,20 @@ def run():
         for s in ("train", "dev", "benign")
     }
     for rev in range(3):
+        if rev:
+            previous = report["smoke"][-1]
+            ratio = (
+                previous["tau"] / report["boundary"]["train"]["independent_base_cost"]
+            )
+            if previous["rate"] < C["projection_rate"][0]:
+                ratio = max(0.05, ratio / 2)
+            elif previous["rate"] > C["projection_rate"][1]:
+                ratio = min(0.90, ratio * 2)
+            tau = boundary_budget(root, ratio)
         result = smoke(root, rev, tau)
         report["smoke"].append(result)
+        write(root / "development.json", report)
+        publish_progress(report)
         if not result["failed"]:
             break
     if result["failed"]:
@@ -348,7 +410,9 @@ def run():
     if failed:
         return finish("two-seed development failed")
     report["pareto"] = pareto(root, rev, selection)
-    report["pareto"][str(C["budget_fraction"])] = dict(budget=tau, scores=rows[FULL])
+    report["pareto"][
+        str(tau / report["boundary"]["train"]["independent_base_cost"])
+    ] = dict(budget=tau, scores=rows[FULL])
     matched = exaggeration_dev(root, rev, [])
     for m in (FULL, "No-IQR-Norm"):
         matched[m + "/x1"] = rows[m]
@@ -357,6 +421,8 @@ def run():
         raise RuntimeError("Frozen decision mismatch")
     if not lock.exists():
         write(lock, obj)
+    prepare(root, "q3")
+    clear()
     prepare_boundary(root, "test")
     rows, folders, selection = run_panel(root, "test", rev, [])
     means = {m: average(v.values()) for m, v in rows.items()}

@@ -127,6 +127,10 @@ Before yielding the device, the queue saved the completed LCGP dev adapter and 4
 
 - [10_LC_NBA initial validation at 0516138](https://github.com/SelinaMai-source/idea-A-B/blob/0516138cfebbe194831206a44f4e105a43006e09/10_LC_NBA/results/metrics_v2.json) · before adding rater intervals and correcting the legacy protocol description · metrics SHA-256 `ac98b8dbd0f91b92e9ca2076792ad25cac5958eb9f516677a007bfc293ff5b15`
 
-- [10_LC_NBA](10_LC_NBA/REPORT.md) · independent judge gate failed, test locked · metrics SHA-256 `0fc73850903ac49dc7e0df509f4e8d829547d6b20d13b337a51d460e670b72a2`
+- [10_LC_NBA age validation at ef00bc0](https://github.com/SelinaMai-source/idea-A-B/blob/ef00bc0/10_LC_NBA/REPORT.md) · independent judge gate failed, test locked · metrics SHA-256 `0fc73850903ac49dc7e0df509f4e8d829547d6b20d13b337a51d460e670b72a2`
 
 - [03_NG_CVaR_SI](03_NG_CVaR_SI/REPORT.md) · negative single-seed smoke, test locked · metrics SHA-256 `b9a5ba1814216c9b77130fde9045a40a53469b019b8cbed02019539eecdd6625`
+
+## Value-based follow-up
+
+The original age validation contains 49 G0 pairs from four people. The new [PRISM split receipt](10_LC_NBA/results/prism_values_v2.json) records 50 independent validation users in each of four survey clusters. The Qwen2.5-7B-Instruct head scored 1,400/2,117 overall (66.13%). G1 scored 331/516 (64.15%), activating the separate HelpSteer2 attribute check. PKU safety partitions are unchanged. The balanced validation result alone does not authorize a policy update.

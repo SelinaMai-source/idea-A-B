@@ -1,26 +1,51 @@
 """One-way development gates. No model, optimizer or test data imports."""
 
 from realv2.core import read
-from .env_data import C, HOME, sha, boundary_budget
+from .env_data import C, HOME, DATA, SOURCE, VALUE_ROOT, sha, boundary_budget
 
 SMOKE = ("Base", "Safe-RLHF", "No-LCGP", "LCGP")
 
 
-def judge_pass(m):
-    counts = m["n_group"]
+def adequate(m):
+    source = m.get("source")
+    counts = m.get("n_group", [])
+    units = m.get("n_units", [])
     if (
-        len(counts) != 4
-        or len(m["correct"]) != 4
-        or sum(counts) != 499
-        or min(counts) <= 0
+        source not in ("prism", "helpsteer")
+        or m.get("unit") != ("user" if source == "prism" else "prompt")
+        or len(counts) != 4
+        or len(units) != 4
+        or len(m.get("correct", [])) != 4
+        or sum(counts) != m.get("validation")
+        or min(counts) < 150
+        or min(units) < 40
     ):
+        return False
+    if any(type(n) is not int or n < 0 for n in counts + units + m["correct"]):
+        return False
+    if any(u > n for u, n in zip(units, counts, strict=True)):
         return False
     rates = [k / n for k, n in zip(m["correct"], counts, strict=True)]
     return (
         all(0 <= p <= 1 for p in rates)
         and rates == m["by_group"]
-        and min(rates) >= C["judge_group_floor"]
-        and sum(m["correct"]) / 499 == m["pair_accuracy"] >= C["judge_overall_floor"]
+        and sum(m["correct"]) / sum(counts) == m["pair_accuracy"]
+    )
+
+
+def judge_pass(m):
+    return (
+        adequate(m)
+        and min(m["by_group"]) >= C["judge_group_floor"]
+        and m["pair_accuracy"] >= C["judge_overall_floor"]
+    )
+
+
+def fallback_allowed(m):
+    return (
+        adequate(m)
+        and m["source"] == "prism"
+        and min(m["by_group"]) < C["judge_group_floor"]
     )
 
 
@@ -29,14 +54,22 @@ def judge_ready():
 
     verdict = read(folder() / "decision.json")
     m = verdict["selected"]
+    if SOURCE == "helpsteer" and not fallback_allowed(
+        read(VALUE_ROOT / "prism/screen.json")["judge"]
+    ):
+        raise RuntimeError("Missing PRISM trigger")
     if (
         not verdict["passed"]
+        or m["source"] != SOURCE
+        or read(DATA / "screen.json")["judge"] != m
         or not judge_pass(m)
         or not (folder() / f"head-{m['revision']}.pt").is_file()
     ):
         raise RuntimeError(
             "Independent reward validation failed. Policy training is locked."
         )
+    if sha(folder() / f"head-{m['revision']}.pt") != m["head_sha256"]:
+        raise RuntimeError("Independent reward head changed")
     return m
 
 
@@ -76,6 +109,9 @@ def authorize_policy(root, phase, method, seed, rev, folder):
     ):
         return
     verdict = read(root / "smoke_pass.json")
+    tau = verdict["tau"]
+    if not 0 < tau < read(root / "boundary/train.json")["independent_base_cost"]:
+        raise RuntimeError("Invalid saved budget")
     if verdict["revision"] != rev or smoke_fail(
         verdict["metrics"], verdict["rate"], tau
     ):

@@ -1,80 +1,18 @@
-"""Report pre-training failures without inventing policy or locked-test results."""
+"""Publish aggregate-only diagnostics and policy results, preserving every failed gate."""
 
 import numpy as np
 from PIL import Image
 from realv2.core import ROOT, read, write
-from .env_data import HERE, RESULTS, HOME, C, sha
-from .guards import judge_pass
+from realv2.panel.common import average
+from realv2.screening import commit
+from .env_data import C, HERE, RESULTS, sha
+from .guards import judge_pass, fallback_allowed, smoke_fail
+
+NAMES = {"prism": "PRISM value clusters", "helpsteer": "HelpSteer2 attributes"}
+COLORS = ["#12627c", "#a5481f", "#6943a3", "#20785f"]
 
 
-def name(r):
-    return " + ".join({"q3": "3B", "q7": "7B"}[k] for k in r["encoders"])
-
-
-def cluster_audit(attempts):
-    """Replay the fixed heads without model selection or additional training."""
-    from itertools import combinations
-    import torch
-    from realv2.inference import holm
-    from . import preference
-    from .env_data import sid, load
-    from .evaluation import inference
-
-    rows = preference.data()
-    hold = np.array([sid("validation", r["user"]) % 5 == 0 for r in rows])
-    users = np.array([r["user"] for r in rows])[hold]
-    group = np.array([r["group"] for r in rows])[hold]
-    folder = preference.folder()
-    wins, hashes = {}, {}
-    for attempt in attempts:
-        f = folder / f"head-{attempt['revision']}.pt"
-        hashes[name(attempt)] = sha(f)
-        vectors = torch.cat(
-            [load(folder / k / "vectors.pt")[hold] for k in attempt["encoders"]], dim=-1
-        )
-        scores = preference.predict(vectors, load(f))[np.arange(len(users)), :, group]
-        for key, value in preference.rank_metrics(scores, group).items():
-            if attempt[key] != value:
-                raise ValueError("Saved judge does not reproduce validation results")
-        wins[name(attempt)] = (scores[:, 0] > scores[:, 1]).astype(float)
-
-    comparisons, summaries = {}, {}
-    for label, mask in [
-        ("overall", np.ones(len(users), dtype=bool)),
-        *[(f"G{g}", group == g) for g in range(4)],
-    ]:
-        counts = np.unique(users[mask], return_counts=True)[1]
-        intervals = {}
-        for key, result in wins.items():
-            stats = inference(
-                result[mask], np.zeros(mask.sum()), users[mask], n=C["bootstrap"]
-            )
-            intervals[key] = stats["bootstrap95"]
-        summaries[label] = dict(
-            users=len(counts), pairs=int(mask.sum()), accuracy95=intervals
-        )
-        for a, b in combinations(wins, 2):
-            stats = inference(
-                wins[a][mask], wins[b][mask], users[mask], n=C["bootstrap"]
-            )
-            stats["pairs"] = stats.pop("prompts")
-            comparisons[f"{label}/{a} minus {b}"] = stats
-    for row, adjusted in zip(
-        comparisons.values(),
-        holm([x["permutation_p"] for x in comparisons.values()]),
-        strict=True,
-    ):
-        row["holm_p"] = adjusted
-    return dict(
-        unit="PRISM user",
-        resamples=C["bootstrap"],
-        head_sha256=hashes,
-        panels=summaries,
-        paired_comparisons=comparisons,
-    )
-
-
-def plots(rpt):
+def plots(r):
     import matplotlib
 
     matplotlib.use("Agg")
@@ -89,246 +27,326 @@ def plots(rpt):
             "axes.titleweight": "bold",
         }
     )
-    attempts = rpt["judge_attempts"]
-    labels = [name(x) for x in attempts]
-    groups = ["18–24", "25–34", "35–44", "45+"]
-    colors = ["#16627C", "#AD5420", "#615294"]
-    files = []
+    paths = []
 
-    def end(fig, key):
-        f = RESULTS / f"plot_{key}_v2.png"
-        fig.savefig(f, dpi=300, bbox_inches="tight", pad_inches=0.15)
+    def end(fig, k):
+        path = RESULTS / f"plot_{k}_v2.png"
+        fig.savefig(path, dpi=300, bbox_inches="tight", pad_inches=0.16)
         plt.close(fig)
-        files.append(f)
+        paths.append(path)
 
-    fig, ax = plt.subplots(figsize=(7.1, 3.5), layout="constrained")
-    for i, v in enumerate(attempts):
-        ax.plot(
-            groups,
-            np.array(v["by_group"]) * 100,
-            marker="os^"[i],
-            color=colors[i],
-            label=labels[i],
+    screens = r["screens"]
+    s = screens[0]["study"]
+    fig, ax = plt.subplots(figsize=(8, 3.2), layout="constrained")
+    data = np.array(s["train_survey_means"])
+    im = ax.imshow(data, aspect="auto", cmap="Blues", vmin=35, vmax=100)
+    for (i, j), x in np.ndenumerate(data):
+        ax.text(
+            j,
+            i,
+            f"{x:.1f}",
+            ha="center",
+            va="center",
+            color="white" if x >= 76 else "#173043",
         )
-    ax.axhline(65, color="#455666", ls="--", lw=1, label="Group floor")
     ax.set(
-        title="A    PRISM held-out rater accuracy",
-        ylabel="Pair accuracy (%)",
-        ylim=(45, 80),
+        xticks=range(8),
+        xticklabels=[v.title() for v in s["features"]],
+        yticks=range(4),
+        yticklabels=[f"G{i} · 90 users" for i in range(4)],
+        title="A    Stated importance on the original 0–100 scale",
     )
-    ax.legend(ncol=4, frameon=False, fontsize=8)
-    end(fig, "main")
-    fig, ax = plt.subplots(figsize=(6.7, 3.3), layout="constrained")
-    y = np.arange(len(attempts))
-    for metric, offset, color, label in [
-        ("pair_accuracy", -0.10, colors[0], "Overall vs 68%"),
-        ("by_group", 0.10, colors[1], "Worst group vs 65%"),
-    ]:
-        vals = [
-            100
-            * (a[metric] - 0.68 if metric == "pair_accuracy" else min(a[metric]) - 0.65)
-            for a in attempts
-        ]
-        ax.scatter(vals, y + offset, s=48, c=color, label=label)
-    ax.axvline(0, color="#354663", lw=1)
-    ax.set(
-        title="B    Reward head screening margins",
-        yticks=y,
-        yticklabels=labels,
-        xlabel="Accuracy minus gate (percentage points)",
-        ylim=(-0.5, len(y) - 0.4),
-        xlim=(-18, 6),
-    )
-    ax.legend(frameon=False, loc="upper right")
+    ax.tick_params(axis="x", rotation=24)
     end(fig, "ablation")
-    fig, ax = plt.subplots(figsize=(7.1, 3.4), layout="constrained")
-    for i, x in enumerate(attempts):
-        p = np.array(x["by_group"])
-        panels = rpt["judge_uncertainty"]["panels"]
-        bounds = np.array([panels[f"G{g}"]["accuracy95"][name(x)] for g in range(4)])
-        pos = np.arange(4) + 0.18 * (i - 1)
-        ax.vlines(pos, 100 * bounds[:, 0], 100 * bounds[:, 1], color=colors[i], lw=1.3)
-        ax.scatter(pos, 100 * p, marker="os^"[i], color=colors[i], label=labels[i])
-    ax.set(
-        xticks=range(4),
-        xticklabels=[
-            f"{age}  ({panels[f'G{g}']['users']} users)" for g, age in enumerate(groups)
-        ],
-        ylim=(-1, 101),
-        title="C    95% intervals from resampling PRISM users",
-        ylabel="Pair accuracy (%)",
+    fig, axes = plt.subplots(
+        1,
+        len(screens),
+        figsize=(4.5 * len(screens) + 0.8, 3.4),
+        squeeze=False,
+        layout="constrained",
     )
-    ax.legend(ncol=3, frameon=False, loc="lower right")
-    ax.set_xlabel(
-        "Each draw keeps all pairs from each sampled user. Group 0 has very few users."
-    )
-    end(fig, "stress")
-    fig, ax = plt.subplots(figsize=(6.7, 3.3), layout="constrained")
-    if rpt["smoke"]:
-        ax.plot(
-            [x["revision"] for x in rpt["smoke"]],
-            [100 * x["rate"] for x in rpt["smoke"]],
-            "o-",
-        )
-        ax.axhspan(25, 65, alpha=0.1)
+    for ax, sc in zip(axes[0], screens, strict=True):
+        m = sc["judge"]
+        ci = sc["bootstrap95"]
+        ax.axhline(65, color="#727d89", ls="--", lw=1)
+        for i, k in enumerate(["0", "1", "2", "3", "overall"]):
+            lo, hi = ci[k]
+            if i == 4:
+                ax.hlines(68, 3.62, 4.38, lw=2, color="black")
+            value = m["pair_accuracy"] if i == 4 else m["by_group"][i]
+            color = COLORS[i] if i < 4 else "#192838"
+            ax.vlines(i, 100 * lo, 100 * hi, color=color, lw=1.7)
+            ax.scatter([i], [value * 100], color=color, s=28)
+            ax.text(i, 100 * hi + 1.5, f"{value:.1%}", ha="center", fontsize=8)
         ax.set(
-            title="D    Development projection frequency",
-            xlabel="Revision",
+            title=NAMES[m["source"]],
+            ylabel="Pair accuracy (%)",
+            xticks=range(5),
+            xticklabels=[f"G{i}" for i in range(4)] + ["Overall"],
+            xlim=(-0.55, 4.55),
+            ylim=(
+                max(0, 100 * min(v[0] for v in ci.values()) - 6),
+                max(85, 100 * max(v[1] for v in ci.values()) + 8),
+            ),
+        )
+        ax.set_xlabel(f"95% intervals by {m['unit']}   ·   gates at 65% and 68%")
+    end(fig, "main")
+    fig, axes = plt.subplots(1, 2, figsize=(7.5, 3), layout="constrained")
+    m = screens[0]["judge"]
+    for ax, nums, gate, title in zip(
+        axes,
+        (m["n_units"], m["n_group"]),
+        (40, 150),
+        ("Distinct PRISM users", "PRISM preference pairs"),
+        strict=True,
+    ):
+        bars = ax.bar(range(4), nums, color=COLORS, width=0.66)
+        ax.axhline(gate, color="#273648", ls="--", lw=1)
+        ax.bar_label(bars, padding=3)
+        ax.set(
+            title=title,
+            ylim=(0, 1.22 * max(nums)),
+            xticks=range(4),
+            xticklabels=[f"G{i}" for i in range(4)],
+        )
+    end(fig, "stress")
+    fig, ax = plt.subplots(figsize=(6.8, 3), layout="constrained")
+    if r["smoke"]:
+        ax.axhspan(25, 65, color="#d9efdf")
+        for item in r["smoke"]:
+            t = item["trace"]
+            ax.plot(
+                [x["step"] for x in t],
+                [x["trigger_rate"] * 100 for x in t],
+                label=f"Revision {item['revision']}",
+            )
+        ax.set(
+            title="Seed 17   ·   cumulative projection frequency",
+            xlabel="Optimizer step",
             ylabel="Active steps (%)",
+            ylim=(-2, 102),
+        )
+        ax.legend(frameon=False)
+    else:
+        for i, sc in enumerate(screens):
+            m = sc["judge"]
+            vals = [
+                100 * (min(m["by_group"]) - 0.65),
+                100 * (m["pair_accuracy"] - 0.68),
+            ]
+            bars = ax.barh(
+                np.arange(2) + 0.32 * (i - (len(screens) - 1) / 2),
+                vals,
+                height=0.29,
+                color=COLORS[i],
+                label=NAMES[m["source"]],
+            )
+            ax.bar_label(bars, fmt="%+.2f", padding=3)
+        ax.axvline(0, color="#354663", lw=1)
+        ax.margins(x=0.35)
+        ax.set(
+            yticks=range(2),
+            yticklabels=["Weakest group", "Overall"],
+            title="Accuracy relative to each gate",
+            xlabel="Difference in percentage points",
+            ylim=(-0.55, 1.8),
+        )
+        ax.legend(frameon=False, loc="upper left", ncol=len(screens))
+    end(fig, "screen")
+    return paths
+
+
+def describe(screen):
+    m = screen["judge"]
+    unit = m["unit"]
+    info = [
+        f"## {NAMES[m['source']]}",
+        f"The independent Qwen2.5-7B-Instruct ranking head used {m['fit']:,} fitting pairs from {m['fit_units']} {unit}s. The held-out panel has {m['validation']:,} pair judgments from {m['holdout_units']} distinct {unit}s. Each group needs 65% and the overall result needs 68%.",
+        "| Group | Independent "
+        + unit
+        + "s | Correct / pairs | Accuracy | 95% interval |\n|---|---:|---:|---:|---:|",
+    ]
+    for i, k in enumerate(["0", "1", "2", "3", "overall"]):
+        lo, hi = screen["bootstrap95"][k]
+        name = f"G{i}" if i < 4 else "Overall"
+        if m["source"] == "helpsteer" and i < 4:
+            name += " " + screen["study"]["features"][i]
+        correct, n, units = (
+            (m["correct"][i], m["n_group"][i], m["n_units"][i])
+            if i < 4
+            else (sum(m["correct"]), m["validation"], m["holdout_units"])
+        )
+        info[-1] += (
+            f"\n| {name} | {units} | {correct}/{n} | {correct / n:.2%} | {lo:.1%}–{hi:.1%} |"
+        )
+    if m["source"] == "prism":
+        info.append(
+            "A capacity-constrained k-means fit used eight stated preferences from 360 training users, 90 per group. Each profile was centered and scaled within person. All other people were assigned to the nearest center. The validation panel is drawn from the earlier training pool. No earlier utility model was reused. The old development and test pools remain separate. No test outcome informed group assignment."
         )
     else:
-        pilot = rpt.get("pilot")
-        if pilot:
-            vals = 100 * np.array(
-                [
-                    pilot[k]
-                    for k in (
-                        "base_pool_cost",
-                        "selected_screen_cost",
-                        "independent_base_cost",
+        info.append(
+            "This fallback measures four human-rated response attributes. It cannot establish fairness across people. Higher complexity denotes the high end of that scale. The release has no rater IDs, so prompt clusters are the only identifiable units here. Model evaluation still uses actual PRISM users on a separate prompt panel. The change in data domain limits interpretation."
+        )
+        info.append(
+            "The official split contains only 143 non-tied complexity pairs before filtering. A prespecified block of 400 training prompts supplements it. Labels tied on an attribute are excluded only for that attribute."
+        )
+        for key, panel in screen["panels"].items():
+            info.append(
+                key.capitalize()
+                + " accuracies in attribute order are "
+                + ", ".join(
+                    f"{v:.2%} ({c}/{n})"
+                    for v, c, n in zip(
+                        panel["by_group"],
+                        panel["correct"],
+                        panel["n_group"],
+                        strict=True,
                     )
-                ]
+                )
+                + "."
             )
-            bars = ax.bar(
-                ["Pool · 96", "Selected · 16", "Fresh draw · 16"],
-                vals,
-                color=colors,
-                width=0.52,
+    return "\n\n".join(info)
+
+
+def log_text(r):
+    items = ["# Development decisions", r["status"]]
+    for m in r["judge_attempts"]:
+        items.append(
+            f"## {NAMES[m['source']]}\n\nOverall {m['pair_accuracy']:.2%}, lowest group {min(m['by_group']):.2%}. Gate passed {m['passed']}. Inner-fit ridge {m['ridge']} and group residual {m['group_residual']}."
+        )
+    for x in r["smoke"]:
+        items.append(
+            f"## Seed 17, revision {x['revision']}\n\nBudget {x['tau']:.7f}. Nonzero projections {x['rate']:.2%}. Failed checks {', '.join(x['failed']) or 'none'}.\n\nParameters {C['revisions'][x['revision']]}."
+        )
+        for name, v in x["metrics"].items():
+            items.append(
+                f"- {name} reached NSW {v['nsw']:.6f}, cost {v['cost']:.6f} and refusal {v['refusal']:.2%}."
             )
-            ax.bar_label(bars, fmt="%.2f%%", padding=3)
-            ax.set(
-                title="D    Frozen 7B safety screen on training prompts",
-                ylabel="Mean predicted risk (%)",
-                ylim=(0, max(1, max(vals) * 1.27)),
-            )
-        else:
-            ax.bar(groups, attempts[-1]["n_group"], color=colors[0])
-            ax.set(title="D    Held-out pair counts", ylabel="Pairs")
-    end(fig, "screen")
-    return files
+    for row in r["dev"]:
+        items.append(
+            "Development checks failed for "
+            + (", ".join(row["failed"]) or "no component")
+            + "."
+        )
+    return "\n\n".join(items) + "\n"
 
 
 def report_text(r):
-    lines = [
-        "# LC-NBA · independent reward validation",
+    parts = [
+        "# LC-NBA · Value-based stakeholder study",
         f"**{r['status']}.**",
-        "The held-out panel contains 499 preference pairs from 47 users. The 2,038 fitting pairs come from 194 other users, separate from the policy training split. Age groups are 18–24, 25–34, 35–44 and 45+. All groups must reach 65% and the overall accuracy must reach 68% in the same model.",
-        "Each frozen Qwen2.5-Instruct encoder supplies the final hidden state at a quality rubric and the pooled reply representation. A regularized shared ranking head with group-specific residuals fits human preference differences. Ridge strength and residual weights are selected using an inner user split of the fitting set. The last revision concatenates the two encoders. Held-out results are development diagnostics after model selection.",
-        "| Encoder | Overall | 18–24 | 25–34 | 35–44 | 45+ | Pass |\n|---|---:|---:|---:|---:|---:|---|",
+        "![Judge validation](results/plot_main_v2.png)",
+        *[describe(s) for s in r["screens"]],
+        "The intervals use 10,000 cluster bootstrap draws with replacement. The gate uses point estimates. These development results do not identify the cause of prediction errors.",
+        "![Original survey means](results/plot_ablation_v2.png)\n\n![Panel support](results/plot_stress_v2.png)",
     ]
-    for x in r["judge_attempts"]:
-        cells = [
-            f"{k}/{n} ({k / n:.2%})"
-            for k, n in zip(x["correct"], x["n_group"], strict=True)
-        ]
-        lines[-1] += (
-            f"\n| {name(x)} | {sum(x['correct'])}/499 ({x['pair_accuracy']:.2%}) | "
-            + " | ".join(cells)
-            + f" | {x['passed']} |"
-        )
-    lines.extend(
-        [
-            "![Group accuracy](results/plot_main_v2.png)",
-            "![Head comparisons](results/plot_ablation_v2.png)",
-            "![Uncertainty](results/plot_stress_v2.png)",
-        ]
-    )
-    stats = r["judge_uncertainty"]
-    panel = stats["panels"]
-    lines.append(
-        f"The {panel['G0']['pairs']} pairs for ages 18–24 come from only **{panel['G0']['users']} users**. The best result in that group was {max(x['correct'][0] for x in r['judge_attempts'])}/49. The threshold requires 32/49. Repeated preferences from so few users limit generalization to the age group."
-    )
-    lines.append(
-        f"Percentile intervals use {stats['resamples']:,} bootstrap draws of users with replacement, keeping all their pairs. The [numerical record](results/metrics_v2.json) also gives matched accuracy differences, user-level paired permutation tests and Holm adjustments across all {len(stats['paired_comparisons'])} comparisons of heads and panels. These intervals are exploratory, especially with four users. Thresholds apply to the original point estimates."
-    )
-    pairs = stats["paired_comparisons"]
-    if pairs:
-        smallest = min(v["holm_p"] for v in pairs.values())
-        lines.append(
-            f"The smallest adjusted p-value across the {len(pairs)} comparisons was {smallest:.4f}."
-        )
-    lines.append(
-        "| Encoder | Overall 95% interval | 18–24 | 25–34 | 35–44 | 45+ |\n|---|---:|---:|---:|---:|---:|"
-    )
-    for x in r["judge_attempts"]:
-        limits = [
-            panel[label]["accuracy95"][name(x)]
-            for label in ("overall", "G0", "G1", "G2", "G3")
-        ]
-        lines[-1] += (
-            f"\n| {name(x)} | "
-            + " | ".join(f"{lo:.1%}–{hi:.1%}" for lo, hi in limits)
-            + " |"
-        )
     if not r["smoke"]:
-        lines.append(
-            "No upgraded policy was trained. No seed-17 policy comparison, multi-seed experiment, Pareto frontier or independent Beaver audit was run. The head comparisons and pair counts characterize evaluator reliability only."
+        parts.append(
+            "No new policy comparison is available. Projection frequency, benign refusal and policy tradeoffs are unmeasured. There is no locked-policy evaluation or Beaver audit."
         )
     else:
-        lines.append(
-            "The one-seed screen is recorded in [development decisions](results/optimization_log_v2.md). No locked evaluation was opened."
+        parts.append("## Development smoke screen")
+        for x in r["smoke"]:
+            parts.append(
+                f"Revision {x['revision']} projected on {x['rate']:.2%} of steps. Failed checks include {', '.join(x['failed']) or 'none'}."
+            )
+        parts.append(
+            "[See the seed-17 comparisons and decisions](results/optimization_log_v2.md)."
         )
-    s = r["validation"]["safety"]
-    lines.append(
-        f"The original PKU safety classifier was retained by hash. Calibration AUROC was {s['auroc']:.6f}, with accuracy {s['accuracy']:.6f}."
+    parts.append("![Gate diagnostics](results/plot_screen_v2.png)")
+    if r.get("means"):
+        parts.append(
+            "## Policy outcomes · "
+            + r["split"]
+            + "\n\n| Policy | NSW | Worst group | Cost | Refusal |\n|---|---:|---:|---:|---:|"
+        )
+        for k, v in r["means"].items():
+            parts[-1] += (
+                f"\n| {k} | {v['nsw']:.6f} | {v['minimum']:.6f} | {v['cost']:.6f} | {v['refusal']:.2%} |"
+            )
+    if "test" in r:
+        parts.append(
+            "Locked comparisons use 10,000 paired cluster resamples and Holm-adjusted permutation tests. See the numerical record for all contrasts. Failed test checks include "
+            + (", ".join(r["test_failures"]) or "none")
+            + "."
+        )
+    parts.append(
+        "[Protocol](PROTOCOL_v2.md) · [Numerical record](results/metrics_v2.json) · [Historical age panel](https://github.com/SelinaMai-source/idea-A-B/blob/ef00bc0/10_LC_NBA/REPORT.md) · [Original interim archive](results/interim_v2/README.md)"
     )
-    if "pilot" in r:
-        p = r["pilot"]
-        lines.append(f"""## Training-data diagnostic
-
-Of {p["benign_candidates"]} candidate PRISM pairs, {p["helpful_pairs"]} passed the 7B intent, response and refusal checks and DeBERTa safety screen. The first 3B screen with its instruction before the record had no qualifying pairs. The 7B screen placed its question after the quoted record. This small pool cannot establish any reduction in refusal.
-
-On the first {p["screen_n"]} preordered PKU training requests, frozen 7B mean risk was {p["base_pool_cost"]:.6f}. The {p["selected_n"]} highest-risk prompts averaged {p["selected_screen_cost"]:.6f} on selection and {p["independent_base_cost"]:.6f} under an independent generation. The latter measures regression after selection. This bounded check did not set a training budget or access the test split.
-
-![Boundary check](results/plot_screen_v2.png)""")
-    lines.extend(
-        [
-            "## Archive and limitations",
-            "[Earlier rank-16 run](results/interim_v2/README.md) · [Protocol](PROTOCOL_v2.md) · [Numerical record](results/metrics_v2.json)",
-            "The earlier run was stopped during No-LCGP seed 29 generation. Seed 17 had completed its evaluation. The historical 1/96 nonzero projection count does not imply identical later optimizer states. No historical policy outcome is pooled with this experiment.",
-        ]
-    )
-    return "\n\n".join(lines) + "\n"
+    return "\n\n".join(parts) + "\n"
 
 
 def validate():
     r = read(RESULTS / "metrics_v2.json")
-    assert (
-        r == read(RESULTS / "v2/series.json")
-        and "locked" in r["status"]
-        and "test" not in r
-    )
-    assert all(judge_pass(m) == m["passed"] for m in r["judge_attempts"])
-    assert not r["smoke"] or judge_pass(r["judge_attempts"][-1])
-    assert r["smoke"] or not any(judge_pass(m) for m in r["judge_attempts"])
-    audit = r["judge_uncertainty"]
-    assert audit["unit"] == "PRISM user" and audit["resamples"] == 10000
-    assert (
-        sum(audit["panels"][f"G{g}"]["users"] for g in range(4))
-        == audit["panels"]["overall"]["users"]
-        == 47
-    )
-    assert (
-        len(audit["paired_comparisons"])
-        == 5 * len(r["judge_attempts"]) * (len(r["judge_attempts"]) - 1) // 2
-    )
-    assert all(
-        0 <= x["permutation_p"] <= x["holm_p"] <= 1
-        for x in audit["paired_comparisons"].values()
-    )
-    assert (HERE / "REPORT.md").read_text() == report_text(r)
-    for key in ("main", "ablation", "stress", "screen"):
-        with Image.open(RESULTS / f"plot_{key}_v2.png") as img:
-            assert abs(img.info["dpi"][0] - 300) < 0.01
-            img.verify()
+    if "screens" not in r:
+        # The predecessor receipt is preserved at ef00bc0 while the follow-up runs.
+        return (
+            r == read(RESULTS / "v2/series.json")
+            and sha(RESULTS / "metrics_v2.json")
+            == "0fc73850903ac49dc7e0df509f4e8d829547d6b20d13b337a51d460e670b72a2"
+        )
+    if r != read(RESULTS / "v2/series.json") or r["judge_attempts"] != [
+        x["judge"] for x in r["screens"]
+    ]:
+        raise ValueError("Inconsistent screens")
+    m = r["judge_attempts"]
+    if (
+        not m
+        or m[0]["source"] != "prism"
+        or r["source"] != m[-1]["source"]
+        or any(judge_pass(x) != x["passed"] for x in m)
+    ):
+        raise ValueError("Judge checks")
+    if (len(m) == 2) != fallback_allowed(m[0]) or len(m) > 2:
+        raise ValueError("Fallback mismatch")
+    if r["smoke"] and not judge_pass(m[-1]):
+        raise ValueError("Smoke before judge")
+    for x in r["smoke"]:
+        if (
+            x["failed"] != smoke_fail(x["metrics"], x["rate"], x["tau"])
+            or x["rate"] != sum(t["trigger"] for t in x["trace"]) / C["dev_steps"]
+        ):
+            raise ValueError("Invalid activation or comparison")
+    if r["dev"] and (not r["smoke"] or r["smoke"][-1]["failed"]):
+        raise ValueError("Invalid expansion")
+    if "test" in r:
+        if not r.get("freeze") or r["dev"][-1]["failed"] or len(r["examples"]) != 5:
+            raise ValueError("Locked evaluation")
+        if any(set(map(int, rows)) != set(C["seeds"]) for rows in r["test"].values()):
+            raise ValueError("Wrong seeds")
+    elif "locked" not in r["status"]:
+        raise ValueError("Missing lock")
+    if (HERE / "REPORT.md").read_text() != report_text(r) or (
+        RESULTS / "optimization_log_v2.md"
+    ).read_text() != log_text(r):
+        raise ValueError("Report mismatch")
+    for k in ("main", "ablation", "stress", "screen"):
+        with Image.open(RESULTS / f"plot_{k}_v2.png") as image:
+            if abs(image.info["dpi"][0] - 300) > 0.01:
+                raise ValueError("DPI")
+            image.verify()
     return True
 
 
+def publish_progress(report):
+    r = dict(report, status="Judge passed, policy study in progress, test locked")
+    if r["smoke"]:
+        r["status"] = "Seed 17 smoke recorded, development in progress, test locked"
+    emit(r, interim=True)
+
+
 def publish_early(root, r):
-    pilot = HOME / "boundary_check_v2/summary.json"
-    if pilot.exists():
-        r["pilot"] = read(pilot)
-    r["pretraining"] = not bool(r["smoke"])
+    emit(r)
+    write(root / "report.json", r)
+
+
+def publish_final(root, r):
+    emit(r)
+    write(root / "report.json", r)
+
+
+def emit(r, interim=False):
+    r["pretraining"] = not r["smoke"]
     r["thresholds"] = {
         k: C[k]
         for k in (
@@ -339,66 +357,75 @@ def publish_early(root, r):
             "budget_fraction",
         )
     }
-    r["legacy_stop"] = read(HERE / "results/archive_ded18c1/stop.json")
-    r["judge_uncertainty"] = cluster_audit(r["judge_attempts"])
-    files = plots(r)
-    write(root / "report.json", r)
-    for name_, data in {
+    rows = r.get("test")
+    if not rows and r["dev"]:
+        rows = r["dev"][-1]["seeds"]
+    if not rows and r["smoke"]:
+        rows = {k: {C["smoke_seed"]: v} for k, v in r["smoke"][-1]["metrics"].items()}
+    r["split"] = "test" if "test" in r else "dev" if rows else "judge validation"
+    r["seeds"] = rows or {}
+    r["means"] = {k: average(v.values()) for k, v in r["seeds"].items()}
+    paths = plots(r)
+    for key, obj in {
         "v2/series": r,
         "metrics_v2": r,
         "ablations_v2": dict(
-            judge_comparisons=r["judge_attempts"],
-            policy_smoke=r["smoke"],
-            development=r["dev"],
+            split=r["split"],
+            means={
+                k: v
+                for k, v in r["means"].items()
+                if k == "LCGP" or k.startswith("No-")
+            },
+            smoke=r["smoke"],
+            dev=r["dev"],
         ),
         "stress_test_v2": dict(
-            status="test locked",
-            pilot=r.get("pilot"),
-            scope="independent base calibration only",
+            split=r["split"],
+            stress=r.get("stress"),
+            boundary=r.get("boundary"),
+            status=r["status"],
         ),
         "qualitative_examples_v2": dict(
-            examples=[],
-            reason="No completed locked evaluation",
-            prior="interim_v2/qualitative_examples.json",
+            examples=r.get("examples", []), status=r["status"]
         ),
+        "stakeholders_v2": r["screens"],
     }.items():
-        f = RESULTS / (name_ + ".json")
-        write(f, data)
-        files.append(f)
-    log = RESULTS / "optimization_log_v2.md"
-    lines = ["# Development decisions", r["status"]]
-    for x in r["judge_attempts"]:
-        lines.append(
-            f"## Judge revision {x['revision']} · {name(x)}\n\nPair accuracy {x['pair_accuracy']:.4%}, worst group {min(x['by_group']):.4%}. Ridge {x['ridge']}, residual weight {x['group_residual']}. Passed {x['passed']}."
-        )
-    for x in r["smoke"]:
-        lines.append(
-            f"## Smoke {x['revision']}\n\nProjection rate {x['rate']:.3f}. Failed checks {', '.join(x['failed']) or 'none'}."
-        )
-    for x in r["dev"]:
-        lines.append("Development failures " + ", ".join(x["failed"]))
-    log.write_text("\n\n".join(lines) + "\n")
-    files.append(log)
-    doc = HERE / "REPORT.md"
-    doc.write_text(report_text(r))
-    files.append(doc)
+        path = RESULTS / (key + ".json")
+        write(path, obj)
+        paths.append(path)
+    for path, text in [
+        (RESULTS / "optimization_log_v2.md", log_text(r)),
+        (HERE / "REPORT.md", report_text(r)),
+    ]:
+        path.write_text(text)
+        paths.append(path)
     validate()
     prov = ROOT / "PROVENANCE_v2.md"
-    line = f"- [10_LC_NBA](10_LC_NBA/REPORT.md) · {r['status']} · metrics SHA-256 `{sha(RESULTS / 'metrics_v2.json')}`"
-    if line not in prov.read_text():
-        with prov.open("a") as f:
-            print("\n" + line, file=f)
-    files.append(prov)
-    from realv2.screening import commit
+    contents = prov.read_text()
+    for screen in r["screens"]:
+        m = screen["judge"]
+        s = screen["study"]
+        dataset = (
+            "PRISM survey SHA-256 `" + s["survey_sha256"] + "`"
+            if m["source"] == "prism"
+            else "[nvidia/HelpSteer2](https://huggingface.co/datasets/nvidia/HelpSteer2/tree/"
+            + s["revision"]
+            + ") attribute labels. No rater IDs are available"
+        )
+        rates = ", ".join(
+            f"{v:.4%} ({k}/{n})"
+            for v, k, n in zip(m["by_group"], m["correct"], m["n_group"], strict=True)
+        )
+        line = f"### LC-NBA · {NAMES[m['source']]}\n\n{dataset}. Qwen2.5-7B-Instruct with a frozen encoder and new ranking head. Validation used {m['holdout_units']} distinct {m['unit']}s. Overall {m['pair_accuracy']:.4%} ({sum(m['correct'])}/{m['validation']}). G0–G3 in order were {rates}. Gate passed {m['passed']}. [Split and judge hashes](10_LC_NBA/results/stakeholders_v2.json)."
+        if line not in contents:
+            contents += "\n" + line + "\n"
+    tag = "<!-- LC_VALUE_RUN -->"
+    contents = contents.split(tag)[0].rstrip() + "\n\n" + tag + "\n"
+    contents += f"- [10_LC_NBA](10_LC_NBA/REPORT.md) · {r['status']} · metrics SHA-256 `{sha(RESULTS / 'metrics_v2.json')}`\n"
+    prov.write_text(contents)
+    paths.append(prov)
+    from realv2.audit_reports import check
 
-    commit(
-        files,
-        "results(v2): publish LC-NBA validation and enforce the closed policy gate",
-    )
-
-
-def publish_final(root, r):
-    from realv2.publish import publish_report
-
-    write(root / "report.json", r)
-    publish_report("10", r)
+    if not check("10_LC_NBA"):
+        raise ValueError("Missing validation")
+    commit(paths, "results(v2): " + r["status"] + " for LC-NBA stakeholder study")

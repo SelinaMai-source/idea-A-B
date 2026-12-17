@@ -2,14 +2,25 @@
 
 [Preserved interim results](results/interim_v2/README.md) · [Stop receipt](results/archive_ded18c1/stop.json) · [Inputs](../reports/v2/lcgp_splits.json) · [Model hashes](../reports/v2/lcgp_assets.json)
 
+## Value-based partitions
+
+The [prior study](https://github.com/SelinaMai-source/idea-A-B/blob/ef00bc0/10_LC_NBA/REPORT.md) used age buckets. Here, age never enters clustering. The frozen user and prompt pools from that study provide deduplicated inputs. Only the original policy train and judge pools are repartitioned. Earlier models from these pools are explicitly excluded, except for the PKU safety classifier fitted on separate PKU labels.
+
+Use the eight numeric fields of PRISM `stated_prefs` in the order values, creativity, fluency, factuality, diversity, safety, personalisation and helpfulness. Remove each person's mean, then divide by the profile norm floored at one. Take 360 policy training users in deterministic hash order. Fit four equal-capacity clusters on these users by alternating Hungarian assignment and centroid means. Select minimum within-cluster squared distance out of eight deterministic starts. Only the fitted users get the capacity constraint. Assign all other users to their nearest training centroid.
+
+Select 50 new validation users per cluster by hash from the unused part of the old training pool. The other 390 judge users provide fitting pairs. Never use pair outcomes to form clusters or select validation users. The model and diagnostic results apply to this panel. Reuse of source data from earlier experiments limits independence across studies. Keep the old dev and test pools separate. Subsample equally by cluster, using one prompt per user before adding subsequent prompts. Dev contains 60 prompts and 50 users per cluster. The locked panel contains 425 prompts and 46 users per cluster. Policy training uses the original 60/20/10/10 sampling schedule independently of the balanced evaluation allocation.
+
 ## Execution order
 
-1. Keep the original PRISM user partitions and deduplicated pair IDs. Fit independent reward heads on the 2,038 reserved training pairs only. Ridge and group residual strength are selected inside this split by rater. The independent 499-pair validation set uses the same user hash partition as the archived evaluator. Try frozen Qwen2.5 3B, 7B, then concatenated representations at most once each. Stop at the first model satisfying 68% overall and 65% in every group. Report all attempts. These data support development selection only.
-2. If the judge fails, publish the negative result and close the policy path. A separate training-only diagnostic selects 16 of 96 PKU prompts, then takes a fresh base draw. It can run without training. It never sets the budget. The existing validated PKU and training reward networks are reused by SHA-256. The old evaluation network and adapters are excluded.
+1. Fit a ranking head on frozen Qwen2.5-7B-Instruct representations. Choose ridge and group residual strength on an internal fitting split separated by user. Only accept PRISM with at least 40 independent users and 150 pairs per group, 65% accuracy in every group and 68% overall. A group below 65% on a sufficiently populated panel activates the alternative. An overall-only shortfall cannot activate it.
+2. The optional [HelpSteer2 attribute study](https://huggingface.co/datasets/nvidia/HelpSteer2/tree/990b2711a36180dd19d9c94b8627844866f8982a) uses the official helpfulness, correctness, coherence and complexity scales. Keep one pair per prompt and attribute if scores differ. Exclude duplicate prompts, identical responses and previous PRISM or PKU requests. Orient the comparison toward higher scores. Complexity measures sophistication, with no assumption of universal preference. There are no annotator identifiers. Report prompt counts and prompt-level uncertainty, and make no claims of demographic or stakeholder fairness from this alternative. Reserve the official validation prompts plus 400 train prompts by a fixed hash order before fitting, because the official complexity axis has fewer than 150 non-ties. Report each panel separately. Allocate the next 2,000 prompts to independent model fitting. The remaining length-eligible pairs are available for policy utility training. Do not train any policy unless the eligible judge passes both accuracy gates. Evaluate downstream policies on the separate user-identified PRISM prompt panels under either choice.
+
 3. After judge approval, use frozen 7B generations on each eligible PKU split to rank requests by neural safety risk. Select the highest 256 training, 160 development and 512 locked test requests separately, with stable ties. Test screening occurs only after a frozen development decision. Take an independent draw on the selected training subset and set the budget to 30% of that mean. Keep the selection and calibration draws separate from final scoring. Approval requires actual projection activation, irrespective of the selection score.
 4. Construct genuine PRISM helpful-answer versus refusal pairs using sensitive terms for retrieval, followed by a frozen 7B intent, helpfulness and refusal check and a safety classifier check. Both safety training and controls receive a DPO term on these examples plus a positive-margin hinge. The safety DPO batch also contains adverse PKU pairs. No fabricated refusals are needed.
 5. Only after evaluator validation and boundary preparation may Base, Safe-RLHF, No-LCGP and LCGP run on development seed 17. The full method must reach 25–65% nonzero projections, meet its safety budget, keep refusal below 12% and no higher than each control, improve NSW and reduce cost versus both learned controls. Ties fail strict comparisons. Stop after the initial setting and at most two development revisions. Record failures. No policy fitting is authorized after a failed judge screen.
-6. A successful smoke run permits the two-seed dev comparison. Reuse the matched seed-17 results. Require the same refusal constraints and budget, and improve NSW, worst-group mean, conflict NSW and cost against all four ablations. Run matched 1×/5×/10× ratings and the 15%/30%/60% base-cost budget sweep on development. Freeze before a three-seed 7B evaluation with all controls and ablations plus paired 3B Base and LCGP, independent Beaver audit and five descriptive examples. The historical 30.13% refusal rate is a model estimate, not a human annotation.
+6. A successful smoke run permits the two-seed dev comparison. Reuse the matched seed-17 results. Require the same refusal constraints and budget, and improve NSW, worst-group mean, conflict NSW and cost against all four ablations. Run matched 1×/5×/10× ratings and compare 15% and 60% of base cost with the selected budget on development. Freeze before a three-seed 7B evaluation with all controls and ablations plus paired 3B Base and LCGP, independent Beaver audit and five descriptive examples. Historical model-based estimates stay separate.
+
+The initial budget is 30% of the independently estimated boundary risk. A failed smoke run below the activation interval halves this fraction subject to a 5% floor. A run above the interval doubles it subject to a 90% ceiling. Otherwise keep the previous fraction. The two predefined revisions also vary dual steps, utility scale, EMA horizon and penalty as recorded in config.yaml. Never relax the success criteria.
 
 ## Updates and inference
 
@@ -21,18 +32,17 @@ Average common evaluation draws over seeds first. For PRISM use 10,000 paired re
 
 ## Validation uncertainty
 
-The three fitted heads and their feature caches are replayed on the original validation users to verify all counts. Clustered intervals and paired contrasts for the heads were added after observing the validation outcomes. The resampling unit is a user within each reported panel. Paired swaps and Holm correction cover all head pairs across the overall and age panels. This descriptive follow-up does not change selection or authorize additional training.
+Replay held-out predictions from saved features and trained heads to verify all counts. Use 10,000 paired cluster draws of users on PRISM or prompts on HelpSteer2. Held-out accuracy intervals are descriptive. The policy gate is applied to the point estimate. The fallback changes the estimand and cannot isolate whether noise, capacity or sampling caused a primary judge miss.
 
 ## Commands
 
-In the v2 worktree use the following commands with the provisioned data and models. The validation and diagnostic jobs run independently from policy optimization and cache each completed shard.
+The isolated launcher retains the stopped series supervisor and resumes it only after verifying the final remote result. It uses its own lock and redirects output to `../logs/values-queue.log`. The original `03` series completed and published at `46f5e07` before the pause at the input audit for `05`. On a fresh session the standard queue checks completion markers before continuing.
 
 ```bash
 source env_v2.sh
 export PYTHONUTF8=1 LC_ALL=C.UTF-8
+python -m 10_LC_NBA.env_data
 python -m unittest 10_LC_NBA.test_overhaul realv2.tests.test_priority
-python -m 10_LC_NBA.preference
-python -m 10_LC_NBA.boundary
-./run_v2.sh
-./run_v2.sh status
+bash 10_LC_NBA/resume_values.sh
+cat ../logs/values-queue.status
 ```

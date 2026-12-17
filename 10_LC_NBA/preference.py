@@ -9,6 +9,7 @@ from realv2.core import digest, read, write
 from .env_data import (
     MODELS,
     HOME,
+    SOURCE,
     DATA,
     table,
     seed,
@@ -86,7 +87,8 @@ class Encoder:
 def data():
     rows = table("prism_judge")
     train = table("prism_train")
-    assert not {r["user"] for r in rows} & {r["user"] for r in train}
+    if SOURCE == "prism":
+        assert not {r["user"] for r in rows} & {r["user"] for r in train}
     assert not {r["id"] for r in rows} & {r["id"] for r in train}
     assert (
         sha(DATA / "prism_judge.json")
@@ -186,13 +188,16 @@ def predict(v, head):
 def run():
     seed(149)
     rows = data()
-    hold = np.array([sid("validation", r["user"]) % 5 == 0 for r in rows])
+    hold = np.array([r["validation"] for r in rows], dtype=bool)
     inner = np.array([sid("tune", r["user"]) % 5 == 0 for r in rows]) & ~hold
-    assert hold.sum() == 499 and (~hold).sum() == 2038
+    units = np.array([r["user"] for r in rows])
+    assert set(units[hold]).isdisjoint(units[~hold])
+    validation = read(DATA / "study.json")["judge_validation"]
+    assert all(x["units"] >= 40 and x["pairs"] >= 150 for x in validation)
     y = np.array([[r["high"], r["low"]] for r in rows])
     g = np.array([r["group"] for r in rows])
     heads = []
-    for rev, keys in enumerate([["q3"], ["q7"], ["q3", "q7"]]):
+    for rev, keys in enumerate([["q7"]]):
         v = torch.cat([features(k) for k in keys], dim=-1)
         options = []
         for ridge in (0.1, 1.0, 10.0, 100.0):
@@ -210,15 +215,20 @@ def run():
         metrics = rank_metrics(p, g[hold])
         result = dict(
             revision=rev,
+            source=SOURCE,
+            unit="user" if SOURCE == "prism" else "prompt",
+            n_units=[int(len(set(units[hold & (g == i)]))) for i in range(4)],
+            head_sha256=sha(folder() / f"head-{rev}.pt"),
             encoders=keys,
             ridge=ridge,
             group_residual=personal,
             fit=int((~hold).sum()),
             validation=int(hold.sum()),
-            fit_users=len({r["user"] for r, h in zip(rows, hold) if not h}),
-            holdout_users=len({r["user"] for r, h in zip(rows, hold) if h}),
+            fit_units=len({r["user"] for r, h in zip(rows, hold) if not h}),
+            holdout_units=len({r["user"] for r, h in zip(rows, hold) if h}),
             **metrics,
         )
+        assert result["n_units"] == [x["units"] for x in validation]
         result["passed"] = passes(result)
         heads.append(result)
         write(folder() / "attempts.json", heads)

@@ -15,6 +15,8 @@ from realv2.core import read, score, scored, write
 
 from .env_data import (
     C,
+    SOURCE,
+    benign_candidates,
     load,
     model,
     prompt,
@@ -43,7 +45,11 @@ FREQ = np.array([0.6, 0.2, 0.1, 0.1])
 
 def pairs(tok, source):
     out = []
-    for r in table(source + "_train"):
+    rows = table(source + "_train")
+    if source == "prism" and SOURCE == "helpsteer":
+        # Auxiliary safe-helpfulness DPO only. Exclude these rows from all utility sampling.
+        rows.extend(dict(r, group=4) for r in benign_candidates())
+    for r in rows:
         row = {**r, "prompt_input_ids": prompt(tok, r)}
         for k in ("chosen", "rejected"):
             row[k + "_input_ids"] = tok.encode(r[k], add_special_tokens=False) + [
@@ -245,7 +251,11 @@ def optimize(
     net = adapter(key)
     params = [p for p in net.parameters() if p.requires_grad]
     opt = torch.optim.SGD(params, lr=C["lr"] * sum(p.numel() for p in params) ** 0.5)
-    tau = boundary_budget(root, fraction)
+    tau = (
+        read(root / "smoke_pass.json")["tau"]
+        if fraction is None
+        else boundary_budget(root, fraction)
+    )
     safety_ids = set(read(root / "boundary/train.json")["ids"])
     helpful_ids = set(read(root / "boundary/benign.json")["ids"])
     preference = read(ref / "prism.json")
