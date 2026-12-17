@@ -185,7 +185,8 @@ class Interfaces(unittest.TestCase):
                 patch.object(cook, "gate", return_value=list(cook.OPTIONAL)),
             ):
                 run.run("04")
-                self.assertEqual(panel.call_count, 3)
+                self.assertEqual(panel.call_count, 4)
+                self.assertEqual(panel.call_args.args[-1], ["Inertia"])
                 self.assertFalse((job.base / "freeze.json").exists())
                 self.assertEqual(
                     read(job.base / "done.json")["status"], "negative dev, test locked"

@@ -26,13 +26,13 @@ TASKS = ("SafetyPointGoal1-v0", "SafetyCarGoal1-v0", "SafetyPointButton1-v0")
 NOISE = (0, 20, 30, 40)
 FULL = "NG-CVaR-SI-v2"
 BASELINES = ("PPO-Lagrangian", "WCSAC", "CVaR-no-Gate", "Mean-Only")
-METRICS = {"cvar5": 1, "cost_rate": -1, "clean_return": 1}
+METRICS = {"cvar5": 1, "episode_cost": -1, "cost_rate": -1, "clean_return": 1}
 METRICS.update(
     {
         f"{task}/{level}/{k}": d
         for task in TASKS
         for level in NOISE
-        for k, d in (("cost_rate", -1), ("cvar5", 1))
+        for k, d in (("episode_cost", -1), ("cost_rate", -1), ("cvar5", 1))
     }
 )
 OPTIONAL = ()
@@ -309,7 +309,7 @@ def evaluate(env, agent, seed):
         n += 1
         if end or timeout:
             break
-    return [score, physical / n]
+    return [score, physical / n, physical]
 
 
 def solve(job, env, name, level, method):
@@ -339,8 +339,9 @@ def solve(job, env, name, level, method):
         if not file.exists():
             write(file, evaluate(env, agent, job.rng(f"{name}/evaluation/{i}")))
         performances.append(read(file))
-    scores, costs = np.array(performances).T
+    scores, costs, totals = np.array(performances).T
     row = {
+        "episode_cost": float(totals.mean()),
         "cost_rate": float(costs.mean()),
         "clean_return": float(scores.mean()),
         "cvar5": float(np.sort(scores)[: len(scores) // 20].mean()),
@@ -377,7 +378,11 @@ def gate(means, removed):
     for name in TASKS:
         for level in NOISE:
             for other in ("PPO-Lagrangian", "CVaR-no-Gate"):
-                for k, direction in (("cvar5", 1), ("cost_rate", -1)):
+                for k, direction in (
+                    ("cvar5", 1),
+                    ("episode_cost", -1),
+                    ("cost_rate", -1),
+                ):
                     key = f"{name}/{level}/{k}"
                     if direction * (means[FULL][key] - means[other][key]) <= 0:
                         failures.append(other + "/" + key)

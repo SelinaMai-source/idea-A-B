@@ -18,7 +18,19 @@ from sklearn.ensemble import ExtraTreesRegressor
 from sklearn.model_selection import GroupKFold
 from torch.nn import functional as F
 
-from realv2.core import LAB, chat, digest, generate, qwen, read, score, tokenizer, write
+from realv2.core import (
+    LAB,
+    chat,
+    digest,
+    generate,
+    qwen,
+    read,
+    score,
+    scored,
+    tokenizer,
+    write,
+)
+from realv2.paired import inference
 
 from .common import restore, save, seed_all
 
@@ -292,7 +304,15 @@ def choose_code(codes, digit_dist, seed):
     return int(prefix), prob
 
 
-def play(env, model, tok, game, memory, seed, file):
+INSTRUCTIONS = (
+    "Solve this household task by reasoning and taking one legal action at a time.",
+    "Complete the household goal. Choose one admissible next action at each step.",
+    "Work through this household task step by step using the available commands.",
+    "Achieve the specified household goal. Reason about the observation and choose a legal command.",
+)
+
+
+def play(env, model, tok, game, memory, seed, file, variant=0):
     if file.exists():
         return read(file)
     s = env.ask(game=str(game))
@@ -308,7 +328,7 @@ def play(env, model, tok, game, memory, seed, file):
             break
         history = [r["action"] for r in steps]
         trace = "\n".join(r["action"] + " -> " + r["after"][:140] for r in steps[-8:])
-        prompt = f"Solve this household task by reasoning and taking one legal action at a time.\n{goal}\nPrior reflection: {memory}\nHistory:\n{trace}\nCurrent observation: {s['obs']}"
+        prompt = f"{INSTRUCTIONS[variant]}\n{goal}\nPrior reflection: {memory}\nHistory:\n{trace}\nCurrent observation: {s['obs']}"
         a, p, thought = act(model, tok, prompt, s["legal"], seed + t)
         f = featurize(s["obs"], goal, a, history, t)
         n = len(s["legal"])
@@ -340,16 +360,20 @@ def train_adapter(model, tok, pairs, folder, seed):
     model.gradient_checkpointing_enable(
         gradient_checkpointing_kwargs={"use_reentrant": False}
     )
-    model.train()
-    for i in range(begin, 2 * len(pairs)):
-        prompt, pos, neg = pairs[i % len(pairs)]
-        row = {
+    rows = [
+        {
             "prompt_input_ids": chat(tok, prompt)[-512:],
             "chosen_input_ids": tok.encode(pos)[:96] + [tok.eos_token_id],
             "rejected_input_ids": tok.encode(neg)[:96] + [tok.eos_token_id],
         }
-        with model.disable_adapter(), torch.no_grad():
-            a, b = score(model, [row], tok.pad_token_id)
+        for prompt, pos, neg in pairs
+    ]
+    with model.disable_adapter():
+        scored(model, rows, tok.pad_token_id, folder / "reference")
+    model.train()
+    for i in range(begin, 2 * len(pairs)):
+        row = rows[i % len(rows)]
+        a, b = row["ref_chosen_logps"], row["ref_rejected_logps"]
         x, y = score(model, [row], tok.pad_token_id)
         loss = -F.logsigmoid(0.1 * (x - y - a + b)).mean()
         opt.zero_grad()
@@ -377,6 +401,61 @@ def run(job):
         env.close()
 
 
+def method_dir(job, m):
+    if m in BASELINES:
+        return job.base / job.key / job.phase / str(job.seed) / "controls" / m
+    return job.folder / m
+
+
+def paired_test(jobs):
+    names = list(read(jobs[0].folder / "metrics.json"))
+    design = [
+        (str(g.relative_to(DATA)), v) for g in games("valid_unseen") for v in range(4)
+    ]
+    scores = {}
+    for m in names:
+        panel = []
+        for job in jobs:
+            rows = read(method_dir(job, m) / "paired.json")
+            if [(r["task"], r["variant"]) for r in rows] != design:
+                raise ValueError("ALFWorld unmatched prompts")
+            panel.append([r["first"] for r in rows])
+        scores[m] = np.asarray(panel)
+    return inference(
+        {
+            f"{m}/sr{r}": (scores[FULL] <= r).mean(0) - (scores[m] <= r).mean(0)
+            for m in names
+            if m != FULL
+            for r in range(6)
+        },
+        clusters=[g for g, _ in design],
+    )
+
+
+def examples(job):
+    root = job.base / job.key / job.phase / str(job.seed)
+    folder = method_dir(job, FULL)
+    rows = read(folder / "paired.json")
+    examples = []
+    for i, r in enumerate(rows[:4]):
+        final = min(5, r["first"])
+        attempt = read(
+            root / f"initial/{i}.json"
+            if not final
+            else folder / f"attempts/{i}-{final}.json"
+        )
+        examples.append(
+            {
+                **r,
+                "first": r["first"] if r["first"] < 6 else None,
+                "seed": job.seed,
+                "actions": [s["action"] for s in attempt["steps"]],
+                "won": attempt["won"],
+            }
+        )
+    return examples
+
+
 def conduct(job, env):
     tok = tokenizer()
     model = qwen().eval()
@@ -399,7 +478,7 @@ def conduct(job, env):
     torch.cuda.empty_cache()
     out = {}
     for m in [*BASELINES, FULL, *["No-" + k for k in OPTIONAL if k not in job.removed]]:
-        folder = job.folder / m
+        folder = method_dir(job, m)
         if (folder / "result.json").exists():
             out[m] = read(folder / "result.json")
             continue
@@ -408,9 +487,17 @@ def conduct(job, env):
         model = get_peft_model(
             qwen(),
             LoraConfig(
-                r=8,
-                lora_alpha=16,
-                target_modules=["q_proj", "v_proj"],
+                r=16,
+                lora_alpha=32,
+                target_modules=[
+                    "q_proj",
+                    "k_proj",
+                    "v_proj",
+                    "o_proj",
+                    "up_proj",
+                    "down_proj",
+                    "gate_proj",
+                ],
                 task_type="CAUSAL_LM",
             ),
         ).eval()
@@ -448,7 +535,8 @@ def conduct(job, env):
                     pairs.append((prompt, ranked[-1][1], ranked[0][1]))
             train_adapter(model, tok, pairs, folder, job.seed)
         won = []
-        for i, game in enumerate(tasks):
+        panel = [(game, v) for game in tasks for v in range(4 if job.testing else 1)]
+        for i, (game, variant) in enumerate(panel):
             history = []
             first = 6
             for r in range(6):
@@ -465,6 +553,7 @@ def conduct(job, env):
                         root / f"initial/{i}.json"
                         if r == 0
                         else folder / f"attempts/{i}-{r}.json",
+                        variant=variant,
                     )
                 if e["won"]:
                     first = r
@@ -472,10 +561,18 @@ def conduct(job, env):
                 if m != "ReAct" and r < 5:
                     history.append(text(model, tok, critique(e), seed + 77))
             won.append(first)
+        write(
+            folder / "paired.json",
+            [
+                {"task": str(g.relative_to(DATA)), "variant": v, "first": hit}
+                for (g, v), hit in zip(panel, won, strict=True)
+            ],
+        )
         result = {f"sr{r}": float(np.mean(np.array(won) <= r)) for r in range(6)}
         result.update(
             {
-                "tasks": len(won),
+                "tasks": len(tasks),
+                "prompts": len(won),
                 "reward_pairs": len(pairs),
                 "train_variation": int(variation),
                 "has_pairs": int(bool(pairs)),

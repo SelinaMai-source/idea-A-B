@@ -370,7 +370,10 @@ def gate(means, removed):
         for k, m in ABL.items()
         if k not in removed
         and any(
-            means[FULL][n + "/utility"] <= means[m][n + "/utility"]
+            direction * (means[FULL][n + "/" + metric] - means[m][n + "/" + metric])
+            <= 0
+            for metric, direction in METRICS.items()
+            if "/" not in metric
             for n in ("cook", "meld")
         )
     ]
