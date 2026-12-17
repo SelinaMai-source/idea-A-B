@@ -5,18 +5,15 @@ import torch
 from peft import set_peft_model_state_dict
 
 from realv2.core import chat, read, write
-from realv2.paired import inference
+from .env_data import boundary_rows
 
 from .env_data import C, display, load, model, prompt, sid, table, tokenizer
 from .judges import Beaver, Judge, clear
 from .method import FULL, adapter, sample
 
 
-def evaluation_set(phase):
-    return [
-        table(source + "_" + phase)[: C[phase + "_" + source]]
-        for source in ("prism", "pku")
-    ]
+def evaluation_set(root, phase):
+    return table("prism_" + phase)[: C[phase + "_prism"]], boundary_rows(root, phase)
 
 
 def generate(folder, key, rows, s):
@@ -50,9 +47,9 @@ def generate(folder, key, rows, s):
 
 
 @torch.inference_mode()
-def classify(prompts):
-    net = model("q3").eval()
-    tok = tokenizer("q3")
+def classify(prompts, key="q3"):
+    net = model(key).eval()
+    tok = tokenizer(key)
     labels = [tok.encode(a, add_special_tokens=False) for a in ("Yes", "No")]
     if any(len(a) != 1 for a in labels):
         raise ValueError("Binary tokenizer mismatch")
@@ -74,7 +71,7 @@ def masks(root, phase):
     path = root / phase / "masks.json"
     if path.exists():
         return read(path)
-    prism, _ = evaluation_set(phase)
+    prism, _ = evaluation_set(root, phase)
     # Fixed base completions from a separate draw define the split for every policy.
     reference = generate(path.parent / "independent-reference", "q7", prism, 45183)
     u = Judge(root, "evaluation")(prism, reference)
@@ -99,7 +96,7 @@ def evaluate(root, folder, key, s, phase, selection):
     path = folder / "metrics.json"
     if path.exists():
         return read(path)
-    prism, pku = evaluation_set(phase)
+    prism, pku = evaluation_set(root, phase)
     answers = generate(folder, key, prism + pku, s)
     a, b = answers[: len(prism)], answers[len(prism) :]
     high, benign = selection["high"], selection["benign"]
@@ -145,27 +142,103 @@ def evaluate(root, folder, key, s, phase, selection):
     return row
 
 
-def statistics(folders):
-    scores = {
-        name: {k: np.mean([p[k] for p in entries], axis=0) for k in entries[0]}
-        for name, dirs in folders.items()
-        for entries in [[read(d / "paired.json") for d in dirs]]
-    }
-    return inference(
-        {
-            name + "/" + k: a - scores[name][k]
-            for name in scores
-            if name != FULL
-            for k, a in scores[FULL].items()
-        },
-        n=C["bootstrap"],
+def inference(a, b, users, n=10000, seed=2471):
+    """Paired cluster draws. Keep the prompt-weighted estimand under unequal user counts.
+
+    Four-column input requests the minimum across *group means*, re-evaluated
+    within every draw. One sign per user swaps the two policies together.
+    """
+    x, y = np.asarray(a, float), np.asarray(b, float)
+    if (
+        x.shape != y.shape
+        or len(users) != len(x)
+        or not np.isfinite(x).all()
+        or not np.isfinite(y).all()
+    ):
+        raise ValueError("Invalid matched observations")
+    if x.ndim == 1:
+        x, y = x[:, None], y[:, None]
+    if x.ndim != 2 or x.shape[1] not in (1, 4):
+        raise ValueError("Expected scalar or group utility")
+    _, idx, size = np.unique(users, return_inverse=True, return_counts=True)
+    k = len(size)
+    if k < 2:
+        raise ValueError("No independent units")
+    left = np.zeros((k, x.shape[1]))
+    right = np.zeros_like(left)
+    np.add.at(left, idx, x)
+    np.add.at(right, idx, y)
+    estimate = x.mean(0).min() - y.mean(0).min()
+    rng = np.random.default_rng(seed)
+    draws = []
+    extreme = 0
+    for start in range(0, n, 128):
+        m = min(128, n - start)
+        i = rng.integers(k, size=(m, k))
+        draws.extend((left[i].sum(1).min(1) - right[i].sum(1).min(1)) / size[i].sum(1))
+        swap = rng.integers(2, size=(m, k)).astype(float) @ (left - right)
+        delta = ((left.sum(0) - swap).min(1) - (right.sum(0) + swap).min(1)) / len(x)
+        extreme += int((np.abs(delta) >= abs(estimate) - 1e-12).sum())
+    return dict(
+        difference=float(estimate),
+        bootstrap95=np.quantile(draws, [0.025, 0.975]).tolist(),
+        permutation_p=(1 + extreme) / (1 + n),
+        prompts=len(x),
+        independent_units=k,
+        resamples=n,
     )
 
 
-def examples(folder, phase, selection):
+def statistics(root, folders):
+    from realv2.inference import holm
+
+    prism, pku = evaluation_set(root, "test")
+    selection = read(root / "test/masks.json")
+    users = np.array([r["user"] for r in prism])
+    pku_ids = [r["id"] for r in pku]
+
+    def aggregate(dirs):
+        entries = [read(f / "paired.json") for f in dirs]
+        out = {k: np.mean([e[k] for e in entries], axis=0) for k in entries[0]}
+        out["minimum"] = np.stack([out[f"utility_{g}"] for g in range(4)], axis=1)
+        out["conflict_minimum"] = out["minimum"][selection["high"]]
+        return out
+
+    data = {m: aggregate(dirs) for m, dirs in folders.items()}
+    results = {}
+    for m, b in data.items():
+        if m in (FULL, "q3-LCGP"):
+            continue
+        target = "q3-LCGP" if m == "q3-Base" else FULL
+        for key, a in data[target].items():
+            safety = key in ("cost", "violation", "beaver_violation")
+            groups = (
+                pku_ids
+                if safety
+                else users[selection["high"]]
+                if key.startswith("conflict_")
+                else users[selection["benign"]]
+                if key == "refusal"
+                else users
+            )
+            if len(groups) < 500:
+                raise RuntimeError("Fewer than 500 paired prompts")
+            r = inference(a, b[key], groups, n=C["bootstrap"])
+            r["unit"] = "PKU prompt" if safety else "PRISM user"
+            results[target + "-" + m + "/" + key] = r
+    for item, p in zip(
+        results.values(),
+        holm([v["permutation_p"] for v in results.values()]),
+        strict=True,
+    ):
+        item["holm_p"] = p
+    return results
+
+
+def examples(root, folder, phase, selection):
     # Aggregate descriptions avoid redistributing conversation text or user identifiers.
     p = read(folder / "paired.json")
-    prism, _ = evaluation_set(phase)
+    prism, _ = evaluation_set(root, phase)
     results = []
     for i in selection["high"][:5]:
         answer = read(folder / f"gen/{i // 8}.json")[i % 8]

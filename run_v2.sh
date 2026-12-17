@@ -35,24 +35,24 @@ git merge-base --is-ancestor e8ff701 HEAD
 export PYTHONPATH="$PWD:$LAB/env/game-libs:$LAB/src/overcooked/src"
 exec 8>"$LAB/gpu.lock"
 flock 8
-for stage in 04 10 03 05 06 08; do
-  task=(python -m realv2.panel.run "$stage")
-  if [[ $stage == 04 ]]; then
-    task=(env CUDA_VISIBLE_DEVICES="" MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m realv2.panel.run 04)
+for stage in 10 03 05 06 08 summary; do
+  task=(python -m realv2.screening "$stage")
+  if [[ $stage == 03 ]]; then
+    task=(env CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m realv2.screening 03)
   fi
   if [[ $stage == 10 ]]; then task=(python -m 10_LC_NBA.run_exp); fi
   for attempt in 1 2 3 4 5; do
     state "stage=$stage attempt=$attempt"
-    if [[ $stage == 10 ]] && ! python -m realv2.setup.resume_lc; then
-      rc=1
-    elif "${task[@]}"; then break; else rc=$?; fi
+    if "${task[@]}" && [[ "$(git rev-parse HEAD)" == "$(git ls-remote origin refs/heads/12.12_v2 | cut -f1)" ]]; then
+      break
+    else
+      rc=$?
+    fi
     if ((attempt==5 || rc==65)); then exit "$rc"; fi
     state "stage=$stage failure=$rc retry=$attempt"
     sleep "$((60*attempt))"
   done
 done
 stage=finished
-# This host explicitly requested cleanup. No action on a fresh checkout.
-if [[ -s /root/icml-recovery/requested-cleanup-v2.json ]]; then
-  nohup setsid -f /root/miniconda3/bin/python -u realv2/retire.py wait 7>&- 8>&- </dev/null >>/root/icml-recovery/cleanup.log 2>&1
-fi
+# The old scratch retirement removed the parent .git of the frozen v3 worktree.
+# Leave recovery data and both worktrees intact.

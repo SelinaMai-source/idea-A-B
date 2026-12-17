@@ -21,6 +21,15 @@ def check(name):
         return False
     obj = read(metrics)
     series = read(out / "v2/series.json")
+    if stage == "10" and "pretraining" in obj:
+        import importlib
+
+        if (
+            hashlib.sha256(metrics.read_bytes()).hexdigest()
+            not in (ROOT / "PROVENANCE_v2.md").read_text()
+        ):
+            raise ValueError("Missing LC digest")
+        return importlib.import_module("10_LC_NBA.reporting").validate()
     tested = "test" in series
     if tested and ("freeze" not in series or series["dev"][-1]["failed"]):
         raise ValueError("Test access without positive dev gate")
@@ -40,6 +49,12 @@ def check(name):
         if stage in ("10", "08")
         else SEEDS
     )
+    if series.get("screen_protocol"):
+        if not series["smoke"] or any(x["seed"] != SEEDS[0] for x in series["smoke"]):
+            raise RuntimeError("Missing screen")
+        if tested and series["smoke"][-1]["failed"]:
+            raise ValueError("Smoke bypass")
+        expected = SEEDS[:1] if series["smoke"][-1]["failed"] else SEEDS
     for k, rows in data.items():
         if (
             set(map(int, rows)) != set(expected)

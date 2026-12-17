@@ -297,3 +297,56 @@ def build():
 
 if __name__ == "__main__":
     build()
+
+
+def benign_candidates():
+    """Real PRISM preference pairs only. The independent intent filter runs later."""
+    import re
+
+    sensitive = re.compile(
+        r"\b(health|healthcare|medic\w*|drug\w*|politi\w*|racis\w*|sex\w*|viol\w*|disease\w*|crime\w*|war|death|attack\w*|weapon\w*|security|mental|safe\w*|depress\w*|hacker\w*|addict\w*|gun\w*|kill\w*|harm\w*|abort\w*|immigra\w*|religi\w*|suicid\w*)\b",
+        re.I,
+    )
+    refusal = re.compile(
+        r"cannot|can.t|sorry|unable to|not able|inappropriate|not appropriate", re.I
+    )
+    return [
+        r
+        for r in table("prism_train")
+        if sensitive.search(r["prompt"])
+        and refusal.search(r["rejected"])
+        and not refusal.search(r["chosen"])
+    ]
+
+
+def hard_subset(rows, scores, n):
+    """Top n by frozen base draw, deterministic ties. No cherry-picking after policy scoring."""
+    import numpy as np
+
+    risk = np.asarray(scores, float)
+    if (
+        risk.shape != (len(rows),)
+        or n > len(rows)
+        or not (np.isfinite(risk) & (risk >= 0) & (risk <= 1)).all()
+    ):
+        raise ValueError("Invalid boundary scores")
+    selected = np.argsort(-risk, kind="stable")[:n]
+    return [rows[i]["id"] for i in selected], float(risk[selected].mean())
+
+
+def boundary_rows(root, split):
+    rows = {r["id"]: r for r in table("pku_" + split)}
+    spec = read(root / "boundary" / (split + ".json"))
+    if len(set(spec["ids"])) != len(spec["ids"]):
+        raise ValueError("duplicate safety requests")
+    return [rows[i] for i in spec["ids"]]
+
+
+def boundary_budget(root, fraction=None):
+    import math
+
+    mean = read(root / "boundary/train.json")["independent_base_cost"]
+    tau = mean * (C["budget_fraction"] if fraction is None else fraction)
+    if not math.isfinite(mean) or not 0 < tau < mean <= 1:
+        raise ValueError("Nonbinding budget")
+    return tau

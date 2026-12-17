@@ -1,4 +1,5 @@
 """Interactive ALFWorld with Qwen thought and constrained command decoding.
+The logged policy mixes 15% uniform mass per legal digit and deployment uses 2%.
 Round scores are cumulative success within the first r+1 attempts. Train-only
 Qwen reflection pairs are ranked by actual retry success. Retroformer uses
 a reward-ranked retrospective LoRA objective. Four nuisance regimes are
@@ -252,7 +253,7 @@ def text(model, tok, prompt, seed, n=64):
 
 
 @torch.inference_mode()
-def act(model, tok, prompt, legal, seed):
+def act(model, tok, prompt, legal, seed, epsilon=0.02):
     if not legal or len(legal) > 999:
         raise ValueError("Invalid action set")
     width = len(str(len(legal) - 1))
@@ -284,11 +285,11 @@ def act(model, tok, prompt, legal, seed):
         )
         return (logits / 0.65).softmax(0).cpu().numpy().astype(float)
 
-    j, propensity = choose_code(codes, digit_dist, seed)
+    j, propensity = choose_code(codes, digit_dist, seed, epsilon)
     return legal[j], propensity, thought
 
 
-def choose_code(codes, digit_dist, seed):
+def choose_code(codes, digit_dist, seed, epsilon=0.02):
     # Qwen splits multi-digit numbers. Sample a legal prefix at each position
     # and log the product of the actual conditional sampling probabilities.
     rng = np.random.default_rng(seed)
@@ -296,7 +297,7 @@ def choose_code(codes, digit_dist, seed):
     prefix = ""
     for i in range(len(codes[0])):
         digits = sorted({code[i] for code in codes if code.startswith(prefix)})
-        p = 0.98 * digit_dist(prefix, digits) + 0.02 / len(digits)
+        p = (1 - epsilon) * digit_dist(prefix, digits) + epsilon / len(digits)
         p /= p.sum()
         j = rng.choice(len(digits), p=p)
         prob *= float(p[j])
@@ -315,6 +316,8 @@ INSTRUCTIONS = (
 def play(env, model, tok, game, memory, seed, file, variant=0):
     if file.exists():
         return read(file)
+    # Deliberately change the real legal-action sampling policy between logging and deployment.
+    epsilon = 0.15 if file.parent.name in ("fit", "retry") else 0.02
     s = env.ask(game=str(game))
     goal = s["obs"]
     partial = file.with_suffix(".steps")
@@ -329,12 +332,20 @@ def play(env, model, tok, game, memory, seed, file, variant=0):
         history = [r["action"] for r in steps]
         trace = "\n".join(r["action"] + " -> " + r["after"][:140] for r in steps[-8:])
         prompt = f"{INSTRUCTIONS[variant]}\n{goal}\nPrior reflection: {memory}\nHistory:\n{trace}\nCurrent observation: {s['obs']}"
-        a, p, thought = act(model, tok, prompt, s["legal"], seed + t)
+        a, p, thought = act(model, tok, prompt, s["legal"], seed + t, epsilon)
         f = featurize(s["obs"], goal, a, history, t)
         n = len(s["legal"])
         s = env.ask(act=a)
         steps.append(
-            {"x": f, "action": a, "thought": thought, "p": p, "n": n, "after": s["obs"]}
+            {
+                "x": f,
+                "action": a,
+                "thought": thought,
+                "p": p,
+                "n": n,
+                "epsilon": epsilon,
+                "after": s["obs"],
+            }
         )
         write(partial, steps)
     obj = {"goal": goal, "steps": steps, "won": bool(s["won"])}
@@ -393,10 +404,10 @@ def train_adapter(model, tok, pairs, folder, seed):
     return len(pairs)
 
 
-def run(job):
+def run(job, smoke=False):
     env = Bridge()
     try:
-        return conduct(job, env)
+        return conduct(job, env, smoke)
     finally:
         env.close()
 
@@ -456,7 +467,7 @@ def examples(job):
     return examples
 
 
-def conduct(job, env):
+def conduct(job, env, smoke=False):
     tok = tokenizer()
     model = qwen().eval()
     games_fit = games("train")[: 128 if job.testing else 48]
@@ -466,6 +477,8 @@ def conduct(job, env):
         play(env, model, tok, file, "", job.rng("fit" + str(i)), root / f"fit/{i}.json")
         for i, file in enumerate(games_fit)
     ]
+    if not all(s["epsilon"] == 0.15 for e in logged for s in e["steps"]):
+        raise RuntimeError("Incorrect behavior propensities")
     q, stats, regimes = fit_models(logged, job.seed, job.rev)
     variation = len({e["won"] for e in logged}) > 1
     if not variation:
@@ -477,7 +490,12 @@ def conduct(job, env):
     gc.collect()
     torch.cuda.empty_cache()
     out = {}
-    for m in [*BASELINES, FULL, *["No-" + k for k in OPTIONAL if k not in job.removed]]:
+    names = (
+        [FULL, "Outcome-Only"]
+        if smoke
+        else [*BASELINES, FULL, *["No-" + k for k in OPTIONAL if k not in job.removed]]
+    )
+    for m in names:
         folder = method_dir(job, m)
         if (folder / "result.json").exists():
             out[m] = read(folder / "result.json")
@@ -555,6 +573,8 @@ def conduct(job, env):
                         else folder / f"attempts/{i}-{r}.json",
                         variant=variant,
                     )
+                if not all(s["epsilon"] == 0.02 for s in e["steps"]):
+                    raise RuntimeError("Incorrect evaluation propensities")
                 if e["won"]:
                     first = r
                     break

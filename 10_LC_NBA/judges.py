@@ -19,6 +19,8 @@ def clear():
 
 
 def encoder(role):
+    if role not in ("training", "safety"):
+        raise ValueError("Independent evaluator is Qwen only")
     return AutoModelForSequenceClassification.from_pretrained(
         MODELS["deberta"],
         num_labels=1 if role == "safety" else 4,
@@ -39,6 +41,8 @@ def encode(tok, prompts, answers):
 
 
 def train(root, role):
+    if role == "evaluation":
+        raise RuntimeError("Use the gated preference module")
     path = root / "judges" / role
     if (path / "validation.json").is_file():
         return read(path / "validation.json")
@@ -48,7 +52,7 @@ def train(root, role):
         fit = table("pku_fit")
         hold = table("pku_cal")
     else:
-        rows = table("prism_judge" if role == "evaluation" else "prism_train")
+        rows = table("prism_train")
         fit = [r for r in rows if sid("validation", r["user"]) % 5]
         hold = [r for r in rows if not sid("validation", r["user"]) % 5]
     model = encoder(role)
@@ -135,6 +139,11 @@ def train(root, role):
 
 
 class Judge:
+    def __new__(cls, root, role):
+        if role == "evaluation":
+            return IndependentReward()
+        return super().__new__(cls)
+
     def __init__(self, root, role):
         self.net = encoder(role)
         self.net.load_state_dict(load(root / "judges" / role / "model.pt"))
@@ -211,3 +220,25 @@ class Beaver:
             h = self.net(**x, use_cache=False).last_hidden_state[:, -1].float()
             out.extend(F.linear(h, self.w, self.b).flatten().tolist())
         return np.array(out)
+
+
+class IndependentReward:
+    """The selected PRISM head is the only evaluation utility model."""
+
+    def __init__(self):
+        from .preference import folder
+        from .guards import judge_ready
+
+        self.choice = judge_ready()
+        self.head = load(folder() / f"head-{self.choice['revision']}.pt")
+
+    def __call__(self, rows, replies):
+        from .preference import Encoder, predict
+
+        blocks = []
+        for key in self.choice["encoders"]:
+            net = Encoder(key)
+            blocks.append(net(rows, replies))
+            del net
+            clear()
+        return np.clip(predict(torch.cat(blocks, dim=1), self.head), 1e-6, 1 - 1e-6)
