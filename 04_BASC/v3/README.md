@@ -23,3 +23,17 @@ python -m v3.report --verify
 ```
 
 The inherited v2 code supplies the board encoding, data loaders, public warm start, self-play populations, atomic cache helpers and paired statistics. The v3 learner and simulator have their own update functions. No v2 treatment, HVP, barrier or Lagrange multiplier is active in BASC-v3.
+
+### Replays and verification
+
+The post hoc sensitivity audit takes one completed development revision number. It always reads development weights. The offline analysis compares predictions with assigned cost only after the black-box forward pass. Each chain has to reproduce all five score and work records. One can run the audit while later development jobs use other cores.
+
+```bash
+source 04_BASC/v3/env.sh
+PROBE_WORKERS=2 python -m v3.probe 0
+# Repeat with the other completed revision numbers.
+python -m v3.report
+python -m v3.report --verify
+```
+
+The report command reads the stored row-level CSVs, the decision files and the replay CSVs. Verification checks the aggregate JSONs, both reports, the optimization log, 300-dpi metadata, file digests and an independent exact-score gate. For an audit of published results, run only the verification command. The generated `audit_v3.json` covers v3 source files and the released artifacts, excluding itself. An optimizer restart is separately tested by comparing the next parameter update bit for bit.

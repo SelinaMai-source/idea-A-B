@@ -9,3 +9,7 @@ Unit context gain and 80-step IC aggregation produced 19 failed inequalities. At
 ## Round 1 decision
 
 Increase only the policy context gain to four to test whether the zero-initialized context channels in the warm-start policy can exploit a stronger input. Keep the IC accounting window, all baselines, seeds and the gate fixed. A Markov control with identically zero context should reproduce round 0 exactly.
+
+## Round 1 result and round 2 decision
+
+There were 34 missed comparisons after amplification. The IC-free control still scored below the full model on both high-cost cumulative means, while both trailed the Markov variant. Run the final prespecified contrast at gain four to isolate the effect of IC timing. Extend yield accounting from 80 to 200 steps and keep total possible penalty fixed. Preserve the negative result for amplification. No further tuning is planned.

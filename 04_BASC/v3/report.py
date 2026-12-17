@@ -9,6 +9,7 @@ from PIL import Image
 from realv2.core import SEEDS, read, write
 
 from . import plots
+from .audit import manifest
 from .analysis import ALL, CORE, ENDPOINTS, GAP, HIGH, OUT, chains, diagnosis, sha
 from .gate import HERE, LOCK, decide, evidence, locations, require_stage1
 from .public import BASELINES, COSTS, FULL, NOH, NOI, VARIANTS
@@ -195,7 +196,76 @@ def log_text(rounds, opened):
     return "\n\n".join(lines) + "\n"
 
 
-def report(d, rounds, gap, opened):
+def audit_data(rounds):
+    findings = []
+    for info in rounds:
+        i = info["revision"]
+        path = OUT / f"dev_r{i}_probe_v3.csv"
+        df = pd.read_csv(path)
+        keys = ["seed", "layout", "learner", "cost", "seat"]
+        panel = pd.read_csv(locations(i, "dev")[0])
+        ref = panel[(panel.method == FULL) & (panel.episode == 1)][keys]
+        assert len(df) == 600 and set(df.revision) == {i}
+        assert len(df.merge(ref, on=keys, validate="one_to_one")) == 600
+        assert (
+            df[["estimate", "tv", "changed"]]
+            .apply(lambda x: x.between(0.0, 1.0).all())
+            .all()
+        )
+        findings.append(
+            dict(
+                round=i,
+                n=len(df),
+                input_sha256=sha(path),
+                estimate_by_cost={
+                    str(k): v for k, v in df.groupby("cost").estimate.mean().items()
+                },
+                mae=(df.estimate - df.cost).abs().mean().item(),
+                constant_mae=(df.cost - 0.5).abs().mean().item(),
+                tv=df.tv.mean().item(),
+                changed=df.changed.mean().item(),
+            )
+        )
+    return findings
+
+
+def audit_text(probes):
+    rows = []
+    for d in probes:
+        rows.append(
+            [
+                d["round"],
+                *[f"{d['estimate_by_cost'][str(c)]:.4f}" for c in COSTS],
+                f"{d['mae']:.4f}",
+                f"{d['tv']:.5f}",
+                f"{100 * d['changed']:.3f}",
+            ]
+        )
+    final = probes[-1]
+    spread = final["estimate_by_cost"]["1.0"] - final["estimate_by_cost"]["0.0"]
+    return "\n\n".join(
+        [
+            "### Does the history channel distinguish private costs?",
+            "This post hoc dev diagnostic replays the 600 original full-policy chains per round, using the same action uniforms. Every recorded game must match before an estimate is logged. Cost labels enter the offline comparison only after predictions. For each chain we average the 50 threshold estimates. We also compare action distributions at the same visited states with the recurrent input present and zeroed. TV is mean total variation. The last column measures how often the most likely action changes.",
+            table(
+                [
+                    "Round",
+                    "Estimate c=0",
+                    "c=0.3",
+                    "c=0.6",
+                    "c=1.0",
+                    "MAE",
+                    "TV",
+                    "Changed %",
+                ],
+                rows,
+            ),
+            f"The final estimate changes by {spread:+.4f} between the extreme cost conditions. A constant 0.5 estimate has mean absolute error {final['constant_mae']:.4f}. The filter is trained against a public proxy, so this check measures its usefulness for recovering cost. Masking context measures local action sensitivity. It cannot identify how a different policy would have changed the partner learning trajectory. Replays add no independent observations.",
+        ]
+    )
+
+
+def report(d, rounds, gap, opened, probes):
     split = d["split"].upper()
     comparisons = d["screen"]["comparisons"]
     nwin = sum(t["difference"] > 0 for t in comparisons)
@@ -251,6 +321,7 @@ def report(d, rounds, gap, opened):
         summary(d, ALL, HIGH),
         "![Trajectories](results/plot_long_horizon_v3.png)",
         "![Ablations](results/plot_ablation_v3.png)",
+        audit_text(probes),
         "### Common-interest and intermediate-cost checks",
         summary(d, ALL, [0.0, 0.3]),
         f"### Seed-level results · {split}",
@@ -349,6 +420,7 @@ def bundles():
         costs=list(COSTS),
         measure="balanced chain means",
         zero_work_chains=int(c.no_work.sum()),
+        development_replays=audit_data(rounds),
     )
     return (rounds, opened, d, gap), dict(
         metrics=metrics, ablations=ablations, stress_test=stress
@@ -363,7 +435,7 @@ def run(check):
             assert read(p) == obj, p
         else:
             write(p, obj)
-    text = report(d, rounds, gap, opened)
+    text = report(d, rounds, gap, opened, results["stress_test"]["development_replays"])
     for path, body in [
         (OUT / "optimization_log_v3.md", log_text(rounds, opened)),
         (HERE.parent / "REPORT_v3.md", text),
@@ -381,6 +453,11 @@ def run(check):
         with Image.open(OUT / f"plot_{name}_v3.png") as im:
             assert all(abs(x - 300) < 0.01 for x in im.info["dpi"])
             im.verify()
+    audit = OUT / "audit_v3.json"
+    if check:
+        assert read(audit) == manifest()
+    else:
+        write(audit, manifest())
     print(
         "verified" if check else "generated",
         d["split"],
