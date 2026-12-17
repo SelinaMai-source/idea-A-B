@@ -122,3 +122,5 @@ The [follow-up plan](04_BASC/PROTOCOL_followup.md) and gradient measurements wer
 Before yielding the device, the queue saved the completed LCGP dev adapter and 48-step trace for seed 17, verified its 392 finite LoRA tensors and the three neural judge checkpoints, and preserved two completed evaluation batches. The host verified and synced 476 files in the saved LC job. The next handoff requires a published follow-up report and matching checkpoint digests. Raw answers, participant data, training state and adapter weights stay off GitHub.
 
 - [04_BASC](04_BASC/REPORT.md) · negative dev, test locked · metrics SHA-256 `cb95c803ddb45a3f9284971f699f3452dfd89433a01339eca02b09a4edbfbfa7`
+
+[LCGP continuation after the BASC follow-up](reports/v2/basc_lc_resume_175d9a8a.json) records the confirmed publication at `89fd370`. Seed 17 resumed evaluation of the completed 48-step adapter. The first new batch started at response index 16. All 476 saved files and the frozen LC sources still matched after 16 new responses. The receipt describes a running queue and contains no responses.
