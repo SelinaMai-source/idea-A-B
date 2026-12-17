@@ -145,3 +145,5 @@ PRISM survey SHA-256 `076f2c9492ead60c1268a30c00f049f20a798528d62ca877eee600b122
 
 <!-- LC_VALUE_RUN -->
 - [10_LC_NBA](10_LC_NBA/REPORT.md) · independent judge gate failed, test locked · metrics SHA-256 `78139c1ea2c7afb93c3b2c6cc927f287afe7593a01de34db65dc9637220802ef`
+
+- [05_A_DOS](05_A_DOS/REPORT.md) · negative single-seed smoke, test locked · metrics SHA-256 `aef2303e342b8565f6c86e26057778ba5593040dce598cb9bc30bbbff40531a7`
