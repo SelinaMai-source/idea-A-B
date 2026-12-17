@@ -276,6 +276,10 @@ def publish_report(stage, report):
         with p.open("a") as f:
             print("\n" + line, file=f)
     files.append(p)
+    from .audit_reports import check
+
+    if not check(direction):
+        raise RuntimeError("Missing aggregate")
     if any(f.stat().st_size >= 50_000_000 or f.is_symlink() for f in files):
         raise ValueError("Unsafe output")
     paths = [str(f.relative_to(ROOT)) for f in files]
