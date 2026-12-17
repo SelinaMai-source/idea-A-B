@@ -134,3 +134,14 @@ Before yielding the device, the queue saved the completed LCGP dev adapter and 4
 ## Value-based follow-up
 
 The original age validation contains 49 G0 pairs from four people. The new [PRISM split receipt](10_LC_NBA/results/prism_values_v2.json) records 50 independent validation users in each of four survey clusters. The Qwen2.5-7B-Instruct head scored 1,400/2,117 overall (66.13%). G1 scored 331/516 (64.15%), activating the separate HelpSteer2 attribute check. PKU safety partitions are unchanged. The balanced validation result alone does not authorize a policy update.
+
+### LC-NBA · PRISM value clusters
+
+PRISM survey SHA-256 `076f2c9492ead60c1268a30c00f049f20a798528d62ca877eee600b12245f513`. Qwen2.5-7B-Instruct with a frozen encoder and new ranking head. Validation used 200 distinct users. Overall 66.1313% (1400/2117). G0–G3 in order were 65.2651% (357/547), 64.1473% (331/516), 68.8588% (356/517), 66.2942% (356/537). Gate passed False. [Split and judge hashes](10_LC_NBA/results/stakeholders_v2.json).
+
+### LC-NBA · HelpSteer2 attributes
+
+[nvidia/HelpSteer2](https://huggingface.co/datasets/nvidia/HelpSteer2/tree/990b2711a36180dd19d9c94b8627844866f8982a) attribute labels. No rater IDs are available. Qwen2.5-7B-Instruct with a frozen encoder and new ranking head. Validation used 771 distinct prompts. Overall 67.0954% (1252/1866). G0–G3 in order were 67.6971% (438/647), 66.8317% (405/606), 67.4931% (245/363), 65.6000% (164/250). Gate passed False. [Split and judge hashes](10_LC_NBA/results/stakeholders_v2.json).
+
+<!-- LC_VALUE_RUN -->
+- [10_LC_NBA](10_LC_NBA/REPORT.md) · independent judge gate failed, test locked · metrics SHA-256 `78139c1ea2c7afb93c3b2c6cc927f287afe7593a01de34db65dc9637220802ef`

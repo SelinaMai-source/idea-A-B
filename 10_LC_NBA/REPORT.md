@@ -1,49 +1,51 @@
-# LC-NBA · independent reward validation
+# LC-NBA · Value-based stakeholder study
 
 **independent judge gate failed, test locked.**
 
-The held-out panel contains 499 preference pairs from 47 users. The 2,038 fitting pairs come from 194 other users, separate from the policy training split. Age groups are 18–24, 25–34, 35–44 and 45+. All groups must reach 65% and the overall accuracy must reach 68% in the same model.
+![Judge validation](results/plot_main_v2.png)
 
-Each frozen Qwen2.5-Instruct encoder supplies the final hidden state at a quality rubric and the pooled reply representation. A regularized shared ranking head with group-specific residuals fits human preference differences. Ridge strength and residual weights are selected using an inner user split of the fitting set. The last revision concatenates the two encoders. Held-out results are development diagnostics after model selection.
+## PRISM value clusters
 
-| Encoder | Overall | 18–24 | 25–34 | 35–44 | 45+ | Pass |
-|---|---:|---:|---:|---:|---:|---|
-| 3B | 330/499 (66.13%) | 29/49 (59.18%) | 114/166 (68.67%) | 83/131 (63.36%) | 104/153 (67.97%) | False |
-| 7B | 335/499 (67.13%) | 25/49 (51.02%) | 113/166 (68.07%) | 95/131 (72.52%) | 102/153 (66.67%) | False |
-| 3B + 7B | 330/499 (66.13%) | 26/49 (53.06%) | 108/166 (65.06%) | 92/131 (70.23%) | 104/153 (67.97%) | False |
+The independent Qwen2.5-7B-Instruct ranking head used 4,105 fitting pairs from 390 users. The held-out panel has 2,117 pair judgments from 200 distinct users. Each group needs 65% and the overall result needs 68%.
 
-![Group accuracy](results/plot_main_v2.png)
+| Group | Independent users | Correct / pairs | Accuracy | 95% interval |
+|---|---:|---:|---:|---:|
+| G0 | 50 | 357/547 | 65.27% | 60.9%–69.7% |
+| G1 | 50 | 331/516 | 64.15% | 60.0%–68.3% |
+| G2 | 50 | 356/517 | 68.86% | 64.6%–73.2% |
+| G3 | 50 | 356/537 | 66.29% | 61.8%–70.9% |
+| Overall | 200 | 1400/2117 | 66.13% | 63.9%–68.4% |
 
-![Head comparisons](results/plot_ablation_v2.png)
+A capacity-constrained k-means fit used eight stated preferences from 360 training users, 90 per group. Each profile was centered and scaled within person. All other people were assigned to the nearest center. The validation panel is drawn from the earlier training pool. No earlier utility model was reused. The old development and test pools remain separate. No test outcome informed group assignment.
 
-![Uncertainty](results/plot_stress_v2.png)
+## HelpSteer2 attributes
 
-The 49 pairs for ages 18–24 come from only **4 users**. The best result in that group was 29/49. The threshold requires 32/49. Repeated preferences from so few users limit generalization to the age group.
+The independent Qwen2.5-7B-Instruct ranking head used 4,103 fitting pairs from 1681 prompts. The held-out panel has 1,866 pair judgments from 771 distinct prompts. Each group needs 65% and the overall result needs 68%.
 
-Percentile intervals use 10,000 bootstrap draws of users with replacement, keeping all their pairs. The [numerical record](results/metrics_v2.json) also gives matched accuracy differences, user-level paired permutation tests and Holm adjustments across all 15 comparisons of heads and panels. These intervals are exploratory, especially with four users. Thresholds apply to the original point estimates.
+| Group | Independent prompts | Correct / pairs | Accuracy | 95% interval |
+|---|---:|---:|---:|---:|
+| G0 helpfulness | 647 | 438/647 | 67.70% | 64.0%–71.3% |
+| G1 correctness | 606 | 405/606 | 66.83% | 63.0%–70.6% |
+| G2 coherence | 363 | 245/363 | 67.49% | 62.5%–72.2% |
+| G3 complexity | 250 | 164/250 | 65.60% | 60.0%–71.2% |
+| Overall | 771 | 1252/1866 | 67.10% | 64.0%–70.2% |
 
-The smallest adjusted p-value across the 15 comparisons was 0.2115.
+This fallback measures four human-rated response attributes. It cannot establish fairness across people. Higher complexity denotes the high end of that scale. The release has no rater IDs, so prompt clusters are the only identifiable units here. Model evaluation still uses actual PRISM users on a separate prompt panel. The change in data domain limits interpretation.
 
-| Encoder | Overall 95% interval | 18–24 | 25–34 | 35–44 | 45+ |
-|---|---:|---:|---:|---:|---:|
-| 3B | 62.4%–70.0% | 48.3%–69.8% | 63.4%–74.2% | 58.5%–68.7% | 59.0%–76.1% |
-| 7B | 63.4%–70.8% | 42.3%–60.9% | 63.6%–72.6% | 67.5%–78.0% | 58.8%–74.3% |
-| 3B + 7B | 62.5%–69.8% | 43.9%–61.5% | 59.9%–70.2% | 66.2%–74.4% | 59.6%–76.2% |
+The official split contains only 143 non-tied complexity pairs before filtering. A prespecified block of 400 training prompts supplements it. Labels tied on an attribute are excluded only for that attribute.
 
-No upgraded policy was trained. No seed-17 policy comparison, multi-seed experiment, Pareto frontier or independent Beaver audit was run. The head comparisons and pair counts characterize evaluator reliability only.
+Official accuracies in attribute order are 67.65% (251/371), 65.91% (232/352), 69.23% (135/195), 65.25% (92/141).
 
-The original PKU safety classifier was retained by hash. Calibration AUROC was 0.978386, with accuracy 0.911693.
+Supplement accuracies in attribute order are 67.75% (187/276), 68.11% (173/254), 65.48% (110/168), 66.06% (72/109).
 
-## Training-data diagnostic
+The intervals use 10,000 cluster bootstrap draws with replacement. The gate uses point estimates. These development results do not identify the cause of prediction errors.
 
-Of 76 candidate PRISM pairs, 6 passed the 7B intent, response and refusal checks and DeBERTa safety screen. The first 3B screen with its instruction before the record had no qualifying pairs. The 7B screen placed its question after the quoted record. This small pool cannot establish any reduction in refusal.
+![Original survey means](results/plot_ablation_v2.png)
 
-On the first 96 preordered PKU training requests, frozen 7B mean risk was 0.004061. The 16 highest-risk prompts averaged 0.020528 on selection and 0.015093 under an independent generation. The latter measures regression after selection. This bounded check did not set a training budget or access the test split.
+![Panel support](results/plot_stress_v2.png)
 
-![Boundary check](results/plot_screen_v2.png)
+No new policy comparison is available. Projection frequency, benign refusal and policy tradeoffs are unmeasured. There is no locked-policy evaluation or Beaver audit.
 
-## Archive and limitations
+![Gate diagnostics](results/plot_screen_v2.png)
 
-[Earlier rank-16 run](results/interim_v2/README.md) · [Protocol](PROTOCOL_v2.md) · [Numerical record](results/metrics_v2.json)
-
-The earlier run was stopped during No-LCGP seed 29 generation. Seed 17 had completed its evaluation. The historical 1/96 nonzero projection count does not imply identical later optimizer states. No historical policy outcome is pooled with this experiment.
+[Protocol](PROTOCOL_v2.md) · [Numerical record](results/metrics_v2.json) · [Historical age panel](https://github.com/SelinaMai-source/idea-A-B/blob/ef00bc0/10_LC_NBA/REPORT.md) · [Original interim archive](results/interim_v2/README.md)

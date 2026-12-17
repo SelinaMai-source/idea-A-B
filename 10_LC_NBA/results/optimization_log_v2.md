@@ -2,14 +2,10 @@
 
 independent judge gate failed, test locked
 
-## Judge revision 0 · 3B
+## PRISM value clusters
 
-Pair accuracy 66.1323%, worst group 59.1837%. Ridge 10.0, residual weight 1.0. Passed False.
+Overall 66.13%, lowest group 64.15%. Gate passed False. Inner-fit ridge 10.0 and group residual 1.0.
 
-## Judge revision 1 · 7B
+## HelpSteer2 attributes
 
-Pair accuracy 67.1343%, worst group 51.0204%. Ridge 100.0, residual weight 0.25. Passed False.
-
-## Judge revision 2 · 3B + 7B
-
-Pair accuracy 66.1323%, worst group 53.0612%. Ridge 100.0, residual weight 1.0. Passed False.
+Overall 67.10%, lowest group 65.60%. Gate passed False. Inner-fit ridge 100.0 and group residual 1.0.
