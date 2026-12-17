@@ -291,11 +291,7 @@ def publish_report(stage, report):
     if git("diff", "--cached", "--name-only", "--", *paths):
         message = f"feat(v2): ICML 2027 real-benchmark & algo redesign for {direction} ({report['status']})"
         if stage == "04" and "config" in report:
-            message = (
-                "feat(v2): fix under-training & Barrier gate, unlock 5-seed Overcooked-AI test for 04_BASC"
-                if "test" in report
-                else "feat(v2): fix under-training & Barrier gate for 04_BASC (negative dev, test locked)"
-            )
+            message = "feat(v2): fix Barrier cost sign, scaled HVP & adapted human state for 04_BASC"
         git(
             "-c",
             "user.name=Codex",

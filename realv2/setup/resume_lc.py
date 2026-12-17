@@ -15,11 +15,20 @@ def main():
     paused = Path("/root/icml-recovery/lc-paused.json")
     home = LAB / "lcgp"
     receipt = home / "basc-handoff.json"
+    current = paused.parent / "basc3/lc-paused.json"
+    if current.is_file():
+        paused = current
+        receipt = home / "basc3-handoff.json"
     if not paused.exists() or receipt.exists():
         return
     done = read(LAB / "runs/04/done.json")
     if done["key"] == "90829fc3fb4f4c4d":
         raise ValueError("Superseded BASC report")
+    if paused == current and (
+        done["key"] == "02cc0969427a0e1c"
+        or not read(LAB / "runs/04/report.json").get("choice")
+    ):
+        raise ValueError("Waiting for new BASC study")
     head = git("rev-parse", "HEAD")
     if git("ls-remote", "origin", "refs/heads/12.12_v2").split()[0] != head:
         raise RuntimeError("BASC publication unconfirmed")
@@ -49,6 +58,23 @@ def main():
         "safety_steps": read(root / "judges/safety/validation.json")["steps"],
         "q3_anchors": sum(k.startswith("q3/reference/anchor-") for k in old),
     }
+    if paused == current:
+        job = root / "dev/r0-full/LCGP/17"
+        trace = read(job / "trace.json")
+        chunks = sorted(int(f.stem) for f in (job / "gen").glob("*.json"))
+        if (
+            len(trace) != 48
+            or trace[-1][0] != 48
+            or not chunks
+            or chunks != list(range(0, len(chunks) * 8, 8))
+        ):
+            raise RuntimeError("Changed LCGP evaluation checkpoint")
+        row.update(
+            dev_seed=17,
+            dev_steps=len(trace),
+            response_batches=len(chunks),
+            adapter_sha256=old["dev/r0-full/LCGP/17/adapter.pt"],
+        )
     write(receipt, row)
     print("Restoring LC from verified cache", row, flush=True)
 

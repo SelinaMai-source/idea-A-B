@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 import torch
 
-from realv2.core import ROOT, write
+from realv2.core import ROOT, read, write
 from realv2.panel import basc_study as study
 from realv2.panel import common, cook
 
@@ -46,7 +46,8 @@ def main():
 
     with TemporaryDirectory() as temp:
         path = Path(temp) / "train.pt"
-        args = job, kit, base, anchor, cook.FULL, cook.PRIMARY, path
+        choice = read(job.base / key / "selection.json")["choice"]
+        args = job, kit, base, anchor, cook.FULL, cook.PRIMARY, path, choice
         try:
             with patch.object(cook, "save", side_effect=interrupt):
                 cook.train(*args)
@@ -58,7 +59,6 @@ def main():
         actual = common.restore(path)
         if not same(expected, actual):
             raise ValueError("Interrupted training changed the result")
-        from realv2.core import read
 
         encoded = 0
         initial = cook.human_input
@@ -100,6 +100,7 @@ def main():
         "phase": "dev",
         "layout": layout,
         "seed": job.seed,
+        "choice": choice,
         "checkpoint": before["step"],
         "end": actual["step"],
         "equal": list(expected),

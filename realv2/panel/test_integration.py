@@ -61,8 +61,74 @@ class Interfaces(unittest.TestCase):
             opt = torch.optim.Adam(
                 [*bot.parameters(), *critic.parameters()], lr=0.00015
             )
-            cook.leader_step(bot, critic, opt, human, batch, cook.FULL, 0.1)
+            cook.leader_step(bot, critic, opt, batch.human, batch, cook.FULL, 0.1)
             self.assertTrue(all(torch.isfinite(p).all() for p in bot.parameters()))
+
+    def test_excess_and_ema(self):
+        # Work by the partner never increases the actor's penalty.
+        work = torch.tensor(
+            [[1.0, 0.0], [0.0, 1.0], [0.0, 1.0], [1.0, 0.0], [1.0, 0.0]]
+        )
+        torch.testing.assert_close(
+            cook.hogging(work), torch.tensor([1.0, 0.0, 0.0, 0.0, 0.2])
+        )
+        partner_more = work.clone()
+        partner_more[0, 1] = 1.0
+        self.assertTrue((cook.hogging(partner_more) <= cook.hogging(work)).all())
+        lag, ema = cook.dual_update(0.1, 0.35, 1.35, 0.35)
+        self.assertAlmostEqual(ema, 0.55)
+        self.assertAlmostEqual(lag, 0.105)
+        self.assertEqual(cook.dual_update(0.49, 0.35, 20.0, 0.35)[0], 0.5)
+        self.assertEqual(cook.dual_update(0.01, 0.35, -20.0, 0.35)[0], 0.0)
+
+    def test_adapted_partner_and_response(self):
+        import copy
+
+        kit = cook.Kitchen(cook.OvercookedGridworld.from_layout_name("cramped_room"))
+        dim = cook.encode(kit.mdp, kit.mdp.get_standard_start_state()).shape[1]
+        anchor = cook.net(dim)
+        old = copy.deepcopy(anchor)
+        bot = cook.net(cook.DIM)
+        seen = []
+        adapt = cook.adapt
+
+        def snapshot(human, partner, kind, rho, x, *args):
+            with torch.no_grad():
+                seen.append(human(x).clone())
+            return adapt(human, partner, kind, rho, x, *args)
+
+        with patch.object(cook, "adapt", side_effect=snapshot):
+            _, batch = cook.episode(kit, bot, anchor, 17, "dqn", 0.8)
+        self.assertIsNot(batch.human, anchor)
+        self.assertEqual(len(seen), 10)
+        torch.testing.assert_close(batch.windows[1], torch.cat(seen))
+        self.assertFalse(torch.equal(seen[0], batch.human(batch.partner[:40])))
+        self.assertTrue(
+            all(
+                torch.equal(x, y) for x, y in zip(anchor.parameters(), old.parameters())
+            )
+        )
+        critic = torch.nn.Linear(cook.DIM, 1)
+        opt = torch.optim.Adam([*bot.parameters(), *critic.parameters()], lr=0.00015)
+        count = []
+        original = cook.response_term
+
+        def capture(robot, partner, *a, **kw):
+            self.assertIs(partner, batch.human)
+            self.assertEqual(len(opt.state), 0)
+            term, n = original(robot, partner, *a, **kw)
+            count.append((kw["at_windows"], term))
+            return term, n
+
+        with patch.object(cook, "response_term", side_effect=capture):
+            result = cook.leader_step(
+                bot, critic, opt, batch.human, batch, cook.FULL, 0.25
+            )
+        self.assertEqual([v[0] for v in count], [True, False])
+        self.assertEqual(len(result) + 7, len(cook.TRACE))
+        self.assertTrue(all(item["step"].item() == 3 for item in opt.state.values()))
+        self.assertLessEqual(result[5], 1.0 + 1e-6)
+        self.assertTrue(all(p.grad is None for p in anchor.parameters()))
 
     def test_streams_and_dual(self):
         from transformers import AutoTokenizer

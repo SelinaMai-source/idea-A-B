@@ -129,6 +129,15 @@ def check():
                     "plot_long_horizon_v2.png",
                 )
             )
+        if k == "04" and "choice" in read(report):
+            paths.extend(
+                out / filename
+                for filename in (
+                    "v2/replay.json",
+                    "v2/gradient_probe.json",
+                    "plot_calibration_v2.png",
+                )
+            )
         paths.append(ROOT / name / "REPORT.md")
         if k in ("10", "08"):
             paths.append(out / "qualitative_examples_v2.json")

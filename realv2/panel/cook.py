@@ -22,6 +22,7 @@ from torch import nn
 
 from realv2.core import LAB, read, write
 
+from .basc_math import correction, magnitude, neumann, trust
 from .common import restore, save, seed_all
 from .kitchen import DIM, Kitchen, net, warmup
 
@@ -40,8 +41,14 @@ BASELINES = ("FCP", "MEP", "COLE", "LOLA-DiCE") + tuple(
 OPTIONAL = ("Implicit", "Barrier")
 METHODS = (FULL, "No-Implicit", "No-Barrier", *BASELINES)
 CONSTRAINED = (FULL, *BASELINES[4:])
-BUDGETS = (0.0, 1.0, 2.0)
-PRIMARY = 1.0
+BUDGETS = (0.20, 0.35, 0.50)
+PRIMARY = 0.35
+GRID = {
+    f"Tune-{alpha}-{mu}": (alpha, mu)
+    for alpha in (0.01, 0.02, 0.04)
+    for mu in (0.25, 0.5)
+}
+CONTROLS = ("OldCost", "Anchor", "RawHVP", "InstantDual")
 HORIZON = 5
 METRICS = {
     "reward": 1,
@@ -65,6 +72,12 @@ CONFIG = {
     "lag_rate": 0.025,
     "lag_max": 0.5,
     "neumann": 8,
+    "probe_ratio": 9.090490471099578,
+    "norm_limit": 1.0,
+    "grid": {k: list(v) for k, v in GRID.items()},
+    "controls": list(CONTROLS),
+    "ema_retention": 0.8,
+    "ema_init": "budget",
     "horizon": HORIZON,
     "budgets": list(BUDGETS),
     "primary": PRIMARY,
@@ -239,10 +252,21 @@ class Trajectory:
     actions: torch.Tensor
     reward: torch.Tensor
     work: torch.Tensor
+    human: nn.Module
+    windows: tuple | None
 
 
 def episode(
-    kit, robot, partner, seed, kind=None, rho=0.0, seat=0, weight=0.0, human=None
+    kit,
+    robot,
+    partner,
+    seed,
+    kind=None,
+    rho=0.0,
+    seat=0,
+    weight=0.0,
+    human=None,
+    capture=True,
 ):
     env = OvercookedEnv.from_mdp(kit.mdp, horizon=400, info_level=0)
     if human is None:
@@ -254,6 +278,7 @@ def episode(
     h = np.empty((400, human[0].in_features), np.float32)
     a = np.empty((400, 2), np.int64)
     r = np.empty(400, np.float32)
+    windows = []
     sparse = 0.0
     work = np.zeros((400, 2), np.float32)
     for t in range(400):
@@ -279,6 +304,10 @@ def episode(
             )
         if kind and (t + 1) % 40 == 0:
             sl = slice(t - 39, t + 1)
+            if capture:
+                with torch.no_grad():
+                    z = human[:-1](torch.from_numpy(h[sl]))
+                    windows.append((z, human[-1](z)))
             adapt(
                 human,
                 partner,
@@ -302,46 +331,116 @@ def episode(
         "soups": sum(map(len, env.game_stats["soup_delivery"])),
         "drift": float((work[:200, 1].sum() - work[200:, 1].sum()) / 2),
     }
-    return stats, Trajectory(*map(torch.from_numpy, (x, h, a, r, work)))
+    states = tuple(torch.cat(v) for v in zip(*windows)) if windows else None
+    return stats, Trajectory(*map(torch.from_numpy, (x, h, a, r, work)), human, states)
 
 
 def magic(z):
     return (z - z.detach()).exp()
 
 
-def response_term(bot, human, batch, utility, lola):
-    # Estimate the local response at the anchor using real joint trajectories.
-    rlog = logprob(bot, batch.x, batch.actions[:, 0])
-    hlog = logprob(human, batch.partner, batch.actions[:, 1])
-    joint = magic((rlog + hlog).view(-1, 20).cumsum(1)).flatten()
+def response_term(
+    bot, human, batch, utility, lola, alpha, mu, at_windows=True, raw=False
+):
+    """Shared output perturbation at the policies that actually generated actions."""
     phi = tuple(human[-1].parameters())
+    if at_windows:
+        features, observed = batch.windows
+        linear = F.linear(features, *phi)
+        logits = observed + (linear - linear.detach())
+    else:
+        with torch.no_grad():
+            features = human[:-1](batch.partner)
+        logits = F.linear(features, *phi)
+    rlog = logprob(bot, batch.x, batch.actions[:, 0])
+    hlog = logits.log_softmax(-1).gather(1, batch.actions[:, 1:2]).flatten()
+    joint = magic((rlog + hlog).view(-1, 20).cumsum(1)).flatten()
     leader = torch.autograd.grad(-(joint * utility).mean(), phi, retain_graph=True)
+    # A local common-reward surrogate. No leader work cost enters this gradient.
     follower = torch.autograd.grad(
         -(joint * batch.reward / 20).mean(), phi, create_graph=True
     )
-    vec = [u.detach() for u in leader]
     if lola:
-        response = [0.02 * u for u in vec]
+        inv = [g.detach() for g in leader]
+        scale = 0.02
     else:
-        logits = human(batch.partner)
         kl = F.kl_div(
             logits.log_softmax(1), logits.detach().softmax(1), reduction="batchmean"
         )
         grad = torch.autograd.grad(kl, phi, create_graph=True)
-        # Conservative step based on the output-layer Fisher trace bound.
-        features = human[:-1](batch.partner).detach()
+
+        def hvp(vec):
+            return torch.autograd.grad(grad, phi, grad_outputs=vec, retain_graph=True)
+
         eta = 1.0 / (1.0 + float(features.square().sum(1).mean()))
-        response = [torch.zeros_like(u) for u in vec]
-        for _ in range(CONFIG["neumann"]):
-            hv = torch.autograd.grad(grad, phi, grad_outputs=vec, retain_graph=True)
-            response = [s + eta * u for s, u in zip(response, vec, strict=True)]
-            vec = [u - eta * (v + 0.5 * u) for u, v in zip(vec, hv, strict=True)]
-    return -sum((g * v.detach()).sum() for g, v in zip(follower, response, strict=True))
+        inv = neumann(leader, hvp, eta, mu, CONFIG["neumann"])
+        scale = 1.0 if raw else alpha / (0.02 * CONFIG["probe_ratio"])
+    response = inv if raw else trust(inv, scale, CONFIG["norm_limit"])
+    size = float(magnitude(inv))
+    return correction(follower, response), [
+        size,
+        size * scale,
+        float(magnitude(response)),
+        float(not raw and size * scale > CONFIG["norm_limit"]),
+    ]
 
 
-def leader_step(bot, critic, opt, human, batch, method, lag):
-    cost = batch.work[:, 1].clone() * 0.5
-    cost[200:] *= -1
+def flat_gradient(loss, bot, retain=True):
+    return torch.cat(
+        [
+            x.flatten()
+            for x in torch.autograd.grad(
+                loss, tuple(bot.parameters()), retain_graph=retain
+            )
+        ]
+    )
+
+
+def hogging(work):
+    excess = (work[:, 0] - work[:, 1]).cumsum(0)
+    return excess.clamp_min(0) / torch.arange(1, len(work) + 1, device=work.device)
+
+
+def dual_update(lag, ema, drift, budget, instant=False):
+    ema = drift if instant else 0.8 * ema + 0.2 * drift
+    return min(
+        CONFIG["lag_max"], max(0.0, lag + CONFIG["lag_rate"] * (ema - budget))
+    ), ema
+
+
+TRACE = (
+    "reward",
+    "soups",
+    "drift",
+    "shaping",
+    "lambda_post",
+    "lambda_used",
+    "drift_ema",
+    "hogging_sum",
+    "signed_cost_sum",
+    "cost_sum",
+    "response_raw",
+    "response_before_clip",
+    "response_norm",
+    "response_clipped",
+    "ppo_norm",
+    "correction_norm",
+    "correction_cos",
+    "correction_over_ppo",
+    "end_norm",
+    "end_cos",
+    "end_relative_error",
+    "actor_clip_fraction",
+)
+
+
+def leader_step(
+    bot, critic, opt, human, batch, method, lag, choice=(0.02, 0.5), control=None
+):
+    proxy = hogging(batch.work)
+    signed = batch.work[:, 1].clone() * 0.5
+    signed[200:] *= -1
+    cost = signed if control == "OldCost" else proxy
     utility = batch.reward / 20 - lag * cost
     x = batch.x
     a = batch.actions[:, 0]
@@ -352,7 +451,9 @@ def leader_step(bot, critic, opt, human, batch, method, lag):
         adv = discount(td, CONFIG["discount"] * CONFIG["gae"])
         target = v + adv
         adv = norm(adv)
-    for _ in range(CONFIG["epochs"]):
+    diagnostics = [0.0] * 11
+    clipped = 0
+    for epoch in range(CONFIG["epochs"]):
         logits = bot(x)
         log = logits.log_softmax(1)
         ratio = (log.gather(1, a[:, None]).flatten() - old).exp()
@@ -360,13 +461,43 @@ def leader_step(bot, critic, opt, human, batch, method, lag):
         loss = -torch.minimum(ratio * adv, ratio.clamp(1 - clip, 1 + clip) * adv).mean()
         loss += CONFIG["entropy"] * (log.exp() * log).sum(1).mean()
         loss += 0.5 * F.mse_loss(critic(x).flatten(), target)
-        if method in (FULL, "No-Barrier") or method.startswith("LOLA"):
-            loss += response_term(bot, human, batch, utility, method.startswith("LOLA"))
+        if epoch == 0 and (method in (FULL, "No-Barrier") or method.startswith("LOLA")):
+            assert batch.windows is not None
+            lola = method.startswith("LOLA")
+            args = (bot, human, batch, utility, lola, *choice)
+            term, norms = response_term(
+                *args, at_windows=control != "Anchor", raw=control == "RawHVP"
+            )
+            g = flat_gradient(term, bot)
+            p = flat_gradient(loss, bot)
+            end, _ = response_term(*args, at_windows=False, raw=control == "RawHVP")
+            ge = flat_gradient(end, bot, False)
+            diagnostics = [
+                *norms,
+                float(p.norm()),
+                float(g.norm()),
+                float(F.cosine_similarity(p, g, dim=0)),
+                float(g.norm() / p.norm().clamp_min(1e-10)),
+                float(ge.norm()),
+                float(F.cosine_similarity(g, ge, dim=0)),
+                float((ge - g).norm() / g.norm().clamp_min(1e-10)),
+            ]
+            loss += term
         opt.zero_grad(set_to_none=True)
         loss.backward()
-        for model in (bot, critic):
-            nn.utils.clip_grad_norm_(model.parameters(), 0.5, error_if_nonfinite=True)
+        clipped += int(
+            nn.utils.clip_grad_norm_(bot.parameters(), 0.5, error_if_nonfinite=True)
+            > 0.5
+        )
+        nn.utils.clip_grad_norm_(critic.parameters(), 0.5, error_if_nonfinite=True)
         opt.step()
+    return [
+        float(proxy.sum()),
+        float(signed.sum()),
+        float(cost.sum()),
+        *diagnostics,
+        clipped / CONFIG["epochs"],
+    ]
 
 
 def population(job, kit, base, kind):
@@ -419,7 +550,9 @@ def population(job, kit, base, kind):
     return result
 
 
-def train(job, kit, base, anchor, method, budget, path):
+def train(job, kit, base, anchor, method, budget, path, choice, control=None):
+    choice = tuple(choice)
+    spec = (method, budget, choice, control)
     layout = kit.mdp.layout_name
     total = CONFIG[job.phase]
     seed_all(job.rng(f"{layout}/critic"))
@@ -441,12 +574,16 @@ def train(job, kit, base, anchor, method, budget, path):
     )
     if family == "COLE":
         pool = pool[2::3]
+    ema = budget
     lag = 0.0
     start = 0
     payoff = np.zeros(len(pool))
     trace = []
     if path.exists():
         ck = restore(path)
+        if ck["spec"] != spec:
+            raise ValueError("Training configuration changed")
+        ema = ck["ema"]
         bot.load_state_dict(ck["bot"])
         critic.load_state_dict(ck["critic"])
         opt.load_state_dict(ck["opt"])
@@ -483,21 +620,36 @@ def train(job, kit, base, anchor, method, budget, path):
         stats, b = episode(kit, bot, partner, seed, kind, rho, (t // 6) % 2, alpha)
         if family == "MEP":
             payoff[idx] = 0.8 * payoff[idx] + 0.2 * stats["reward"]
-        leader_step(bot, critic, opt, partner, b, method, lag)
+        partner_model = partner if control == "Anchor" else b.human
+        diagnostics = leader_step(
+            bot, critic, opt, partner_model, b, method, lag, choice, control
+        )
+        used = lag
         if method in CONSTRAINED or method == "No-Implicit":
-            lag = float(
-                np.clip(
-                    lag + CONFIG["lag_rate"] * (stats["drift"] - budget),
-                    0,
-                    CONFIG["lag_max"],
-                )
+            lag, ema = dual_update(
+                lag, ema, stats["drift"], budget, control == "InstantDual"
             )
-        trace.append([stats["reward"], stats["soups"], stats["drift"], alpha, lag])
+        trace.append(
+            [
+                stats["reward"],
+                stats["soups"],
+                stats["drift"],
+                alpha,
+                lag,
+                used,
+                ema,
+                *diagnostics,
+            ]
+        )
+        if len(trace[-1]) != len(TRACE) or not np.isfinite(trace[-1]).all():
+            raise ValueError("Invalid diagnostics")
         if (t + 1) % 12 == 0 or t + 1 == total:
             save(
                 path,
                 {
                     "step": t + 1,
+                    "spec": spec,
+                    "ema": ema,
                     "bot": bot.state_dict(),
                     "critic": critic.state_dict(),
                     "opt": opt.state_dict(),
@@ -519,7 +671,16 @@ def deploy(job, kit, bot, anchor, kind, rho, seat, trial):
     for e in range(HORIZON):
         seed = job.rng(f"{kit.mdp.layout_name}/deploy/{kind}/{rho}/{seat}/{trial}/{e}")
         stats, _ = episode(
-            kit, bot, anchor, seed, kind, rho, seat, weight=0.0, human=human
+            kit,
+            bot,
+            anchor,
+            seed,
+            kind,
+            rho,
+            seat,
+            weight=0.0,
+            human=human,
+            capture=False,
         )
         rows.append(stats)
     return rows
@@ -531,15 +692,31 @@ def specs():
             yield m, budget
 
 
+def work_items(group):
+    if group == "tune":
+        return [(m, PRIMARY) for m in GRID]
+    if group == "main":
+        return list(specs())
+    if group == "controls":
+        return [(m, PRIMARY) for m in CONTROLS]
+    raise ValueError(group)
+
+
 def cell(job, layout, method, budget):
     return job.folder / layout / f"{method}-{budget}"
 
 
-def run_layout(job, layout):
+def run_layout(job, layout, group, choice, block=None):
     if job.testing:
         from .basc_study import check_lock
 
         check_lock(job)
+        if (
+            block
+            or group != "main"
+            or list(choice) != read(job.base / "freeze.json")["choice"]
+        ):
+            raise ValueError("Test selection changed")
     mdp = OvercookedGridworld.from_layout_name(layout)
     kit = Kitchen(mdp)
     anchor = clone(job, mdp, layout)
@@ -548,13 +725,20 @@ def run_layout(job, layout):
         save(warm, warmup(layout, job.seed).state_dict())
     base = net(DIM)
     base.load_state_dict(restore(warm))
-    for method, budget in specs():
+    for method, budget in block or work_items(group):
+        control = method if method in CONTROLS else None
+        params = GRID.get(method, choice)
+        policy = FULL if method in GRID or control else method
         folder = cell(job, layout, method, budget)
         if (folder / "complete.json").exists():
             continue
         print(job.phase, job.seed, layout, method, budget, flush=True)
         write(
-            job.folder / layout / "progress.json",
+            job.folder
+            / layout
+            / (
+                "progress-" + group + "-" + (block or work_items(group))[0][0] + ".json"
+            ),
             {
                 "seed": job.seed,
                 "layout": layout,
@@ -563,7 +747,9 @@ def run_layout(job, layout):
                 "phase": job.phase,
             },
         )
-        bot, trace = train(job, kit, base, anchor, method, budget, folder / "train.pt")
+        bot, trace = train(
+            job, kit, base, anchor, policy, budget, folder / "train.pt", params, control
+        )
         records = {}
         for kind in HUMANS:
             for rho in (0.2, 0.8):
@@ -577,7 +763,10 @@ def run_layout(job, layout):
                                 deploy(job, kit, bot, anchor, kind, rho, seat, trial),
                             )
                         records[label] = read(file)
-        write(folder / "complete.json", {"records": records, "trace": trace})
+        write(
+            folder / "complete.json",
+            {"records": records, "trace": trace, "choice": list(params)},
+        )
         print(
             "completed",
             job.seed,
@@ -602,6 +791,11 @@ def gate(means, sweep):
         for k in ("reward", "soups"):
             if implicit[k] <= means[other][k]:
                 failed.append("mechanism/" + other + "/" + k)
+    for k in ("reward", "soups"):
+        if full[k] <= means["No-Implicit"][k]:
+            failed.append("full vs No-Implicit/" + k)
+    if full["drift"] >= implicit["drift"]:
+        failed.append("drift vs No-Barrier")
     if full["drift"] > PRIMARY:
         failed.append("primary drift budget")
     for other in BASELINES[4:]:
@@ -629,8 +823,12 @@ def gate(means, sweep):
         else:
             if not strict:
                 failed.append("frontier tie/" + other)
-    for other in ("No-Barrier", *BASELINES[4:]):
-        for k in ("long_horizon_reward", "final_ep_soups", "final_ep_drift"):
+    for other in BASELINES[4:]:
+        for e in range(1, HORIZON + 1):
+            k = f"cumulative_{e}"
+            if full[k] <= means[other][k]:
+                failed.append(f"persistent/{other}/{k}")
+        for k in ("final_ep_soups", "final_ep_drift"):
             if METRICS[k] * (full[k] - means[other][k]) <= 0:
                 failed.append("persistent/" + other + "/" + k)
     return failed
