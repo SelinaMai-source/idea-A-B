@@ -128,3 +128,5 @@ Before yielding the device, the queue saved the completed LCGP dev adapter and 4
 - [10_LC_NBA initial validation at 0516138](https://github.com/SelinaMai-source/idea-A-B/blob/0516138cfebbe194831206a44f4e105a43006e09/10_LC_NBA/results/metrics_v2.json) · before adding rater intervals and correcting the legacy protocol description · metrics SHA-256 `ac98b8dbd0f91b92e9ca2076792ad25cac5958eb9f516677a007bfc293ff5b15`
 
 - [10_LC_NBA](10_LC_NBA/REPORT.md) · independent judge gate failed, test locked · metrics SHA-256 `0fc73850903ac49dc7e0df509f4e8d829547d6b20d13b337a51d460e670b72a2`
+
+- [03_NG_CVaR_SI](03_NG_CVaR_SI/REPORT.md) · negative single-seed smoke, test locked · metrics SHA-256 `b9a5ba1814216c9b77130fde9045a40a53469b019b8cbed02019539eecdd6625`

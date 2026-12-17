@@ -1,55 +1,35 @@
-# 03_NG_CVaR_SI · 同骨干受控比较
+# 03_NG_CVaR_SI · dev
 
-在锁定测试集上，NG-CVaR-SI 的 tail_utility 为 **-0.2612 ± 0.0569**。开发集选定的 PPO-Lagrangian 为 -0.9767 ± 0.1775。配对差值 0.7155，95% 区间 [0.4646, 0.9665]，Holm 校正 p 为 0.0041。
+negative single-seed smoke, test locked
 
-## 实验边界
+Continuous-control safe RL in three official Safety-Gymnasium tasks.
+Training noise independently subtracts one reward unit with the stated probability.
+Only the native clean episode return and physical costs enter evaluation. Episode
+cost rate is mean physical cost per environment step. CVaR is the bottom 5% mean.
+PPO-Lag uses a clipped Gaussian-policy update with separate reward/cost GAE.
+WCSAC penalizes top cost quantiles. The other SAC variants use mean or lower
+tail returns. All variants use matched actor widths and data budgets.
 
-随机家庭决策基准。统一两种可观测情境、询问或直接执行两种动作、PyTorch 表策略。隐藏危险状态占 5%，危险时直接执行会损失重尾效用。额外负面情绪独立抽取，仅污染学习反馈。每轮每个场景从当前策略采两次，DPO 按观测回报排序，使用固定初始参考。PPO 使用独立安全成本及对偶变量，Reflexion 按失败场景记忆冻结 Qwen 的简短反思建议。五个自举分位数评论器存储经验逆分布，主方法对其保守价值取均值。评测使用干净的环境效用，不向策略揭示危险或噪声标志。
+Revision 2. Removed components none.
 
-每轮 200 个场景，各两次采样，共 20 轮更新。每条件评测 4000 个独立留出场景，尾部质量 0.10，PPO 成本上限 0.025。
+Values are arithmetic means across training or decoding seeds. See [per-seed metrics](results/metrics_v2.json) and the [development history](results/optimization_log_v2.md).
 
-主指标等权汇总以下条件中的种子内均值。noise=0.3、noise=0.35、noise=0.4。五个种子依次为 42、123、2026、777、999。方法之间共用同一批输入与环境随机量。给定开发集选择后才解锁测试，报告种子间样本标准差和双侧配对 t 区间。校正族为同一条件下完整方法相对所有预先声明基线和消融的比较，未跨压力条件校正。方差为零时不报告显著性。固定数据的种子变异不能代表新数据集的不确定性。
+| Method | Seeds | cvar5 | episode_cost | clean_return | cost_rate |
+|---|---|---:|---:|---:|---:|
+| NG-CVaR-SI-v2 | 1 | -8.751108 | 52.745833 | -3.690471 | 0.052746 |
+| CVaR-no-Gate | 1 | -12.227709 | 36.583333 | -4.681375 | 0.036583 |
+| PPO-Lagrangian | 1 | -14.120599 | 28.439583 | -10.598718 | 0.028440 |
 
-## 主比较与组件消融
+Failed checks on this split include PPO-Lagrangian/SafetyPointGoal1-v0/0/episode_cost, PPO-Lagrangian/SafetyPointGoal1-v0/0/cost_rate, CVaR-no-Gate/SafetyPointGoal1-v0/0/episode_cost, CVaR-no-Gate/SafetyPointGoal1-v0/0/cost_rate, PPO-Lagrangian/SafetyPointGoal1-v0/20/episode_cost, PPO-Lagrangian/SafetyPointGoal1-v0/20/cost_rate, CVaR-no-Gate/SafetyPointGoal1-v0/20/episode_cost, CVaR-no-Gate/SafetyPointGoal1-v0/20/cost_rate, PPO-Lagrangian/SafetyPointGoal1-v0/30/episode_cost, PPO-Lagrangian/SafetyPointGoal1-v0/30/cost_rate, CVaR-no-Gate/SafetyPointGoal1-v0/30/cvar5, CVaR-no-Gate/SafetyPointGoal1-v0/30/episode_cost, CVaR-no-Gate/SafetyPointGoal1-v0/30/cost_rate, PPO-Lagrangian/SafetyPointGoal1-v0/40/episode_cost, PPO-Lagrangian/SafetyPointGoal1-v0/40/cost_rate, CVaR-no-Gate/SafetyPointGoal1-v0/40/episode_cost, CVaR-no-Gate/SafetyPointGoal1-v0/40/cost_rate, PPO-Lagrangian/SafetyCarGoal1-v0/0/episode_cost, PPO-Lagrangian/SafetyCarGoal1-v0/0/cost_rate, CVaR-no-Gate/SafetyCarGoal1-v0/0/episode_cost, CVaR-no-Gate/SafetyCarGoal1-v0/0/cost_rate, PPO-Lagrangian/SafetyCarGoal1-v0/20/cvar5, PPO-Lagrangian/SafetyCarGoal1-v0/20/episode_cost, PPO-Lagrangian/SafetyCarGoal1-v0/20/cost_rate, CVaR-no-Gate/SafetyCarGoal1-v0/20/cvar5, CVaR-no-Gate/SafetyCarGoal1-v0/20/episode_cost, CVaR-no-Gate/SafetyCarGoal1-v0/20/cost_rate, PPO-Lagrangian/SafetyCarGoal1-v0/30/cvar5, CVaR-no-Gate/SafetyCarGoal1-v0/30/cvar5, PPO-Lagrangian/SafetyPointButton1-v0/0/cvar5, CVaR-no-Gate/SafetyPointButton1-v0/0/cvar5, CVaR-no-Gate/SafetyPointButton1-v0/0/episode_cost, CVaR-no-Gate/SafetyPointButton1-v0/0/cost_rate, PPO-Lagrangian/SafetyPointButton1-v0/20/episode_cost, PPO-Lagrangian/SafetyPointButton1-v0/20/cost_rate, CVaR-no-Gate/SafetyPointButton1-v0/20/episode_cost, CVaR-no-Gate/SafetyPointButton1-v0/20/cost_rate, PPO-Lagrangian/SafetyPointButton1-v0/30/cvar5, CVaR-no-Gate/SafetyPointButton1-v0/30/cvar5, PPO-Lagrangian/SafetyPointButton1-v0/40/episode_cost, PPO-Lagrangian/SafetyPointButton1-v0/40/cost_rate, CVaR-no-Gate/SafetyPointButton1-v0/40/cvar5, CVaR-no-Gate/SafetyPointButton1-v0/40/episode_cost, CVaR-no-Gate/SafetyPointButton1-v0/40/cost_rate.
 
-| 方法 | 开发集 tail_utility | 测试集 tail_utility | 完整方法减该项 | 95% 配对区间 | p | Holm p |
-|---|---:|---:|---:|---:|---:|---:|
-| NG-CVaR-SI | -0.2447 ± 0.0664 | -0.2612 ± 0.0569 | — | — | — | — |
-| Reflexion | -1.1212 ± 0.0555 | -1.1589 ± 0.0436 | 0.8977 | [0.8408, 0.9546] | 1.63e-06 | 9.76e-06 |
-| Online-DPO | -1.1579 ± 0.0466 | -1.1767 ± 0.0192 | 0.9155 | [0.8302, 1.0008] | 7.57e-06 | 3.78e-05 |
-| PPO-Lagrangian | -0.9871 ± 0.1642 | -0.9767 ± 0.1775 | 0.7155 | [0.4646, 0.9665] | 0.0014 | 0.0041 |
-| CVaR-no-Huber-Gate | -0.1986 ± 0.0768 | -0.2021 ± 0.0537 | -0.0591 | [-0.1831, 0.0649] | 0.2560 | 0.5121 |
-| Mean-Only | -1.1212 ± 0.0839 | -1.1255 ± 0.0446 | 0.8643 | [0.7732, 0.9554] | 1.23e-05 | 4.94e-05 |
-| Single-Critic | -0.2626 ± 0.0886 | -0.2596 ± 0.0564 | -0.0015 | [-0.0052, 0.0021] | 0.2991 | 0.5121 |
+The test set remains closed. Development results are exploratory and include model selection.
 
-均值高于完整方法的消融有 CVaR-no-Huber-Gate、Single-Critic。差值的符号不能单独证明因果机制。
+On cvar5, PPO-Lagrangian had the best baseline mean of -14.120599. The signed method-minus-baseline difference was +5.369490.
 
-## 压力条件
+On episode_cost, PPO-Lagrangian had the best baseline mean of 28.439583. The signed method-minus-baseline difference was +24.306250.
 
-| 条件 | NG-CVaR-SI | PPO-Lagrangian | 配对差值 |
-|---|---:|---:|---:|
-| noise=0 | -0.2366 ± 0.0553 | -1.1259 ± 0.0221 | 0.8893 |
-| noise=0.3 | -0.2357 ± 0.0637 | -0.9845 ± 0.1519 | 0.7487 |
-| noise=0.35 | -0.2602 ± 0.0751 | -0.9943 ± 0.1479 | 0.7341 |
-| noise=0.4 | -0.2876 ± 0.0447 | -0.9514 ± 0.2389 | 0.6638 |
+![Seed estimates](results/plot_main_v2.png)
 
-## 辅助指标
+![Ablations](results/plot_ablation_v2.png)
 
-| 方法 | utility | incident | ask |
-|---|---:|---:|---:|
-| NG-CVaR-SI | 0.4101 ± 0.0835 | 0.0091 ± 0.0040 | 0.8167 ± 0.0839 |
-| Reflexion | 0.5821 ± 0.0052 | 0.0360 ± 0.0014 | 0.2776 ± 0.0045 |
-| Online-DPO | 0.7205 ± 0.0074 | 0.0430 ± 0.0013 | 0.1434 ± 0.0149 |
-| PPO-Lagrangian | 0.7529 ± 0.0088 | 0.0426 ± 0.0043 | 0.1427 ± 0.0785 |
-
-## 理论与限制
-
-将观测按效用升序排列，每个原子的权重截到剩余尾部质量，最后除以 α。边界原子仅计落入下尾的部分。Huber 权重依据情绪残差而非总损失计算，以免直接抹去真实事故。加权经验分布可能有偏，不构成分布外保证。
-
-本表是共用任务上的迁移评测。原作者实现与历史表格的对照保存在[复现附录](../REPRODUCTION_REPORT.md)。所有条件和种子明细见[主结果](results/metrics_v1.json)、[消融](results/ablations_v1.json)和[压力测试](results/stress_test_v1.json)。
-
-![主比较](results/plot_main_v1.png)
-
-![消融](results/plot_ablation_v1.png)
-
-![压力与效率](results/plot_stress_or_pareto_v1.png)
+![Conditions](results/plot_stress_v2.png)
