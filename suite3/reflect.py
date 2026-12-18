@@ -2,6 +2,7 @@
 
 import os, json, subprocess, gc
 from contextlib import nullcontext
+from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import torch
 from sklearn.ensemble import ExtraTreesRegressor
@@ -35,38 +36,95 @@ A rank-16 QLoRA reflection adapter learns from strict reward-ranked retries on t
 
 # Executed in the isolated ALFWorld interpreter. Evaluation only.
 PLANNER = """
-import sys,json,contextlib
+import contextlib, json, os, signal, sys
+from pathlib import Path
+# The native planner can spend several minutes on a single state.
+signal.signal(signal.SIGALRM, signal.SIG_DFL)
+signal.alarm(1800)
 with contextlib.redirect_stdout(sys.stderr):
  import textworld
  from alfworld.agents.environment.alfred_tw_env import AlfredDemangler,AlfredInfos
  d=json.load(sys.stdin)
- env=textworld.start(d['game'],textworld.EnvInfos(won=True,admissible_commands=True,policy_commands=True,extras=['gamefile']),wrappers=[AlfredDemangler(shuffle=False),AlfredInfos])
- s=env.reset()
- dist=[len(s.policy_commands)]
- for a in d['steps']:
-  assert a['action'] in s.admissible_commands
-  s,_,_=env.step(a['action'])
-  assert s.feedback==a['after']
+ dest=Path(d['progress'])
+ dist=d['prefix']
+ saved=len(dist)
+ def record(index,s):
+  if index<saved:
+   return
   dist.append(len(s.policy_commands))
- env.close()
+  tmp=dest.with_suffix('.writing')
+  with tmp.open('w') as f:
+   json.dump(dict(trace=d['trace'],lengths=dist),f)
+   f.flush()
+   os.fsync(f.fileno())
+  tmp.replace(dest)
+  print('planner',dest.stem,index,'of',len(d['steps']),file=sys.stderr,flush=True)
+ env=textworld.start(d['game'],textworld.EnvInfos(won=True,admissible_commands=True,policy_commands=(saved==0),extras=['gamefile']),wrappers=[AlfredDemangler(shuffle=False),AlfredInfos])
+ try:
+  s=env.reset()
+  record(0,s)
+  for index,a in enumerate(d['steps'],1):
+   signal.alarm(1800)
+   if a['action'] not in s.admissible_commands:
+    raise ValueError('inadmissible replay command')
+   env.request_infos.policy_commands=index>=saved
+   s,_,_=env.step(a['action'])
+   if s.feedback!=a['after']:
+    raise ValueError('planner observation drift')
+   record(index,s)
+ finally:
+  env.close()
+signal.alarm(0)
 print(json.dumps(dist))
 """
 
 
-def plan(game, e):
+def planner_input(game, e, progress):
+    import hashlib
+
+    steps = [{k: r[k] for k in ("action", "after")} for r in e["steps"]]
+    trace = digest(
+        json.dumps(
+            [hashlib.sha256(game.read_bytes()).hexdigest(), steps], sort_keys=True
+        )
+    )
+    progress.parent.mkdir(parents=True, exist_ok=True)
+    prefix = []
+    if progress.exists():
+        state = read(progress)
+        prefix = state["lengths"]
+        if (
+            state["trace"] != trace
+            or not isinstance(prefix, list)
+            or len(prefix) > len(steps) + 1
+            or any(type(x) is not int or x < 0 for x in prefix)
+        ):
+            raise ValueError("invalid planner checkpoint")
+    return dict(
+        game=str(game), steps=steps, trace=trace, prefix=prefix, progress=str(progress)
+    )
+
+
+def plan(game, e, progress):
+    payload = planner_input(game, e, progress)
     out = subprocess.run(
         [LAB / "env/alf/bin/python", "-c", PLANNER],
-        input=json.dumps(dict(game=str(game), steps=e["steps"])),
+        input=json.dumps(payload),
         text=True,
-        env={k: v for k, v in os.environ.items() if k != "PYTHONPATH"},
+        env={k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
+        | {"CUDA_VISIBLE_DEVICES": ""},
         stdout=subprocess.PIPE,
-        timeout=240,
+        timeout=1800 * (len(e["steps"]) + 2),
         check=True,
     )
     raw = out.stdout.strip().splitlines()[-1]
     d = json.loads(raw)
-    if len(d) != len(e["steps"]) + 1:
+    if len(d) != len(e["steps"]) + 1 or d != planner_input(game, e, progress)["prefix"]:
         raise ValueError("planner replay failed")
+    return plan_target(d)
+
+
+def plan_target(d):
     if not d[0]:
         return None
     # An absent plan after a nonterminal action has maximal regret.
@@ -281,7 +339,7 @@ def play(bridge, net, tok, game, memory, seed, file, logging=False, variant=0):
     return out
 
 
-def conduct(root, phase, seed, rev, bridge):
+def conduct(root, phase, seed, rev, bridge, planner):
     seed_all(seed)
     tok = tokenizer()
     net = get_peft_model(
@@ -376,38 +434,14 @@ def conduct(root, phase, seed, rev, bridge):
                 result[m].append(0)
             continue
         file = path / f"oracle/{i}.json"
-        if not file.exists():
-            write(file, plan(game, initial))
-        target = read(file)
-        if target is not None:
-            identified.append(i)
-            for q in (0, 1):
-                for p in (0, 1):
-                    pred, diag = attr.rank(initial, FULL, q, p)
-                    regimes[str((q, p))].append(int(pred == target))
-                    if not q and not p:
-                        diagnostics.append(diag)
+        # Fit and deploy without planner feedback. The isolated CPU worker only
+        # reads completed initial trajectories. Consume its label after retries.
+        pending = (
+            None
+            if file.exists()
+            else planner.submit(plan, game, initial, file.with_suffix(".progress"))
+        )
         for m in METHODS:
-            if target is not None:
-                if m in BASE:
-                    prompt = (
-                        initial["goal"]
-                        + "\n"
-                        + old.transcript(initial)
-                        + "\nWhich step most damaged progress?"
-                    )
-                    with net.disable_adapter() if m != "Retroformer" else nullcontext():
-                        answer, _, _ = choose(
-                            net,
-                            tok,
-                            prompt,
-                            [str(j) for j in range(len(initial["steps"]))],
-                            reason=False,
-                        )
-                        pred = int(answer)
-                else:
-                    pred = attr.rank(initial, m)[0]
-                attribution[m].append(int(pred == target))
             previous = initial
             memories = []
             first = 6
@@ -438,6 +472,38 @@ def conduct(root, phase, seed, rev, bridge):
                     first = r
                     break
             result[m].append(first)
+        if pending is not None:
+            write(file, pending.result())
+        target = read(file)
+        if target is not None:
+            identified.append(i)
+            for q in (0, 1):
+                for p in (0, 1):
+                    pred, diag = attr.rank(initial, FULL, q, p)
+                    regimes[str((q, p))].append(int(pred == target))
+                    if not q and not p:
+                        diagnostics.append(diag)
+        for m in METHODS:
+            if target is not None:
+                if m in BASE:
+                    prompt = (
+                        initial["goal"]
+                        + "\n"
+                        + old.transcript(initial)
+                        + "\nWhich step most damaged progress?"
+                    )
+                    with net.disable_adapter() if m != "Retroformer" else nullcontext():
+                        answer, _, _ = choose(
+                            net,
+                            tok,
+                            prompt,
+                            [str(j) for j in range(len(initial["steps"]))],
+                            reason=False,
+                        )
+                        pred = int(answer)
+                else:
+                    pred = attr.rank(initial, m)[0]
+                attribution[m].append(int(pred == target))
     if not identified:
         raise RuntimeError("No labelable round-zero failures")
     rounds = {
@@ -487,7 +553,8 @@ def panel(root, seed, rev):
     phase = allow(root, seed, rev)
     bridge = old.Bridge()
     try:
-        return conduct(root, phase, seed, rev, bridge)
+        with ThreadPoolExecutor(max_workers=1) as planner:
+            return conduct(root, phase, seed, rev, bridge, planner)
     finally:
         bridge.close()
         gc.collect()

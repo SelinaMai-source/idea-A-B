@@ -28,6 +28,11 @@ state() {
 stage=setup
 trap 'rc=$?; state stage=$stage exit=$rc' EXIT
 for stage in 03 05 10 08 summary; do
+  if [[ $stage != summary && -f "$V3/runs/$stage/published.json" ]]; then
+    # The next stage independently validates all predecessor receipts.
+    python -m suite3.execute "$stage" --verify-published
+    continue
+  fi
   for attempt in 1 2 3 4 5; do
     [[ "$(git branch --show-current)" == 12.12_v3 ]]
     git diff --quiet 56e04ca -- 04_BASC 06_WHI_MEM
