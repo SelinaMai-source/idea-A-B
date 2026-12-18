@@ -29,3 +29,13 @@ The ALFWorld actor uses the official environment with actual admissible commands
 ## 10_LC_NBA · f70d5d8cd31190a1
 
 [Verified report](10_LC_NBA/REPORT_v3.md) · SHA-256 of the metrics file `7357e426c9d6d15c0f5a50d862f20f12bbf63377670dd480607a15eef0393fcd`.
+
+## 08 development recovery
+
+The seed-17 ALFWorld evaluation stopped after five attempts at the 240-second whole-episode planner limit. The second initial trace had 30 actions. Native TextWorld replanning alone took over 12 seconds for individual transitions. The replacement preserves every action and checks exact observation replay. It atomically records the remaining policy length after each state and binds the prefix to the game bytes, actions and observations. A fresh interpreter replays the saved prefix without replanning those states. The watchdog now allows 1,800 seconds per transition. A timeout leaves an incomplete evaluation and cannot create a label or exclude a task.
+
+The CPU planner sees only the completed initial trajectory. It can run concurrently with actor retries. Attribution reads its label after those retries and retains the original first-maximum decision rule. All splits, proposals, comparisons and acceptance thresholds are unchanged.
+
+The new source key is `ec38389458e2d4e2`. The original `f5a6e0a0abe49131` is preserved. The transfer verified 286 files individually against SHA-256, including 32 logged games, 87 training retries and the existing reflection adapter with optimizer state. The local sorted file-digest manifest hashes to `5fcf0b34cd32145dc721a304246807f52fc4a3e9380db00ebd2a28bcc5992b69`. The adapter checkpoint hashes to `9e065aa8d4affd101e77a5c566cb2fb69d3e53b6aa0b283c95901ea8cdeb123f`. Completed predecessors are skipped only after validating their published metrics and ancestry.
+
+The 30-action first development trajectory gave the original target index 7. Resuming from a 13-state prefix reproduced all 31 native plan lengths exactly. The CPU regression suite passed all 13 checks.

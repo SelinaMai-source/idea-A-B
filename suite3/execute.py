@@ -27,5 +27,15 @@ def check(stage):
 if __name__ == "__main__":
     stage = sys.argv[1]
     check(stage)
-    if stage != "summary":
+    if sys.argv[2:] == ["--verify-published"]:
+        receipt = read(STORE / "runs" / stage / "published.json")
+        metrics = ROOT / DIRS[stage] / "results/metrics_v3.json"
+        if hashfile(metrics) != receipt["metrics_sha256"]:
+            raise ValueError("changed published metrics")
+        subprocess.run(
+            ["git", "merge-base", "--is-ancestor", receipt["commit"], "HEAD"],
+            check=True,
+        )
+        print("already published", stage, receipt["commit"], flush=True)
+    elif stage != "summary":
         experiment(importlib.import_module("suite3." + MODULE[stage]))
