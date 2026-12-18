@@ -39,3 +39,11 @@ The CPU planner sees only the completed initial trajectory. It can run concurren
 The new source key is `ec38389458e2d4e2`. The original `f5a6e0a0abe49131` is preserved. The transfer verified 286 files individually against SHA-256, including 32 logged games, 87 training retries and the existing reflection adapter with optimizer state. The local sorted file-digest manifest hashes to `5fcf0b34cd32145dc721a304246807f52fc4a3e9380db00ebd2a28bcc5992b69`. The adapter checkpoint hashes to `9e065aa8d4affd101e77a5c566cb2fb69d3e53b6aa0b283c95901ea8cdeb123f`. Completed predecessors are skipped only after validating their published metrics and ancestry.
 
 The 30-action first development trajectory gave the original target index 7. Resuming from a 13-state prefix reproduced all 31 native plan lengths exactly. The CPU regression suite passed all 13 checks.
+
+## 08 paused during seed-17 development
+
+[Interim progress and the first development decision](08_DR_CR/results/interim_v3.json) record the operator-requested pause at 2026-12-18 16:15:51 UTC. Revision 0 failed the ablation checks. The test split remains locked. Revision 1 finished 23 of 60 task and policy combinations for the five policies being rerun. All five finished four of twelve games. In 46.36 minutes this leaves an estimated 74.58 minutes for this revision at the same rate, excluding any later work. The three shared controls already cover all twelve games.
+
+The IPW-Only retry at game index 4, attempt 2 saved 18 commands. An independent CPU replay through the official bridge verified every command and subsequent observation. The 1,264 local files, including the reflection checkpoint and partial trajectory, remain under the original source key. A separate local SHA-256 manifest covers those files. The original queue log is retained. This interim record has no final score, publication receipt or test authorization for 08.
+
+After the v4 queue releases its lock, an authorized restart with `bash run_v3.sh` in the v3 worktree verifies the published 03, 05 and 10 records, reuses completed episodes and replays the saved prefix before taking the next action.
