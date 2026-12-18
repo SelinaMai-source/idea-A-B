@@ -1,7 +1,6 @@
 """Frozen neural reward encoders. Only the designated PRISM rater split fits heads."""
 
 from pathlib import Path
-import json
 import torch
 import numpy as np
 from transformers import AutoModel
@@ -132,11 +131,9 @@ def features(key):
 
 
 def passes(scores):
-    return (
-        len(scores["by_group"]) == 4
-        and min(scores["by_group"]) >= 0.65
-        and scores["pair_accuracy"] >= 0.68
-    )
+    from .guards import judge_pass
+
+    return judge_pass(scores)
 
 
 def rank_metrics(pred, groups):

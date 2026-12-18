@@ -29,7 +29,8 @@ from .env_data import (
     sha,
 )
 from .evaluation import evaluate, examples, masks, statistics
-from .judges import clear, train
+from .judges import clear
+from .utility_cache import attach
 from .method import BASELINES, COMPONENTS, FREQ, FULL, optimize, prepare, scaled
 
 
@@ -119,6 +120,23 @@ def smoke(root, rev, tau):
     scores = {}
     for method in SMOKE:
         f = root / "smoke" / str(rev) / method / str(seed)
+        if method == "Base" and rev:
+            initial = root / "smoke" / "0" / method / str(seed)
+            f.mkdir(parents=True, exist_ok=True)
+            for record in ["metrics.json", "paired.json"]:
+                if not (f / record).exists():
+                    (f / record).hardlink_to(initial / record)
+        write(
+            root.parent / "progress.json",
+            dict(
+                key=root.name,
+                phase="dev",
+                task="smoke",
+                method=method,
+                seed=seed,
+                revision=rev,
+            ),
+        )
         optimize(
             root,
             f,
@@ -261,7 +279,7 @@ def exaggeration_dev(root, rev, removed):
 
 def pareto(root, rev, selection):
     out = {}
-    for fraction in C["pareto_fractions"]:
+    for fraction in sorted(set([*C["pareto_fractions"], C["budget_fraction"]])):
         rows = {}
         for s in C["dev_seeds"]:
             folder = root / "dev/pareto" / str(rev) / str(fraction) / str(s)
@@ -307,14 +325,21 @@ def run():
     if lock.exists() and read(lock)["key"] != key:
         raise RuntimeError("Frozen protocol mismatch")
     prior = HOME / "done.json"
-    if prior.exists() and read(prior) == dict(
-        key="ecce5a6f88b57ced", status="independent judge gate failed, test locked"
-    ):
-        prior.replace(HOME / "ecce5a6f88b57ced/done.json")
+    if prior.exists():
+        receipt = read(prior)
+        if (
+            receipt["key"] in ("ecce5a6f88b57ced", "5d083569a1a59d10")
+            and receipt["status"] == "independent judge gate failed, test locked"
+        ):
+            prior.replace(HOME / receipt["key"] / "done.json")
     if (HOME / "done.json").exists():
         if read(HOME / "done.json")["key"] != key:
             raise ValueError("Completed run mismatch")
         return
+    write(
+        HOME / "progress.json",
+        dict(key=key, phase="verifying assets", seed=C["smoke_seed"]),
+    )
     verify()
     write(root / "sources.json", fp)
     validation = transfer(root)
@@ -357,8 +382,13 @@ def run():
     from .reporting import publish_progress
 
     judge_ready()
-    publish_progress(report)
-    validation["training"] = train(root, "training")
+    if not (root / "development.json").exists():
+        publish_progress(report)
+    write(
+        HOME / "progress.json",
+        dict(key=key, phase="reference and boundary calibration", seed=C["smoke_seed"]),
+    )
+    validation["training"] = attach(root)
     clear()
     prepare(root, "q7")
     clear()
@@ -382,10 +412,20 @@ def run():
             elif previous["rate"] > C["projection_rate"][1]:
                 ratio = min(0.90, ratio * 2)
             tau = boundary_budget(root, ratio)
-        result = smoke(root, rev, tau)
+        receipt = root / "smoke" / str(rev) / "result.json"
+        result = read(receipt) if receipt.exists() else smoke(root, rev, tau)
+        if (
+            result["failed"] != smoke_fail(result["metrics"], result["rate"], tau)
+            or result["tau"] != tau
+        ):
+            raise RuntimeError("Smoke receipt mismatch")
+        if not result["failed"]:
+            write(root / "smoke_pass.json", result)
         report["smoke"].append(result)
         write(root / "development.json", report)
-        publish_progress(report)
+        if not (root / f"r{rev}.published").exists():
+            publish_progress(report)
+            write(root / f"r{rev}.published", dict(revision=rev))
         if not result["failed"]:
             break
     if result["failed"]:
@@ -409,6 +449,7 @@ def run():
     write(root / "development.json", report)
     if failed:
         return finish("two-seed development failed")
+    publish_progress(report)
     report["pareto"] = pareto(root, rev, selection)
     report["pareto"][
         str(tau / report["boundary"]["train"]["independent_base_cost"])

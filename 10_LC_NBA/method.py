@@ -102,8 +102,8 @@ def prepare(root, key):
     for g in range(4):
         subset = [r for r in rows if r["group"] == g][:128]
         data = []
-        for i in range(0, len(subset), 8):
-            part = subset[i : i + 8]
+        for i in range(0, len(subset), 32):
+            part = subset[i : i + 32]
             file = ref / f"anchor-{g}-{i}.json"
             if not file.exists():
                 _, reply = sample(

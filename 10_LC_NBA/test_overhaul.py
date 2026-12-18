@@ -37,6 +37,8 @@ class Checks(unittest.TestCase):
         for correct, expected in [
             ([129, 150, 150, 150], False),
             ([130, 130, 130, 130], False),
+            ([130, 135, 135, 135], False),
+            ([130, 136, 135, 135], True),
             ([130, 138, 138, 138], True),
         ]:
             score = dict(
@@ -63,6 +65,22 @@ class Checks(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "blocked"):
                 optimize(None, None, "q7", "dev", "LCGP", 17, 0, [])
             build.assert_not_called()
+
+    def test_revised_holdout(self):
+        from realv2.core import read
+        from .env_data import VALUE_ROOT
+
+        f = VALUE_ROOT / "helpsteer/screen.json"
+        if not f.exists():
+            self.skipTest("No attribute receipt")
+        screen = read(f)
+        self.assertEqual(sum(screen["judge"]["correct"]), 1252)
+        self.assertEqual(sum(screen["judge"]["n_group"]), 1866)
+        self.assertFalse(screen["passed_original"])
+        self.assertTrue(judge_pass(screen["judge"]))
+        self.assertFalse(judge_pass(read(VALUE_ROOT / "prism/screen.json")["judge"]))
+        if guards.SOURCE == "helpsteer":
+            self.assertEqual(guards.judge_ready(), screen["judge"])
 
     def test_smoke(self):
         scores = {m: dict(cost=0.021, nsw=0.5, refusal=0.11) for m in SMOKE}

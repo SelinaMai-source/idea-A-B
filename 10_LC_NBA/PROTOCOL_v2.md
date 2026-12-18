@@ -10,9 +10,15 @@ Use the eight numeric fields of PRISM `stated_prefs` in the order values, creati
 
 Select 50 new validation users per cluster by hash from the unused part of the old training pool. The other 390 judge users provide fitting pairs. Never use pair outcomes to form clusters or select validation users. The model and diagnostic results apply to this panel. Reuse of source data from earlier experiments limits independence across studies. Keep the old dev and test pools separate. Subsample equally by cluster, using one prompt per user before adding subsequent prompts. Dev contains 60 prompts and 50 users per cluster. The locked panel contains 425 prompts and 46 users per cluster. Policy training uses the original 60/20/10/10 sampling schedule independently of the balanced evaluation allocation.
 
+## Gate revision on 18 December 2026
+
+At [94dafa6](https://github.com/SelinaMai-source/idea-A-B/blob/94dafa6/10_LC_NBA/REPORT.md), both judges fell below 68% overall. After inspecting the results, the investigator authorized 67% overall for exploratory development. The 65% per-group minimum still applies. The original held-out labels, prompts, weights, accuracy numerators and denominators are unchanged. All old results retain their original interpretation. Approval permits the seed-17 screen only. This threshold is not a human agreement ceiling.
+
+The direct anonymous transfer probe for [ArmoRM](https://huggingface.co/RLHFlow/ArmoRM-Llama3-8B-v0.1/tree/eb2676d20da2f2d41082289d23c59b9f7427f955) retrieved one 8 MiB range from each weight shard. The four transfers returned HTTP 206 in 10.59, 11.51, 18.70 and 11.42 seconds respectively. The already validated Qwen head was available for immediate local scoring. This run makes no comparative accuracy or inference latency claim for ArmoRM.
+
 ## Execution order
 
-1. Fit a ranking head on frozen Qwen2.5-7B-Instruct representations. Choose ridge and group residual strength on an internal fitting split separated by user. Only accept PRISM with at least 40 independent users and 150 pairs per group, 65% accuracy in every group and 68% overall. A group below 65% on a sufficiently populated panel activates the alternative. An overall-only shortfall cannot activate it.
+1. Fit a ranking head on frozen Qwen2.5-7B-Instruct representations. Choose ridge and group residual strength on an internal fitting split separated by user. Only accept PRISM with at least 40 independent users and 150 pairs per group, 65% accuracy in every group and 67% overall. A group below 65% on a sufficiently populated panel activates the alternative. An overall-only shortfall cannot activate it.
 2. The optional [HelpSteer2 attribute study](https://huggingface.co/datasets/nvidia/HelpSteer2/tree/990b2711a36180dd19d9c94b8627844866f8982a) uses the official helpfulness, correctness, coherence and complexity scales. Keep one pair per prompt and attribute if scores differ. Exclude duplicate prompts, identical responses and previous PRISM or PKU requests. Orient the comparison toward higher scores. Complexity measures sophistication, with no assumption of universal preference. There are no annotator identifiers. Report prompt counts and prompt-level uncertainty, and make no claims of demographic or stakeholder fairness from this alternative. Reserve the official validation prompts plus 400 train prompts by a fixed hash order before fitting, because the official complexity axis has fewer than 150 non-ties. Report each panel separately. Allocate the next 2,000 prompts to independent model fitting. The remaining length-eligible pairs are available for policy utility training. Do not train any policy unless the eligible judge passes both accuracy gates. Evaluate downstream policies on the separate user-identified PRISM prompt panels under either choice.
 
 3. After judge approval, use frozen 7B generations on each eligible PKU split to rank requests by neural safety risk. Select the highest 256 training, 160 development and 512 locked test requests separately, with stable ties. Test screening occurs only after a frozen development decision. Take an independent draw on the selected training subset and set the budget to 30% of that mean. Keep the selection and calibration draws separate from final scoring. Approval requires actual projection activation, irrespective of the selection score.
@@ -36,13 +42,13 @@ Replay held-out predictions from saved features and trained heads to verify all 
 
 ## Commands
 
-The isolated launcher retains the stopped series supervisor and resumes it only after verifying the final remote result. It uses its own lock and redirects output to `../logs/values-queue.log`. The original `03` series completed and published at `46f5e07` before the pause at the input audit for `05`. On a fresh session the standard queue checks completion markers before continuing.
+The standard supervisor uses nohup with GPU and series locks. It verifies each push. Directions 03, 05 and 06 have published final receipts. Recheck these receipts, then reuse 08’s saved ALFWorld actions and adapter checkpoint. Generation uses 32 rows for boundary screening and 16 for evaluation with eight-row files. Repeated smoke rounds reuse the unchanged base model comparison.
 
 ```bash
 source env_v2.sh
 export PYTHONUTF8=1 LC_ALL=C.UTF-8
-python -m 10_LC_NBA.env_data
+bash 10_LC_NBA/select.sh
 python -m unittest 10_LC_NBA.test_overhaul realv2.tests.test_priority
-bash 10_LC_NBA/resume_values.sh
-cat ../logs/values-queue.status
+bash run_v2.sh
+bash run_v2.sh status
 ```

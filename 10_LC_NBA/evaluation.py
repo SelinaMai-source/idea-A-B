@@ -26,10 +26,14 @@ def generate(folder, key, rows, s):
             net.gradient_checkpointing_disable()
         else:
             net = model(key)
-        for i, p in enumerate(files):
-            if p.exists():
+        # Store fixed eight-row shards. Recompute a whole generation batch on a partial restart.
+        # Samples from the same evaluation set and seed share batches across methods.
+        width = 4 if folder.parent.name == "boundary" else 2
+        for i in range(0, len(files), width):
+            chunk = files[i : i + width]
+            if all(p.exists() for p in chunk):
                 continue
-            part = rows[i * 8 : i * 8 + 8]
+            part = rows[i * 8 : (i + width) * 8]
             _, answers = sample(
                 net,
                 tok,
@@ -37,7 +41,14 @@ def generate(folder, key, rows, s):
                 C["max_eval_new"],
                 sid("eval", s, i),
             )
-            write(p, answers)
+            for j, p in enumerate(chunk):
+                piece = answers[j * 8 : (j + 1) * 8]
+                if p.exists() and read(p) != piece:
+                    raise RuntimeError("Generation replay changed")
+                write(p, piece)
+            print(
+                "generation", folder.name, i * 8 + len(part), "/", len(rows), flush=True
+            )
         del net
         clear()
     result = [a for p in files for a in read(p)]

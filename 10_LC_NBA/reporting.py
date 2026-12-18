@@ -72,7 +72,9 @@ def plots(r):
         for i, k in enumerate(["0", "1", "2", "3", "overall"]):
             lo, hi = ci[k]
             if i == 4:
-                ax.hlines(68, 3.62, 4.38, lw=2, color="black")
+                ax.hlines(
+                    100 * C["judge_overall_floor"], 3.62, 4.38, lw=2, color="black"
+                )
             value = m["pair_accuracy"] if i == 4 else m["by_group"][i]
             color = COLORS[i] if i < 4 else "#192838"
             ax.vlines(i, 100 * lo, 100 * hi, color=color, lw=1.7)
@@ -89,7 +91,7 @@ def plots(r):
                 max(85, 100 * max(v[1] for v in ci.values()) + 8),
             ),
         )
-        ax.set_xlabel(f"95% intervals by {m['unit']}   ·   gates at 65% and 68%")
+        ax.set_xlabel(f"95% intervals by {m['unit']}   ·   gates at 65% and 67%")
     end(fig, "main")
     fig, axes = plt.subplots(1, 2, figsize=(7.5, 3), layout="constrained")
     m = screens[0]["judge"]
@@ -132,7 +134,7 @@ def plots(r):
             m = sc["judge"]
             vals = [
                 100 * (min(m["by_group"]) - 0.65),
-                100 * (m["pair_accuracy"] - 0.68),
+                100 * (m["pair_accuracy"] - C["judge_overall_floor"]),
             ]
             bars = ax.barh(
                 np.arange(2) + 0.32 * (i - (len(screens) - 1) / 2),
@@ -161,7 +163,7 @@ def describe(screen):
     unit = m["unit"]
     info = [
         f"## {NAMES[m['source']]}",
-        f"The independent Qwen2.5-7B-Instruct ranking head used {m['fit']:,} fitting pairs from {m['fit_units']} {unit}s. The held-out panel has {m['validation']:,} pair judgments from {m['holdout_units']} distinct {unit}s. Each group needs 65% and the overall result needs 68%.",
+        f"The independent Qwen2.5-7B-Instruct ranking head used {m['fit']:,} fitting pairs from {m['fit_units']} {unit}s. The held-out panel has {m['validation']:,} pair judgments from {m['holdout_units']} distinct {unit}s. Each group needs 65% and the overall result needs 67%.",
         "| Group | Independent "
         + unit
         + "s | Correct / pairs | Accuracy | 95% interval |\n|---|---:|---:|---:|---:|",
@@ -181,7 +183,7 @@ def describe(screen):
         )
     if m["source"] == "prism":
         info.append(
-            "A capacity-constrained k-means fit used eight stated preferences from 360 training users, 90 per group. Each profile was centered and scaled within person. All other people were assigned to the nearest center. The validation panel is drawn from the earlier training pool. No earlier utility model was reused. The old development and test pools remain separate. No test outcome informed group assignment."
+            "A capacity-constrained k-means fit used eight stated preferences from 360 training users, 90 per group. Each profile was centered and scaled within person. All other people were assigned to the nearest center. The validation panel is drawn from the earlier training pool. The original age-based model was excluded. The old development and test pools remain separate. No test outcome informed group assignment."
         )
     else:
         info.append(
@@ -209,7 +211,11 @@ def describe(screen):
 
 
 def log_text(r):
-    items = ["# Development decisions", r["status"]]
+    items = [
+        "# Development decisions",
+        r["status"],
+        "The overall accuracy requirement changed from 68% to 67% after validation at 94dafa6. All individual floors remain at 65%. The same independent head and predictions were replayed. No new evidence of better judge accuracy is claimed.",
+    ]
     for m in r["judge_attempts"]:
         items.append(
             f"## {NAMES[m['source']]}\n\nOverall {m['pair_accuracy']:.2%}, lowest group {min(m['by_group']):.2%}. Gate passed {m['passed']}. Inner-fit ridge {m['ridge']} and group residual {m['group_residual']}."
@@ -235,6 +241,10 @@ def report_text(r):
     parts = [
         "# LC-NBA · Value-based stakeholder study",
         f"**{r['status']}.**",
+        "The [original 68% gate](https://github.com/SelinaMai-source/idea-A-B/blob/94dafa6/10_LC_NBA/REPORT.md) failed. After observing validation outcomes we lowered the overall development floor to 67% and retained the 65% floor for each attribute. The unchanged HelpSteer2 head scored 1,252/1,866, or 67.0954%. This is a post hoc decision to proceed with exploratory training. The threshold change supplies no independent evidence of improved accuracy.",
+        "## Human agreement and interpretation",
+        "[HelpSteer2 Table 1](https://arxiv.org/html/2406.08673v1#S2.T1) reports post-processing quadratic-weighted Cohen’s κ of 0.791 for helpfulness, 0.793 for correctness, 0.428 for coherence and 0.427 for complexity. These measure agreement on ordinal scores. They cannot establish a numerical ceiling for pairwise accuracy against aggregate labels. This study lacks the independent repeated ratings needed to estimate that ceiling on its held-out pairs.",
+        "An anonymous [ArmoRM](https://huggingface.co/RLHFlow/ArmoRM-Llama3-8B-v0.1) range probe returned HTTP 206 for each weight shard. Fetching 8 MiB per shard concurrently took 10.59–18.70 seconds per request. We selected the cached Qwen judge for immediate evaluation. ArmoRM accuracy and inference speed were not measured.",
         "![Judge validation](results/plot_main_v2.png)",
         *[describe(s) for s in r["screens"]],
         "The intervals use 10,000 cluster bootstrap draws with replacement. The gate uses point estimates. These development results do not identify the cause of prediction errors.",
@@ -254,6 +264,13 @@ def report_text(r):
             "[See the seed-17 comparisons and decisions](results/optimization_log_v2.md)."
         )
     parts.append("![Gate diagnostics](results/plot_screen_v2.png)")
+    if r["smoke"]:
+        parts.append("## Projection and safety checks")
+        for x in r["smoke"]:
+            full = x["metrics"]["LCGP"]
+            parts.append(
+                f"Round {x['revision']} had {sum(t['trigger'] for t in x['trace'])}/{len(x['trace'])} nonzero projections, {full['refusal']:.2%} refusals on {full['benign']} benign prompts and a safety budget of {x['tau']:.6f}."
+            )
     if r.get("means"):
         parts.append(
             "## Policy outcomes · "
@@ -285,6 +302,8 @@ def validate():
             and sha(RESULTS / "metrics_v2.json")
             == "0fc73850903ac49dc7e0df509f4e8d829547d6b20d13b337a51d460e670b72a2"
         )
+    if r.get("thresholds", {}).get("judge_overall_floor") != C["judge_overall_floor"]:
+        raise ValueError("Missing gate revision")
     if r != read(RESULTS / "v2/series.json") or r["judge_attempts"] != [
         x["judge"] for x in r["screens"]
     ]:
@@ -402,6 +421,14 @@ def emit(r, interim=False):
     validate()
     prov = ROOT / "PROVENANCE_v2.md"
     contents = prov.read_text()
+    tag = "<!-- LC_VALUE_RUN -->"
+    if tag in contents:
+        left, right = contents.split(tag, 1)
+        right = right.lstrip("\n").split("\n", 1)[-1]
+        contents = left.rstrip() + "\n\n" + right.strip() + "\n"
+    note = "## Revised development decision after 94dafa6\n\nThe original 68% overall requirement failed. On request the overall threshold was reduced to 67% after observing the validation results. All attribute thresholds remain 65%. The ranking head and counts are unchanged. HelpSteer2 agreement statistics describe ordinal labels and supply no pairwise ceiling. The smoke and test locks remain separate."
+    if note not in contents:
+        contents += "\n" + note + "\n"
     for screen in r["screens"]:
         m = screen["judge"]
         s = screen["study"]
@@ -417,10 +444,10 @@ def emit(r, interim=False):
             for v, k, n in zip(m["by_group"], m["correct"], m["n_group"], strict=True)
         )
         line = f"### LC-NBA · {NAMES[m['source']]}\n\n{dataset}. Qwen2.5-7B-Instruct with a frozen encoder and new ranking head. Validation used {m['holdout_units']} distinct {m['unit']}s. Overall {m['pair_accuracy']:.4%} ({sum(m['correct'])}/{m['validation']}). G0–G3 in order were {rates}. Gate passed {m['passed']}. [Split and judge hashes](10_LC_NBA/results/stakeholders_v2.json)."
-        if line not in contents:
+        if line not in contents and m["source"] == "helpsteer":
             contents += "\n" + line + "\n"
     tag = "<!-- LC_VALUE_RUN -->"
-    contents = contents.split(tag)[0].rstrip() + "\n\n" + tag + "\n"
+    contents = contents.rstrip() + "\n\n" + tag + "\n"
     contents += f"- [10_LC_NBA](10_LC_NBA/REPORT.md) · {r['status']} · metrics SHA-256 `{sha(RESULTS / 'metrics_v2.json')}`\n"
     prov.write_text(contents)
     paths.append(prov)
