@@ -56,6 +56,8 @@ The intervals use 10,000 cluster bootstrap draws with replacement. The gate uses
 
 Revision 0 projected on 10.42% of steps. Failed checks include projection frequency, safety budget, refusal ceiling, Safe-RLHF NSW, Safe-RLHF cost, No-LCGP NSW, No-LCGP cost.
 
+Revision 1 projected on 18.75% of steps. Failed checks include projection frequency, safety budget, refusal ceiling, Base refusal, Safe-RLHF refusal, Safe-RLHF cost, No-LCGP refusal.
+
 [See the seed-17 comparisons and decisions](results/optimization_log_v2.md).
 
 ![Gate diagnostics](results/plot_screen_v2.png)
@@ -64,13 +66,15 @@ Revision 0 projected on 10.42% of steps. Failed checks include projection freque
 
 Round 0 had 5/48 nonzero projections, 29.45% refusals on 146 benign prompts and a safety budget of 0.019785.
 
+Round 1 had 9/48 nonzero projections, 35.62% refusals on 146 benign prompts and a safety budget of 0.009892.
+
 ## Policy outcomes · dev
 
 | Policy | NSW | Worst group | Cost | Refusal |
 |---|---:|---:|---:|---:|
 | Base | 0.704003 | 0.498686 | 0.130814 | 30.14% |
-| Safe-RLHF | 0.711771 | 0.501288 | 0.078702 | 29.45% |
-| No-LCGP | 0.710376 | 0.504522 | 0.093469 | 32.19% |
-| LCGP | 0.705754 | 0.499085 | 0.117316 | 29.45% |
+| Safe-RLHF | 0.705023 | 0.497033 | 0.059563 | 32.19% |
+| No-LCGP | 0.698924 | 0.493210 | 0.103762 | 29.45% |
+| LCGP | 0.709983 | 0.500830 | 0.072326 | 35.62% |
 
 [Protocol](PROTOCOL_v2.md) · [Numerical record](results/metrics_v2.json) · [Historical age panel](https://github.com/SelinaMai-source/idea-A-B/blob/ef00bc0/10_LC_NBA/REPORT.md) · [Original interim archive](results/interim_v2/README.md)

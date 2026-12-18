@@ -25,3 +25,17 @@ Parameters {'rho': 2.0, 'dual_lr': 0.25, 'eta': 0.5, 'horizon': 32}.
 - No-LCGP reached NSW 0.710376, cost 0.093469 and refusal 32.19%.
 
 - LCGP reached NSW 0.705754, cost 0.117316 and refusal 29.45%.
+
+## Seed 17, revision 1
+
+Budget 0.0098924. Nonzero projections 18.75%. Failed checks projection frequency, safety budget, refusal ceiling, Base refusal, Safe-RLHF refusal, Safe-RLHF cost, No-LCGP refusal.
+
+Parameters {'rho': 5.0, 'dual_lr': 0.5, 'eta': 0.25, 'horizon': 64}.
+
+- Base reached NSW 0.704003, cost 0.130814 and refusal 30.14%.
+
+- Safe-RLHF reached NSW 0.705023, cost 0.059563 and refusal 32.19%.
+
+- No-LCGP reached NSW 0.698924, cost 0.103762 and refusal 29.45%.
+
+- LCGP reached NSW 0.709983, cost 0.072326 and refusal 35.62%.
