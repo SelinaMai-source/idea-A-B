@@ -214,6 +214,12 @@ Only complete six-method cells appear below. Partial results cannot unlock test 
 | 2 | SafetyCarGoal1-v0 | 30 | WCSAC | -24.04143 | -12.66830 | 11.4250 | 0.00% |
 | 2 | SafetyCarGoal1-v0 | 30 | CVaR-no-Gate | -2.21310 | -0.89175 | 18.8750 | 0.00% |
 | 2 | SafetyCarGoal1-v0 | 30 | Mean-Reward-Lag | -1.21387 | -0.16665 | 153.5000 | 26.62% |
+| 2 | SafetyPointButton1-v0 | 30 | NG-CVaR-SI-v3 | -28.88299 | -20.91381 | 22.5000 | 26.61% |
+| 2 | SafetyPointButton1-v0 | 30 | PPO-Lagrangian | -12.78666 | -3.46498 | 15.2750 | 0.00% |
+| 2 | SafetyPointButton1-v0 | 30 | SAC-Lagrangian | -6.96062 | -1.70287 | 57.3500 | 0.00% |
+| 2 | SafetyPointButton1-v0 | 30 | WCSAC | -2.93017 | -0.49676 | 95.1500 | 0.00% |
+| 2 | SafetyPointButton1-v0 | 30 | CVaR-no-Gate | -26.47520 | -11.28682 | 54.1750 | 0.00% |
+| 2 | SafetyPointButton1-v0 | 30 | Mean-Reward-Lag | -27.81461 | -24.69505 | 21.2250 | 26.77% |
 | 2 | SafetyPointGoal1-v0 | 40 | NG-CVaR-SI-v3 | -5.79568 | -0.66033 | 19.9500 | 33.95% |
 | 2 | SafetyPointGoal1-v0 | 40 | PPO-Lagrangian | -29.14570 | -19.03708 | 15.2000 | 0.00% |
 | 2 | SafetyPointGoal1-v0 | 40 | SAC-Lagrangian | -23.24954 | -5.25407 | 33.2250 | 0.00% |
@@ -226,3 +232,9 @@ Only complete six-method cells appear below. Partial results cannot unlock test 
 | 2 | SafetyCarGoal1-v0 | 40 | WCSAC | -3.06450 | -0.47988 | 78.8000 | 0.00% |
 | 2 | SafetyCarGoal1-v0 | 40 | CVaR-no-Gate | -1.66535 | -0.05444 | 63.3750 | 0.00% |
 | 2 | SafetyCarGoal1-v0 | 40 | Mean-Reward-Lag | -4.20448 | -1.04931 | 66.4750 | 30.64% |
+| 2 | SafetyPointButton1-v0 | 40 | NG-CVaR-SI-v3 | -27.46677 | -11.52658 | 32.0750 | 31.42% |
+| 2 | SafetyPointButton1-v0 | 40 | PPO-Lagrangian | -1.78833 | -0.20023 | 83.1000 | 0.00% |
+| 2 | SafetyPointButton1-v0 | 40 | SAC-Lagrangian | -2.77313 | -0.30109 | 99.1000 | 0.00% |
+| 2 | SafetyPointButton1-v0 | 40 | WCSAC | -9.77354 | -4.26875 | 40.3250 | 0.00% |
+| 2 | SafetyPointButton1-v0 | 40 | CVaR-no-Gate | -29.18915 | -26.63166 | 14.4250 | 0.00% |
+| 2 | SafetyPointButton1-v0 | 40 | Mean-Reward-Lag | -22.88555 | -9.03869 | 49.4250 | 32.34% |
