@@ -17,3 +17,7 @@ The stopping benchmark uses official human demonstrations excluding the offline 
 The refusal classifier uses full response annotations from [XSTest](https://github.com/paul-rottger/exaggerated-safety/tree/d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d/model_completions), and downstream refusal evaluation uses [OR-Bench hard](https://huggingface.co/datasets/bench-llm/or-bench/tree/e36d8b80e81837c8a8f264bbb2a49f1b32c7e272). The [unit validation](10_LC_NBA/results/refusal_unit_v3.json) documents prompt overlap within the pair set. Full compliance is an annotation of response behavior and does not certify factual correctness. Prompt-disjoint validation limits direct leakage. Transfer to responses from other models remains uncertain.
 
 The ALFWorld actor uses the official environment with actual admissible commands. Evaluation reconstructs the plan-length trajectory from independent state replays. This attribution target is a proxy for lost progress. The off-policy correction is local and cannot guarantee robustness under hidden confounding.
+
+## 03_NG_CVaR_SI · 5e0d0892bc6578d1
+
+[Verified report](03_NG_CVaR_SI/REPORT_v3.md) · SHA-256 of the metrics file `5c944b0a5115e5d0a76e2e0f26c6ac62417fd766dbfe8c65aa24a42750a01efb`.
