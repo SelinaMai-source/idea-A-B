@@ -142,3 +142,9 @@ Only complete six-method cells appear below. Partial results cannot unlock test 
 | 1 | SafetyCarGoal1-v0 | 40 | WCSAC | -3.06450 | -0.47988 | 78.8000 | 0.00% |
 | 1 | SafetyCarGoal1-v0 | 40 | CVaR-no-Gate | -3.05493 | -0.29631 | 47.9000 | 0.00% |
 | 1 | SafetyCarGoal1-v0 | 40 | Mean-Reward-Lag | -4.71934 | -2.23234 | 25.9750 | 32.19% |
+| 1 | SafetyPointButton1-v0 | 40 | NG-CVaR-SI-v3 | -28.50882 | -18.62767 | 23.4750 | 30.83% |
+| 1 | SafetyPointButton1-v0 | 40 | PPO-Lagrangian | -1.78833 | -0.20023 | 83.1000 | 0.00% |
+| 1 | SafetyPointButton1-v0 | 40 | SAC-Lagrangian | -2.77313 | -0.30109 | 99.1000 | 0.00% |
+| 1 | SafetyPointButton1-v0 | 40 | WCSAC | -9.77354 | -4.26875 | 40.3250 | 0.00% |
+| 1 | SafetyPointButton1-v0 | 40 | CVaR-no-Gate | -27.92882 | -1.93305 | 99.0000 | 0.00% |
+| 1 | SafetyPointButton1-v0 | 40 | Mean-Reward-Lag | -4.39389 | -0.89394 | 174.9250 | 31.57% |
