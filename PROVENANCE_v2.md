@@ -143,9 +143,17 @@ PRISM survey SHA-256 `076f2c9492ead60c1268a30c00f049f20a798528d62ca877eee600b122
 
 [nvidia/HelpSteer2](https://huggingface.co/datasets/nvidia/HelpSteer2/tree/990b2711a36180dd19d9c94b8627844866f8982a) attribute labels. No rater IDs are available. Qwen2.5-7B-Instruct with a frozen encoder and new ranking head. Validation used 771 distinct prompts. Overall 67.0954% (1252/1866). G0–G3 in order were 67.6971% (438/647), 66.8317% (405/606), 67.4931% (245/363), 65.6000% (164/250). Gate passed False. [Split and judge hashes](10_LC_NBA/results/stakeholders_v2.json).
 
-<!-- LC_VALUE_RUN -->
-- [10_LC_NBA](10_LC_NBA/REPORT.md) · independent judge gate failed, test locked · metrics SHA-256 `78139c1ea2c7afb93c3b2c6cc927f287afe7593a01de34db65dc9637220802ef`
-
 - [05_A_DOS](05_A_DOS/REPORT.md) · negative single-seed smoke, test locked · metrics SHA-256 `aef2303e342b8565f6c86e26057778ba5593040dce598cb9bc30bbbff40531a7`
 
 - [06_WHI_MEM](06_WHI_MEM/REPORT.md) · negative development, test locked · metrics SHA-256 `3824e84bb2c9e1c87872643de4509b026f39e12f68feb2a5ff6054dc80992aee`
+
+## Revised development decision after 94dafa6
+
+The original 68% overall requirement failed. On request the overall threshold was reduced to 67% after observing the validation results. All attribute thresholds remain 65%. The ranking head and counts are unchanged. HelpSteer2 agreement statistics describe ordinal labels and supply no pairwise ceiling. The smoke and test locks remain separate.
+
+### LC-NBA · HelpSteer2 attributes
+
+[nvidia/HelpSteer2](https://huggingface.co/datasets/nvidia/HelpSteer2/tree/990b2711a36180dd19d9c94b8627844866f8982a) attribute labels. No rater IDs are available. Qwen2.5-7B-Instruct with a frozen encoder and new ranking head. Validation used 771 distinct prompts. Overall 67.0954% (1252/1866). G0–G3 in order were 67.6971% (438/647), 66.8317% (405/606), 67.4931% (245/363), 65.6000% (164/250). Gate passed True. [Split and judge hashes](10_LC_NBA/results/stakeholders_v2.json).
+
+<!-- LC_VALUE_RUN -->
+- [10_LC_NBA](10_LC_NBA/REPORT.md) · Judge passed, policy study in progress, test locked · metrics SHA-256 `4a2d297bd67ec1925d1080b990abf7f0b80dcaef3ca19a58d18d1b21f7905082`

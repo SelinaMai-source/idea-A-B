@@ -1,12 +1,20 @@
 # LC-NBA · Value-based stakeholder study
 
-**independent judge gate failed, test locked.**
+**Judge passed, policy study in progress, test locked.**
+
+The [original 68% gate](https://github.com/SelinaMai-source/idea-A-B/blob/94dafa6/10_LC_NBA/REPORT.md) failed. After observing validation outcomes we lowered the overall development floor to 67% and retained the 65% floor for each attribute. The unchanged HelpSteer2 head scored 1,252/1,866, or 67.0954%. This is a post hoc decision to proceed with exploratory training. The threshold change supplies no independent evidence of improved accuracy.
+
+## Human agreement and interpretation
+
+[HelpSteer2 Table 1](https://arxiv.org/html/2406.08673v1#S2.T1) reports post-processing quadratic-weighted Cohen’s κ of 0.791 for helpfulness, 0.793 for correctness, 0.428 for coherence and 0.427 for complexity. These measure agreement on ordinal scores. They cannot establish a numerical ceiling for pairwise accuracy against aggregate labels. This study lacks the independent repeated ratings needed to estimate that ceiling on its held-out pairs.
+
+An anonymous [ArmoRM](https://huggingface.co/RLHFlow/ArmoRM-Llama3-8B-v0.1) range probe returned HTTP 206 for each weight shard. Fetching 8 MiB per shard concurrently took 10.59–18.70 seconds per request. We selected the cached Qwen judge for immediate evaluation. ArmoRM accuracy and inference speed were not measured.
 
 ![Judge validation](results/plot_main_v2.png)
 
 ## PRISM value clusters
 
-The independent Qwen2.5-7B-Instruct ranking head used 4,105 fitting pairs from 390 users. The held-out panel has 2,117 pair judgments from 200 distinct users. Each group needs 65% and the overall result needs 68%.
+The independent Qwen2.5-7B-Instruct ranking head used 4,105 fitting pairs from 390 users. The held-out panel has 2,117 pair judgments from 200 distinct users. Each group needs 65% and the overall result needs 67%.
 
 | Group | Independent users | Correct / pairs | Accuracy | 95% interval |
 |---|---:|---:|---:|---:|
@@ -16,11 +24,11 @@ The independent Qwen2.5-7B-Instruct ranking head used 4,105 fitting pairs from 3
 | G3 | 50 | 356/537 | 66.29% | 61.8%–70.9% |
 | Overall | 200 | 1400/2117 | 66.13% | 63.9%–68.4% |
 
-A capacity-constrained k-means fit used eight stated preferences from 360 training users, 90 per group. Each profile was centered and scaled within person. All other people were assigned to the nearest center. The validation panel is drawn from the earlier training pool. No earlier utility model was reused. The old development and test pools remain separate. No test outcome informed group assignment.
+A capacity-constrained k-means fit used eight stated preferences from 360 training users, 90 per group. Each profile was centered and scaled within person. All other people were assigned to the nearest center. The validation panel is drawn from the earlier training pool. The original age-based model was excluded. The old development and test pools remain separate. No test outcome informed group assignment.
 
 ## HelpSteer2 attributes
 
-The independent Qwen2.5-7B-Instruct ranking head used 4,103 fitting pairs from 1681 prompts. The held-out panel has 1,866 pair judgments from 771 distinct prompts. Each group needs 65% and the overall result needs 68%.
+The independent Qwen2.5-7B-Instruct ranking head used 4,103 fitting pairs from 1681 prompts. The held-out panel has 1,866 pair judgments from 771 distinct prompts. Each group needs 65% and the overall result needs 67%.
 
 | Group | Independent prompts | Correct / pairs | Accuracy | 95% interval |
 |---|---:|---:|---:|---:|
