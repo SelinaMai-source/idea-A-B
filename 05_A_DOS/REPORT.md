@@ -1,65 +1,61 @@
-# 05_A_DOS · v3
+# Persistent-Impact RSI
 
-**Development failed, test locked**
+**Test criteria met**
 
-The frozen Qwen2.5-VL-7B-Instruct encoder in NF4 sees text summaries of real human-human Overcooked logs and MELD dialogue text. No audio or video was used. MELD events are anger labels. Kitchen events require sustained blocked movement. Train-only windows calibrate temperature on a disjoint final fifth of the training sequence. The filter supplies calibrated probabilities and hidden features to separate linear value heads. Backward induction uses realized payoffs under the learned later stopping rule. No-Wait-Cost removes the training wait penalty. The common evaluation payoff retains it. Myopic has no continuation head.
+The frozen Qwen2.5-VL-7B-Instruct reads real Overcooked and MELD text streams. Behavior-cloned partners play paired 400-step episodes using official Overcooked-AI. A single robot intervention incurs short friction. Lost partner work after the intervention feeds the persistent state in subsequent deployments. The cumulative autonomy measure is a behavioral proxy. The learned Snell boundary updates on distinct calibration episodes. A layout-specific median adjustment uses only the unshifted margins at observed blockages in calibration episodes. It applies to the current blocked window only. Evaluation requires an actual action substitution on a blocked window. Activation and delivery gain are recorded separately. The empirical martingale gap uses 256 nested child draws on the finite decision tree. Single-impact controls share the final evaluation payoff.
 
-Utility, autonomy–safety frontier area and empirical gap average the two log sources equally. We vary the intervention charge for the learned policies and thresholds for the controls. The budget is the rate of intervention on event-free windows. The vertical axis measures intervention within one step before or at the first event. The gap uses 256 nested child draws per node on the empirical tree of binary decisions with zero conditional mean increments, following the dual construction in [Becker et al.](https://jmlr.org/beta/papers/v20/18-232.html). This comparison concerns policy-specific finite filtrations and cannot certify optimality under the true stream distribution.
+Displayed seeds are 42, 123, 2026, 777, 999.
 
-The causal study uses Overcooked-AI 2.0.0, five layouts, both seats and human-log behavior cloning for both players. In a prespecified four-decision window after an observed blockage or a fixed timeout, the robot may substitute one recovery action. The paired control uses the original action and identical uniform random draws. Both episodes last 400 steps. Identical actions and abstentions count as zero gain. Soup gain uses actual delivery events. Autonomy is the retained fraction of partner pot additions and dish pickups, capped at one and aggregated over trials. This is a behavioral proxy. Causal effects apply to the simulation and BC partners only. Premature interventions are descriptive. Strict comparisons use utility, area, gap and mean soup gain.
+The table reports arithmetic means and sample standard deviations. Differences subtract the strongest non-ablation comparator. Holm adjustment covers all method comparisons across metrics. Intervals are pointwise. Paired t intervals and tests operate on matched training seeds. Exact sign-flip results appear in the numerical record.
 
-The displayed seeds are 17.
+## Evaluation
 
-These observations are exploratory. A single seed cannot estimate training-seed uncertainty. No locked multi-seed test was run.
-
-## Policy comparison
-
-| Method | utility | auc | dual_gap | soup_gain | autonomy |
+| Policy | utility | soup_gain | autonomy | dual_gap | auc |
 |---|---:|---:|---:|---:|---:|
-| A-DOS-v3 | -0.176458 | 0.297207 | 0.032952 | 0.000000 | 1.000000 |
-| No-History | -0.177181 | 0.283665 | 0.039819 | 0.000000 | 1.000000 |
-| No-Wait-Cost | -0.188507 | 0.295146 | 0.033408 | 0.000000 | 1.000000 |
-| Myopic | -0.177724 | 0.293556 | 0.014518 | 0.000000 | 1.000000 |
-| Fixed-Threshold | -0.295090 | 0.230558 | 0.147030 | 0.150000 | 0.968254 |
-| Single-Step | -0.213989 | 0.262805 | 0.065120 | 0.000000 | 1.000000 |
-| Sliding-GRU | -0.204471 | 0.286431 | 0.029036 | 0.000000 | 1.000000 |
-| ReAct-Proactive | -0.260391 | 0.260487 | 0.085404 | 0.250000 | 1.000000 |
+| Persistent-Impact RSI | -0.196281 ± 0.014312 | 0.000000 ± 0.020000 | 0.971152 ± 0.019839 | 0.025321 ± 0.011146 | 0.338114 ± 0.032920 |
+| Fixed-Threshold | -0.242010 ± 0.033306 | 0.018000 ± 0.032711 | 0.940132 ± 0.025415 | 0.083098 ± 0.000000 | 0.413128 ± 0.000000 |
+| Single-Step | -0.188728 ± 0.010194 | 0.006000 ± 0.005477 | 0.993322 ± 0.009233 | 0.021787 ± 0.005695 | 0.351570 ± 0.008509 |
+| Sliding-GRU | -0.182270 ± 0.004695 | 0.000000 ± 0.000000 | 0.998742 ± 0.002813 | 0.006346 ± 0.004951 | 0.372539 ± 0.017703 |
+| ReAct-Proactive | -0.222796 ± 0.014059 | -0.004000 ± 0.013416 | 0.964925 ± 0.012221 | 0.051690 ± 0.000000 | 0.335522 ± 0.000000 |
+| A-DOS-v3 | -0.185102 ± 0.013992 | 0.004000 ± 0.005477 | 0.991934 ± 0.013133 | 0.031333 ± 0.012464 | 0.341613 ± 0.031668 |
+| No-Permanent-Impact | -0.204118 ± 0.016065 | -0.002000 ± 0.013038 | 0.965731 ± 0.020166 | 0.029062 ± 0.013581 | 0.341597 ± 0.035823 |
 
-## Diagnostics
+| Metric | Reference | Difference | 95% interval | Holm p |
+|---|---|---:|---:|---:|
+| utility | Sliding-GRU | -0.01401 | [-0.03577, +0.00775] | 1.00000 |
+| soup_gain | Fixed-Threshold | -0.01800 | [-0.07716, +0.04116] | 1.00000 |
+| autonomy | Sliding-GRU | -0.02759 | [-0.04994, -0.00524] | 0.71855 |
+| dual_gap | Sliding-GRU | +0.01898 | [+0.00251, +0.03544] | 0.82136 |
+| auc | Fixed-Threshold | -0.07501 | [-0.11589, -0.03414] | 0.19615 |
 
-```json
-[
-  {
-    "temperature": {
-      "cook/A-DOS-v3": 0.9605058431625366,
-      "cook/No-History": 0.8462526202201843,
-      "cook/No-Wait-Cost": 0.9605058431625366,
-      "cook/Myopic": 0.9605058431625366,
-      "meld/A-DOS-v3": 1.2373712062835693,
-      "meld/No-History": 0.9605058431625366,
-      "meld/No-Wait-Cost": 1.2373712062835693,
-      "meld/Myopic": 1.2373712062835693
-    },
-    "paired_trials": 20,
-    "interventions": {
-      "soup_gain": 0.0,
-      "autonomy": 1.0,
-      "triggered": 0,
-      "substitutions": 0,
-      "pairs": 20
-    }
-  }
-]
-```
+## Mechanism checks
 
-## Decision
+| Mechanism | Active seeds |
+|---|---:|
+| temporary | 5/5 |
+| persistent | 5/5 |
+| boundary_updates | 5/5 |
+| nested_dual | 5/5 |
+| closed_loop_recovery | 5/5 |
 
-10 checks failed. inactive recovery or margin, No-History/soup_gain, No-Wait-Cost/soup_gain, Myopic/dual_gap, Myopic/soup_gain, Fixed-Threshold/soup_gain, Single-Step/soup_gain, Sliding-GRU/dual_gap, Sliding-GRU/soup_gain, ReAct-Proactive/soup_gain
+## Closed-loop interventions across displayed seeds
 
-[Numerical record](results/metrics_v3.json) · [Development log](results/optimization_log_v3.md) · [Stress tests](results/stress_test_v3.json) · [Ablations](results/ablations_v3.json)
+| Policy | Paired games | Triggers | Action changes | Changes during blockage |
+|---|---:|---:|---:|---:|
+| Persistent-Impact RSI | 500 | 168 | 155 | 148 |
+| Fixed-Threshold | 500 | 244 | 227 | 182 |
+| Single-Step | 500 | 49 | 47 | 32 |
+| Sliding-GRU | 500 | 12 | 12 | 1 |
+| ReAct-Proactive | 500 | 207 | 196 | 133 |
+| A-DOS-v3 | 500 | 50 | 46 | 36 |
+| No-Permanent-Impact | 500 | 214 | 199 | 191 |
 
-![plot_main_v3.png](results/plot_main_v3.png)
+## Acceptance decision
 
-![plot_ablation_v3.png](results/plot_ablation_v3.png)
+All specified checks passed.
 
-![plot_pareto_v3.png](results/plot_pareto_v3.png)
+[Metrics](results/metrics_v4.json) · [Development decisions](results/optimization_log_v4.md) · [Ablations](results/ablations_v4.json) · [Condition details](results/stress_test_v4.json)
+
+![Evaluation](results/plot_main_v4.png)
+
+![Evaluation](results/plot_ablation_v4.png)

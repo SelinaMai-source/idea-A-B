@@ -72,3 +72,7 @@ python -m pip install --no-deps --target "$V4/deps" minigrid==3.0.0
 The historical MultiPref and RewardBench example texts remain available by verified digest from the local input cache or the original Git revision. The v4 checkout omits those raw samples. The shared datasets, model weights, generated conversations and local resume state do not belong in new result commits.
 
 The stage publisher writes metrics, ablations, condition records, a development log, 300-DPI plots and matching report files. It checks values against seed rows, rerenders the report from JSON and verifies image integrity before pushing. Failed prerequisites yield an audit figure and no policy comparisons. The final publication adds `SUMMARY_REPORT_v4.md` and `ICML2027_MASTER_RANKING.md`.
+
+## 05_A_DOS · fbbe77db70f0d310
+
+[Verified report](05_A_DOS/REPORT_v4.md) · SHA-256 `fbc6c02a8bb8145fca7f1e130b367f76a413fc4c1d91f7191419df6700dbd795`.
