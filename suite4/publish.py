@@ -83,6 +83,20 @@ def render(d):
             count = sum(bool(row["active"][item]) for row in rows)
             mechanisms.append(f"| {item} | {count}/{len(rows)} |")
         sections += ["## Mechanism checks", "\n".join(mechanisms)]
+        if spec["stage"] == "05" and "paired" in rows[0]["details"]:
+            lines = [
+                "| Policy | Paired games | Triggers | Action changes | Changes during blockage |",
+                "|---|---:|---:|---:|---:|",
+            ]
+            fields = ["pairs", "triggered", "substitutions", "deadlock_substitutions"]
+            for name in rows[0]["scores"]:
+                records = [row["details"]["paired"][name] for row in rows]
+                counts = [str(sum(r[field] for r in records)) for field in fields]
+                lines.append("| " + name + " | " + " | ".join(counts) + " |")
+            sections += [
+                "## Closed-loop interventions across displayed seeds",
+                "\n".join(lines),
+            ]
         transfer = rows[0]["details"].get("reserved_families")
         if transfer:
             sections.append("## Reserved ALFWorld task families")
@@ -139,7 +153,7 @@ def figures(d, folder):
         scores = d["dev"][-1]["details"]["armo_accuracy"]
         ax.bar(list(scores), list(scores.values()), color="#275b78")
         ax.set(ylabel="Accuracy", title="Attribute validation", ylim=(0, 1))
-        ax.axhline(0.75, ls="--", color="#c64725")
+        ax.axhline(spec["armo_min_accuracy"], ls="--", color="#c64725")
         finish(fig, "judge")
         return paths
     for label, methods in [

@@ -186,6 +186,50 @@ def evaluate(job, env, model, task, block, total):
     )
 
 
+class TrainingWindow:
+    """Apply an external time limit only at the end of the entire training budget."""
+
+    def __init__(self, env, remaining):
+        self.env = env
+        self.remaining = remaining
+
+    def reset(self, seed):
+        return self.env.reset(seed)
+
+    def step(self, action):
+        if self.remaining <= 0:
+            raise RuntimeError("training budget exhausted")
+        state, reward, cost, end, timeout = self.env.step(action)
+        self.remaining -= 1
+        return state, reward, cost, end, timeout or self.remaining == 0
+
+
+def fit_generation(job, env, candidate, task, noise, k, spent):
+    # Rollbacks replace model state and the replay buffer, never the interactions
+    # already consumed by a rejected proposal. Use cumulative boundaries so the
+    # first generations finish a full episode without rounding the total down.
+    budget = job.spec["training_steps"][job.split]
+    target = (budget * (k + 1) + job.k - 1) // job.k
+    if not 0 <= spent < target <= budget:
+        raise ValueError("invalid generation budget or checkpoint")
+    window = TrainingWindow(env, budget - spent)
+    halfway = (spent + target) / 2
+    episodes = 0
+    while spent < target:
+        level = noise
+        if noise == "switch":
+            level = (0, 40, "burst", 20)[(k + int(spent >= halfway)) % 4]
+        start = candidate.count
+        candidate.train_episode(window, level, job.rng("fit", task, k, episodes))
+        if candidate.count <= start:
+            raise RuntimeError("training episode made no progress")
+        spent += candidate.count - start
+        if spent != budget - window.remaining:
+            raise RuntimeError("inconsistent environment step counter")
+        episodes += 1
+    return spent, episodes
+
+
 def cell(args):
     job, task, noise, mode = args
     adaptive = mode not in [*old.BASE, old.FULL]
@@ -201,7 +245,6 @@ def cell(args):
         best = None
         prior = None
         hist = []
-        per = 6 if job.split == "dev" else 20
         checkpoint = folder / "generation.pt"
         if checkpoint.exists():
             # Only locally written controller states are loaded. No executable proposal is deserialized.
@@ -219,13 +262,8 @@ def cell(args):
             candidate = copy.deepcopy(champion)
             if adaptive and prior is not None:
                 candidate.phi = champion.phi.update(prior, hist[-1]["gate"])
-            for e in range(per):
-                level = (
-                    noise
-                    if noise != "switch"
-                    else (0, 40, "burst", 20)[(k + int(e >= per // 2)) % 4]
-                )
-                candidate.train_episode(env, level, job.rng("fit", task, k, e))
+            spent = hist[-1]["fit_steps_total"] if hist else 0
+            total, episodes = fit_generation(job, env, candidate, task, noise, k, spent)
             # No measurements or updates from the intervening block are used for selection.
             old.evaluate(env, candidate, job.rng("separation", task, k))
             r = evaluate(
@@ -255,6 +293,10 @@ def cell(args):
                 {
                     "k": k,
                     "accepted": accept,
+                    "fit_steps": total - spent,
+                    "fit_steps_total": total,
+                    "episodes": episodes,
+                    "retained_steps": champion.count,
                     "gate": candidate.down / max(candidate.total, 1),
                     "params": asdict(candidate.phi),
                     "validation": r,
@@ -286,7 +328,9 @@ def cell(args):
                     "rng": torch.random.get_rng_state(),
                 },
             )
-            print("controller", task, noise, mode, k, accept, flush=True)
+            print("controller", task, noise, mode, k, accept, total, flush=True)
+        if hist[-1]["fit_steps_total"] != job.spec["training_steps"][job.split]:
+            raise RuntimeError("incomplete training budget")
         metrics = evaluate(
             job, env, champion, task, "final", 40 if job.split == "dev" else 100
         )

@@ -1,5 +1,6 @@
 stage: '05'
 module: stopping
+deadlock_quantile: 0.5
 full: Persistent-Impact RSI
 controls:
 - Fixed-Threshold
@@ -21,6 +22,7 @@ mechanisms:
 - persistent
 - boundary_updates
 - nested_dual
+- closed_loop_recovery
 gate_metrics:
 - utility
 - soup_gain
@@ -42,5 +44,9 @@ protocol: The frozen Qwen2.5-VL-7B-Instruct reads real Overcooked and MELD text 
   A single robot intervention incurs short friction. Lost partner work after the intervention
   feeds the persistent state in subsequent deployments. The cumulative autonomy measure
   is a behavioral proxy. The learned Snell boundary updates on distinct calibration
-  episodes. The empirical martingale gap uses 256 nested child draws on the finite
-  decision tree. Single-impact controls share the final evaluation payoff.
+  episodes. A layout-specific median adjustment uses only the unshifted margins
+  at observed blockages in calibration episodes. It applies to the current blocked
+  window only. Evaluation requires an actual action substitution on a blocked
+  window. Activation and delivery gain are recorded separately. The empirical
+  martingale gap uses 256 nested child draws on the finite decision tree.
+  Single-impact controls share the final evaluation payoff.

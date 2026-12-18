@@ -1,5 +1,8 @@
 stage: '03'
 module: safety
+training_steps:
+  dev: 100000
+  test: 150000
 full: Certified Dual-Tail RSI
 controls:
 - PPO-Lagrangian
@@ -38,7 +41,9 @@ revisions:
 - Use a conservative rate and a tighter performance bound.
 protocol: Native Safety-Gymnasium runs PointGoal, CarGoal and PointButton under independent
   reward losses of 0%, 20%, 30% and 40% plus a switching burst condition. Matched
-  policies see disjoint fit, certification and evaluation resets. One intervening
+  policies use 100,000 development or 150,000 locked training steps per task, noise
+  condition and seed, including steps in rejected proposals. Certification and
+  evaluation use separate resets outside that budget. One intervening
   block is excluded from the certification sequence. A candidate adapts the asymmetric
   gate, both quantile fractions and the proportional, integral and derivative gains.
   It must meet both the mean episode budget and upper five-percent cost bound of 25.

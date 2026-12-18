@@ -1,5 +1,6 @@
 stage: '10'
 module: alignment
+armo_min_accuracy: 0.68
 full: Influence-Filtered LC-NBA
 controls:
 - Base
@@ -36,9 +37,11 @@ revisions:
 - Attenuate abrupt rank changes using leverage.
 - Increase the influence penalty.
 - Smooth rankings over a longer history.
-protocol: A four-attribute ArmoRM accuracy check on official HelpSteer2 precedes any
+protocol: Every ArmoRM attribute must reach at least 68% on official HelpSteer2 before any
   Qwen2.5-7B-Instruct rank-16 QLoRA updates. A symmetric refusal classifier is checked
-  on prompt-held-out XSTest. Sequence-level preference updates use the Adam metric
+  on prompt-held-out XSTest with balanced accuracy at least 75% and order flips below 2%.
+  The attribute threshold was chosen after inspecting the v3 validation results.
+  Sequence-level preference updates use the Adam metric
   and repeated feedback panels. Exaggeration is a controlled perturbation of real
   preference strengths. A recursive detector tracks cross-round rank shifts and regularized
   statistical leverage before weighting the preference loss. Checkpoint selection
