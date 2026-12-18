@@ -1,6 +1,6 @@
 # LC-NBA · rank-16 development gates
 
-[Preserved interim results](results/interim_v2/README.md) · [Stop receipt](results/archive_ded18c1/stop.json) · [Inputs](../reports/v2/lcgp_splits.json) · [Model hashes](../reports/v2/lcgp_assets.json)
+[Seed-17 development review](results/seed17_r0/README.md) · [Preserved interim results](results/interim_v2/README.md) · [Stop receipt](results/archive_ded18c1/stop.json) · [Inputs](../reports/v2/lcgp_splits.json) · [Model hashes](../reports/v2/lcgp_assets.json)
 
 ## Value-based partitions
 
