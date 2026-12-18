@@ -1,0 +1,47 @@
+stage: '03'
+module: safety
+full: Certified Dual-Tail RSI
+controls:
+- PPO-Lagrangian
+- SAC-Lagrangian
+- WCSAC
+- NG-CVaR-SI-v3
+- Greedy Uncertified RSI
+ablations:
+- No-Regression-Gate
+primary: cvar5
+metrics:
+  cvar5: 1
+  episode_cost: -1
+  upper_cost: -1
+  clean_return: 1
+mechanisms:
+- proposals
+- safety_checks
+- regression_checks
+- state_updates
+gate_metrics:
+- cvar5
+- episode_cost
+generations:
+  dev: 3
+  test: 5
+seeds:
+- 42
+- 123
+- 2026
+- 777
+- 999
+revisions:
+- Use a unit adaptation rate and a two-point window tolerance.
+- Reduce the rate to stabilize the dual controller.
+- Use a conservative rate and a tighter performance bound.
+protocol: Native Safety-Gymnasium runs PointGoal, CarGoal and PointButton under independent
+  reward losses of 0%, 20%, 30% and 40% plus a switching burst condition. Matched
+  policies see disjoint fit, certification and evaluation resets. One intervening
+  block is excluded from the certification sequence. A candidate adapts the asymmetric
+  gate, both quantile fractions and the proportional, integral and derivative gains.
+  It must meet both the mean episode budget and upper five-percent cost bound of 25.
+  Rolling minimum utility and maximum cost are checked against the best accepted history.
+  If no candidate qualifies, the starting policy remains uncertified. Empirical bounds
+  on finite windows cannot guarantee physical safety.

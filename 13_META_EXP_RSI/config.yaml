@@ -1,0 +1,43 @@
+stage: '13'
+module: curriculum
+full: Adaptive Reset Curriculum
+controls:
+- Uniform Random
+- PAIRED
+- PLR
+- Fixed-LLM Task Proposer
+ablations:
+- No-Reset-Cost
+- Fixed-Phi
+primary: gain_per_budget
+metrics:
+  gain_per_budget: 1
+  success: 1
+  reset_cost: -1
+mechanisms:
+- outer_updates
+- reset_penalty
+- held_out
+- curriculum_changes
+gate_metrics:
+- gain_per_budget
+generations:
+  dev: 4
+  test: 8
+seeds:
+- 42
+- 123
+- 2026
+- 777
+- 999
+revisions:
+- Adapt curriculum probabilities with a unit reset penalty.
+- Reduce the curriculum step size.
+- Strengthen the transition penalty.
+protocol: Official MiniGrid and Overcooked-AI use disjoint authored layouts for fitting,
+  feedback and transfer. The inner policy learns from simulator trajectories. An outer
+  selector updates expected progress and reset sensitivity after measuring independent
+  validation improvement. The denominator includes observed reset count, task switches
+  and interaction steps in normalized units. It is an experimental resource proxy.
+  PAIRED uses a matched antagonist and a discrete task proposer. PLR prioritizes high
+  learning error. The fixed proposer uses Qwen once.

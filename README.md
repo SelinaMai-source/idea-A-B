@@ -1,3 +1,11 @@
+# 12.12_v4 · 具身递归改进实验
+
+[执行顺序、门禁和结果索引](PROVENANCE_v4.md) · [前序四方向](PROVENANCE_v3.md)
+
+本分支等待前序四个方向全部完成并推送，再按 03 → 05 → 10 → 08 → 11 → 12 → 13 → 14 → 15 串行运行。04 和 06 保持冻结。使用 `bash run_v4.sh status` 检查队列，使用 `bash test_v4.sh` 进行 CPU 验证。以下旧版本记录仅供追溯。
+
+---
+
 # 12.12_v2 · 单卡真实环境实验
 
 [实验与发布记录](PROVENANCE_v2.md) · [六方向协议和断点恢复](realv2/panel/README.md) · [LCGP 方案](10_LC_NBA/PROTOCOL_v2.md) · [BASC 第一轮开发集](reports/v2/BASC_dev_round0.json) · [BASC 断点验证](reports/v2/basc_resume.json)

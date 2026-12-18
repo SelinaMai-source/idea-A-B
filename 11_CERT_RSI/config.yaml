@@ -1,0 +1,43 @@
+stage: '11'
+module: certify
+full: Sequentially Certified Planner
+controls:
+- Fixed ReAct
+- Reflexion
+- AutoSkill
+- Greedy Uncertified DGM
+ablations:
+- No-CSCV
+- No-EValue
+primary: success
+metrics:
+  success: 1
+  risk: -1
+mechanisms:
+- rewrites
+- matched
+- evidence
+- partitions
+- safety
+gate_metrics:
+- success
+- risk
+generations:
+  dev: 3
+  test: 6
+seeds:
+- 42
+- 123
+- 2026
+revisions:
+- Use a symmetric four-block split.
+- Tighten the overfitting threshold.
+- Use six blocks to measure instability at a finer resolution.
+protocol: A frozen Qwen2.5-7B-Instruct proposes typed edits to a bounded planner program.
+  Only action routing, reflection scope and skill selection can change. Each proposal
+  receives matched real ALFWorld and Overcooked-AI trials. Fresh paired transfer observations
+  drive a nonnegative sequential evidence process. Its validity assumes nonpositive
+  conditional expected differences under the null. A combinatorially symmetric block
+  split estimates selection instability separately. Both success and safety must improve
+  on the certification block. The final official transfer games never participate
+  in editing.

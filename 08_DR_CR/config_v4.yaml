@@ -1,0 +1,43 @@
+stage: 08
+module: meta
+full: Corrected Meta-Reflection
+controls:
+- ReAct
+- Reflexion
+- Retroformer
+- SN-DR-CR-v3
+- Greedy Meta-Reflector
+ablations:
+- Outcome-Only
+- No-Correction
+primary: sr5
+metrics:
+  sr5: 1
+  gain_rate: 1
+mechanisms:
+- overlap
+- shrinkage
+- exclusions
+- corrections
+- proposals
+gate_metrics:
+- sr5
+generations:
+  dev: 3
+  test: 5
+seeds:
+- 42
+- 123
+- 2026
+revisions:
+- Use a one-task gap and a short local neighborhood.
+- Increase the separation between task blocks.
+- Broaden the credit assignment neighborhood.
+protocol: Qwen2.5-7B-Instruct operates on real interactive ALFWorld. A learned local
+  outcome estimator and normalized residual correction guide candidate reflection
+  operators. Development uses valid_seen. Meta-validation excludes overlapping games
+  and neighboring episodes and uses a fresh block for each comparison. Paired held-out
+  improvement per attempt must pass a one-sided exact sign test with multiplicity
+  correction across candidates, generations and development settings. Transfer uses
+  134 valid_unseen games. Heating and lamp inspection are held out across evolution and validation and receive a separate transfer analysis. No planner
+  answer is supplied to the actor.

@@ -35,9 +35,11 @@ Sort all default-config rows by comparison_id (lexicographic). Walk in that orde
 | test | 7 | 14 |
 | **total** | 50 | 99 |
 
-- Committable subset JSON: `subset.json` (1501152 bytes, sha256 `8eba3a14d0d6a03c4257c09ad618345bc758682642a1b5e74e5760e010f1ba9c`)
+- The loader verifies and reads the cached or historical sample `subset.json` (1501152 bytes, sha256 `8eba3a14d0d6a03c4257c09ad618345bc758682642a1b5e74e5760e010f1ba9c`)
 - IDs / splits: `subset_ids.json`
 - Schema check: `SCHEMA_VALIDATION.json`
 - Rebuild: `python scripts/download_benchmarks.py`
 
 Raw parquet stays in gitignored `/Users/grantwright/Research/idea-A-B/.cache/datasets/allenai_multipref/12910233a0238a997ebe425656e9dfed7b0ff031`.
+
+The v4 checkout reads the original bytes from `$V4/inputs/<sha256>` or the full Git history at `4444ceb`. No raw text is written to the checkout by the loader.

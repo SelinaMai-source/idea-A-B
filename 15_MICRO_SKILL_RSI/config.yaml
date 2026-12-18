@@ -1,0 +1,41 @@
+stage: '15'
+module: skills
+full: Bounded Skill Consolidation
+controls:
+- No-Skill ReAct
+- Voyager Append-Only
+- Reflexion
+- AutoSkill
+ablations:
+- No-Correlation-Penalty
+- No-Latency-Budget
+primary: success
+metrics:
+  success: 1
+  context_tokens: -1
+  latency_ms: -1
+mechanisms:
+- rounds
+- consolidation
+- correlation
+- latency
+- token_cap
+gate_metrics:
+- success
+generations:
+  dev: 52
+  test: 64
+seeds:
+- 42
+- 123
+- 2026
+revisions:
+- Use a correlation penalty and measured inference time.
+- Increase the redundancy penalty.
+- Tighten the description length penalty.
+protocol: Qwen2.5-7B-Instruct derives skills from real interactive ALFWorld episodes
+  over at least fifty rounds. Held-out probes estimate utility, correlated failure,
+  encoded length and synchronized inference latency. The selector enforces context
+  and measured latency limits while retaining complementary skills. A budget bounds
+  admission using measured probe times. Realized latency is reported separately. Evaluation
+  uses the same task families and prompt limits for each policy.

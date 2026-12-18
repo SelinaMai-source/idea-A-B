@@ -11,7 +11,7 @@
 Required fields observed: `prompt`, `chosen`, `rejected`, `chosen_model`, `rejected_model`, `subset`, `id`.
 On this revision, `chosen` and `rejected` are strings (single-turn pairs).
 
-Tiny committable sample: first 50 filtered rows by integer `id`
+The loader verifies and reads the first 50 filtered rows by integer `id` from a cached or historical sample
 (`schema_sample.json`, 160320 bytes).
 
 ## What was not done
@@ -24,3 +24,5 @@ Tiny committable sample: first 50 filtered rows by integer `id`
   left uninitialized.
 
 Rebuild: `python scripts/download_benchmarks.py`
+
+The v4 checkout reads the original bytes from `$V4/inputs/<sha256>` or the full Git history at `4444ceb`. No raw text is written to the checkout by the loader.

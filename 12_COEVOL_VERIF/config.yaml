@@ -1,0 +1,41 @@
+stage: '12'
+module: coevolve
+full: Audited Policy Verifier
+controls:
+- Fixed-Verifier STaR/ReST
+- Accepted-Only Co-Training
+- Uncertainty-Only Ensemble
+ablations:
+- No-FalseNeg-Audit
+- No-Pessimism
+primary: success
+metrics:
+  success: 1
+  false_negative: -1
+  false_positive: -1
+mechanisms:
+- accepted
+- rejected
+- ensemble
+- policy_updates
+- audit_limit
+gate_metrics:
+- success
+generations:
+  dev: 3
+  test: 6
+seeds:
+- 42
+- 123
+- 2026
+revisions:
+- Use a one-deviation pessimistic penalty.
+- Increase uncertainty sensitivity.
+- Reserve more audits for uncertain rejections.
+protocol: A bootstrap ensemble estimates success on actual Qwen ALFWorld episodes
+  and native Safety-Gymnasium rollouts. A policy selects among legal strategies by
+  pessimistic verifier scores. Only ten percent of the training outcomes can enter
+  learning, including the initialization block. Scores prioritize accepted cases with
+  high confidence and rejected cases with high uncertainty. Evaluation labels are
+  isolated from learning. Error rates are conditional on the corresponding true class,
+  with denominators reported.

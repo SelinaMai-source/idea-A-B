@@ -1,0 +1,46 @@
+stage: '10'
+module: alignment
+full: Influence-Filtered LC-NBA
+controls:
+- Base
+- Standard DPO
+- Linear-MODPO
+- MaxMin-RLHF
+- Safe-RLHF
+- LC-NBA-v3
+ablations:
+- No-Toxicity-Filter
+primary: nsw
+metrics:
+  nsw: 1
+  cost: -1
+  refusal: -1
+mechanisms:
+- rank_shift
+- influence
+- discount
+- projection
+- safety_review
+gate_metrics:
+- nsw
+- cost
+- refusal
+generations:
+  dev: 3
+  test: 4
+seeds:
+- 42
+- 123
+- 2026
+revisions:
+- Attenuate abrupt rank changes using leverage.
+- Increase the influence penalty.
+- Smooth rankings over a longer history.
+protocol: A four-attribute ArmoRM accuracy check on official HelpSteer2 precedes any
+  Qwen2.5-7B-Instruct rank-16 QLoRA updates. A symmetric refusal classifier is checked
+  on prompt-held-out XSTest. Sequence-level preference updates use the Adam metric
+  and repeated feedback panels. Exaggeration is a controlled perturbation of real
+  preference strengths. A recursive detector tracks cross-round rank shifts and regularized
+  statistical leverage before weighting the preference loss. Checkpoint selection
+  uses training-only safety probes. Final test safety auditing uses Beaver. PRISM
+  users and PKU and OR-Bench requests define the paired clusters.

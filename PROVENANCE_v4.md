@@ -1,0 +1,57 @@
+# Embodied recursive improvement · v4
+
+The isolated worktree starts at `4444ceb64aeb4092a9b324f428f7eed750f468bb` on `12.12_v3`. This document describes the registered protocol. Each completed study appends a report link, source key and SHA-256 digest below. Only appended records establish outcomes. Earlier reports inherited from other versions retain their original scope.
+
+## Execution and recovery
+
+The supervisor in [run_v4.sh](run_v4.sh) starts detached under nohup. Its waiting process has no visible CUDA device. It releases no experiment until the predecessor lock is free, the v3 supervisor exits successfully, all four stage receipts match the tracked metric blobs, the final comparison documents exist, and the v3 remote head matches. The handoff fetches the exact predecessor, merges it into v4 and verifies the new remote head before requesting the shared device lock. A v3 development failure counts as a completed decision only after a verified publication.
+
+The only GPU schedule is **v3 03 → 05 → 10 → 08**, then **v4 03 → 05 → 10 → 08**, then **11 → 12 → 13 → 14 → 15**. The 04 and 06 directories remain frozen. Each successor requires a checked, pushed receipt. The final comparison runs last. An infrastructure failure retries the same configuration up to five times and then stops the worker. It cannot authorize another setting. A stalled predecessor leaves the handoff waiting.
+
+On this host use the following commands from the v4 worktree.
+
+```bash
+cd /root/autodl-tmp/workdir_v4
+bash test_v4.sh
+bash run_v4.sh status
+bash run_v4.sh
+```
+
+The last command starts or resumes, with a lock against duplicate launches. The supervisor survives a disconnected terminal. After machine shutdown, restart the relevant supervisors in their respective worktrees. Generation snapshots, optimizer states where applicable, cached embeddings, model outputs and replayable action traces live under the versioned local stores. A restart can repeat the unfinished unit. The controller and curriculum save per generation, alignment saves per round, and the language agents reuse completed responses and environment steps. The CPU suite exercises the protocol in temporary directories with a local Git remote. Native interface tests reset training environments without scoring rollouts. Test fixtures never enter experiment records.
+
+## Decisions and inference
+
+Seed 17 runs before any test seed. The configuration fixes an initial setting and at most two development revisions. Every required mechanism must activate, every explicit constraint must hold, and no omission may outperform the full policy on any listed gate metric. Equality is permitted and does not establish necessity. Failed prerequisites stop the study immediately. A final development failure keeps the corresponding test closed and publishes the failure. The source key and approved development record bind all test seeds. Inspect the optimization log for the actual settings used.
+
+Studies 03, 05, 13 and 14 use 42, 123, 2026, 777 and 999 for learned controllers or stopping policies. The large frozen encoders and fixed proposers in 05 and 13 are shared components. Studies 10, 08, 11, 12 and 15 use 42, 123 and 2026. The latter condition on the three trained or sampled seeds, average paired contrasts across seeds and resample entire user or task clusters 10,000 times. Multi-environment task pairs stay together. Paired cluster sign permutations supply p-values. Five-seed evaluations report paired t intervals, paired tests and an exact sign-flip sensitivity check. Small seed counts limit precision.
+
+Holm adjustment covers the complete within-study family of method by metric contrasts. A second adjustment in the final comparison covers primary reference contrasts across completed locked studies. Each study reports its own strongest measured control. Cross-version differences in task panels, selection procedures and measurement units preclude a pooled effect estimate. The final ranking admits up to three candidates that pass every locked check and both adjusted primary tests. It can legitimately be empty.
+
+## Registered experiments
+
+| Study and configuration | Design and limits |
+|---|---|
+| [03 · recursive control](03_NG_CVaR_SI/config_v4.yaml) | Native Safety-Gymnasium physical costs remain untouched by the reward filter. Successive proposals adapt both tail sizes, a robust cutoff and PID gains. One unused reset separates fitting and certification. The empirical mean and upper 5% costs must each be at most 25. Rolling safety and performance use five-episode windows. A rejected proposal leaves the last accepted state intact. Finite samples cannot prove deployment safety. |
+| [05 · optimal stopping](05_A_DOS/config_v4.yaml) | Official Overcooked-AI 2.0.0 plus Overcooked and MELD logs. A matched one-action change represents temporary friction. Lost partner work is retained with decay across calibration blocks as a proxy for persistent impact. The nested martingale gap concerns a finite empirical timing problem. The combined utility also includes closed-loop outcomes. No direct human trust measure is available. |
+| [10 · recursive alignment](10_LC_NBA/config_v4.yaml) | Qwen2.5-7B-Instruct uses rank-16 QLoRA. HelpSteer2 attribute comparisons must each reach 75% accuracy with the frozen ArmoRM verifier. A second classifier checks refusal consistency. Real preference gaps undergo prescribed 5× and 10× perturbations. A rank and leverage filter precedes the preconditioned projection. A fixed training-only panel of 32 PKU requests checks nonincreasing measured safety cost per accepted round. Held-out final checks cover welfare, refusal below 10%, safety and the independent Beaver audit. These checks cannot bound every possible attack. |
+| [08 · reflection](08_DR_CR/config_v4.yaml) | The actor issues admissible commands through the official ALFWorld bridge. Separate attribution fits and disjoint validation blocks drive changes to reflection and local estimation. Candidate acceptance uses a one-sided exact sign test adjusted for proposals, generations and settings. Repeated logged decisions do not identify causal effects without support and exchangeability. |
+| [11 · certification](11_CERT_RSI/config.yaml) | Qwen proposes a typed routing program. Only its defined opcodes can change. Candidate choice uses fitting games. A fresh certification block supplies sequential evidence and must improve success and reduce risk. A symmetric block split measures selection instability. The evidence guarantee assumes nonpositive conditional expected bounded gains under the null. Safety proxies are repeated commands and absent partner contributions. |
+| [12 · verifier audits](12_COEVOL_VERIF/config.yaml) | A verifier routes ALFWorld prompts and previously trained Safety-Gymnasium controllers. Training labels are exposed to the fitting rule only at audited indices. Six initial audits plus at most four per 40 new trajectories fit the 10% limit. Final evaluation scores both classes. The co-evolving policy is a strategy selector. |
+| [13 · experimental design](13_META_EXP_RSI/config.yaml) | MiniGrid and Overcooked training, curriculum feedback, development and transfer layouts are disjoint. Navigation supervision uses the training grid. Training kitchen demonstrations use a legal teacher. Behavior-cloned partners can be specific to the target kitchen. Reset costs combine episode count, observed length and task switches. The discrete PAIRED adaptation and PLR control operate on the same task set. |
+| [14 · nonstationarity](14_REGIME_RSI/config.yaml) | Native actuator gains, feedback noise and behavior-cloned partners switch across generations. The controller observes transitions and partner actions. The posterior routes PPO updates to stored regimes. The ablation keeps fractional updates in one shared policy. Retention revisits the initial regime. Physical scores use a bounded transformation and kitchen scores count deliveries. The aggregate weights the two domains equally. |
+| [15 · skill consolidation](15_MICRO_SKILL_RSI/config.yaml) | ALFWorld skill accumulation runs for 52 development or 64 test rounds. Selection uses failure correlations, measured context encoding time and an encoded length penalty. Limits are 384 skill tokens and 180 ms for the context forward pass. Measured delay excludes the rest of the action loop and is hardware dependent. |
+
+Locked ALFWorld evaluation uses all 134 official unseen games. In 08 and 11, heating and lamp inspection are excluded from all evolution, validation and development games. The subset analysis is descriptive. Independent procedures may share benchmark tasks across studies. Baselines are matched implementations or scoped adaptations, and their names do not imply reproduction of the original published scores.
+
+## Inputs and outputs
+
+[Predecessor provenance](PROVENANCE_v3.md), [physical and language inputs](reports/v2/panel_inputs.json), [alignment inputs](reports/v2/lcgp_assets.json) and [split manifests](reports/v2/lcgp_splits.json) describe the shared assets. The isolated Python overlay adds MiniGrid 3.0.0 to the installed Gymnasium 1.1.1 and pygame 2.6.1 environment. Recreate that overlay on this host with the following commands.
+
+```bash
+source env_v4.sh
+python -m pip install --no-deps --target "$V4/deps" minigrid==3.0.0
+```
+
+The historical MultiPref and RewardBench example texts remain available by verified digest from the local input cache or the original Git revision. The v4 checkout omits those raw samples. The shared datasets, model weights, generated conversations and local resume state do not belong in new result commits.
+
+The stage publisher writes metrics, ablations, condition records, a development log, 300-DPI plots and matching report files. It checks values against seed rows, rerenders the report from JSON and verifies image integrity before pushing. Failed prerequisites yield an audit figure and no policy comparisons. The final publication adds `SUMMARY_REPORT_v4.md` and `ICML2027_MASTER_RANKING.md`.
