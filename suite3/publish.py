@@ -121,14 +121,12 @@ def reduce_rows(seq):
 
 
 def assemble(result, alg):
-    if alg.STAGE == "03":
-        alg.CHECK_FIELDS = ("scores", "cells")
     r = copy.deepcopy(result)
     rows = r["test"] or [r["dev"][-1]]
     r["stats"] = stats(r, rows)
     r["test_failures"] = None
     if r["test"]:
-        keys = alg.CHECK_FIELDS if hasattr(alg, "CHECK_FIELDS") else ("scores",)
+        keys = ("scores", "cells") if alg.STAGE == "03" else alg.CHECK_FIELDS
         r["test_failures"] = alg.fail(
             {k: reduce_rows([a[k] for a in rows]) for k in keys}
         )
@@ -238,12 +236,17 @@ def figures(r, folder):
         finish(fig, key)
     if r["stage"] == "03":
         cells = reduce_rows([a["cells"] for a in rows])
+        levels = [
+            n
+            for n in (0, 20, 30, 40)
+            if all(any(c.endswith("/" + str(n)) for c in cells[m]) for m in names)
+        ]
         palette = plt.get_cmap("tab10")
         fig, axes = plt.subplots(1, 3, figsize=(11, 3.7), layout="constrained")
         for ax, k in zip(axes, scores, strict=True):
             for j, m in enumerate(names):
                 ax.plot(
-                    [0, 20, 30, 40],
+                    levels,
                     [
                         np.mean(
                             [
@@ -252,7 +255,7 @@ def figures(r, folder):
                                 if c.endswith("/" + str(l))
                             ]
                         )
-                        for l in (0, 20, 30, 40)
+                        for l in levels
                     ],
                     label=m,
                     marker="o",
