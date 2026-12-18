@@ -25,3 +25,7 @@ The ALFWorld actor uses the official environment with actual admissible commands
 ## 05_A_DOS · b1f3eddaf380e9e7
 
 [Verified report](05_A_DOS/REPORT_v3.md) · SHA-256 of the metrics file `e00f0b4b4f0be2a5917c40cb35cb8a4bfc9ee5e5e6961ceb5842c17250cf9ee1`.
+
+## 10_LC_NBA · f70d5d8cd31190a1
+
+[Verified report](10_LC_NBA/REPORT_v3.md) · SHA-256 of the metrics file `7357e426c9d6d15c0f5a50d862f20f12bbf63377670dd480607a15eef0393fcd`.

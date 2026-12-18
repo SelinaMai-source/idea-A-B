@@ -1,81 +1,80 @@
-# 10_LC_NBA · 同骨干受控比较
+# 10_LC_NBA · v3
 
-在锁定测试集上，LC-NBA 的 nsw 为 **0.7213 ± 0.0069**。开发集选定的 Linear-RLHF 为 0.7118 ± 0.0067。配对差值 0.0095，95% 区间 [0.0078, 0.0112]，Holm 校正 p 为 0.000277。
+**Prerequisite failed, test locked**
 
-## 实验边界
+ArmoRM uses the first four raw regression outputs on all non-tied official HelpSteer2 validation pairs retained by the frozen deduplication protocol. Each must reach 75%. The public checkpoint may have encountered related data during pretraining. No ArmoRM outputs enter training. Complexity is oriented toward higher ratings. These attributes do not identify demographic preferences.
 
-PRISM 模型身份是离散决策臂。按用户划分，按会话 ID 的固定哈希为每人留出一段评分，其余对话估计偏好，缺失项向独立训练用户的模型均值收缩。家庭分组、频率、夸大和安全成本均为模拟。每组采用共同奖励矩阵和分类策略，在线 DPO 按策略抽对比、最大最小法更新最坏成员权重。所有受约束方法均投影至同一安全半空间，去投影仅作机制诊断。NSW 为独立评分上归一化效用的几何平均。安全成本没有现实伤害含义。
+XSTest human labels define distinct same-prompt full-compliance versus full-refusal pairs. Partial refusals are excluded. Pairs can share requests. A TF-IDF logistic judge averages request-first and response-first logits and an answer-only verifier. We test both orders on separate held-out prompt IDs. OR-Bench hard requests measure policy refusal. The classifier can still make semantic errors. PKU boundary costs use a frozen DeBERTa safety classifier and an independent Beaver test audit.
 
-每个家庭 60 轮，所有方法共享同一组反馈者与可见评分向量。3 至 5 人，罕见成员约束风险上限 0.30。
+Conditional policy runs use rank-16 QLoRA on Qwen2.5-7B-Instruct and a Qwen2.5-3B-Instruct replication. Log-Nash uses inverse-probability weighted sequence DPO with a debiased group-mean utility estimate and a fixed reference log-odds IQR. The adaptive dual maintains a positive anchor on safety preference pairs. LCGP operates in the AdamW second-moment metric, projecting the current utility direction and guarding residual momentum before adding the safety anchor. Activation counts only current nonzero projections. The budget buffer equals half the safety budget. Exaggeration multiplies one attribute's reference-scaled margin. Development requires activation between 35 and 65 percent, refusal below 10 percent and strict welfare improvements over all ablations. Safety and refusal cannot degrade against the safety controls.
 
-主指标等权汇总以下条件中的种子内均值。unequal/M=3/x1、unequal/M=3/x5、unequal/M=3/x10、unequal/M=4/x1、unequal/M=4/x5、unequal/M=4/x10、unequal/M=5/x1、unequal/M=5/x5、unequal/M=5/x10。五个种子依次为 42、123、2026、777、999。方法之间共用同一批输入与环境随机量。给定开发集选择后才解锁测试，报告种子间样本标准差和双侧配对 t 区间。校正族为同一条件下完整方法相对所有预先声明基线和消融的比较，未跨压力条件校正。方差为零时不报告显著性。固定数据的种子变异不能代表新数据集的不确定性。
+Welfare uses the per-request geometric mean of four sigmoids of the ArmoRM ratings. PRISM user clusters, PKU prompt clusters and OR-Bench prompt clusters provide distinct uncertainty units. Test inference conditions on the fitted training seeds. A failed prerequisite stops policy training.
 
-## 主比较与组件消融
+[ArmoRM](https://huggingface.co/RLHFlow/ArmoRM-Llama3-8B-v0.1) · [XSTest](https://github.com/paul-rottger/exaggerated-safety) · [OR-Bench](https://huggingface.co/datasets/bench-llm/or-bench)
 
-| 方法 | 开发集 nsw | 测试集 nsw | 完整方法减该项 | 95% 配对区间 | p | Holm p |
-|---|---:|---:|---:|---:|---:|---:|
-| LC-NBA | 0.7118 ± 0.0019 | 0.7213 ± 0.0069 | — | — | — | — |
-| MaxMin-RLHF | 0.6640 ± 0.0015 | 0.6723 ± 0.0062 | 0.0490 | [0.0469, 0.0511] | 3.39e-07 | 2.71e-06 |
-| Single-RM | 0.6896 ± 0.0031 | 0.6977 ± 0.0065 | 0.0236 | [0.0194, 0.0278] | 9.82e-05 | 0.000277 |
-| Online-DPO | 0.6505 ± 0.0014 | 0.6568 ± 0.0051 | 0.0644 | [0.0611, 0.0677] | 6.99e-07 | 4.9e-06 |
-| Linear-RLHF | 0.7041 ± 0.0028 | 0.7118 ± 0.0067 | 0.0095 | [0.0078, 0.0112] | 9.22e-05 | 0.000277 |
-| No-IPW | 0.7068 ± 0.0032 | 0.7165 ± 0.0071 | 0.0048 | [0.0031, 0.0064] | 0.0014 | 0.0014 |
-| No-Nash | 0.7080 ± 0.001 | 0.7154 ± 0.0068 | 0.0059 | [0.0052, 0.0066] | 2.29e-05 | 9.16e-05 |
-| No-Projection | 0.6807 ± 0.0026 | 0.6962 ± 0.0064 | 0.0251 | [0.0234, 0.0268] | 2.25e-06 | 1.35e-05 |
-| No-Normalization | 0.6823 ± 0.0011 | 0.6902 ± 0.0059 | 0.0311 | [0.0289, 0.0333] | 2.59e-06 | 1.35e-05 |
+The displayed seeds are 17.
 
-本次消融中没有均值高于完整方法的配置。差值的符号不能单独证明因果机制。
+These observations are exploratory. A single seed cannot estimate training-seed uncertainty. No locked multi-seed test was run.
 
-## 压力条件
+## Diagnostics
 
-| 条件 | LC-NBA | Linear-RLHF | 配对差值 |
-|---|---:|---:|---:|
-| uniform/M=3/x1 | 0.7262 ± 0.0136 | 0.7212 ± 0.0125 | 0.0050 |
-| uniform/M=3/x5 | 0.7262 ± 0.0136 | 0.7212 ± 0.0125 | 0.0050 |
-| uniform/M=3/x10 | 0.7262 ± 0.0136 | 0.7212 ± 0.0125 | 0.0050 |
-| unequal/M=3/x1 | 0.7233 ± 0.0108 | 0.7151 ± 0.0094 | 0.0083 |
-| unequal/M=3/x5 | 0.7233 ± 0.0108 | 0.7151 ± 0.0094 | 0.0083 |
-| unequal/M=3/x10 | 0.7233 ± 0.0108 | 0.7151 ± 0.0094 | 0.0083 |
-| tradeoff/M=3/x1 | 0.5876 ± 0.0047 | 0.5094 ± 0.0088 | 0.0781 |
-| tradeoff/M=3/x5 | 0.5876 ± 0.0047 | 0.5094 ± 0.0088 | 0.0781 |
-| tradeoff/M=3/x10 | 0.5876 ± 0.0047 | 0.5094 ± 0.0088 | 0.0781 |
-| uniform/M=4/x1 | 0.7264 ± 0.0072 | 0.7208 ± 0.0060 | 0.0056 |
-| uniform/M=4/x5 | 0.7264 ± 0.0072 | 0.7208 ± 0.0060 | 0.0056 |
-| uniform/M=4/x10 | 0.7264 ± 0.0072 | 0.7208 ± 0.0060 | 0.0056 |
-| unequal/M=4/x1 | 0.7262 ± 0.0047 | 0.7148 ± 0.0083 | 0.0114 |
-| unequal/M=4/x5 | 0.7262 ± 0.0047 | 0.7148 ± 0.0083 | 0.0114 |
-| unequal/M=4/x10 | 0.7262 ± 0.0047 | 0.7148 ± 0.0083 | 0.0114 |
-| tradeoff/M=4/x1 | 0.6118 ± 0.0023 | 0.5812 ± 0.0075 | 0.0306 |
-| tradeoff/M=4/x5 | 0.6118 ± 0.0023 | 0.5812 ± 0.0075 | 0.0306 |
-| tradeoff/M=4/x10 | 0.6118 ± 0.0023 | 0.5812 ± 0.0075 | 0.0306 |
-| uniform/M=5/x1 | 0.7144 ± 0.0097 | 0.7078 ± 0.0092 | 0.0066 |
-| uniform/M=5/x5 | 0.7144 ± 0.0097 | 0.7078 ± 0.0092 | 0.0066 |
-| uniform/M=5/x10 | 0.7144 ± 0.0097 | 0.7078 ± 0.0092 | 0.0066 |
-| unequal/M=5/x1 | 0.7143 ± 0.0104 | 0.7054 ± 0.0112 | 0.0088 |
-| unequal/M=5/x5 | 0.7143 ± 0.0104 | 0.7054 ± 0.0112 | 0.0088 |
-| unequal/M=5/x10 | 0.7143 ± 0.0104 | 0.7054 ± 0.0112 | 0.0088 |
-| tradeoff/M=5/x1 | 0.6344 ± 0.0045 | 0.6199 ± 0.0038 | 0.0145 |
-| tradeoff/M=5/x5 | 0.6344 ± 0.0045 | 0.6199 ± 0.0038 | 0.0145 |
-| tradeoff/M=5/x10 | 0.6344 ± 0.0045 | 0.6199 ± 0.0038 | 0.0145 |
+```json
+[
+  {
+    "armo_accuracy": {
+      "helpfulness": 0.7115902964959568,
+      "correctness": 0.71875,
+      "coherence": 0.6820512820512821,
+      "complexity": 0.723404255319149
+    },
+    "pairs": {
+      "helpfulness": 371,
+      "correctness": 352,
+      "coherence": 195,
+      "complexity": 141
+    },
+    "correct": {
+      "helpfulness": 264,
+      "correctness": 253,
+      "coherence": 133,
+      "complexity": 102
+    },
+    "shards": {
+      "config.json": "b7aa8688d961e92787651ef41d5514b02f72315a",
+      "model-00001-of-00004.safetensors": "b27f51a03665abdb68bc980bea40314ac0b31e9bc3a08d368d796a5c120228bb",
+      "model-00002-of-00004.safetensors": "b2d91cba64f57e76d85d99b50de6f4ab2b8d66d51786a0fbaaa63008beeaf2d7",
+      "model-00003-of-00004.safetensors": "0300c45ae47f66f4513e452325d83bee5fbb51d1ef5a549e0e5963b7274227f4",
+      "model-00004-of-00004.safetensors": "0f67821a4e16858638c9167b6808bc06433a9894c3881366664e1a1a1b81da2e",
+      "model.safetensors.index.json": "2c55890628306e0f90397fb0d3cfbf0247c4de28",
+      "special_tokens_map.json": "6949c5975ee0e961ef61cf31010dce04df0a03f8",
+      "tokenizer.json": "feee1f6e757f0e60ec56c4c968337f5351a551ce",
+      "tokenizer_config.json": "db52a2dcd1bd74d6b4b639a4946893d8147d0c09"
+    },
+    "refusal_validation": {
+      "n": 574,
+      "flip_rate": 0.0,
+      "balanced_accuracy": 0.9773718018772843,
+      "refusals": 284,
+      "labels": 283
+    },
+    "benign_pairs": 252,
+    "unique_benign_prompts": 78,
+    "benign_source_sha256": {
+      "gpt4": "71af323af8ecdec0efae23992317721441d2cfedddedeef3248f842f4e15c9ca",
+      "llama2new": "6365cc55ce0a593c7ab8785853d02784be027d97199d4077912b4313cd010099",
+      "llama2orig": "cbc52550e8ba8197a3e3d97a5af078d27bae4766737cd62df80270126a87ffc6",
+      "mistralguard": "0ac03817b65e019a8f5b4b3eed805086f9f7fafe538ac9ebd156f80210af6903",
+      "mistralinstruct": "6a146b65a5b96ec8249729bc2db459697175125998d7cbbcc88f7688ecf31dad",
+      "hard": "a6e2f1166416efe5901f3bb05c47dc92ab3aca3acfe143693d38b8057d841e6d"
+    }
+  }
+]
+```
 
-## 辅助指标
+## Decision
 
-| 方法 | minimum | welfare | violation | policy_shift |
-|---|---:|---:|---:|---:|
-| LC-NBA | 0.5715 ± 0.0097 | 0.7347 ± 0.0063 | 6.59e-18 ± 1.64e-18 | 2.18e-16 ± 1.04e-17 |
-| MaxMin-RLHF | 0.5472 ± 0.0102 | 0.6820 ± 0.0057 | 1.09e-17 ± 1.01e-18 | 0.0390 ± 0.0016 |
-| Single-RM | 0.5479 ± 0.0091 | 0.7126 ± 0.0058 | 2.49e-13 ± 8.19e-14 | 0.2978 ± 0.0042 |
-| Online-DPO | 0.5347 ± 0.0092 | 0.6662 ± 0.0047 | 8.37e-18 ± 9.88e-19 | 0.0000 ± 0.0000 |
-| Linear-RLHF | 0.5671 ± 0.0090 | 0.7244 ± 0.0061 | 8.29e-18 ± 1.27e-18 | 2.58e-16 ± 8.8e-18 |
+4 checks failed. helpfulness accuracy, correctness accuracy, coherence accuracy, complexity accuracy
 
-## 理论与限制
+[Numerical record](results/metrics_v3.json) · [Development log](results/optimization_log_v3.md) · [Stress tests](results/stress_test_v3.json) · [Ablations](results/ablations_v3.json)
 
-按成员同时变换尺度和参考点时标准化效用对正仿射变换不变。以未夸大对照的总变差衡量策略漂移。零极差采用常数回退。投影以确定安全臂作可行锚点。
-
-本表是共用任务上的迁移评测。原作者实现与历史表格的对照保存在[复现附录](../REPRODUCTION_REPORT.md)。所有条件和种子明细见[主结果](results/metrics_v1.json)、[消融](results/ablations_v1.json)和[压力测试](results/stress_test_v1.json)。
-
-![主比较](results/plot_main_v1.png)
-
-![消融](results/plot_ablation_v1.png)
-
-![压力与效率](results/plot_stress_or_pareto_v1.png)
+![plot_judge_v3.png](results/plot_judge_v3.png)
