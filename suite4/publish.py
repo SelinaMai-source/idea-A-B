@@ -8,7 +8,7 @@ from PIL import Image
 from realv2.inference import holm
 
 from .core import BASE, DIRS, ROOT, hashfile, read, run_stage, write
-from .handoff import push, require
+from .handoff import INTERIM, push, require
 
 
 def verdict(r):
@@ -288,7 +288,14 @@ def summary():
     entries = []
     for s, name in DIRS.items():
         folder = ROOT / name
-        if int(s) < 11:
+        if s == "08" and not (folder / "results/metrics_v3.json").exists():
+            interim = read(ROOT / INTERIM)
+            if interim["status"] != "paused" or interim["test_locked"] is not True:
+                raise ValueError("missing v3 outcome or verified pause")
+            entries.append(
+                (name, "v3", "Paused during development", "sr5", None, None, False)
+            )
+        elif int(s) < 11:
             old = read(folder / "results/metrics_v3.json")
             primary = old["primary"]
             data = old["stats"].get(primary)
@@ -338,8 +345,13 @@ def summary():
             if ok and passed and max(p, t["holm_p"]) < 0.05 and t["difference"] > 0:
                 eligible.append((max(p, t["holm_p"]), name, v))
         ab = "unavailable" if passed is None else "pass" if passed else "fail"
+        report = (
+            INTERIM
+            if status == "Paused during development"
+            else f"{name}/REPORT_{v}.md"
+        )
         lines.append(
-            f"| [{name}]({name}/REPORT_{v}.md) | {v} | {status} | {metric} | {value} | {ab} |"
+            f"| [{name}]({report}) | {v} | {status} | {metric} | {value} | {ab} |"
         )
     table = "\n".join(lines) + "\n"
     text = "Within-study adjustment includes all prespecified contrasts. Across-study adjustment includes the primary reference comparison for each completed locked evaluation. Methods and task panels differ across versions. Differences are within-study comparisons, so direct cross-version effect sizes are unavailable."

@@ -4,9 +4,9 @@ The isolated worktree starts at `4444ceb64aeb4092a9b324f428f7eed750f468bb` on `1
 
 ## Execution and recovery
 
-The supervisor in [run_v4.sh](run_v4.sh) starts detached under nohup. Its waiting process has no visible CUDA device. It releases no experiment until the predecessor lock is free, the v3 supervisor exits successfully, all four stage receipts match the tracked metric blobs, the final comparison documents exist, and the v3 remote head matches. The handoff fetches the exact predecessor, merges it into v4 and verifies the new remote head before requesting the shared device lock. A v3 development failure counts as a completed decision only after a verified publication.
+The supervisor in [run_v4.sh](run_v4.sh) starts detached under nohup. Its waiting process has no visible CUDA device. It waits for the v3 supervisor lock to be free and verifies the v3 remote head and published metrics for 03, 05 and 10. A completed v3 queue also requires the 08 metrics and comparison documents. The operator authorized an earlier handoff after a verified pause of 08 during development. This path checks the committed [interim record](08_DR_CR/results/interim_v3.json), local pause receipt, checkpoint and manifest digests, and locked test status. The final comparison excludes this incomplete v3 study from inference and ranking. The handoff merges the verified predecessor into v4 and confirms the remote head before requesting the shared device lock.
 
-The only GPU schedule is **v3 03 → 05 → 10 → 08**, then **v4 03 → 05 → 10 → 08**, then **11 → 12 → 13 → 14 → 15**. The 04 and 06 directories remain frozen. Each successor requires a checked, pushed receipt. The final comparison runs last. An infrastructure failure retries the same configuration up to five times and then stops the worker. It cannot authorize another setting. A stalled predecessor leaves the handoff waiting.
+The v4 order is **03 → 05 → 10 → 11 → 12 → 13 → 14 → 15 → 08**. The 04 and 06 directories remain frozen. Each successor requires a checked, pushed receipt. The final comparison runs last. An infrastructure failure retries the same configuration up to five times and then stops the worker. It cannot authorize another setting. A stalled predecessor leaves the handoff waiting.
 
 On this host use the following commands from the v4 worktree.
 

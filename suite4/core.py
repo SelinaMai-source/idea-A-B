@@ -19,12 +19,12 @@ DIRS = {
     "03": "03_NG_CVaR_SI",
     "05": "05_A_DOS",
     "10": "10_LC_NBA",
-    "08": "08_DR_CR",
     "11": "11_CERT_RSI",
     "12": "12_COEVOL_VERIF",
     "13": "13_META_EXP_RSI",
     "14": "14_REGIME_RSI",
     "15": "15_MICRO_SKILL_RSI",
+    "08": "08_DR_CR",
 }
 DEV = 17
 

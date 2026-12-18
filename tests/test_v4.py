@@ -139,7 +139,7 @@ class ControlTests(unittest.TestCase):
 class QueueTests(unittest.TestCase):
     def test_order_and_panels(self):
         self.assertEqual(
-            list(c.DIRS), ["03", "05", "10", "08", "11", "12", "13", "14", "15"]
+            list(c.DIRS), ["03", "05", "10", "11", "12", "13", "14", "15", "08"]
         )
         script = (c.ROOT / "run_v4.sh").read_text()
         self.assertIn("for stage in " + " ".join(c.DIRS) + " summary", script)

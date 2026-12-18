@@ -34,7 +34,7 @@ done
 exec 8>"$LAB/gpu.lock"
 flock 8
 export RSI_ENGINE=$$
-for stage in 03 05 10 08 11 12 13 14 15 summary; do
+for stage in 03 05 10 11 12 13 14 15 08 summary; do
  for retry in 1 2 3 4 5; do
   state "stage=$stage attempt=$retry"
   if CUDA_VISIBLE_DEVICES=0 python -m suite4.publish "$stage"; then break; fi

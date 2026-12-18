@@ -16,39 +16,92 @@ def git(*args, cwd=None):
     return subprocess.check_output(["git", *args], text=True, cwd=cwd or ROOT).strip()
 
 
+V3_STAGES = ("03", "05", "10", "08")
+INTERIM = "08_DR_CR/results/interim_v3.json"
+
+
+def verified_pause(head):
+    """Only the published v3 development pause can replace the final 08 receipt."""
+    root = PRIOR / "runs" / "08"
+    receipt = read(root / "paused.json")
+    record = read(V3 / INTERIM)
+    if not (
+        receipt["commit"] == head
+        and receipt["sha256"] == hashfile(V3 / INTERIM)
+        and git("hash-object", INTERIM, cwd=V3)
+        == git("rev-parse", head + ":" + INTERIM, cwd=V3)
+        and record["stage"] == "08"
+        and record["version"] == "v3"
+        and record["status"] == "paused"
+        and record["phase"] == "dev"
+        and record["seed"] == 17
+        and record["test_locked"] is True
+        and record["key"] == receipt["key"]
+        and not (root / "published.json").exists()
+    ):
+        return False
+    run = (root / record["key"]).resolve()
+    checkpoint = record["checkpoint"]
+    path = (run / checkpoint["path"]).resolve()
+    return (
+        run.parent == root.resolve()
+        and path.is_relative_to(run)
+        and checkpoint["replayed_exactly"] is True
+        and checkpoint["actions"] == len(read(path)) > 0
+        and hashfile(path) == checkpoint["sha256"]
+        and hashfile(root / "paused-files.json") == checkpoint["local_manifest_sha256"]
+        and not (run / "freeze.json").exists()
+        and not (run / "result.json").exists()
+    )
+
+
 def released():
     try:
         with (PRIOR / "queue.lock").open("r") as f:
             fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        if "stage=finished exit=0" not in (PRIOR / "logs/queue.status").read_text():
-            return False
-        head = git("rev-parse", "HEAD", cwd=V3)
-        if git("branch", "--show-current", cwd=V3) != "12.12_v3":
-            return False
-        for s in list(DIRS)[:4]:
-            receipt = read(PRIOR / "runs" / s / "published.json")
-            path = V3 / DIRS[s] / "results/metrics_v3.json"
-            if hashfile(path) != receipt["metrics_sha256"]:
+            status = (PRIOR / "logs/queue.status").read_text().split()
+            paused = "stage=paused" in status and "study=08" in status
+            if not paused and not ("stage=finished" in status and "exit=0" in status):
                 return False
-            rel = str(path.relative_to(V3))
-            if git("hash-object", rel, cwd=V3) != git(
-                "rev-parse", head + ":" + rel, cwd=V3
-            ):
+            head = git("rev-parse", "HEAD", cwd=V3)
+            if git("branch", "--show-current", cwd=V3) != "12.12_v3":
                 return False
-            if git("rev-parse", receipt["commit"] + ":" + rel, cwd=V3) != git(
-                "rev-parse", head + ":" + rel, cwd=V3
-            ):
+            if paused and (f"commit={head}" not in status or not verified_pause(head)):
                 return False
-            git("merge-base", "--is-ancestor", receipt["commit"], head, cwd=V3)
-        for name in (
-            "PROVENANCE_v3.md",
-            "ICML2027_FINAL_SELECTION.md",
-            "SUMMARY_REPORT_v3.md",
-        ):
-            git("cat-file", "-e", head + ":" + name, cwd=V3)
-        return git("ls-remote", "origin", "refs/heads/12.12_v3").split()[0] == head
-    except (OSError, KeyError, ValueError, IndexError, subprocess.CalledProcessError):
+            return verified_predecessors(head, paused)
+    except (
+        OSError,
+        KeyError,
+        TypeError,
+        ValueError,
+        IndexError,
+        subprocess.CalledProcessError,
+    ):
         return False
+
+
+def verified_predecessors(head, paused):
+    for s in V3_STAGES[:-1] if paused else V3_STAGES:
+        receipt = read(PRIOR / "runs" / s / "published.json")
+        path = V3 / DIRS[s] / "results/metrics_v3.json"
+        if hashfile(path) != receipt["metrics_sha256"]:
+            return False
+        rel = str(path.relative_to(V3))
+        if git("hash-object", rel, cwd=V3) != git(
+            "rev-parse", head + ":" + rel, cwd=V3
+        ):
+            return False
+        if git("rev-parse", receipt["commit"] + ":" + rel, cwd=V3) != git(
+            "rev-parse", head + ":" + rel, cwd=V3
+        ):
+            return False
+        git("merge-base", "--is-ancestor", receipt["commit"], head, cwd=V3)
+    documents = ["PROVENANCE_v3.md"]
+    if not paused:
+        documents.extend(["ICML2027_FINAL_SELECTION.md", "SUMMARY_REPORT_v3.md"])
+    for name in documents:
+        git("cat-file", "-e", head + ":" + name, cwd=V3)
+    return git("ls-remote", "origin", "refs/heads/12.12_v3").split()[0] == head
 
 
 def branch():

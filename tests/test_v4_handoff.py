@@ -12,6 +12,12 @@ from suite4 import handoff as h
 
 class PublicationTests(TestCase):
     def test_offline_handoff(self):
+        self.exercise_handoff(False)
+
+    def test_pause_handoff(self):
+        self.exercise_handoff(True)
+
+    def exercise_handoff(self, paused):
         with TemporaryDirectory() as d:
             root = Path(d)
             prior = root / "v3"
@@ -51,8 +57,48 @@ class PublicationTests(TestCase):
                 "SUMMARY_REPORT_v3.md",
                 "ICML2027_FINAL_SELECTION.md",
             ):
+                if paused and file != "PROVENANCE_v3.md":
+                    continue
                 (v3 / file).write_text("Initial\n")
-            for stage, name in list(c.DIRS.items())[:4]:
+            for stage in ("03", "05", "10", "08"):
+                if paused and stage == "08":
+                    store = prior / "runs/08"
+                    manifest = store / "paused-files.json"
+                    trace = store / "key/step.steps"
+                    c.write(trace, [1, 2])
+                    c.write(manifest, {"step.steps": c.hashfile(trace)})
+                    artifact = v3 / h.INTERIM
+                    c.write(
+                        artifact,
+                        {
+                            "stage": "08",
+                            "version": "v3",
+                            "key": "key",
+                            "status": "paused",
+                            "phase": "dev",
+                            "test_locked": True,
+                            "seed": 17,
+                            "checkpoint": {
+                                "path": "step.steps",
+                                "actions": 2,
+                                "replayed_exactly": True,
+                                "sha256": c.hashfile(trace),
+                                "local_manifest_sha256": c.hashfile(manifest),
+                            },
+                        },
+                    )
+                    run("add", ".", cwd=v3)
+                    run("commit", "-m", "Pause", cwd=v3)
+                    head = run("rev-parse", "HEAD", cwd=v3)
+                    c.write(
+                        store / "paused.json",
+                        {"commit": head, "key": "key", "sha256": c.hashfile(artifact)},
+                    )
+                    (prior / "logs/queue.status").write_text(
+                        f"stage=paused study=08 commit={head}"
+                    )
+                    break
+                name = c.DIRS[stage]
                 artifact = v3 / name / "results/metrics_v3.json"
                 c.write(artifact, {"stage": stage})
                 run("add", ".", cwd=v3)
@@ -68,6 +114,15 @@ class PublicationTests(TestCase):
                 self.assertFalse(h.released())
                 run("push", "origin", "12.12_v3", cwd=v3)
                 self.assertTrue(h.released())
+                if paused:
+                    c.write(trace, [2, 1])
+                    self.assertFalse(h.released())
+                    c.write(trace, [1, 2])
+                    freeze = trace.parent / "freeze.json"
+                    freeze.touch()
+                    self.assertFalse(h.released())
+                    freeze.unlink()
+                    self.assertFalse((prior / "runs/08/published.json").exists())
                 artifact.write_text("changed")
                 self.assertFalse(h.released())
                 run("restore", ".", cwd=v3)
