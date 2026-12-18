@@ -1,63 +1,65 @@
-# 05_A_DOS · 同骨干受控比较
+# 05_A_DOS · v3
 
-在锁定测试集上，A-DOS 的 utility 为 **0.1177 ± 0.0503**。开发集选定的 Sliding-Window 为 0.0080 ± 0.0470。配对差值 0.1097，95% 区间 [0.0912, 0.1282]，Holm 校正 p 为 0.00032。
+**Development failed, test locked**
 
-## 实验边界
+The frozen Qwen2.5-VL-7B-Instruct encoder in NF4 sees text summaries of real human-human Overcooked logs and MELD dialogue text. No audio or video was used. MELD events are anger labels. Kitchen events require sustained blocked movement. Train-only windows calibrate temperature on a disjoint final fifth of the training sequence. The filter supplies calibrated probabilities and hidden features to separate linear value heads. Backward induction uses realized payoffs under the learned later stopping rule. No-Wait-Cost removes the training wait penalty. The common evaluation payoff retains it. Myopic has no continuation head.
 
-在作者 Overcooked-AI MDP 中生成移动序列，按轨迹分区。移动阻滞作为已知背景，按机器人是否移动切换观测极性，再从读数中提取有噪声的进度残差。等先验下单帧判别率为 Φ(μ)。隐藏状态、情绪信号与效用是合成的。冻结 Qwen 根据离散观察摘要生成简短分析和干预决策。所有方法只见当前及过去的观察。A-DOS 以训练轨迹学习 GRU 后验，再进行网格 Bellman 递推。Rogers 对偶用高斯积分近似条件期望，报告有限样本估计，允许负间隙。
+Utility, autonomy–safety frontier area and empirical gap average the two log sources equally. We vary the intervention charge for the learned policies and thresholds for the controls. The budget is the rate of intervention on event-free windows. The vertical axis measures intervention within one step before or at the first event. The gap uses 256 nested child draws per node on the empirical tree of binary decisions with zero conditional mean increments, following the dual construction in [Becker et al.](https://jmlr.org/beta/papers/v20/18-232.html). This comparison concerns policy-specific finite filtrations and cannot certify optimality under the true stream distribution.
 
-每条轨迹最多 12 步、一次干预。相同观察、折扣 0.97 与等待代价。
+The causal study uses Overcooked-AI 2.0.0, five layouts, both seats and human-log behavior cloning for both players. In a prespecified four-decision window after an observed blockage or a fixed timeout, the robot may substitute one recovery action. The paired control uses the original action and identical uniform random draws. Both episodes last 400 steps. Identical actions and abstentions count as zero gain. Soup gain uses actual delivery events. Autonomy is the retained fraction of partner pot additions and dish pickups, capped at one and aggregated over trials. This is a behavioral proxy. Causal effects apply to the simulation and BC partners only. Premature interventions are descriptive. Strict comparisons use utility, area, gap and mean soup gain.
 
-主指标等权汇总以下条件中的种子内均值。mu=0.385/wait=0.015、mu=0.385/wait=0.045、mu=0.385/wait=0.09。五个种子依次为 42、123、2026、777、999。方法之间共用同一批输入与环境随机量。给定开发集选择后才解锁测试，报告种子间样本标准差和双侧配对 t 区间。校正族为同一条件下完整方法相对所有预先声明基线和消融的比较，未跨压力条件校正。方差为零时不报告显著性。固定数据的种子变异不能代表新数据集的不确定性。
+The displayed seeds are 17.
 
-## 主比较与组件消融
+These observations are exploratory. A single seed cannot estimate training-seed uncertainty. No locked multi-seed test was run.
 
-| 方法 | 开发集 utility | 测试集 utility | 完整方法减该项 | 95% 配对区间 | p | Holm p |
-|---|---:|---:|---:|---:|---:|---:|
-| A-DOS | 0.1613 ± 0.0480 | 0.1177 ± 0.0503 | — | — | — | — |
-| Fixed-Threshold | -0.0511 ± 0.0195 | -0.0849 ± 0.0489 | 0.2026 | [0.1773, 0.2279] | 2.42e-05 | 0.000145 |
-| Binary-Classifier | -0.0136 ± 0.0378 | -0.0499 ± 0.0479 | 0.1676 | [0.1539, 0.1812] | 4.43e-06 | 3.39e-05 |
-| Sliding-Window | 0.0552 ± 0.0424 | 0.0080 ± 0.0470 | 0.1097 | [0.0912, 0.1282] | 8e-05 | 0.00032 |
-| ReAct-Proactive | 0.0227 ± 0.0490 | -0.0212 ± 0.0384 | 0.1389 | [0.1154, 0.1624] | 8.09e-05 | 0.00032 |
-| No-History | -0.0050 ± 0.0374 | -0.0393 ± 0.0469 | 0.1570 | [0.1443, 0.1696] | 4.24e-06 | 3.39e-05 |
-| No-Wait-Cost | 0.0617 ± 0.0445 | 0.0229 ± 0.0497 | 0.0947 | [0.0817, 0.1077] | 3.53e-05 | 0.000176 |
-| Myopic | 0.0968 ± 0.0542 | 0.0480 ± 0.0493 | 0.0697 | [0.0570, 0.0825] | 0.00011 | 0.00032 |
-| Exact-Belief | 0.1650 ± 0.0491 | 0.1216 ± 0.0487 | -0.0039 | [-0.0125, 0.0047] | 0.2748 | 0.2748 |
+## Policy comparison
 
-均值高于完整方法的消融有 Exact-Belief。差值的符号不能单独证明因果机制。
+| Method | utility | auc | dual_gap | soup_gain | autonomy |
+|---|---:|---:|---:|---:|---:|
+| A-DOS-v3 | -0.176458 | 0.297207 | 0.032952 | 0.000000 | 1.000000 |
+| No-History | -0.177181 | 0.283665 | 0.039819 | 0.000000 | 1.000000 |
+| No-Wait-Cost | -0.188507 | 0.295146 | 0.033408 | 0.000000 | 1.000000 |
+| Myopic | -0.177724 | 0.293556 | 0.014518 | 0.000000 | 1.000000 |
+| Fixed-Threshold | -0.295090 | 0.230558 | 0.147030 | 0.150000 | 0.968254 |
+| Single-Step | -0.213989 | 0.262805 | 0.065120 | 0.000000 | 1.000000 |
+| Sliding-GRU | -0.204471 | 0.286431 | 0.029036 | 0.000000 | 1.000000 |
+| ReAct-Proactive | -0.260391 | 0.260487 | 0.085404 | 0.250000 | 1.000000 |
 
-## 压力条件
+## Diagnostics
 
-| 条件 | A-DOS | Sliding-Window | 配对差值 |
-|---|---:|---:|---:|
-| mu=0.26/wait=0.015 | 0.2124 ± 0.0203 | 0.1577 ± 0.0230 | 0.0548 |
-| mu=0.26/wait=0.045 | 0.0660 ± 0.0166 | 0.0131 ± 0.0211 | 0.0530 |
-| mu=0.26/wait=0.09 | 0.0169 ± 0.0385 | -0.2038 ± 0.0193 | 0.2207 |
-| mu=0.385/wait=0.015 | 0.2742 ± 0.0492 | 0.1827 ± 0.0433 | 0.0915 |
-| mu=0.385/wait=0.045 | 0.1046 ± 0.0441 | 0.0330 ± 0.0465 | 0.0717 |
-| mu=0.385/wait=0.09 | -0.0258 ± 0.0591 | -0.1917 ± 0.0519 | 0.1659 |
-| mu=0.52/wait=0.015 | 0.3883 ± 0.0236 | 0.2973 ± 0.0377 | 0.0911 |
-| mu=0.52/wait=0.045 | 0.2100 ± 0.0195 | 0.1430 ± 0.0380 | 0.0671 |
-| mu=0.52/wait=0.09 | -0.0041 ± 0.0437 | -0.0885 ± 0.0416 | 0.0844 |
+```json
+[
+  {
+    "temperature": {
+      "cook/A-DOS-v3": 0.9605058431625366,
+      "cook/No-History": 0.8462526202201843,
+      "cook/No-Wait-Cost": 0.9605058431625366,
+      "cook/Myopic": 0.9605058431625366,
+      "meld/A-DOS-v3": 1.2373712062835693,
+      "meld/No-History": 0.9605058431625366,
+      "meld/No-Wait-Cost": 1.2373712062835693,
+      "meld/Myopic": 1.2373712062835693
+    },
+    "paired_trials": 20,
+    "interventions": {
+      "soup_gain": 0.0,
+      "autonomy": 1.0,
+      "triggered": 0,
+      "substitutions": 0,
+      "pairs": 20
+    }
+  }
+]
+```
 
-## 辅助指标
+## Decision
 
-| 方法 | timing_regret | dual_gap | premature | missed | single_accuracy | bayes |
-|---|---:|---:|---:|---:|---:|---:|
-| A-DOS | 0.0039 ± 0.0069 | 0.0327 ± 0.0459 | 0.4392 ± 0.0422 | 0.0411 ± 0.0120 | 0.6481 ± 0.0054 | 0.6499 ± 0.0000 |
-| Fixed-Threshold | 0.2065 ± 0.0178 | 0.2353 ± 0.0474 | 0.3219 ± 0.0324 | 0.1665 ± 0.0217 | 0.6481 ± 0.0054 | 0.6499 ± 0.0000 |
-| Binary-Classifier | 0.1715 ± 0.0095 | 0.2003 ± 0.0448 | 0.7437 ± 0.0226 | 0.0107 ± 0.0071 | 0.6481 ± 0.0054 | 0.6499 ± 0.0000 |
-| Sliding-Window | 0.1136 ± 0.0093 | 0.1424 ± 0.0463 | 0.4951 ± 0.0284 | 0.0272 ± 0.0151 | 0.6481 ± 0.0054 | 0.6499 ± 0.0000 |
-| ReAct-Proactive | 0.1428 ± 0.0202 | 0.1716 ± 0.0331 | 0.5335 ± 0.0274 | 0.0734 ± 0.0172 | 0.6481 ± 0.0054 | 0.6499 ± 0.0000 |
+10 checks failed. inactive recovery or margin, No-History/soup_gain, No-Wait-Cost/soup_gain, Myopic/dual_gap, Myopic/soup_gain, Fixed-Threshold/soup_gain, Single-Step/soup_gain, Sliding-GRU/dual_gap, Sliding-GRU/soup_gain, ReAct-Proactive/soup_gain
 
-## 理论与限制
+[Numerical record](results/metrics_v3.json) · [Development log](results/optimization_log_v3.md) · [Stress tests](results/stress_test_v3.json) · [Ablations](results/ablations_v3.json)
 
-折扣收益和累计等待成本适应观测过滤。已知条件核下，Snell 包络的 Doob 鞅给出 Rogers 上界。这里使用数值积分与插值，误差未作严格上界。
+![plot_main_v3.png](results/plot_main_v3.png)
 
-本表是共用任务上的迁移评测。原作者实现与历史表格的对照保存在[复现附录](../REPRODUCTION_REPORT.md)。所有条件和种子明细见[主结果](results/metrics_v1.json)、[消融](results/ablations_v1.json)和[压力测试](results/stress_test_v1.json)。
+![plot_ablation_v3.png](results/plot_ablation_v3.png)
 
-![主比较](results/plot_main_v1.png)
-
-![消融](results/plot_ablation_v1.png)
-
-![压力与效率](results/plot_stress_or_pareto_v1.png)
+![plot_pareto_v3.png](results/plot_pareto_v3.png)

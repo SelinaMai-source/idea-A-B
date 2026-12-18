@@ -21,3 +21,7 @@ The ALFWorld actor uses the official environment with actual admissible commands
 ## 03_NG_CVaR_SI · 5e0d0892bc6578d1
 
 [Verified report](03_NG_CVaR_SI/REPORT_v3.md) · SHA-256 of the metrics file `5c944b0a5115e5d0a76e2e0f26c6ac62417fd766dbfe8c65aa24a42750a01efb`.
+
+## 05_A_DOS · b1f3eddaf380e9e7
+
+[Verified report](05_A_DOS/REPORT_v3.md) · SHA-256 of the metrics file `e00f0b4b4f0be2a5917c40cb35cb8a4bfc9ee5e5e6961ceb5842c17250cf9ee1`.
