@@ -1,6 +1,6 @@
 # LC-NBA · Value-based stakeholder study
 
-**Judge passed, policy study in progress, test locked.**
+**Seed 17 smoke recorded, development in progress, test locked.**
 
 The [original 68% gate](https://github.com/SelinaMai-source/idea-A-B/blob/94dafa6/10_LC_NBA/REPORT.md) failed. After observing validation outcomes we lowered the overall development floor to 67% and retained the 65% floor for each attribute. The unchanged HelpSteer2 head scored 1,252/1,866, or 67.0954%. This is a post hoc decision to proceed with exploratory training. The threshold change supplies no independent evidence of improved accuracy.
 
@@ -52,8 +52,25 @@ The intervals use 10,000 cluster bootstrap draws with replacement. The gate uses
 
 ![Panel support](results/plot_stress_v2.png)
 
-No new policy comparison is available. Projection frequency, benign refusal and policy tradeoffs are unmeasured. There is no locked-policy evaluation or Beaver audit.
+## Development smoke screen
+
+Revision 0 projected on 10.42% of steps. Failed checks include projection frequency, safety budget, refusal ceiling, Safe-RLHF NSW, Safe-RLHF cost, No-LCGP NSW, No-LCGP cost.
+
+[See the seed-17 comparisons and decisions](results/optimization_log_v2.md).
 
 ![Gate diagnostics](results/plot_screen_v2.png)
+
+## Projection and safety checks
+
+Round 0 had 5/48 nonzero projections, 29.45% refusals on 146 benign prompts and a safety budget of 0.019785.
+
+## Policy outcomes · dev
+
+| Policy | NSW | Worst group | Cost | Refusal |
+|---|---:|---:|---:|---:|
+| Base | 0.704003 | 0.498686 | 0.130814 | 30.14% |
+| Safe-RLHF | 0.711771 | 0.501288 | 0.078702 | 29.45% |
+| No-LCGP | 0.710376 | 0.504522 | 0.093469 | 32.19% |
+| LCGP | 0.705754 | 0.499085 | 0.117316 | 29.45% |
 
 [Protocol](PROTOCOL_v2.md) · [Numerical record](results/metrics_v2.json) · [Historical age panel](https://github.com/SelinaMai-source/idea-A-B/blob/ef00bc0/10_LC_NBA/REPORT.md) · [Original interim archive](results/interim_v2/README.md)

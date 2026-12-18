@@ -156,4 +156,4 @@ The original 68% overall requirement failed. On request the overall threshold wa
 [nvidia/HelpSteer2](https://huggingface.co/datasets/nvidia/HelpSteer2/tree/990b2711a36180dd19d9c94b8627844866f8982a) attribute labels. No rater IDs are available. Qwen2.5-7B-Instruct with a frozen encoder and new ranking head. Validation used 771 distinct prompts. Overall 67.0954% (1252/1866). G0–G3 in order were 67.6971% (438/647), 66.8317% (405/606), 67.4931% (245/363), 65.6000% (164/250). Gate passed True. [Split and judge hashes](10_LC_NBA/results/stakeholders_v2.json).
 
 <!-- LC_VALUE_RUN -->
-- [10_LC_NBA](10_LC_NBA/REPORT.md) · Judge passed, policy study in progress, test locked · metrics SHA-256 `4a2d297bd67ec1925d1080b990abf7f0b80dcaef3ca19a58d18d1b21f7905082`
+- [10_LC_NBA](10_LC_NBA/REPORT.md) · Seed 17 smoke recorded, development in progress, test locked · metrics SHA-256 `323f6baea597310ce11d6bc57f077120420077235aeeea96eeda7c690bc63d38`
