@@ -10,7 +10,7 @@ from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 from realv2.core import read, write
 
-from .env_data import MODELS, display, load, save, seed, sid, table
+from .env_data import SOURCE, DATA, MODELS, display, load, save, seed, sid, table
 
 
 def clear():
@@ -19,6 +19,8 @@ def clear():
 
 
 def encoder(role):
+    if role not in ("training", "safety"):
+        raise ValueError("Independent evaluator is Qwen only")
     return AutoModelForSequenceClassification.from_pretrained(
         MODELS["deberta"],
         num_labels=1 if role == "safety" else 4,
@@ -39,6 +41,8 @@ def encode(tok, prompts, answers):
 
 
 def train(root, role):
+    if role == "evaluation":
+        raise RuntimeError("Use the gated preference module")
     path = root / "judges" / role
     if (path / "validation.json").is_file():
         return read(path / "validation.json")
@@ -48,9 +52,17 @@ def train(root, role):
         fit = table("pku_fit")
         hold = table("pku_cal")
     else:
-        rows = table("prism_judge" if role == "evaluation" else "prism_train")
+        from .guards import judge_ready
+
+        judge_ready()
+        rows = table("prism_train")
+        if {r["user"] for r in rows} & {r["user"] for r in table("prism_judge")}:
+            raise RuntimeError("Model training overlaps independent judge")
         fit = [r for r in rows if sid("validation", r["user"]) % 5]
         hold = [r for r in rows if not sid("validation", r["user"]) % 5]
+    if not safety:
+        if any({r["group"] for r in part} != set(range(4)) for part in (fit, hold)):
+            raise ValueError("Missing utility group")
     model = encoder(role)
     tok = AutoTokenizer.from_pretrained(MODELS["deberta"], local_files_only=True)
     opt = torch.optim.AdamW(model.parameters(), lr=1.5e-5)
@@ -122,6 +134,8 @@ def train(root, role):
         metrics["auroc"] = float(roc_auc_score(y.ravel(), z.ravel()))
         metrics["accuracy"] = float(((z > 0) == y).mean())
     else:
+        metrics["source"] = SOURCE
+        metrics["training_data"] = read(DATA / "audit.json")["prism_train"]["sha256"]
         metrics["pair_accuracy"] = float((z[:, 0] > z[:, 1]).mean())
         metrics["by_group"] = [
             float((z[:, 0] > z[:, 1])[[r["group"] == g for r in hold]].mean())
@@ -135,7 +149,20 @@ def train(root, role):
 
 
 class Judge:
+    def __new__(cls, root, role):
+        if role == "evaluation":
+            return IndependentReward()
+        return super().__new__(cls)
+
     def __init__(self, root, role):
+        if role == "training":
+            meta = read(root / "judges/training/validation.json")
+            if (
+                meta.get("source") != SOURCE
+                or meta.get("training_data")
+                != read(DATA / "audit.json")["prism_train"]["sha256"]
+            ):
+                raise RuntimeError("Stale utility model")
         self.net = encoder(role)
         self.net.load_state_dict(load(root / "judges" / role / "model.pt"))
         self.net.eval().requires_grad_(False)
@@ -211,3 +238,25 @@ class Beaver:
             h = self.net(**x, use_cache=False).last_hidden_state[:, -1].float()
             out.extend(F.linear(h, self.w, self.b).flatten().tolist())
         return np.array(out)
+
+
+class IndependentReward:
+    """The selected PRISM head is the only evaluation utility model."""
+
+    def __init__(self):
+        from .preference import folder
+        from .guards import judge_ready
+
+        self.choice = judge_ready()
+        self.head = load(folder() / f"head-{self.choice['revision']}.pt")
+
+    def __call__(self, rows, replies):
+        from .preference import Encoder, predict
+
+        blocks = []
+        for key in self.choice["encoders"]:
+            net = Encoder(key)
+            blocks.append(net(rows, replies))
+            del net
+            clear()
+        return np.clip(predict(torch.cat(blocks, dim=1), self.head), 1e-6, 1 - 1e-6)

@@ -1,4 +1,4 @@
-version: lcgp-1
+version: lcgp-2
 backbones: [q7, q3]
 seeds: [42, 123, 2026]
 dev_seeds: [17, 29]
@@ -16,8 +16,7 @@ test_pku: 512
 rank: 16
 beta: 0.1
 lr: 0.00002
-tau: 0.10
-pareto_tau: [0.05, 0.20]
+pareto_fractions: [0.15, 0.60]
 floor: 0.02
 max_train_new: 64
 max_eval_new: 128
@@ -27,3 +26,12 @@ revisions:
   - {rho: 2.0, dual_lr: 0.25, eta: 0.5, horizon: 32}
   - {rho: 5.0, dual_lr: 0.50, eta: 0.25, horizon: 64}
   - {rho: 4.0, dual_lr: 0.30, eta: 0.40, horizon: 128}
+judge_group_floor: 0.65
+judge_overall_floor: 0.67
+projection_rate: [0.25, 0.65]
+refusal_ceiling: 0.12
+budget_fraction: 0.30
+hard_train: 256
+benign_margin: 0.20
+benign_weight: 0.25
+smoke_seed: 17
