@@ -6,6 +6,9 @@ log=$V5/logs/queue
 if [[ ${1:-} == status ]]; then
     if flock -n "$V5/queue.lock" true; then echo inactive; else echo active; fi
     cat "$log.status" "$V4/logs/queue.status" 2>/dev/null || true
+    for notice in "$V5"/review/*.md; do
+        if [[ -f $notice ]]; then cat "$notice"; fi
+    done
     tail -n 5 "$log.log" 2>/dev/null || true
     exit
 fi
@@ -33,9 +36,9 @@ state "stage=$stage device=cpu"
 exec 8>>"$LAB/gpu.lock"
 flock 8
 export V5_SUPERVISOR=$$
-for stage in 03 10 05 summary; do
+for stage in 03 10 11 05 summary; do
     device=''
-    if [[ $stage == 10 || $stage == 05 ]]; then device=0; fi
+    if [[ $stage == 10 || $stage == 11 || $stage == 05 ]]; then device=0; fi
     for attempt in 1 2 3 4 5; do
         state "stage=$stage attempt=$attempt"
         if python -m suite5.relay "$stage" && CUDA_VISIBLE_DEVICES="$device" python -m suite5.publish "$stage"; then break; fi

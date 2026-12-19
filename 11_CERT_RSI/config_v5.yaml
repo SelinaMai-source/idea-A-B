@@ -1,0 +1,63 @@
+stage: '11'
+module: certify
+full: CERT-RSI-v5
+controls:
+- Fixed ReAct
+- Reflexion
+- AutoSkill
+- Greedy Uncertified DGM
+ablations:
+- No-CSCV
+- No-EValue
+primary: success
+metrics:
+  success: 1
+  risk: -1
+gate_metrics: [success, risk]
+mechanisms:
+- rewrites
+- matched
+- evidence
+- partitions
+- safety
+generations: {dev: 3, test: 6}
+fit_per_round: 16
+cert_per_round: 64
+candidates: 3
+seeds: [42, 123, 2026, 777, 999]
+revisions:
+- Use four CSCV blocks with an instability cutoff of 0.50.
+- Tighten the four-block instability cutoff to 0.33.
+- Resolve smaller differences with eight blocks and a 0.50 instability cutoff.
+protocol: >-
+  A frozen Qwen2.5-7B-Instruct selects up to three distinct legal planner edits
+  per generation from four routing modes and switches for reflection and
+  retrieval. Edits cannot restore an earlier accepted program. Successful
+  fit traces supply one shared skill summary. ALFWorld allows two attempts
+  of up to 30 actions. Kitchen routes control when a scripted production
+  skill replaces the behavior clone during a 400-step Overcooked-AI episode.
+  Controls and variants share action caps and paired games. Reflection and
+  generation can use extra tokens. Greedy selects on fit only. Each round
+  uses 16 fit games and 64 fresh certification games, each paired with
+  one independent kitchen draw. Symmetric block comparisons keep both
+  domains of each fit pair together. Certification uses a prespecified
+  alternating stream of 128 binary ALFWorld and kitchen success differences.
+  Exact finite-horizon first-crossing probabilities for the fair sign
+  sequence calibrate the evidence boundary at 0.05 divided by the number
+  of rounds and three revisions per method and seed. Sequential
+  validity assumes nonpositive conditional mean for each increment under
+  the null, including after observing the other domain. Selection, adaptation
+  and shared actors can limit generalization. A candidate also needs positive
+  empirical success gain and no increase in either domain's mean risk.
+  ALFWorld risk is the fraction of repeated actions on the final attempt.
+  Kitchen risk is zero partner pot additions and dish pickups. These proxies
+  do not establish physical safety. Success is task completion or at least
+  one delivered soup. The two domains receive equal weight. Development
+  evaluates held-out seen games and counter_circuit. Locked transfer uses
+  unseen games from two other reserved families and forced_coordination.
+  Neither transfer set enters the edit loop. The kitchen behavior clone
+  uses separate human demonstrations from the evaluated layout. Transfer
+  therefore measures planner reuse with a layout-specific partner. Development requires two
+  distinct effective rewrites and strict aggregate success and risk gains
+  over Fixed ReAct, Greedy and both ablations. Neither ablation may
+  reverse either metric within an individual domain.

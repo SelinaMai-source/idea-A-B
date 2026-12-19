@@ -53,7 +53,7 @@ class Protocol(unittest.TestCase):
 
     def test_data_and_language_contract(self):
         self.assertEqual(os.getenv("CUDA_VISIBLE_DEVICES"), "")
-        self.assertEqual(list(ORDER), ["03", "10", "05"])
+        self.assertEqual(list(ORDER), ["03", "10", "11", "05"])
         files = list((ROOT / "suite5").glob("*.py"))
         files += (
             list(ROOT.glob("*_v5.sh"))
@@ -155,7 +155,7 @@ class Protocol(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "text differs"):
             publish.verify(folder)
         summary, decision = report.aggregate(
-            {"10": data, "05": self.run_stage("05"), "03": self.run_stage("03")}
+            {k: data if k == "10" else self.run_stage(k) for k in ORDER}
         )
         for name in ORDER.values():
             self.assertIn(name + "/REPORT_v5.md", summary)

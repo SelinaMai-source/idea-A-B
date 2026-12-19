@@ -1,4 +1,4 @@
-"""Three fixed experiments sharing the v4 seed engine and independent v5 receipts."""
+"""Four fixed experiments sharing the v4 seed engine and independent v5 receipts."""
 
 import importlib
 import json
@@ -13,7 +13,7 @@ from suite4.core import DEV, Job, authorize, failure, freeze, infer, plain
 from .relay import ORDER, ROOT, STORE, guard, read, sha, write
 
 TEST_SEEDS = [42, 123, 2026, 777, 999]
-MODULES = {"03": "shield", "10": "alignment", "05": "cate"}
+MODULES = {"03": "shield", "10": "alignment", "11": "certify", "05": "cate"}
 
 
 def config(stage):

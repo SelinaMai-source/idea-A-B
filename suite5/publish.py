@@ -135,6 +135,41 @@ def check_tip(entry):
             raise ValueError("remote measurement differs from receipt")
 
 
+def review_notice(stage, entry):
+    """Only issue review links for verified upstream artifacts, once per commit."""
+    if stage not in ("03", "10"):
+        return
+    dest = STORE / "review" / (stage + ".md")
+    d = read(ROOT / ORDER[stage] / "results/metrics_v5.json")
+    target = (
+        "https://github.com/SelinaMai-source/idea-A-B/blob/"
+        + entry["commit"]
+        + "/"
+        + ORDER[stage]
+        + "/REPORT_v5.md"
+    )
+    status = (
+        "Test locked"
+        if d["test_locked"]
+        else (
+            "Locked checks failed"
+            if d["failed"]
+            else "Locked checks passed. Review paired comparisons."
+        )
+    )
+    text = f"""# {stage} · {d["spec"]["full"]}
+
+{status}
+
+[Review the verified report]({target})
+
+Recorded development settings {len(d["dev"])} · Locked seeds {len(d["test"])}
+"""
+    if not dest.exists() or dest.read_text() != text:
+        atomic(dest, text)
+        print("REVIEW READY", stage, status, target, flush=True)
+
+
 def publish(stage):
     guard(stage)
     if stage == "summary":
@@ -168,6 +203,7 @@ def publish(stage):
     if entry:
         verify(folder, local=True)
         check_tip(entry)
+        review_notice(stage, entry)
         print("already published", stage, flush=True)
         return
     d = execute(stage)
@@ -180,7 +216,7 @@ def publish(stage):
         STORE / "runs" / stage / "published.json",
         {"commit": head, "files": {str(f.relative_to(ROOT)): sha(f) for f in files}},
     )
-    receipt(stage, required=True)
+    review_notice(stage, receipt(stage, required=True))
     print("verified and published", stage, head, flush=True)
 
 

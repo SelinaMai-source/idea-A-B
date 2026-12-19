@@ -16,16 +16,20 @@ PRIOR = ROOT.parent / "v4"
 V4 = ROOT.parent / "workdir_v4"
 BASELINE = "407c5f7507af3e9eb5bef15276b62467a929597f"
 REF = "12.12_v5"
-ORDER = {"03": "03_NG_CVaR_SI", "10": "10_LC_NBA", "05": "05_A_DOS"}
+ORDER = {
+    "03": "03_NG_CVaR_SI",
+    "10": "10_LC_NBA",
+    "11": "11_CERT_RSI",
+    "05": "05_A_DOS",
+}
 PREVIOUS = {
     **ORDER,
-    "11": "11_CERT_RSI",
     "12": "12_COEVOL_VERIF",
     "13": "13_META_EXP_RSI",
     "14": "14_REGIME_RSI",
     "15": "15_MICRO_SKILL_RSI",
-    "08": "08_DR_CR",
 }
+SKIP = "08_DR_CR/results/skipped_v4.json"
 SUMMARY = ("SUMMARY_REPORT_v4.md", "ICML2027_MASTER_RANKING.md", "PROVENANCE_v4.md")
 
 
@@ -115,6 +119,32 @@ def prior_head():
             committed(V4, head, rel)
             committed(V4, entry["commit"], rel)
             git("merge-base", "--is-ancestor", entry["commit"], head)
+        # 08 has no metric. The decision must identify precisely the published
+        # study 15 that completed the v4 run. Missing data alone never releases v5.
+        prior15 = read(PRIOR / "runs/15/published.json")
+        if (PRIOR / "runs/08/published.json").exists() or (
+            V4 / "08_DR_CR/results/metrics_v4.json"
+        ).exists():
+            return None
+        if not (V4 / SKIP).is_file():
+            return None
+        record = read(V4 / SKIP)
+        required = {
+            "stage": "08",
+            "version": "v4",
+            "status": "skipped",
+            "after": "15",
+            "after_sha256": prior15["sha256"],
+            "after_commit": prior15["commit"],
+            "next_branch": REF,
+            "next": list(ORDER),
+            "retired": ["12", "13", "14"],
+        }
+        if record.get("test_locked") is not True or any(
+            record.get(k) != v for k, v in required.items()
+        ):
+            return None
+        committed(V4, head, SKIP)
         for rel in SUMMARY:
             committed(V4, head, rel)
         return head if remote("12.12_v4") == head else None
@@ -142,12 +172,12 @@ def wait():
             reason = type(e).__name__ + " while verifying prior artifacts"
         if reason != last:
             print(
-                "waiting for all v4 receipts and successful shutdown",
+                "waiting for 15, verified 08 skip and v4 shutdown",
                 reason,
                 flush=True,
             )
             last = reason
-        time.sleep(60)
+        time.sleep(5)
 
 
 def guard(stage):
@@ -257,7 +287,7 @@ def ready(stage):
         return
     if shutil.disk_usage(STORE).free < 12 * 2**30:
         raise RuntimeError("less than 12 GiB of free storage")
-    if stage in ("10", "05"):
+    if stage in ("10", "11", "05"):
         # Invoked with visibility disabled and only after both locks are acquired.
         values = subprocess.check_output(
             [

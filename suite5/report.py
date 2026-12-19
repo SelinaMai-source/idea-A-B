@@ -10,6 +10,7 @@ from .relay import ORDER
 NOTES = {
     "03": "Recovery and gating are evaluated in simulation. A bound on a conditional mean requires the stated reset assumptions. It cannot guarantee the cost of an individual rollout, or monotonicity in the threshold.",
     "10": "Preference profiles are operational proxies. Orthogonality controls first-order change only in the retained gradient directions. Out-of-sample safety and transfer must be measured independently. An affine rescaling check cannot establish resistance to arbitrary strategic ratings.",
+    "11": "A finite-horizon crossing controls erroneous evidence under the conditional paired null within each registered family. Repeated actions and partner inactivity are risk proxies. Only reserved task families and layouts support the reported transfer contrasts.",
     "05": "Paired simulator interventions estimate effects under the specified partner and recovery policy. Recorded streams alone do not identify unobserved outcomes. The empirical dual diagnostic depends on the learned continuation model.",
 }
 
@@ -112,6 +113,49 @@ def diagnostic_lines(d, rows):
             output += [
                 f"| {r['seed']} | {sum(x['certified'] for x in checks)}/{len(checks)} | {fmt(max(x['upper'] for x in checks))} | {fmt(max(c['metrics']['episode_cost'] for c in cells))} | {sum(c['interpolations'] for c in cells)} |"
             ]
+        output.append("")
+    if stage == "11" and all(
+        "effective_rewrites" in r.get("details", {}) for r in rows
+    ):
+        output += [
+            "## Transfer and editing checks",
+            "",
+            "| Seed | Effective rewrites | Harmful edits rejected | Rejected fit wins without safe held gains | ALFWorld games | Kitchen layout |",
+            "|---:|---:|---:|---:|---:|---|",
+        ]
+        for r in rows:
+            q = r["details"]
+            output += [
+                f"| {r['seed']} | {q['effective_rewrites']} | {q['harmful_rejected']} | {q['rejected_fit_wins']} | {q['paired_transfer_games']} | {q['transfer_layout']} |"
+            ]
+        output += [
+            "",
+            "| Seed | Round | Fit gain | CSCV instability | Peak E | Boundary | First crossing | Accepted |",
+            "|---:|---:|---:|---:|---:|---:|---:|---|",
+        ]
+        for r in rows:
+            for event in r["details"]["history"][full]:
+                if "gate" not in event:
+                    continue
+                gate = event["gate"]
+                output.append(
+                    f"| {r['seed']} | {event['round'] + 1} | {fmt(event['fit_gain'])} | {fmt(event['selection']['instability'])} | {fmt(gate['peak'])} | {fmt(gate['threshold'])} | {gate['first_crossing'] or '—'} | {event['accepted']} |"
+                )
+        output += [
+            "",
+            "Reserved ALFWorld families · "
+            + ", ".join(sorted(rows[0]["details"]["reserved_families"])),
+            "",
+            "| Domain | Method | Mean success | Mean risk |",
+            "|---|---|---:|---:|",
+        ]
+        for domain in ("alfworld", "overcooked"):
+            for name in methods(d["spec"]):
+                values = [r["details"]["transfer"][domain][name] for r in rows]
+                success, risk = [
+                    sum(v[k] for v in values) / len(values) for k in ("success", "risk")
+                ]
+                output.append(f"| {domain} | {name} | {fmt(success)} | {fmt(risk)} |")
         output.append("")
     if stage == "05" and all("paired" in r.get("details", {}) for r in rows):
         output += [
@@ -349,7 +393,7 @@ def aggregate(records):
     decisions = [
         "# ICML 2027 evidence review",
         "",
-        "A positive decision requires all registered checks, a strict primary improvement over every control and ablation, and Holm p ≤ 0.05 both within the study and across the three primary families. The across-study family includes all primary comparisons and assigns p = 1 to unavailable tests. This screen gives no publication guarantee.",
+        "A positive decision requires all registered checks, a strict primary improvement over every control and ablation, and Holm p ≤ 0.05 both within the study and across the four primary families. The across-study family includes all primary comparisons and assigns p = 1 to unavailable tests. This screen gives no publication guarantee.",
         "",
     ]
     family = {}

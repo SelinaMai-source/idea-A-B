@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from suite5 import relay
+from suite5 import core, publish, relay
 
 
 class Relay(unittest.TestCase):
@@ -39,13 +39,33 @@ class Relay(unittest.TestCase):
         self.g("add", ".")
         self.g("commit", "-qm", "fixture")
         self.head = self.g("rev-parse", "HEAD")
+        measured = self.head
+        rel = self.v4 / relay.PREVIOUS["15"] / "results/metrics_v4.json"
+        relay.write(
+            self.v4 / relay.SKIP,
+            {
+                "stage": "08",
+                "version": "v4",
+                "status": "skipped",
+                "test_locked": True,
+                "after": "15",
+                "after_sha256": relay.sha(rel),
+                "after_commit": measured,
+                "next_branch": relay.REF,
+                "next": list(relay.ORDER),
+                "retired": ["12", "13", "14"],
+            },
+        )
+        self.g("add", relay.SKIP)
+        self.g("commit", "-qm", "skip 08")
+        self.head = self.g("rev-parse", "HEAD")
         self.g("worktree", "add", "-q", "-b", relay.REF, str(self.v5))
         self.g("push", "-q", "origin", "12.12_v4")
         for k, name in relay.PREVIOUS.items():
             relay.write(
                 self.prior / "runs" / k / "published.json",
                 {
-                    "commit": self.head,
+                    "commit": measured,
                     "sha256": relay.sha(self.v4 / name / "results/metrics_v4.json"),
                 },
             )
@@ -81,7 +101,20 @@ class Relay(unittest.TestCase):
             self.assertIsNone(relay.prior_head())
         relay.wait()
         self.assertEqual(relay.read(self.store / "release.json")["v4"], self.head)
-        (self.v4 / relay.PREVIOUS["08"] / "results/metrics_v4.json").write_text("{}")
+        skip = self.v4 / relay.SKIP
+        saved = relay.read(skip)
+        for key, value in [
+            ("status", "interrupted"),
+            ("after_commit", "wrong"),
+            ("next", ["03", "10", "05"]),
+            ("test_locked", False),
+        ]:
+            relay.write(skip, {**saved, key: value})
+            self.assertIsNone(relay.prior_head())
+        skip.unlink()
+        self.assertIsNone(relay.prior_head())
+        relay.write(skip, saved)
+        (self.v4 / relay.PREVIOUS["15"] / "results/metrics_v4.json").write_text("{}")
         self.assertIsNone(relay.prior_head())
 
     def test_live_process_guard_requires_release_locks_and_order(self):
@@ -91,7 +124,7 @@ class Relay(unittest.TestCase):
         (self.store.parent / "v2").mkdir()
         # A separate supervisor owns both locks. Neither path points into a live queue.
         script = """
-from suite5 import relay
+from suite5 import core, publish, relay
 from pathlib import Path
 import sys
 base=Path.cwd().parent
@@ -151,8 +184,7 @@ else:
         with self.assertRaises(ValueError):
             relay.receipt("03")
 
-    def test_three_scoped_reports_and_final_aggregate(self):
-        from suite5 import core, publish
+    def test_four_scoped_reports_and_final_aggregate(self):
 
         src = {"temporary": "synthetic"}
         provenance = self.v5 / "PROVENANCE_v5.md"
@@ -213,10 +245,17 @@ else:
             for stage in relay.ORDER:
                 publish.publish(stage)
             self.assertEqual(calls, list(relay.ORDER))
+            self.assertEqual(
+                {f.stem for f in (self.store / "review").glob("*.md")}, {"03", "10"}
+            )
+            for stage in ("03", "10"):
+                body = (self.store / "review" / (stage + ".md")).read_text()
+                self.assertIn(relay.receipt(stage)["commit"], body)
+                self.assertIn("Test locked", body)
             self.assertEqual(relay.remote("12.12_v4"), self.head)
             self.assertEqual(
-                relay.git("rev-list", "--count", self.head + "..HEAD"), "4"
+                relay.git("rev-list", "--count", self.head + "..HEAD"), "5"
             )
             self.assertEqual(
-                (self.v5 / "ICML2027_V5_VERDICT.md").read_text().count("Test locked"), 3
+                (self.v5 / "ICML2027_V5_VERDICT.md").read_text().count("Test locked"), 4
             )
