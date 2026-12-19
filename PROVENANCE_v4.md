@@ -84,3 +84,7 @@ The stage publisher writes metrics, ablations, condition records, a development 
 ## 10_LC_NBA · 630c155fee961f05
 
 [Verified report](10_LC_NBA/REPORT_v4.md) · SHA-256 `95ee0b2860dfe7d41df4f7424b0dd8c39e443a304f398986bed3b23a708ae3fc`.
+
+## 11_CERT_RSI · e784665272d0511d
+
+[Verified report](11_CERT_RSI/REPORT_v4.md) · SHA-256 `0efb7373a5ee3e5d82f5fdb0e2a4047495599377e283812c4fd652ce666c0e33`.
