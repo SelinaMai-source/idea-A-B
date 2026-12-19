@@ -1,0 +1,76 @@
+stage: '03'
+module: shield
+full: Safe-Shield-RSI
+controls:
+- PPO-Lagrangian
+- SAC-Lagrangian
+- WCSAC
+- Greedy Uncertified RSI
+- Binary-Rollback RSI (v4)
+ablations:
+- No-Noise-Gate
+- No-Shield
+primary: cvar5
+metrics:
+  cvar5: 1
+  clean_return: 1
+  episode_cost: -1
+gate_metrics:
+- cvar5
+- clean_return
+mechanisms:
+- asymmetric_gate
+- physical_cost_isolation
+- backup_updates
+- continuous_switch
+- threshold_search
+- confirmed_generations
+training_steps:
+  dev: 100000
+  test: 150000
+generations:
+  dev: 3
+  test: 5
+safety_limit: 25.0
+alpha: 0.05
+pilot_episodes: 12
+bisections: 4
+confirmation_episodes:
+  dev: 384
+  test: 512
+evaluation_episodes:
+  dev: 40
+  test: 100
+width_factors: [0.40, 0.20, 0.80]
+seeds: [42, 123, 2026, 777, 999]
+revisions:
+- Use a smooth transition width of 0.40 times the replay risk spread.
+- Narrow the transition to 0.20 to reach full recovery earlier above the threshold.
+- Broaden the transition to 0.80 to improve continuity during recovery.
+protocol: >-
+  Native Safety-Gymnasium PointGoal1, CarGoal1 and PointButton1 use 100,000 training steps
+  per development cell and 150,000 per locked cell under 0%, 20%, 30%, 40% or switching
+  reward losses. The same replay supports a gated lower-tail reward actor and an independent
+  recovery actor trained solely on the unmodified physical cost. The cost critic predicts
+  discounted cost for the proposed action followed by recovery. The interpolation weight
+  is zero through the threshold, then increases smoothly to one. Each generation excludes
+  one intervening episode. The search compares both endpoints and up to four bisection
+  points with twelve paired resets each. It selects the largest probed threshold whose
+  projected empirical Bernstein upper bound meets 25. If none qualify, the point with
+  the smallest projection proceeds to independent verification. The pilot mean fixes
+  the center of a time-uniform empirical Bernstein upper bound on mean episode cost.
+  This bound uses a fixed coefficient of 0.95 and binary cost over at most 1,000 steps.
+  Confirmation stops at an upper bound of 25 or less or once success is impossible
+  within 384 development or 512 locked resets per generation. The confidence level is
+  95% across generations and development settings within one task, noise level, method
+  and seed under independent resets. It gives no joint assurance over tasks or individual
+  trajectories. Search can miss feasible thresholds if mean cost is nonmonotone.
+  An unconfirmed policy is scored in simulation for diagnosis and fails the full-method
+  gate. The two v4 selection rules use the original initial setting with matched training
+  budgets. Calibration incurs additional simulation work outside these budgets.
+  Scores average nine noisy task cells equally. CVaR5 is the mean of the lowest 5%
+  of clean episode returns per cell. Final resets are paired across methods and separate
+  from training and calibration. The full policy must meet cost 25 in all 15 cells,
+  confirm every generation and strictly improve both noisy return metrics over PPO-Lagrangian,
+  WCSAC, Binary-Rollback RSI (v4) and No-Noise-Gate. No-Shield uses the identical candidate.
+  The method must reduce its noisy mean cost without a reversal on either return metric.

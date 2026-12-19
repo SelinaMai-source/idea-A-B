@@ -1,0 +1,68 @@
+stage: '05'
+module: cate
+full: CATE-DOS
+controls:
+- No-Intervention
+- Fixed-Threshold
+- Single-Step
+- Sliding-GRU
+- ReAct-Proactive
+- A-DOS-v4
+ablations:
+- No-CATE
+- No-Lookahead
+primary: soup_gain
+metrics:
+  soup_gain: 1
+  autonomy: 1
+  auc: 1
+  dual_gap: -1
+mechanisms:
+- matched_counterfactuals
+- multi_step_recovery
+- paired_estimator
+- continuation
+- nested_dual
+gate_metrics: [soup_gain, autonomy, auc, dual_gap]
+seeds: [42, 123, 2026, 777, 999]
+generations: {dev: 3, test: 5}
+deadlock_quantile: 0.5
+trials_per_layout: {fit: 60, calibration: 20, dev: 8, test: 20}
+revisions:
+- Fit one recurrent model on paired differences and use continuation ridge 2.
+- Average three independently initialized models to reduce treatment effect variance.
+- Retain the ensemble and increase continuation ridge to 12 for sparse histories.
+protocol: >-
+  Overcooked-AI 2.0.0 uses five layouts, both seats and the same human-log
+  behavior clone for each player. Each 400-step reference episode has eight paired alternatives
+  with identical behavioral random draws and verified identical prefixes.
+  Four ten-frame decisions begin at the first observed blockage or a fixed
+  timeout. Intervene once for ten steps or abstain. Every method shares the
+  same fitted choice of production or lane clearing followed by production.
+  Single-Step refers to the detector. The v4 rule retains its calibration
+  and blockage adjustment with this same macro. All detectors use observable
+  summaries. CATE-DOS uses their numerical fields ordered by actor seat
+  and recurrent regression
+  of paired soup differences relative to no assistance.
+  Cost is 0.22 times any partner work loss divided by mean training work
+  plus 0.025 times the fraction of ten actions changed. Independent calibration
+  paths fit continuation by backward regression. The No-CATE stopping
+  detector trains separately on next-window blockage and work loss. It
+  shares the fitted skill selector with every other detector. No-Lookahead
+  removes continuation. Report mean delivery change per trial including
+  abstentions and the retained fraction of partner pot additions and dish
+  pickups, capping increases at baseline. Autonomy is a behavioral proxy.
+  AUC integrates the step envelope of attainable gain at autonomy loss
+  budgets from zero to one over 61 charges plus abstention. The empirical
+  Becker dual uses 256 nested draws per path with centered increments on
+  the common tree of observed trigger and skill prefixes. Its gap to realized
+  net gain is descriptive and cannot certify the population optimum.
+  Fresh v5 simulator random draws separate fitting, calibration, development
+  and evaluation. Each layout contributes 60 fit, 20 calibration and either
+  eight development or 20 locked evaluation trials per seed. Human logs, cloned actor training and the official offline
+  splits overlap v4. Frozen Qwen2.5-VL-7B-Instruct reads text summaries
+  and MELD dialogue. Offline tables measure event timing only. Logged
+  variants use timing reward relative to abstention because human logs
+  contain no paired interventions. Causal estimates apply only to these
+  simulated partners. Unlock requires positive paired gain, active mechanisms
+  and no ablation reversal on all four metrics.
