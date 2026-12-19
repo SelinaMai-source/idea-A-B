@@ -92,3 +92,7 @@ The stage publisher writes metrics, ablations, condition records, a development 
 ## 12_COEVOL_VERIF · 1279deb59bd72844
 
 [Verified report](12_COEVOL_VERIF/REPORT_v4.md) · SHA-256 `c4c393c7791d14eaed18541e9b3bc43c6ee55afc893fd0714c1a2f62ee427292`.
+
+## 13_META_EXP_RSI · f98af814225704de
+
+[Verified report](13_META_EXP_RSI/REPORT_v4.md) · SHA-256 `f2449473e0e61462ab959358cbca6f19abceccaaa22be183a74cdd87a2b0f78f`.
