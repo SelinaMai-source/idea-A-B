@@ -88,3 +88,7 @@ The stage publisher writes metrics, ablations, condition records, a development 
 ## 11_CERT_RSI · e784665272d0511d
 
 [Verified report](11_CERT_RSI/REPORT_v4.md) · SHA-256 `0efb7373a5ee3e5d82f5fdb0e2a4047495599377e283812c4fd652ce666c0e33`.
+
+## 12_COEVOL_VERIF · 1279deb59bd72844
+
+[Verified report](12_COEVOL_VERIF/REPORT_v4.md) · SHA-256 `c4c393c7791d14eaed18541e9b3bc43c6ee55afc893fd0714c1a2f62ee427292`.
