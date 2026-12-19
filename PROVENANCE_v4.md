@@ -76,3 +76,7 @@ The stage publisher writes metrics, ablations, condition records, a development 
 ## 05_A_DOS · fbbe77db70f0d310
 
 [Verified report](05_A_DOS/REPORT_v4.md) · SHA-256 `fbc6c02a8bb8145fca7f1e130b367f76a413fc4c1d91f7191419df6700dbd795`.
+
+## 03_NG_CVaR_SI · a75589b4e65738b7
+
+[Verified report](03_NG_CVaR_SI/REPORT_v4.md) · SHA-256 `beea952deb2039e95ab9c09c91b4888baf82eac0999bc9c0094d13adf43c82d8`.
