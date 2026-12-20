@@ -38,6 +38,10 @@ class Retirement(TestCase):
                 publish.publish("08")
                 push.assert_called_once()
                 self.assertEqual(core.read(target)["status"], "skipped")
+                self.assertEqual(core.read(target)["next"], ["03", "11", "05", "10"])
+                self.assertIn(
+                    "03 → 11 → 05 → 10", (root / "PROVENANCE_v4.md").read_text()
+                )
                 self.assertFalse((root / "runs/08").exists())
                 publish.publish("summary")
                 summary.assert_called_once()

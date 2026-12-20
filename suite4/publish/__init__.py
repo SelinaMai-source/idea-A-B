@@ -19,6 +19,7 @@ _reports = module_from_spec(_spec)
 _spec.loader.exec_module(_reports)
 # Local report iteration only. Keep the supervisor's predecessor checks intact.
 _reports.DIRS = {k: v for k, v in DIRS.items() if k != "08"}
+NEXT_STAGES = ("03", "11", "05", "10")
 SKIP = ROOT / DIRS["08"] / "results" / "skipped_v4.json"
 
 
@@ -51,7 +52,7 @@ def skip_record():
         "after_sha256": item["sha256"],
         "retired": ["12", "13", "14"],
         "next_branch": "12.12_v5",
-        "next": ["03", "10", "11", "05"],
+        "next": list(NEXT_STAGES),
     }
 
 
@@ -79,7 +80,7 @@ def publish(stage):
                 + "Studies 12, 13 and 14 are retired with their results preserved. "
                 "[Study 08 was skipped](08_DR_CR/results/skipped_v4.json) by request. "
                 "The earlier v3 pause remains in force. The v4 summary covers eight measured studies. "
-                "After release the v5 queue runs 03, 10, 11 and 05 in that order.\n"
+                "After release the v5 queue runs " + " → ".join(NEXT_STAGES) + ".\n"
             )
         return push(
             [SKIP, p], "chore(v4): record 08 skip after 15 and retire 12 through 14"
