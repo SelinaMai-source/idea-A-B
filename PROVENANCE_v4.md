@@ -104,3 +104,7 @@ The stage publisher writes metrics, ablations, condition records, a development 
 ## 15_MICRO_SKILL_RSI · f3c7b047ebf473de
 
 [Verified report](15_MICRO_SKILL_RSI/REPORT_v4.md) · SHA-256 `f6a72d409a338c7fe8fb99564f3de4f83327531b9e1afc8b4864260582c747c8`.
+
+## Final v4 handoff after 15
+
+Studies 12, 13 and 14 are retired with their results preserved. [Study 08 was skipped](08_DR_CR/results/skipped_v4.json) by request. The earlier v3 pause remains in force. The v4 summary covers eight measured studies. After release the v5 queue runs 03 → 11 → 05 → 10.
