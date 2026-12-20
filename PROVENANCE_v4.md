@@ -100,3 +100,7 @@ The stage publisher writes metrics, ablations, condition records, a development 
 ## 14_REGIME_RSI · 5c18ba8eeaecb3a8
 
 [Verified report](14_REGIME_RSI/REPORT_v4.md) · SHA-256 `bb5dc2496979d43bbc82b62bb596ae9686c984f76b041539bfe97d04881ff490`.
+
+## 15_MICRO_SKILL_RSI · f3c7b047ebf473de
+
+[Verified report](15_MICRO_SKILL_RSI/REPORT_v4.md) · SHA-256 `f6a72d409a338c7fe8fb99564f3de4f83327531b9e1afc8b4864260582c747c8`.
