@@ -53,7 +53,7 @@ class Protocol(unittest.TestCase):
 
     def test_data_and_language_contract(self):
         self.assertEqual(os.getenv("CUDA_VISIBLE_DEVICES"), "")
-        self.assertEqual(list(ORDER), ["03", "10", "11", "05"])
+        self.assertEqual(list(ORDER), ["03", "11", "05", "10"])
         files = list((ROOT / "suite5").glob("*.py"))
         files += (
             list(ROOT.glob("*_v5.sh"))

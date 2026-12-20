@@ -29,21 +29,29 @@ state() {
 }
 stage=waiting_for_v4
 trap 'rc=$?; state "stage=$stage exit=$rc"' EXIT
+plan=$(python -m suite5.relay plan)
+[[ -n $plan ]]
+echo "v5 schedule"
+echo "$plan"
 state "stage=$stage device=cpu"
 python -m suite5.relay wait
-stage=waiting_for_lock
-state "stage=$stage device=cpu"
-exec 8>>"$LAB/gpu.lock"
-flock 8
 export V5_SUPERVISOR=$$
-for stage in 03 10 11 05 summary; do
+while read -r -u 9 stage resource; do
     device=''
-    if [[ $stage == 10 || $stage == 11 || $stage == 05 ]]; then device=0; fi
+    if [[ $resource == gpu ]]; then
+        state "stage=$stage waiting_for_gpu_lock"
+        exec 8>>"$LAB/gpu.lock"
+        flock 8
+        device=0
+    elif [[ $resource != cpu ]]; then
+        exit 1
+    fi
     for attempt in 1 2 3 4 5; do
-        state "stage=$stage attempt=$attempt"
+        state "stage=$stage device=$resource attempt=$attempt"
         if python -m suite5.relay "$stage" && CUDA_VISIBLE_DEVICES="$device" python -m suite5.publish "$stage"; then break; fi
         if ((attempt==5)); then exit 1; fi
         sleep "$((60*attempt))"
     done
-done
+    if [[ $resource == gpu ]]; then exec 8>&-; fi
+done 9<<< "$plan"
 stage=finished

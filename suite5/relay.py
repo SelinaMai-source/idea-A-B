@@ -18,10 +18,11 @@ BASELINE = "407c5f7507af3e9eb5bef15276b62467a929597f"
 REF = "12.12_v5"
 ORDER = {
     "03": "03_NG_CVaR_SI",
-    "10": "10_LC_NBA",
     "11": "11_CERT_RSI",
     "05": "05_A_DOS",
+    "10": "10_LC_NBA",
 }
+GPU_STAGES = frozenset(("11", "05", "10"))
 PREVIOUS = {
     **ORDER,
     "12": "12_COEVOL_VERIF",
@@ -187,7 +188,12 @@ def guard(stage):
     parent = os.getppid()
     if os.environ.get("V5_SUPERVISOR") != str(parent):
         raise RuntimeError("use the v5 supervisor")
-    for num, path in [(7, STORE / "queue.lock"), (8, ROOT.parent / "v2/gpu.lock")]:
+    locks = [(7, STORE / "queue.lock")]
+    if stage in GPU_STAGES:
+        locks.append((8, ROOT.parent / "v2/gpu.lock"))
+    elif os.environ.get("CUDA_VISIBLE_DEVICES") != "":
+        raise RuntimeError("CPU stage requires hidden GPU")
+    for num, path in locks:
         fd = Path("/proc", str(parent), "fd", str(num))
         if (
             not fd.samefile(path)
@@ -287,7 +293,7 @@ def ready(stage):
         return
     if shutil.disk_usage(STORE).free < 12 * 2**30:
         raise RuntimeError("less than 12 GiB of free storage")
-    if stage in ("10", "11", "05"):
+    if stage in GPU_STAGES:
         # Invoked with visibility disabled and only after both locks are acquired.
         values = subprocess.check_output(
             [
@@ -305,7 +311,10 @@ def ready(stage):
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "wait":
+    if sys.argv[1] == "plan":
+        for stage in (*ORDER, "summary"):
+            print(stage, "gpu" if stage in GPU_STAGES else "cpu")
+    elif sys.argv[1] == "wait":
         wait()
     else:
         ready(sys.argv[1])

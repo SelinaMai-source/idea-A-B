@@ -106,7 +106,7 @@ class Relay(unittest.TestCase):
         for key, value in [
             ("status", "interrupted"),
             ("after_commit", "wrong"),
-            ("next", ["03", "10", "05"]),
+            ("next", ["03", "10", "11", "05"]),
             ("test_locked", False),
         ]:
             relay.write(skip, {**saved, key: value})
@@ -135,11 +135,18 @@ relay.STORE=base/'v5'
 relay.BASELINE=sys.argv[1]
 relay.guard("03")
 try:
-    relay.guard("10")
-except FileNotFoundError:
-    pass
+    relay.guard("11")
+except FileNotFoundError as err:
+    assert Path(err.filename).parent.name=="03"
 else:
     raise AssertionError("missing 03 receipt")
+from unittest.mock import patch
+with patch.object(relay,"receipt") as prior:
+    for study, others in [("11",["03"]),("05",["03","11"]),("10",["03","11","05"])]:
+        prior.reset_mock()
+        relay.guard(study)
+        assert [c.args[0] for c in prior.call_args_list]==others
+        assert all(c.kwargs["required"] for c in prior.call_args_list)
 """
         cmd = 'exec 7>>../v5/queue.lock 8>>../v2/gpu.lock; flock 7; flock 8; export V5_SUPERVISOR=$$; "$1" -c "$2" "$3"; exit $?'
         env = dict(
@@ -259,3 +266,41 @@ else:
             self.assertEqual(
                 (self.v5 / "ICML2027_V5_VERDICT.md").read_text().count("Test locked"), 4
             )
+
+    def test_shell_schedule_and_device_lock(self):
+        # Use the checked-in supervisor and real plan with temporary locks and
+        # shell stubs for every worker. No model, network or GPU is needed.
+        root = Path(__file__).resolve().parents[1]
+        (self.store / "logs").mkdir()
+        (self.store.parent / "v2").mkdir()
+        (self.v5 / "run_v5.sh").write_bytes((root / "run_v5.sh").read_bytes())
+        (self.v5 / "env_v5.sh").write_text("""
+export CUDA_VISIBLE_DEVICES="" V5="$PWD/../v5" LAB="$PWD/../v2"
+function python() {
+    if [[ $2 == suite5.relay && $3 == plan ]]; then
+        "$TEST_PYTHON" -m suite5.relay plan
+        return
+    fi
+    local lock=free
+    if ! flock -n "$LAB/gpu.lock" true; then lock=held; fi
+    echo "$2 $3 ${CUDA_VISIBLE_DEVICES:-cpu} $lock" >> "$V5/seen"
+}
+""")
+        env = dict(os.environ, TEST_PYTHON=sys.executable, PYTHONPATH=str(root))
+        subprocess.run(
+            ["bash", "run_v5.sh", "--worker"],
+            cwd=self.v5,
+            check=True,
+            env=env,
+            timeout=15,
+        )
+        expected = ["suite5.relay wait cpu free"]
+        for k in ["03", "11", "05", "10", "summary"]:
+            device, lock = ("cpu", "free") if k in ("03", "summary") else ("0", "held")
+            expected.extend(
+                [f"suite5.relay {k} cpu {lock}", f"suite5.publish {k} {device} {lock}"]
+            )
+        self.assertEqual((self.store / "seen").read_text().splitlines(), expected)
+        self.assertIn(
+            "stage=finished exit=0", (self.store / "logs/queue.status").read_text()
+        )
