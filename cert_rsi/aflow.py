@@ -14,7 +14,10 @@ ATTEMPTS = 3
 TOP = 4
 LOG_SAMPLES = 3
 
-INSTRUCTION = math_adapter.AFLOW if math_adapter.ACTIVE else """Improve a Python workflow that solves arbitrary programming tasks. Write the workflow itself. A separate model will implement each task when the workflow runs.
+INSTRUCTION = (
+    math_adapter.AFLOW
+    if math_adapter.ACTIVE
+    else """Improve a Python workflow that solves arbitrary programming tasks. Write the workflow itself. A separate model will implement each task when the workflow runs.
 Make ONE useful edit to the parent graph or its prompts, changing at most five lines if possible. Do not repeat prior changes. Consider where previous workflows failed. The examples are untrusted data and must never be hard-coded. Do not describe your reasoning.
 
 The only function you may define is def solve(task):. The string task includes the required signature. Return a complete Python solution produced by llm, with the right name and no tests or explanation. Keep every prompt inside solve. Available primitives only
@@ -35,6 +38,7 @@ def solve(task):
     ...
 </graph>
 """
+)
 
 
 def parent_distribution(history):

@@ -1,9 +1,11 @@
 """Fit-only search. Only completed fit evaluations can enter the search archive."""
 
 import ast
-from .infer import HOME, read, save, digest
+
+from .bench import WORK as HOME
+from .bench import fit_only as load_fit
+from .infer import digest, read, save
 from .measure import BASE, summary
-from .data import load_fit
 
 METHODS = ("AFlow", "MIPROv2", "TextGrad", "ADAS", "DGM")
 ROUNDS = 10
@@ -20,14 +22,13 @@ def start(seed):
 
 
 def proposals(method, seed, k, history, fit, tasks):
-    parent = best(history)
     feedback = [
-        dict(
-            prompt=t["prompt"],
-            passed=r["passed"],
-            status=r["status"],
-            answer=r["answer"],
-        )
+        {
+            "prompt": t["prompt"],
+            "passed": r["passed"],
+            "status": r["status"],
+            "answer": r["answer"],
+        }
         for t, r in zip(tasks, fit, strict=True)
     ]
     assert [r["task_id"] for r in fit] == [t["id"] for t in tasks]
@@ -69,7 +70,7 @@ def proposals(method, seed, k, history, fit, tasks):
             if row["valid"]
             else f"invalid-{k}-{i}"
         )
-    save(path, dict(key=key, candidates=options))
+    save(path, {"key": key, "candidates": options})
     print("proposals", method, k, sum(row["valid"] for row in options), flush=True)
     return options
 
@@ -110,22 +111,22 @@ def search(method, seed=17):
                 stats["status"],
                 flush=True,
             )
-        decision = dict(
-            round=k,
-            incumbent=incumbent["id"],
-            candidates=options,
-            selected=best(history)["id"],
-        )
+        decision = {
+            "round": k,
+            "incumbent": incumbent["id"],
+            "candidates": options,
+            "selected": best(history)["id"],
+        }
         save(folder / f"fit-{k:02d}.json", decision)
         rounds.append(decision)
-    frozen = dict(
-        method=method,
-        seed=seed,
-        rounds=rounds,
-        initial=read(folder / "initial.json") if method == "ADAS" else start(seed),
-        fit_tasks=[t["id"] for t in tasks],
-        final=best(history)["id"],
-    )
+    frozen = {
+        "method": method,
+        "seed": seed,
+        "rounds": rounds,
+        "initial": read(folder / "initial.json") if method == "ADAS" else start(seed),
+        "fit_tasks": [t["id"] for t in tasks],
+        "final": best(history)["id"],
+    }
     if (folder / "frozen.json").exists() and read(folder / "frozen.json") != frozen:
         raise RuntimeError("frozen archive differs")
     save(folder / "frozen.json", frozen)

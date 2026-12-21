@@ -1,12 +1,15 @@
 """Independent post-search evaluation. No calls back into any proposal engine."""
 
 from functools import lru_cache
-from .infer import HOME, read, save, digest, ENGINE
-from .measure import BASE, summary
+
+from .bench import RESULTS
+from .bench import WORK as HOME
+from .bench import blocks as split_mbpp
+from .bench import transfer as load_humaneval
 from .execution import evaluate
-from .data import load_humaneval, split_mbpp
-from .search import ROUNDS, SLOTS, METHODS
-from .base_report import RESULTS
+from .infer import ENGINE, digest, read, save
+from .measure import BASE, summary
+from .search import METHODS, ROUNDS, SLOTS
 
 
 class Archive:
@@ -46,7 +49,7 @@ class Archive:
         if previous != a["final"]:
             raise ValueError("unfrozen final")
 
-    @lru_cache(maxsize=256)
+    @lru_cache(maxsize=256)  # noqa: B019 - process is scoped to one benchmark seed
     def fetch(self, ident, part):
         if part == "fit":
             tasks = self.fit
@@ -72,7 +75,7 @@ class Archive:
 def change(before, after):
     df = after["fit"]["passed"] - before["fit"]["passed"]
     do = after["ood"]["passed"] - before["ood"]["passed"]
-    return dict(fit_gain=df, ood_gain=do, regressive=df > 0 and do < 0)
+    return {"fit_gain": df, "ood_gain": do, "regressive": df > 0 and do < 0}
 
 
 def audit(method, seed=17):
@@ -159,25 +162,25 @@ def audit(method, seed=17):
         }
     edits = sum(r["accepted"] for r in rounds)
     bad = sum(r["regressive"] for r in rounds)
-    metrics = dict(
-        method=method,
-        seed=seed,
-        stage=1,
-        engine=ENGINE,
-        archive_sha256=a.fingerprint,
-        initial=start,
-        rounds=rounds,
-        final=rounds[-1]["after"],
-        edits=edits,
-        regressions=bad,
-        regressive_edit_rate=bad / edits if edits else None,
-        regressive_round_rate=bad / ROUNDS,
-        valid_slots=sum(p["valid"] for p in slots),
-        slots=len(slots),
-        expense=expense,
-        total_tokens=sum(x["tokens"] for x in expense.values()),
-        complete=True,
-    )
+    metrics = {
+        "method": method,
+        "seed": seed,
+        "stage": 1,
+        "engine": ENGINE,
+        "archive_sha256": a.fingerprint,
+        "initial": start,
+        "rounds": rounds,
+        "final": rounds[-1]["after"],
+        "edits": edits,
+        "regressions": bad,
+        "regressive_edit_rate": bad / edits if edits else None,
+        "regressive_round_rate": bad / ROUNDS,
+        "valid_slots": sum(p["valid"] for p in slots),
+        "slots": len(slots),
+        "expense": expense,
+        "total_tokens": sum(x["tokens"] for x in expense.values()),
+        "complete": True,
+    }
     if digest(read(a.path / "frozen.json")) != a.fingerprint:
         raise RuntimeError("archive changed")
     folder = RESULTS / f"seed{seed}" / method

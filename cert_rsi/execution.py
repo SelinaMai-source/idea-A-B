@@ -1,13 +1,18 @@
 """Concurrent isolated workflow interpreters and one local batched model."""
 
-import os
-from concurrent.futures import Future, ThreadPoolExecutor
-from queue import Queue, Empty
-from threading import Thread
 import time
+from concurrent.futures import Future, ThreadPoolExecutor
+from queue import Empty, Queue
+from threading import Thread
+
 from . import sandbox
-from .infer import HOME, digest, read, request, save, ENGINE, CODE
-from .measure import CALLS, LIMIT, BASE, extract, score_output
+from .bench import WORK as HOME
+from .infer import ENGINE, digest, read, request, save
+from .measure import BASE, CALLS, LIMIT, extract, score_output
+
+
+class _PromptTooLong(ValueError):
+    """Local workflow failure. No generation took place for this call."""
 
 
 class Broker:
@@ -47,15 +52,24 @@ class Broker:
             try:
                 paths = {p: self.cache / f"{digest(p)}.json" for p in work}
                 new = sorted(p for p in work if not paths[p].exists())
+                rejected = {}
                 if new:
                     outputs = request(new, limit=LIMIT, seed=self.seed)
                     for p, v in zip(new, outputs, strict=True):
-                        save(paths[p], v)
+                        if v.get("workflow_status") == "workflow_error":
+                            rejected[p] = v
+                        else:
+                            save(paths[p], v)
                 for p, wait in work.items():
-                    result = read(paths[p])
+                    # A prefix supplied by an external prefetch may also be a rejection.
+                    result = rejected[p] if p in rejected else read(paths[p])
+                    if result.get("workflow_status") == "workflow_error":
+                        for f in wait:
+                            f.set_exception(_PromptTooLong("prompt too long"))
+                        continue
                     for i, f in enumerate(wait):
                         f.set_result({**result, "cached": p not in new or i > 0})
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001 - propagate the failure to every waiting caller
                 for _, f in queue:
                     if not f.done():
                         f.set_exception(exc)
@@ -72,6 +86,10 @@ def _run(broker, program, task):
             raise ValueError("invalid request")
         try:
             out = broker.llm(args[0])
+        except _PromptTooLong:
+            # The sandbox terminates this workflow on callback failure. Keep
+            # the costs of earlier successful calls, even on the failed task.
+            raise
         except Exception as e:
             errors.append(str(e))
             raise
@@ -131,4 +149,11 @@ def evaluate(program, tasks, seed):
 def fitted(program, tasks, seed):
     if program["id"] == BASE["id"]:
         return read(HOME / "runs" / str(seed) / "Base/fit.json")
+    from .bench import ACTIVE
+
+    if ACTIVE:
+        scored = read(HOME / "runs" / str(seed) / "fit-scoring.json")
+        if tasks != [{k: t[k] for k in ("id", "prompt")} for t in scored]:
+            raise ValueError("wrong MATH fit shard")
+        tasks = scored
     return evaluate(program, tasks, seed)

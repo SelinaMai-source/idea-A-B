@@ -75,4 +75,8 @@ OPTIMIZER_CONSTRAINT = (
     r"Require an exact final result in one LaTeX \boxed{...}. "
     "Omit examples, code, answers and problem-specific details."
 )
-PROPOSAL = "\nPropose one reusable instruction. " + OPTIMIZER_CONSTRAINT + " Output only the instruction."
+PROPOSAL = (
+    "\nPropose one reusable instruction. "
+    + OPTIMIZER_CONSTRAINT
+    + " Output only the instruction."
+)

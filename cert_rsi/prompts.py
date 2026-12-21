@@ -135,19 +135,25 @@ def _textgrad(best, feedback, seed, count):
             instruction,
             role_description=(
                 "general competition math instruction"
-                if math_adapter.ACTIVE else "general Python code generation instruction"
+                if math_adapter.ACTIVE
+                else "general Python code generation instruction"
             ),
             requires_grad=True,
         )
         query = tg.Variable(
-            inputs, role_description="math problems" if math_adapter.ACTIVE else "programming tasks", requires_grad=False
+            inputs,
+            role_description="math problems"
+            if math_adapter.ACTIVE
+            else "programming tasks",
+            requires_grad=False,
         )
         forward = _Replay((instruction, inputs), outputs)
         response = LLMCall(engine=forward, system_prompt=parameter)(
             query,
             response_role_description=(
                 "batch of proposed math solutions with observed fit outcomes, aiming to maximize task pass rate"
-                if math_adapter.ACTIVE else "batch of generated Python answers with observed fit outcomes, aiming to maximize task pass rate"
+                if math_adapter.ACTIVE
+                else "batch of generated Python answers with observed fit outcomes, aiming to maximize task pass rate"
             ),
         )
         arguments = {
@@ -177,8 +183,9 @@ def _textgrad(best, feedback, seed, count):
             parameters=[parameter],
             engine=engine,
             constraints=[
-                math_adapter.OPTIMIZER_CONSTRAINT if math_adapter.ACTIVE else
-                "Write a reusable instruction under 100 words. Require one complete Python implementation matching the supplied signature in a python code block. Do not include example answers, test cases, or specific task names."
+                math_adapter.OPTIMIZER_CONSTRAINT
+                if math_adapter.ACTIVE
+                else "Write a reusable instruction under 100 words. Require one complete Python implementation matching the supplied signature in a python code block. Do not include example answers, test cases, or specific task names."
             ],
         )
         pair = (optimizer.optimizer_system_prompt, optimizer._update_prompt(parameter))
@@ -246,9 +253,13 @@ class _Adapter:
             signature.instructions
             + "\n"
             + context
-            + (math_adapter.PROPOSAL if math_adapter.ACTIVE else "\nPropose one reusable Python solver instruction under 100 words. "
-            "Require one complete implementation in a python code block matching the given signature. "
-            "Output only the instruction, without task-specific names, code, answers or tests.")
+            + (
+                math_adapter.PROPOSAL
+                if math_adapter.ACTIVE
+                else "\nPropose one reusable Python solver instruction under 100 words. "
+                "Require one complete implementation in a python code block matching the given signature. "
+                "Output only the instruction, without task-specific names, code, answers or tests."
+            )
         )
         if self.replies is None:
             self.prompts.append(prompt)
