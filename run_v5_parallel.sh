@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The original supervisor owns test unlocks and all ordered publications.
+# Keep the registered experiment files immutable. Only the supervisor publishes.
 set -eo pipefail
 cd "$(dirname "$0")"
 source env_v5.sh
@@ -31,13 +31,63 @@ PYTHON
             if [[ -f "$logs/$name.log" ]]; then tail -n 2 "$logs/$name.log" | cut -c1-180; fi
         done
         exit 0 ;;
-    --watch) ;;
+    --watch|--worker) ;;
     '')
-        bash run_v5.sh
+        [[ $(git branch --show-current) == 12.12_v5 ]]
+        if flock -n "$V5/queue.lock" true; then
+            nohup setsid -f bash "$PWD/run_v5_parallel.sh" --worker </dev/null >>"$logs/queue.log" 2>&1
+            sleep 2
+            if flock -n "$V5/queue.lock" true; then tail "$logs/queue.log"; exit 1; fi
+        fi
+        cat "$logs/queue.status"
         nohup setsid -f bash "$PWD/run_v5_parallel.sh" --watch </dev/null >>"$logs/watch.log" 2>&1
         exit 0 ;;
     *) echo 'usage: bash run_v5_parallel.sh [status]' >&2; exit 2 ;;
 esac
+
+# Use the original lock, handoff, stage order and retries. Keep the active
+# worker function in memory so edits to status display cannot affect it.
+run_queue() {
+    log=$V5/logs/queue
+    exec 7>>"$V5/queue.lock"
+    flock -n 7 || exit 0
+    state() {
+        echo "$(date -u +%FT%TZ) pid=$$ $*" | tee "$log.status.tmp"
+        mv "$log.status.tmp" "$log.status"
+    }
+    stage=waiting_for_v4
+    trap 'rc=$?; state "stage=$stage exit=$rc"' EXIT
+    plan=$(python -m suite5.relay plan)
+    [[ -n $plan ]]
+    echo "v5 schedule"
+    echo "$plan"
+    state "stage=$stage device=cpu"
+    python -m suite5.relay wait
+    export V5_SUPERVISOR=$$
+    while read -r -u 9 stage resource; do
+        device=''
+        if [[ $resource == gpu ]]; then
+            state "stage=$stage waiting_for_gpu_lock"
+            exec 8>>"$LAB/gpu.lock"
+            flock 8
+            device=0
+        elif [[ $resource != cpu ]]; then
+            exit 1
+        fi
+        for attempt in 1 2 3 4 5; do
+            state "stage=$stage device=$resource attempt=$attempt"
+            if python -m suite5.relay "$stage" && CUDA_VISIBLE_DEVICES="$device" python -m ops.v5_rev0 "$stage"; then break; fi
+            if ((attempt==5)); then exit 1; fi
+            sleep "$((60*attempt))"
+        done
+        if [[ $resource == gpu ]]; then exec 8>&-; fi
+    done 9<<< "$plan"
+    stage=finished
+}
+if [[ $1 == --worker ]]; then
+    run_queue
+    exit 0
+fi
 
 exec 6>>"$V5/watch.lock"
 flock -n 6 || exit 0

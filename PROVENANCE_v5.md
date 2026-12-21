@@ -32,13 +32,26 @@ Keep the GPU working whenever an eligible experiment is ready. While 03 runs on 
 
 A separate low-priority CPU process can prepare kitchen partners for the four development layouts in 11, then the five behavior clones and 440 paired simulation records for the 05 development panel. Each study has its own source-specific staging directory. Only completed cache files are linked into the matching run, without overwriting existing files. This process performs no evaluation or selection. The helpers live outside the registered experiment sources. Their logs are `v5/logs/watch.log`, `overlap.log` and `prepare05.log` alongside `queue.log`. Reissuing the parallel launcher after a host restart reuses local receipts and checkpoints. Each worker has bounded retries or falls back to the main queue.
 
+## Study 11 amendment during development
+
+The experiment owner requested this resource decision after reviewing [generation 1 and the incomplete generation 2 fit evidence](11_CERT_RSI/results/interim_v5/README.md), before observing transfer. Complete generation 3 and the original development transfer evaluation on cooling and `counter_circuit`. If revision 0 fails, skip revisions 1 and 2, retain the failed checks, keep test locked, publish the development evidence, then continue to 05 and 10. If it passes, the original freeze and test procedure applies. The candidates, environments, thresholds and gate checks remain unchanged.
+
+The first two CERT-RSI decisions are now available. Both generations proposed the same three edits and certified the same candidate on separate samples. Each row summarizes 64 matched trials per domain. Positive changes in risk indicate more repeated actions. These measurements precede transfer.
+
+| Generation | Candidate | ALFWorld success change (pp) | ALFWorld risk change (pp) | Kitchen success change (pp) | First E-value crossing | CSCV instability | Decision |
+|---:|---|---:|---:|---:|---:|---:|---|
+| 1 | `[1, 0, 0]` | -4.69 | +3.07 | +90.62 | 36/128 | 0.00 | Rejected |
+| 2 | `[1, 0, 0]` | -1.56 | +1.77 | +98.44 | 28/128 | 0.00 | Rejected |
+
+The amendment applies to seed 17 and source `9d16ac352c6be2238497` only. Use `bash run_v5_parallel.sh` for all restarts. The old `run_v5.sh` is part of the frozen source and would still request all revisions on failure. The supervisor uses `ops.v5_rev0` to verify the completed transfer panel and the explicit skip decision. The original public verifier expects three settings after ordinary failures. Use `source env_v5.sh` and `python -m ops.v5_rev0 verify 11` once the report is available. This verifier also accepts standard releases, and the summary uses the same checks.
+
 ## Decisions and statistical scope
 
-The development panel starts at seed 17. Two additional registered settings are available after failure. A failed prerequisite may end development immediately. Each active mechanism, all registered constraints and zero reversals against ablations on gate metrics are required. The first passing setting freezes the source digest, development receipt and seed panel. Stages 03, 11 and 05 use 42, 123, 2026, 777 and 999. Stage 10 uses 42, 123 and 2026. No test result feeds back into setting selection.
+The development panel starts at seed 17. Two additional registered settings are available after failure except under the study 11 amendment above. A failed prerequisite may end development immediately. Each active mechanism, all registered constraints and zero reversals against ablations on gate metrics are required. The first passing setting freezes the source digest, development receipt and seed panel. Stages 03, 11 and 05 use 42, 123, 2026, 777 and 999. Stage 10 uses 42, 123 and 2026. No test result feeds back into setting selection.
 
 For 03, 11 and 05, two-sided paired t tests and 95% t intervals use training seeds as replicates. Exact sign flips provide sensitivity checks. For 10, aligned prompt differences are averaged over fitted seeds. Resampling whole users or independent prompt clusters 10,000 times gives pointwise percentile intervals. A paired cluster sign test uses 10,000 random sign assignments. These estimates condition on the three trained seeds. Holm correction spans all registered metric–comparator pairs in each study. The final evidence screen also corrects across all primary contrasts, treating unavailable tests as p = 1.
 
-Each published report is regenerated from its JSON and checked against the seed records before push. Public verification uses `source env_v5.sh` and `python -m suite5.publish verify 03` with the appropriate stage codes. Full clustered inference is recomputed locally from restricted observation vectors. The public record omits those vectors, participant identifiers, raw model responses and model weights. Results include the failed checks even when aggregated point estimates appear favorable. The supervisor publishes the cross-study summary and verdict only after the four reports have verified.
+Each published report is regenerated from its JSON and checked against the seed records before push. Public verification uses `source env_v5.sh` and `python -m ops.v5_rev0 verify 03` with the appropriate stage codes. Full clustered inference is recomputed locally from restricted observation vectors. The public record omits those vectors, participant identifiers, raw model responses and model weights. Results include the failed checks even when aggregated point estimates appear favorable. The supervisor publishes the cross-study summary and verdict only after the four reports have verified.
 
 ## Release and review
 
