@@ -96,6 +96,26 @@ class OfficialData(unittest.TestCase):
                 sum(isinstance(n, ast.Assert) for n in data._parse(r["tests"]).body), 3
             )
 
+    def test_isolated_fit_shards(self):
+        for seed in data.FIT_SEEDS:
+            expected = data.split_mbpp(seed, 10)[0][0]
+            scope = data._fit_path(seed)
+            with patch.object(
+                data, "_records", side_effect=AssertionError("read private task files")
+            ):
+                self.assertEqual(data.load_fit(seed), expected)
+            with (
+                tempfile.TemporaryDirectory() as tmp,
+                patch.object(data, "DATA", Path(tmp)),
+            ):
+                target = data._fit_path(seed)
+                target.parent.mkdir(parents=True)
+                target.write_bytes(scope.read_bytes() + b" ")
+                with self.assertRaisesRegex(ValueError, "digest"):
+                    data.load_fit(seed)
+        with self.assertRaises(ValueError):
+            data.load_fit(-1)
+
     def test_fixed_fit_fresh_blocks_and_prefix(self):
         seed = 17
         plan = data.split_mbpp(seed, 10)

@@ -207,10 +207,51 @@ def split_mbpp(seed: int, rounds: int):
     ]
 
 
+FIT_HASHES = {
+    17: "c49c2f9f61a02ed0b43bbb747f1ff7b4f85da3cb21576abba72394d53ab1634d",
+    42: "415352aa1deaab3cd0f1ba267976b7642211fbd1934758d046c65e12a556be3f",
+    123: "e40039cb863a496abcc8c4d904b02a85d709773a5934302dfa9eff7839d7d6a2",
+    2026: "2000a6b9ab50cafd78a42c9bf522fa56bf6f7220bc95d22931abe40272ec200a",
+}
+FIT_SEEDS = tuple(FIT_HASHES)
+
+
+def _fit_payload(seed, train):
+    pool = train.copy()
+    random.Random(seed).shuffle(pool)
+    rows = pool[:FIT]
+    return json.dumps(
+        {"seed": seed, "source_sha256": SOURCES[MBPP]["sha256"], "rows": rows},
+        sort_keys=True,
+        ensure_ascii=False,
+        separators=(",", ":"),
+    ).encode()
+
+
+def _fit_path(seed):
+    return DATA / "fit" / f"{seed}.json"
+
+
+def load_fit(seed: int):
+    """Read one authenticated fit shard. No other task files are opened."""
+    if seed not in FIT_SEEDS:
+        raise ValueError("unknown fit seed")
+    payload = _fit_path(seed).read_bytes()
+    if hashlib.sha256(payload).hexdigest() != FIT_HASHES[seed]:
+        raise ValueError("unexpected fit shard digest")
+    return json.loads(payload)["rows"]
+
+
 def main():
     cache()
     train, extra = _pool()
+    for seed in FIT_SEEDS:
+        payload = _fit_payload(seed, train)
+        if hashlib.sha256(payload).hexdigest() != FIT_HASHES[seed]:
+            raise ValueError("fit preprocessing changed")
+        _atomic(_fit_path(seed), payload)
     manifest = {
+        "fit_shards": FIT_HASHES,
         "sources": SOURCES,
         "mbpp_split_source": "https://github.com/google-research/google-research/blob/master/mbpp/README.md",
         "mbpp_raw_counts": {k: len(v) for k, v in RANGES.items()},
