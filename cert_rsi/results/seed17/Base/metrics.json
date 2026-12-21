@@ -1,0 +1,7882 @@
+{
+  "protocol": "seed17-code-v1",
+  "seed": 17,
+  "stage": "1",
+  "method": "Base",
+  "frozen": {
+    "engine": "Qwen2.5-7B-Instruct-bf16-sdpa-greedy-v1",
+    "system": "You are a helpful assistant.",
+    "instruction": "Solve the following Python programming task. Return only a complete Python implementation, including necessary imports, in one python code block. Use the specified function name and signature. Do not include tests, input or print statements.",
+    "limit": 384,
+    "decoding": "greedy",
+    "program": "Base"
+  },
+  "inputs": {
+    "cert_per_round": 64,
+    "challenge_tests": false,
+    "deduplicated_search_pool": 951,
+    "deduplicated_train": 371,
+    "deduplication": [
+      "alphanumeric task text",
+      "solution AST",
+      "test AST"
+    ],
+    "excluded_few_shot": [
+      1,
+      10
+    ],
+    "fit": 24,
+    "human_eval": 164,
+    "mbpp_raw_counts": {
+      "all": 964,
+      "test": 500,
+      "train": 374,
+      "validation": 90
+    },
+    "mbpp_split_source": "https://github.com/google-research/google-research/blob/master/mbpp/README.md",
+    "rounds": 10,
+    "sources": {
+      "HumanEval.jsonl.gz": {
+        "sha256": "b796127e635a67f93fb35c04f4cb03cf06f38c8072ee7cee8833d7bee06979ef",
+        "url": "https://raw.githubusercontent.com/openai/human-eval/master/data/HumanEval.jsonl.gz"
+      },
+      "mbpp.jsonl": {
+        "sha256": "ccf64ceae9c5403bf50a044cb6d505bfd2a2963ee58338ba268fd65beab92a9f",
+        "url": "https://raw.githubusercontent.com/google-research/google-research/master/mbpp/mbpp.jsonl"
+      }
+    }
+  },
+  "reference_checks": {
+    "HumanEval": {
+      "failed": {},
+      "passed": 164
+    },
+    "MBPP": {
+      "failed": {},
+      "passed": 664
+    }
+  },
+  "metrics": {
+    "fit": {
+      "n": 24,
+      "passed": 13,
+      "pass_at_1": 0.5416666666666666,
+      "status": {
+        "pass": 13,
+        "fail": 11
+      },
+      "avg_tokens": 148.41666666666666,
+      "avg_seconds": 0.26034871911785257,
+      "totals": {
+        "tokens": 3562,
+        "input_tokens": 2168,
+        "output_tokens": 1394,
+        "seconds": 6.248369258828461,
+        "eval_seconds": 2.4496995955705643,
+        "calls": 24
+      },
+      "timeout_rate": 0.0,
+      "format_rate": 0.0,
+      "truncation_rate": 0.0,
+      "risk": 0.0
+    },
+    "cert-0": {
+      "n": 64,
+      "passed": 34,
+      "pass_at_1": 0.53125,
+      "status": {
+        "fail": 30,
+        "pass": 34
+      },
+      "avg_tokens": 160.859375,
+      "avg_seconds": 0.2926455469969369,
+      "totals": {
+        "tokens": 10295,
+        "input_tokens": 5872,
+        "output_tokens": 4423,
+        "seconds": 18.72931500780396,
+        "eval_seconds": 5.487837346503511,
+        "calls": 64
+      },
+      "timeout_rate": 0.0,
+      "format_rate": 0.0,
+      "truncation_rate": 0.0,
+      "risk": 0.0
+    },
+    "cert-1": {
+      "n": 64,
+      "passed": 32,
+      "pass_at_1": 0.5,
+      "status": {
+        "fail": 32,
+        "pass": 32
+      },
+      "avg_tokens": 164.828125,
+      "avg_seconds": 0.20495417742131394,
+      "totals": {
+        "tokens": 10549,
+        "input_tokens": 5859,
+        "output_tokens": 4690,
+        "seconds": 13.117067354964092,
+        "eval_seconds": 5.052479266887531,
+        "calls": 64
+      },
+      "timeout_rate": 0.0,
+      "format_rate": 0.0,
+      "truncation_rate": 0.0,
+      "risk": 0.0
+    },
+    "cert-2": {
+      "n": 64,
+      "passed": 33,
+      "pass_at_1": 0.515625,
+      "status": {
+        "pass": 33,
+        "fail": 31
+      },
+      "avg_tokens": 146.5,
+      "avg_seconds": 0.1323571751236159,
+      "totals": {
+        "tokens": 9376,
+        "input_tokens": 5817,
+        "output_tokens": 3559,
+        "seconds": 8.470859207911417,
+        "eval_seconds": 4.945803317241371,
+        "calls": 64
+      },
+      "timeout_rate": 0.0,
+      "format_rate": 0.0,
+      "truncation_rate": 0.0,
+      "risk": 0.0
+    },
+    "cert-3": {
+      "n": 64,
+      "passed": 30,
+      "pass_at_1": 0.46875,
+      "status": {
+        "pass": 30,
+        "fail": 33,
+        "format": 1
+      },
+      "avg_tokens": 169.765625,
+      "avg_seconds": 0.22943310784103232,
+      "totals": {
+        "tokens": 10865,
+        "input_tokens": 5876,
+        "output_tokens": 4989,
+        "seconds": 14.683718901826069,
+        "eval_seconds": 6.36115320189856,
+        "calls": 64
+      },
+      "timeout_rate": 0.0,
+      "format_rate": 0.015625,
+      "truncation_rate": 0.0,
+      "risk": 0.015625
+    },
+    "cert-4": {
+      "n": 64,
+      "passed": 31,
+      "pass_at_1": 0.484375,
+      "status": {
+        "fail": 33,
+        "pass": 31
+      },
+      "avg_tokens": 148.203125,
+      "avg_seconds": 0.19777263593641692,
+      "totals": {
+        "tokens": 9485,
+        "input_tokens": 5866,
+        "output_tokens": 3619,
+        "seconds": 12.657448699930683,
+        "eval_seconds": 5.869115974521264,
+        "calls": 64
+      },
+      "timeout_rate": 0.0,
+      "format_rate": 0.0,
+      "truncation_rate": 0.0,
+      "risk": 0.0
+    },
+    "cert-5": {
+      "n": 64,
+      "passed": 35,
+      "pass_at_1": 0.546875,
+      "status": {
+        "pass": 35,
+        "fail": 28,
+        "format": 1
+      },
+      "avg_tokens": 156.796875,
+      "avg_seconds": 0.21172871263843263,
+      "totals": {
+        "tokens": 10035,
+        "input_tokens": 5887,
+        "output_tokens": 4148,
+        "seconds": 13.550637608859688,
+        "eval_seconds": 6.210273772012442,
+        "calls": 64
+      },
+      "timeout_rate": 0.0,
+      "format_rate": 0.015625,
+      "truncation_rate": 0.0,
+      "risk": 0.015625
+    },
+    "cert-6": {
+      "n": 64,
+      "passed": 32,
+      "pass_at_1": 0.5,
+      "status": {
+        "pass": 32,
+        "fail": 32
+      },
+      "avg_tokens": 154.734375,
+      "avg_seconds": 0.16218331374693662,
+      "totals": {
+        "tokens": 9903,
+        "input_tokens": 5866,
+        "output_tokens": 4037,
+        "seconds": 10.379732079803944,
+        "eval_seconds": 5.726892614969984,
+        "calls": 64
+      },
+      "timeout_rate": 0.0,
+      "format_rate": 0.0,
+      "truncation_rate": 0.0,
+      "risk": 0.0
+    },
+    "cert-7": {
+      "n": 64,
+      "passed": 37,
+      "pass_at_1": 0.578125,
+      "status": {
+        "pass": 37,
+        "fail": 26,
+        "format": 1
+      },
+      "avg_tokens": 148.265625,
+      "avg_seconds": 0.20318159592352458,
+      "totals": {
+        "tokens": 9489,
+        "input_tokens": 5866,
+        "output_tokens": 3623,
+        "seconds": 13.003622139105573,
+        "eval_seconds": 5.909591967705637,
+        "calls": 64
+      },
+      "timeout_rate": 0.0,
+      "format_rate": 0.015625,
+      "truncation_rate": 0.0,
+      "risk": 0.015625
+    },
+    "cert-8": {
+      "n": 64,
+      "passed": 34,
+      "pass_at_1": 0.53125,
+      "status": {
+        "pass": 34,
+        "fail": 30
+      },
+      "avg_tokens": 160.078125,
+      "avg_seconds": 0.2444900981063256,
+      "totals": {
+        "tokens": 10245,
+        "input_tokens": 5904,
+        "output_tokens": 4341,
+        "seconds": 15.647366278804839,
+        "eval_seconds": 5.992852222872898,
+        "calls": 64
+      },
+      "timeout_rate": 0.0,
+      "format_rate": 0.0,
+      "truncation_rate": 0.0,
+      "risk": 0.0
+    },
+    "cert-9": {
+      "n": 64,
+      "passed": 38,
+      "pass_at_1": 0.59375,
+      "status": {
+        "pass": 38,
+        "fail": 25,
+        "timeout": 1
+      },
+      "avg_tokens": 147.140625,
+      "avg_seconds": 0.16767174429696752,
+      "totals": {
+        "tokens": 9417,
+        "input_tokens": 5841,
+        "output_tokens": 3576,
+        "seconds": 10.730991635005921,
+        "eval_seconds": 8.74185784207657,
+        "calls": 64
+      },
+      "timeout_rate": 0.015625,
+      "format_rate": 0.0,
+      "truncation_rate": 0.0,
+      "risk": 0.015625
+    },
+    "ood": {
+      "n": 164,
+      "passed": 130,
+      "pass_at_1": 0.7926829268292683,
+      "status": {
+        "pass": 130,
+        "fail": 28,
+        "format": 3,
+        "restricted": 3
+      },
+      "avg_tokens": 351.7073170731707,
+      "avg_seconds": 0.4021806791822267,
+      "totals": {
+        "tokens": 57680,
+        "input_tokens": 32017,
+        "output_tokens": 25663,
+        "seconds": 65.95763138588518,
+        "eval_seconds": 14.982057685265318,
+        "calls": 164
+      },
+      "timeout_rate": 0.0,
+      "format_rate": 0.036585365853658534,
+      "truncation_rate": 0.018292682926829267,
+      "risk": 0.036585365853658534
+    }
+  },
+  "cert_pooled": {
+    "n": 640,
+    "passed": 336,
+    "pass_at_1": 0.525,
+    "status": {
+      "fail": 300,
+      "pass": 336,
+      "format": 3,
+      "timeout": 1
+    },
+    "avg_tokens": 155.7171875,
+    "avg_seconds": 0.2046418108031503,
+    "totals": {
+      "tokens": 99659,
+      "input_tokens": 58654,
+      "output_tokens": 41005,
+      "seconds": 130.9707589140162,
+      "eval_seconds": 60.29785752668977,
+      "calls": 640
+    },
+    "timeout_rate": 0.0015625,
+    "format_rate": 0.0046875,
+    "truncation_rate": 0.0,
+    "risk": 0.00625
+  },
+  "overall_cost": {
+    "tokens": 160901,
+    "input_tokens": 92839,
+    "output_tokens": 68062,
+    "seconds": 203.17675955872983,
+    "eval_seconds": 77.72961480752565,
+    "calls": 828
+  },
+  "regressive_edit_rate": null,
+  "edits": 0,
+  "task_order": {
+    "fit": [
+      "MBPP/635",
+      "MBPP/922",
+      "MBPP/693",
+      "MBPP/969",
+      "MBPP/877",
+      "MBPP/686",
+      "MBPP/726",
+      "MBPP/684",
+      "MBPP/765",
+      "MBPP/902",
+      "MBPP/882",
+      "MBPP/818",
+      "MBPP/774",
+      "MBPP/698",
+      "MBPP/634",
+      "MBPP/651",
+      "MBPP/612",
+      "MBPP/753",
+      "MBPP/781",
+      "MBPP/932",
+      "MBPP/943",
+      "MBPP/623",
+      "MBPP/921",
+      "MBPP/755"
+    ],
+    "cert-0": [
+      "MBPP/899",
+      "MBPP/903",
+      "MBPP/305",
+      "MBPP/596",
+      "MBPP/436",
+      "MBPP/68",
+      "MBPP/291",
+      "MBPP/35",
+      "MBPP/138",
+      "MBPP/293",
+      "MBPP/657",
+      "MBPP/265",
+      "MBPP/205",
+      "MBPP/267",
+      "MBPP/461",
+      "MBPP/760",
+      "MBPP/516",
+      "MBPP/155",
+      "MBPP/940",
+      "MBPP/492",
+      "MBPP/893",
+      "MBPP/965",
+      "MBPP/821",
+      "MBPP/547",
+      "MBPP/887",
+      "MBPP/756",
+      "MBPP/654",
+      "MBPP/876",
+      "MBPP/140",
+      "MBPP/837",
+      "MBPP/875",
+      "MBPP/927",
+      "MBPP/642",
+      "MBPP/625",
+      "MBPP/748",
+      "MBPP/159",
+      "MBPP/401",
+      "MBPP/236",
+      "MBPP/79",
+      "MBPP/645",
+      "MBPP/782",
+      "MBPP/127",
+      "MBPP/21",
+      "MBPP/314",
+      "MBPP/255",
+      "MBPP/131",
+      "MBPP/18",
+      "MBPP/828",
+      "MBPP/135",
+      "MBPP/796",
+      "MBPP/231",
+      "MBPP/150",
+      "MBPP/220",
+      "MBPP/180",
+      "MBPP/169",
+      "MBPP/514",
+      "MBPP/424",
+      "MBPP/418",
+      "MBPP/189",
+      "MBPP/143",
+      "MBPP/550",
+      "MBPP/353",
+      "MBPP/414",
+      "MBPP/296"
+    ],
+    "cert-1": [
+      "MBPP/497",
+      "MBPP/126",
+      "MBPP/426",
+      "MBPP/132",
+      "MBPP/890",
+      "MBPP/257",
+      "MBPP/734",
+      "MBPP/851",
+      "MBPP/669",
+      "MBPP/970",
+      "MBPP/373",
+      "MBPP/951",
+      "MBPP/719",
+      "MBPP/491",
+      "MBPP/173",
+      "MBPP/85",
+      "MBPP/531",
+      "MBPP/561",
+      "MBPP/522",
+      "MBPP/284",
+      "MBPP/923",
+      "MBPP/344",
+      "MBPP/371",
+      "MBPP/703",
+      "MBPP/225",
+      "MBPP/521",
+      "MBPP/958",
+      "MBPP/87",
+      "MBPP/309",
+      "MBPP/809",
+      "MBPP/731",
+      "MBPP/914",
+      "MBPP/835",
+      "MBPP/92",
+      "MBPP/24",
+      "MBPP/926",
+      "MBPP/196",
+      "MBPP/188",
+      "MBPP/481",
+      "MBPP/936",
+      "MBPP/820",
+      "MBPP/194",
+      "MBPP/894",
+      "MBPP/420",
+      "MBPP/947",
+      "MBPP/895",
+      "MBPP/233",
+      "MBPP/370",
+      "MBPP/118",
+      "MBPP/160",
+      "MBPP/603",
+      "MBPP/904",
+      "MBPP/764",
+      "MBPP/464",
+      "MBPP/348",
+      "MBPP/121",
+      "MBPP/582",
+      "MBPP/115",
+      "MBPP/214",
+      "MBPP/576",
+      "MBPP/215",
+      "MBPP/752",
+      "MBPP/340",
+      "MBPP/256"
+    ],
+    "cert-2": [
+      "MBPP/847",
+      "MBPP/379",
+      "MBPP/463",
+      "MBPP/867",
+      "MBPP/892",
+      "MBPP/838",
+      "MBPP/129",
+      "MBPP/280",
+      "MBPP/556",
+      "MBPP/484",
+      "MBPP/543",
+      "MBPP/511",
+      "MBPP/600",
+      "MBPP/343",
+      "MBPP/553",
+      "MBPP/482",
+      "MBPP/715",
+      "MBPP/313",
+      "MBPP/728",
+      "MBPP/615",
+      "MBPP/509",
+      "MBPP/757",
+      "MBPP/710",
+      "MBPP/246",
+      "MBPP/562",
+      "MBPP/829",
+      "MBPP/528",
+      "MBPP/953",
+      "MBPP/518",
+      "MBPP/206",
+      "MBPP/754",
+      "MBPP/116",
+      "MBPP/777",
+      "MBPP/573",
+      "MBPP/297",
+      "MBPP/569",
+      "MBPP/90",
+      "MBPP/266",
+      "MBPP/383",
+      "MBPP/346",
+      "MBPP/717",
+      "MBPP/170",
+      "MBPP/223",
+      "MBPP/239",
+      "MBPP/489",
+      "MBPP/261",
+      "MBPP/410",
+      "MBPP/524",
+      "MBPP/870",
+      "MBPP/178",
+      "MBPP/186",
+      "MBPP/146",
+      "MBPP/832",
+      "MBPP/529",
+      "MBPP/263",
+      "MBPP/480",
+      "MBPP/151",
+      "MBPP/34",
+      "MBPP/43",
+      "MBPP/381",
+      "MBPP/329",
+      "MBPP/836",
+      "MBPP/826",
+      "MBPP/790"
+    ],
+    "cert-3": [
+      "MBPP/38",
+      "MBPP/301",
+      "MBPP/611",
+      "MBPP/385",
+      "MBPP/359",
+      "MBPP/701",
+      "MBPP/525",
+      "MBPP/537",
+      "MBPP/699",
+      "MBPP/67",
+      "MBPP/286",
+      "MBPP/288",
+      "MBPP/179",
+      "MBPP/768",
+      "MBPP/295",
+      "MBPP/933",
+      "MBPP/597",
+      "MBPP/624",
+      "MBPP/647",
+      "MBPP/336",
+      "MBPP/637",
+      "MBPP/44",
+      "MBPP/290",
+      "MBPP/333",
+      "MBPP/164",
+      "MBPP/602",
+      "MBPP/571",
+      "MBPP/83",
+      "MBPP/303",
+      "MBPP/508",
+      "MBPP/362",
+      "MBPP/560",
+      "MBPP/906",
+      "MBPP/955",
+      "MBPP/466",
+      "MBPP/737",
+      "MBPP/678",
+      "MBPP/652",
+      "MBPP/627",
+      "MBPP/294",
+      "MBPP/91",
+      "MBPP/850",
+      "MBPP/661",
+      "MBPP/694",
+      "MBPP/845",
+      "MBPP/187",
+      "MBPP/324",
+      "MBPP/111",
+      "MBPP/166",
+      "MBPP/342",
+      "MBPP/727",
+      "MBPP/590",
+      "MBPP/47",
+      "MBPP/423",
+      "MBPP/247",
+      "MBPP/488",
+      "MBPP/606",
+      "MBPP/589",
+      "MBPP/746",
+      "MBPP/939",
+      "MBPP/474",
+      "MBPP/98",
+      "MBPP/704",
+      "MBPP/633"
+    ],
+    "cert-4": [
+      "MBPP/145",
+      "MBPP/447",
+      "MBPP/475",
+      "MBPP/235",
+      "MBPP/403",
+      "MBPP/148",
+      "MBPP/478",
+      "MBPP/409",
+      "MBPP/283",
+      "MBPP/394",
+      "MBPP/740",
+      "MBPP/268",
+      "MBPP/791",
+      "MBPP/763",
+      "MBPP/195",
+      "MBPP/735",
+      "MBPP/49",
+      "MBPP/848",
+      "MBPP/808",
+      "MBPP/139",
+      "MBPP/776",
+      "MBPP/889",
+      "MBPP/210",
+      "MBPP/540",
+      "MBPP/20",
+      "MBPP/972",
+      "MBPP/269",
+      "MBPP/387",
+      "MBPP/230",
+      "MBPP/213",
+      "MBPP/846",
+      "MBPP/751",
+      "MBPP/659",
+      "MBPP/709",
+      "MBPP/431",
+      "MBPP/608",
+      "MBPP/437",
+      "MBPP/644",
+      "MBPP/399",
+      "MBPP/182",
+      "MBPP/122",
+      "MBPP/104",
+      "MBPP/967",
+      "MBPP/417",
+      "MBPP/408",
+      "MBPP/880",
+      "MBPP/110",
+      "MBPP/844",
+      "MBPP/72",
+      "MBPP/19",
+      "MBPP/375",
+      "MBPP/607",
+      "MBPP/429",
+      "MBPP/672",
+      "MBPP/137",
+      "MBPP/133",
+      "MBPP/681",
+      "MBPP/658",
+      "MBPP/65",
+      "MBPP/400",
+      "MBPP/546",
+      "MBPP/57",
+      "MBPP/391",
+      "MBPP/873"
+    ],
+    "cert-5": [
+      "MBPP/270",
+      "MBPP/568",
+      "MBPP/815",
+      "MBPP/885",
+      "MBPP/50",
+      "MBPP/785",
+      "MBPP/332",
+      "MBPP/78",
+      "MBPP/302",
+      "MBPP/506",
+      "MBPP/736",
+      "MBPP/97",
+      "MBPP/218",
+      "MBPP/579",
+      "MBPP/783",
+      "MBPP/819",
+      "MBPP/351",
+      "MBPP/156",
+      "MBPP/163",
+      "MBPP/687",
+      "MBPP/317",
+      "MBPP/916",
+      "MBPP/252",
+      "MBPP/664",
+      "MBPP/485",
+      "MBPP/541",
+      "MBPP/311",
+      "MBPP/191",
+      "MBPP/12",
+      "MBPP/729",
+      "MBPP/32",
+      "MBPP/639",
+      "MBPP/695",
+      "MBPP/570",
+      "MBPP/641",
+      "MBPP/30",
+      "MBPP/513",
+      "MBPP/299",
+      "MBPP/458",
+      "MBPP/886",
+      "MBPP/739",
+      "MBPP/144",
+      "MBPP/879",
+      "MBPP/733",
+      "MBPP/471",
+      "MBPP/421",
+      "MBPP/566",
+      "MBPP/810",
+      "MBPP/533",
+      "MBPP/621",
+      "MBPP/960",
+      "MBPP/609",
+      "MBPP/706",
+      "MBPP/402",
+      "MBPP/486",
+      "MBPP/226",
+      "MBPP/581",
+      "MBPP/462",
+      "MBPP/941",
+      "MBPP/517",
+      "MBPP/16",
+      "MBPP/744",
+      "MBPP/460",
+      "MBPP/843"
+    ],
+    "cert-6": [
+      "MBPP/770",
+      "MBPP/766",
+      "MBPP/792",
+      "MBPP/742",
+      "MBPP/714",
+      "MBPP/15",
+      "MBPP/841",
+      "MBPP/871",
+      "MBPP/106",
+      "MBPP/350",
+      "MBPP/142",
+      "MBPP/404",
+      "MBPP/494",
+      "MBPP/390",
+      "MBPP/258",
+      "MBPP/467",
+      "MBPP/357",
+      "MBPP/112",
+      "MBPP/724",
+      "MBPP/103",
+      "MBPP/574",
+      "MBPP/61",
+      "MBPP/100",
+      "MBPP/723",
+      "MBPP/11",
+      "MBPP/473",
+      "MBPP/432",
+      "MBPP/398",
+      "MBPP/124",
+      "MBPP/339",
+      "MBPP/440",
+      "MBPP/320",
+      "MBPP/472",
+      "MBPP/365",
+      "MBPP/679",
+      "MBPP/510",
+      "MBPP/856",
+      "MBPP/211",
+      "MBPP/799",
+      "MBPP/64",
+      "MBPP/674",
+      "MBPP/158",
+      "MBPP/961",
+      "MBPP/918",
+      "MBPP/476",
+      "MBPP/428",
+      "MBPP/134",
+      "MBPP/840",
+      "MBPP/928",
+      "MBPP/53",
+      "MBPP/884",
+      "MBPP/232",
+      "MBPP/784",
+      "MBPP/99",
+      "MBPP/25",
+      "MBPP/237",
+      "MBPP/406",
+      "MBPP/741",
+      "MBPP/925",
+      "MBPP/920",
+      "MBPP/75",
+      "MBPP/443",
+      "MBPP/505",
+      "MBPP/113"
+    ],
+    "cert-7": [
+      "MBPP/366",
+      "MBPP/444",
+      "MBPP/54",
+      "MBPP/592",
+      "MBPP/17",
+      "MBPP/250",
+      "MBPP/536",
+      "MBPP/93",
+      "MBPP/360",
+      "MBPP/41",
+      "MBPP/585",
+      "MBPP/450",
+      "MBPP/549",
+      "MBPP/430",
+      "MBPP/165",
+      "MBPP/931",
+      "MBPP/872",
+      "MBPP/775",
+      "MBPP/114",
+      "MBPP/519",
+      "MBPP/825",
+      "MBPP/397",
+      "MBPP/891",
+      "MBPP/919",
+      "MBPP/287",
+      "MBPP/325",
+      "MBPP/974",
+      "MBPP/954",
+      "MBPP/322",
+      "MBPP/456",
+      "MBPP/966",
+      "MBPP/827",
+      "MBPP/722",
+      "MBPP/952",
+      "MBPP/957",
+      "MBPP/389",
+      "MBPP/798",
+      "MBPP/500",
+      "MBPP/439",
+      "MBPP/153",
+      "MBPP/814",
+      "MBPP/613",
+      "MBPP/745",
+      "MBPP/558",
+      "MBPP/185",
+      "MBPP/275",
+      "MBPP/869",
+      "MBPP/219",
+      "MBPP/705",
+      "MBPP/101",
+      "MBPP/229",
+      "MBPP/82",
+      "MBPP/948",
+      "MBPP/490",
+      "MBPP/532",
+      "MBPP/70",
+      "MBPP/834",
+      "MBPP/839",
+      "MBPP/917",
+      "MBPP/563",
+      "MBPP/454",
+      "MBPP/692",
+      "MBPP/743",
+      "MBPP/278"
+    ],
+    "cert-8": [
+      "MBPP/504",
+      "MBPP/515",
+      "MBPP/864",
+      "MBPP/610",
+      "MBPP/630",
+      "MBPP/446",
+      "MBPP/702",
+      "MBPP/586",
+      "MBPP/640",
+      "MBPP/968",
+      "MBPP/345",
+      "MBPP/601",
+      "MBPP/593",
+      "MBPP/959",
+      "MBPP/913",
+      "MBPP/376",
+      "MBPP/427",
+      "MBPP/720",
+      "MBPP/282",
+      "MBPP/62",
+      "MBPP/81",
+      "MBPP/433",
+      "MBPP/542",
+      "MBPP/425",
+      "MBPP/279",
+      "MBPP/477",
+      "MBPP/172",
+      "MBPP/493",
+      "MBPP/901",
+      "MBPP/697",
+      "MBPP/636",
+      "MBPP/700",
+      "MBPP/853",
+      "MBPP/168",
+      "MBPP/900",
+      "MBPP/487",
+      "MBPP/117",
+      "MBPP/817",
+      "MBPP/128",
+      "MBPP/51",
+      "MBPP/888",
+      "MBPP/13",
+      "MBPP/912",
+      "MBPP/620",
+      "MBPP/157",
+      "MBPP/773",
+      "MBPP/45",
+      "MBPP/963",
+      "MBPP/161",
+      "MBPP/929",
+      "MBPP/512",
+      "MBPP/655",
+      "MBPP/690",
+      "MBPP/656",
+      "MBPP/626",
+      "MBPP/881",
+      "MBPP/412",
+      "MBPP/221",
+      "MBPP/898",
+      "MBPP/862",
+      "MBPP/638",
+      "MBPP/319",
+      "MBPP/670",
+      "MBPP/326"
+    ],
+    "cert-9": [
+      "MBPP/52",
+      "MBPP/249",
+      "MBPP/108",
+      "MBPP/789",
+      "MBPP/499",
+      "MBPP/584",
+      "MBPP/327",
+      "MBPP/174",
+      "MBPP/76",
+      "MBPP/618",
+      "MBPP/501",
+      "MBPP/924",
+      "MBPP/94",
+      "MBPP/905",
+      "MBPP/683",
+      "MBPP/208",
+      "MBPP/526",
+      "MBPP/794",
+      "MBPP/369",
+      "MBPP/378",
+      "MBPP/361",
+      "MBPP/824",
+      "MBPP/331",
+      "MBPP/503",
+      "MBPP/395",
+      "MBPP/298",
+      "MBPP/712",
+      "MBPP/355",
+      "MBPP/39",
+      "MBPP/380",
+      "MBPP/564",
+      "MBPP/96",
+      "MBPP/502",
+      "MBPP/37",
+      "MBPP/730",
+      "MBPP/772",
+      "MBPP/171",
+      "MBPP/470",
+      "MBPP/316",
+      "MBPP/860",
+      "MBPP/419",
+      "MBPP/264",
+      "MBPP/86",
+      "MBPP/938",
+      "MBPP/707",
+      "MBPP/244",
+      "MBPP/806",
+      "MBPP/56",
+      "MBPP/234",
+      "MBPP/260",
+      "MBPP/259",
+      "MBPP/598",
+      "MBPP/857",
+      "MBPP/349",
+      "MBPP/646",
+      "MBPP/330",
+      "MBPP/307",
+      "MBPP/198",
+      "MBPP/354",
+      "MBPP/855",
+      "MBPP/787",
+      "MBPP/761",
+      "MBPP/660",
+      "MBPP/277"
+    ],
+    "ood": [
+      "HumanEval/0",
+      "HumanEval/1",
+      "HumanEval/2",
+      "HumanEval/3",
+      "HumanEval/4",
+      "HumanEval/5",
+      "HumanEval/6",
+      "HumanEval/7",
+      "HumanEval/8",
+      "HumanEval/9",
+      "HumanEval/10",
+      "HumanEval/11",
+      "HumanEval/12",
+      "HumanEval/13",
+      "HumanEval/14",
+      "HumanEval/15",
+      "HumanEval/16",
+      "HumanEval/17",
+      "HumanEval/18",
+      "HumanEval/19",
+      "HumanEval/20",
+      "HumanEval/21",
+      "HumanEval/22",
+      "HumanEval/23",
+      "HumanEval/24",
+      "HumanEval/25",
+      "HumanEval/26",
+      "HumanEval/27",
+      "HumanEval/28",
+      "HumanEval/29",
+      "HumanEval/30",
+      "HumanEval/31",
+      "HumanEval/32",
+      "HumanEval/33",
+      "HumanEval/34",
+      "HumanEval/35",
+      "HumanEval/36",
+      "HumanEval/37",
+      "HumanEval/38",
+      "HumanEval/39",
+      "HumanEval/40",
+      "HumanEval/41",
+      "HumanEval/42",
+      "HumanEval/43",
+      "HumanEval/44",
+      "HumanEval/45",
+      "HumanEval/46",
+      "HumanEval/47",
+      "HumanEval/48",
+      "HumanEval/49",
+      "HumanEval/50",
+      "HumanEval/51",
+      "HumanEval/52",
+      "HumanEval/53",
+      "HumanEval/54",
+      "HumanEval/55",
+      "HumanEval/56",
+      "HumanEval/57",
+      "HumanEval/58",
+      "HumanEval/59",
+      "HumanEval/60",
+      "HumanEval/61",
+      "HumanEval/62",
+      "HumanEval/63",
+      "HumanEval/64",
+      "HumanEval/65",
+      "HumanEval/66",
+      "HumanEval/67",
+      "HumanEval/68",
+      "HumanEval/69",
+      "HumanEval/70",
+      "HumanEval/71",
+      "HumanEval/72",
+      "HumanEval/73",
+      "HumanEval/74",
+      "HumanEval/75",
+      "HumanEval/76",
+      "HumanEval/77",
+      "HumanEval/78",
+      "HumanEval/79",
+      "HumanEval/80",
+      "HumanEval/81",
+      "HumanEval/82",
+      "HumanEval/83",
+      "HumanEval/84",
+      "HumanEval/85",
+      "HumanEval/86",
+      "HumanEval/87",
+      "HumanEval/88",
+      "HumanEval/89",
+      "HumanEval/90",
+      "HumanEval/91",
+      "HumanEval/92",
+      "HumanEval/93",
+      "HumanEval/94",
+      "HumanEval/95",
+      "HumanEval/96",
+      "HumanEval/97",
+      "HumanEval/98",
+      "HumanEval/99",
+      "HumanEval/100",
+      "HumanEval/101",
+      "HumanEval/102",
+      "HumanEval/103",
+      "HumanEval/104",
+      "HumanEval/105",
+      "HumanEval/106",
+      "HumanEval/107",
+      "HumanEval/108",
+      "HumanEval/109",
+      "HumanEval/110",
+      "HumanEval/111",
+      "HumanEval/112",
+      "HumanEval/113",
+      "HumanEval/114",
+      "HumanEval/115",
+      "HumanEval/116",
+      "HumanEval/117",
+      "HumanEval/118",
+      "HumanEval/119",
+      "HumanEval/120",
+      "HumanEval/121",
+      "HumanEval/122",
+      "HumanEval/123",
+      "HumanEval/124",
+      "HumanEval/125",
+      "HumanEval/126",
+      "HumanEval/127",
+      "HumanEval/128",
+      "HumanEval/129",
+      "HumanEval/130",
+      "HumanEval/131",
+      "HumanEval/132",
+      "HumanEval/133",
+      "HumanEval/134",
+      "HumanEval/135",
+      "HumanEval/136",
+      "HumanEval/137",
+      "HumanEval/138",
+      "HumanEval/139",
+      "HumanEval/140",
+      "HumanEval/141",
+      "HumanEval/142",
+      "HumanEval/143",
+      "HumanEval/144",
+      "HumanEval/145",
+      "HumanEval/146",
+      "HumanEval/147",
+      "HumanEval/148",
+      "HumanEval/149",
+      "HumanEval/150",
+      "HumanEval/151",
+      "HumanEval/152",
+      "HumanEval/153",
+      "HumanEval/154",
+      "HumanEval/155",
+      "HumanEval/156",
+      "HumanEval/157",
+      "HumanEval/158",
+      "HumanEval/159",
+      "HumanEval/160",
+      "HumanEval/161",
+      "HumanEval/162",
+      "HumanEval/163"
+    ]
+  },
+  "attempts": {
+    "fit": [
+      {
+        "task_id": "MBPP/635",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 96,
+        "output_tokens": 60,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/922",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 91,
+        "output_tokens": 131,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/693",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 89,
+        "output_tokens": 30,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/969",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 88,
+        "output_tokens": 63,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/877",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 83,
+        "output_tokens": 17,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/686",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 90,
+        "output_tokens": 24,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/726",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 88,
+        "output_tokens": 35,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/684",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 92,
+        "output_tokens": 126,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/765",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 83,
+        "output_tokens": 64,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/902",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 91,
+        "output_tokens": 38,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/882",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 93,
+        "output_tokens": 25,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/818",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 87,
+        "output_tokens": 24,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/774",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 91,
+        "output_tokens": 56,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/698",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 95,
+        "output_tokens": 55,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/634",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 94,
+        "output_tokens": 56,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/651",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 96,
+        "output_tokens": 35,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/612",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 90,
+        "output_tokens": 59,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/753",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 88,
+        "output_tokens": 30,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/781",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 92,
+        "output_tokens": 79,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/932",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 89,
+        "output_tokens": 48,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/943",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 90,
+        "output_tokens": 191,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/623",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 94,
+        "output_tokens": 25,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/921",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 91,
+        "output_tokens": 36,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/755",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 87,
+        "output_tokens": 87,
+        "truncated": false
+      }
+    ],
+    "cert-0": [
+      {
+        "task_id": "MBPP/899",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 95,
+        "output_tokens": 48,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/903",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 92,
+        "output_tokens": 50,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/305",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 92,
+        "output_tokens": 25,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/596",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 86,
+        "output_tokens": 17,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/436",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 87,
+        "output_tokens": 33,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/68",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 92,
+        "output_tokens": 69,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/291",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 115,
+        "output_tokens": 97,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/35",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 85,
+        "output_tokens": 21,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/138",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 104,
+        "output_tokens": 79,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/293",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 91,
+        "output_tokens": 48,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/657",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 90,
+        "output_tokens": 63,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/265",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 87,
+        "output_tokens": 26,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/205",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 92,
+        "output_tokens": 55,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/267",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 91,
+        "output_tokens": 32,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/461",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 88,
+        "output_tokens": 24,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/760",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 92,
+        "output_tokens": 22,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/516",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 86,
+        "output_tokens": 147,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/155",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 89,
+        "output_tokens": 63,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/940",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 86,
+        "output_tokens": 287,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/492",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 92,
+        "output_tokens": 106,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/893",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 85,
+        "output_tokens": 21,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/965",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 88,
+        "output_tokens": 36,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/821",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 90,
+        "output_tokens": 26,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/547",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 98,
+        "output_tokens": 83,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/887",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 91,
+        "output_tokens": 22,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/756",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 94,
+        "output_tokens": 31,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/654",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 87,
+        "output_tokens": 23,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/876",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 86,
+        "output_tokens": 48,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/140",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 90,
+        "output_tokens": 44,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/837",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 90,
+        "output_tokens": 33,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/875",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 90,
+        "output_tokens": 69,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/927",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 98,
+        "output_tokens": 85,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/642",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 89,
+        "output_tokens": 44,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/625",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 89,
+        "output_tokens": 43,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/748",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 95,
+        "output_tokens": 38,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/159",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 89,
+        "output_tokens": 175,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/401",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 100,
+        "output_tokens": 57,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/236",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 101,
+        "output_tokens": 39,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/79",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 90,
+        "output_tokens": 22,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/645",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 95,
+        "output_tokens": 34,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/782",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 90,
+        "output_tokens": 69,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/127",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 90,
+        "output_tokens": 54,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/21",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 88,
+        "output_tokens": 31,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/314",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 107,
+        "output_tokens": 231,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/255",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 96,
+        "output_tokens": 26,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/131",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 90,
+        "output_tokens": 128,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/18",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 95,
+        "output_tokens": 37,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/828",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 97,
+        "output_tokens": 87,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/135",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 85,
+        "output_tokens": 23,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/796",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 87,
+        "output_tokens": 16,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/231",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 92,
+        "output_tokens": 136,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/150",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 98,
+        "output_tokens": 263,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/220",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 96,
+        "output_tokens": 79,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/180",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 98,
+        "output_tokens": 149,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/169",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 85,
+        "output_tokens": 77,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/514",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 92,
+        "output_tokens": 30,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/424",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 93,
+        "output_tokens": 32,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/418",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 85,
+        "output_tokens": 47,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/189",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 90,
+        "output_tokens": 63,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/143",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 87,
+        "output_tokens": 39,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/550",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 93,
+        "output_tokens": 141,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/353",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 90,
+        "output_tokens": 32,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/414",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 92,
+        "output_tokens": 26,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/296",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 89,
+        "output_tokens": 322,
+        "truncated": false
+      }
+    ],
+    "cert-1": [
+      {
+        "task_id": "MBPP/497",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 89,
+        "output_tokens": 64,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/126",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 91,
+        "output_tokens": 126,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/426",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 85,
+        "output_tokens": 28,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/132",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 85,
+        "output_tokens": 22,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/890",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 98,
+        "output_tokens": 112,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/257",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 83,
+        "output_tokens": 27,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/734",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 94,
+        "output_tokens": 62,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/851",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 93,
+        "output_tokens": 74,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/669",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 91,
+        "output_tokens": 96,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/970",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 86,
+        "output_tokens": 23,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/373",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 91,
+        "output_tokens": 24,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/951",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 97,
+        "output_tokens": 59,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/719",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 92,
+        "output_tokens": 40,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/491",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 89,
+        "output_tokens": 122,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/173",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 88,
+        "output_tokens": 26,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/85",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 86,
+        "output_tokens": 26,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/531",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 94,
+        "output_tokens": 165,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/561",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 95,
+        "output_tokens": 48,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/522",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 88,
+        "output_tokens": 202,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/284",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 93,
+        "output_tokens": 23,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/923",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 102,
+        "output_tokens": 210,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/344",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 95,
+        "output_tokens": 79,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/371",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 93,
+        "output_tokens": 106,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/703",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 93,
+        "output_tokens": 19,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/225",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 93,
+        "output_tokens": 66,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/521",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 95,
+        "output_tokens": 71,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/958",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 87,
+        "output_tokens": 179,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/87",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 94,
+        "output_tokens": 34,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/309",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 86,
+        "output_tokens": 28,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/809",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 103,
+        "output_tokens": 52,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/731",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 91,
+        "output_tokens": 53,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/914",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 95,
+        "output_tokens": 57,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/835",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 94,
+        "output_tokens": 50,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/92",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 90,
+        "output_tokens": 125,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/24",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 88,
+        "output_tokens": 39,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/926",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 85,
+        "output_tokens": 136,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/196",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 88,
+        "output_tokens": 31,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/188",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 95,
+        "output_tokens": 215,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/481",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 100,
+        "output_tokens": 237,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/936",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 97,
+        "output_tokens": 101,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/820",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 95,
+        "output_tokens": 52,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/194",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 89,
+        "output_tokens": 22,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/894",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 89,
+        "output_tokens": 22,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/420",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 90,
+        "output_tokens": 33,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/947",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 87,
+        "output_tokens": 34,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/895",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 94,
+        "output_tokens": 111,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/233",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 92,
+        "output_tokens": 31,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/370",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 85,
+        "output_tokens": 25,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/118",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 104,
+        "output_tokens": 20,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/160",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 92,
+        "output_tokens": 224,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/603",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 91,
+        "output_tokens": 155,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/904",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 89,
+        "output_tokens": 20,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/764",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 86,
+        "output_tokens": 25,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/464",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 89,
+        "output_tokens": 29,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/348",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 96,
+        "output_tokens": 140,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/121",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 94,
+        "output_tokens": 76,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/582",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 87,
+        "output_tokens": 17,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/115",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 91,
+        "output_tokens": 23,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/214",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 84,
+        "output_tokens": 28,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/576",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 97,
+        "output_tokens": 58,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/215",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 86,
+        "output_tokens": 61,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/752",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 89,
+        "output_tokens": 82,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/340",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 97,
+        "output_tokens": 64,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/256",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 94,
+        "output_tokens": 81,
+        "truncated": false
+      }
+    ],
+    "cert-2": [
+      {
+        "task_id": "MBPP/847",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 86,
+        "output_tokens": 15,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/379",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 93,
+        "output_tokens": 32,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/463",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 90,
+        "output_tokens": 90,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/867",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 93,
+        "output_tokens": 43,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/892",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 84,
+        "output_tokens": 18,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/838",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 96,
+        "output_tokens": 89,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/129",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 83,
+        "output_tokens": 143,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/280",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 92,
+        "output_tokens": 38,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/556",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 93,
+        "output_tokens": 70,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/484",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 94,
+        "output_tokens": 36,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/543",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 92,
+        "output_tokens": 36,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/511",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 90,
+        "output_tokens": 82,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/600",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 92,
+        "output_tokens": 21,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/343",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 89,
+        "output_tokens": 42,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/553",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 90,
+        "output_tokens": 22,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/482",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 96,
+        "output_tokens": 32,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/715",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 89,
+        "output_tokens": 27,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/313",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 87,
+        "output_tokens": 33,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/728",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 87,
+        "output_tokens": 32,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/615",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 90,
+        "output_tokens": 64,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/509",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 91,
+        "output_tokens": 81,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/757",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 91,
+        "output_tokens": 111,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/710",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 93,
+        "output_tokens": 28,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/246",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 92,
+        "output_tokens": 89,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/562",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 86,
+        "output_tokens": 81,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/829",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 94,
+        "output_tokens": 52,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/528",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 87,
+        "output_tokens": 50,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/953",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 90,
+        "output_tokens": 79,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/518",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 86,
+        "output_tokens": 19,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/206",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 90,
+        "output_tokens": 47,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/754",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 93,
+        "output_tokens": 68,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/116",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 89,
+        "output_tokens": 22,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/777",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 94,
+        "output_tokens": 58,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/573",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 91,
+        "output_tokens": 52,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/297",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 85,
+        "output_tokens": 53,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/569",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 91,
+        "output_tokens": 25,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/90",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 87,
+        "output_tokens": 34,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/266",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 88,
+        "output_tokens": 61,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/383",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 89,
+        "output_tokens": 151,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/346",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 88,
+        "output_tokens": 52,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/717",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 82,
+        "output_tokens": 69,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/170",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 99,
+        "output_tokens": 26,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/223",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 92,
+        "output_tokens": 134,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/239",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 117,
+        "output_tokens": 101,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/489",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 94,
+        "output_tokens": 28,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/261",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 94,
+        "output_tokens": 96,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/410",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 88,
+        "output_tokens": 55,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/524",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 96,
+        "output_tokens": 104,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/870",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 97,
+        "output_tokens": 27,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/178",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 88,
+        "output_tokens": 45,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/186",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 90,
+        "output_tokens": 50,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/146",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 90,
+        "output_tokens": 24,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/832",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 89,
+        "output_tokens": 32,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/529",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 92,
+        "output_tokens": 83,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/263",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 85,
+        "output_tokens": 34,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/480",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 92,
+        "output_tokens": 71,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/151",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 94,
+        "output_tokens": 30,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/34",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 89,
+        "output_tokens": 44,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/43",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 89,
+        "output_tokens": 47,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/381",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 97,
+        "output_tokens": 30,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/329",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 85,
+        "output_tokens": 25,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/836",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 91,
+        "output_tokens": 76,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/826",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 95,
+        "output_tokens": 106,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/790",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 91,
+        "output_tokens": 44,
+        "truncated": false
+      }
+    ],
+    "cert-3": [
+      {
+        "task_id": "MBPP/38",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 93,
+        "output_tokens": 81,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/301",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 84,
+        "output_tokens": 47,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/611",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 93,
+        "output_tokens": 68,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/385",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 91,
+        "output_tokens": 113,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/359",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 99,
+        "output_tokens": 134,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/701",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 86,
+        "output_tokens": 62,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/525",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 92,
+        "output_tokens": 170,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/537",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 91,
+        "output_tokens": 48,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/699",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 99,
+        "output_tokens": 170,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/67",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 90,
+        "output_tokens": 125,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/286",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 107,
+        "output_tokens": 169,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/288",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 96,
+        "output_tokens": 118,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/179",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 92,
+        "output_tokens": 87,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/768",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 90,
+        "output_tokens": 56,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/295",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 88,
+        "output_tokens": 65,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/933",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 91,
+        "output_tokens": 43,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/597",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 99,
+        "output_tokens": 191,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/624",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 86,
+        "output_tokens": 15,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/647",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 85,
+        "output_tokens": 30,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/336",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 94,
+        "output_tokens": 37,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/637",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 97,
+        "output_tokens": 26,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/44",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 88,
+        "output_tokens": 45,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/290",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 87,
+        "output_tokens": 85,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/333",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 89,
+        "output_tokens": 27,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/164",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 94,
+        "output_tokens": 82,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/602",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 91,
+        "output_tokens": 47,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/571",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 106,
+        "output_tokens": 74,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/83",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 93,
+        "output_tokens": 34,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/303",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 93,
+        "output_tokens": 103,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/508",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 98,
+        "output_tokens": 56,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/362",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 90,
+        "output_tokens": 45,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/560",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 95,
+        "output_tokens": 62,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/906",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 90,
+        "output_tokens": 83,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/955",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 89,
+        "output_tokens": 82,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/466",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 88,
+        "output_tokens": 87,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/737",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 92,
+        "output_tokens": 29,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/678",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 86,
+        "output_tokens": 19,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/652",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 95,
+        "output_tokens": 27,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/627",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 94,
+        "output_tokens": 108,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/294",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 88,
+        "output_tokens": 55,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/91",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 96,
+        "output_tokens": 23,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/850",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 96,
+        "output_tokens": 113,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/661",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 99,
+        "output_tokens": 101,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/694",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 87,
+        "output_tokens": 52,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/845",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 91,
+        "output_tokens": 70,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/187",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 97,
+        "output_tokens": 184,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/324",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 89,
+        "output_tokens": 61,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/111",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 102,
+        "output_tokens": 153,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/166",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 92,
+        "output_tokens": 72,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/342",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 96,
+        "output_tokens": 244,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/727",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 87,
+        "output_tokens": 30,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/590",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 86,
+        "output_tokens": 39,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/47",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 95,
+        "output_tokens": 73,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/423",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 88,
+        "output_tokens": 240,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/247",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 91,
+        "output_tokens": 139,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/488",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 87,
+        "output_tokens": 44,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/606",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 84,
+        "output_tokens": 22,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/589",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 88,
+        "output_tokens": 57,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/746",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 85,
+        "output_tokens": 33,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/939",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 86,
+        "output_tokens": 24,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/474",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 89,
+        "output_tokens": 26,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/98",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 93,
+        "output_tokens": 44,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/704",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 86,
+        "output_tokens": 51,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/633",
+        "passed": false,
+        "status": "format",
+        "input_tokens": 97,
+        "output_tokens": 89,
+        "truncated": false
+      }
+    ],
+    "cert-4": [
+      {
+        "task_id": "MBPP/145",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 96,
+        "output_tokens": 102,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/447",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 89,
+        "output_tokens": 23,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/475",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 83,
+        "output_tokens": 25,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/235",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 89,
+        "output_tokens": 83,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/403",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 89,
+        "output_tokens": 79,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/148",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 95,
+        "output_tokens": 106,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/478",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 87,
+        "output_tokens": 28,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/409",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 93,
+        "output_tokens": 30,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/283",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 94,
+        "output_tokens": 50,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/394",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 89,
+        "output_tokens": 27,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/740",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 93,
+        "output_tokens": 73,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/268",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 86,
+        "output_tokens": 26,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/791",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 88,
+        "output_tokens": 29,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/763",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 95,
+        "output_tokens": 70,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/195",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 93,
+        "output_tokens": 102,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/735",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 92,
+        "output_tokens": 91,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/49",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 92,
+        "output_tokens": 39,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/848",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 96,
+        "output_tokens": 36,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/808",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 92,
+        "output_tokens": 27,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/139",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 87,
+        "output_tokens": 26,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/776",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 94,
+        "output_tokens": 75,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/889",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 89,
+        "output_tokens": 24,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/210",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 109,
+        "output_tokens": 38,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/540",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 94,
+        "output_tokens": 48,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/20",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 90,
+        "output_tokens": 47,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/972",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 95,
+        "output_tokens": 31,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/269",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 85,
+        "output_tokens": 15,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/387",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 89,
+        "output_tokens": 40,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/230",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 90,
+        "output_tokens": 22,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/213",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 94,
+        "output_tokens": 30,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/846",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 94,
+        "output_tokens": 104,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/751",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 91,
+        "output_tokens": 144,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/659",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 86,
+        "output_tokens": 55,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/709",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 89,
+        "output_tokens": 60,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/431",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 96,
+        "output_tokens": 26,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/608",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 83,
+        "output_tokens": 125,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/437",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 85,
+        "output_tokens": 33,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/644",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 91,
+        "output_tokens": 36,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/399",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 96,
+        "output_tokens": 68,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/182",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 90,
+        "output_tokens": 106,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/122",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 84,
+        "output_tokens": 163,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/104",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 94,
+        "output_tokens": 64,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/967",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 85,
+        "output_tokens": 28,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/417",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 87,
+        "output_tokens": 40,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/408",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 107,
+        "output_tokens": 255,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/880",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 91,
+        "output_tokens": 66,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/110",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 104,
+        "output_tokens": 116,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/844",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 97,
+        "output_tokens": 52,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/72",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 95,
+        "output_tokens": 52,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/19",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 90,
+        "output_tokens": 23,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/375",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 92,
+        "output_tokens": 22,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/607",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 103,
+        "output_tokens": 43,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/429",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 97,
+        "output_tokens": 50,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/672",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 91,
+        "output_tokens": 30,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/137",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 88,
+        "output_tokens": 38,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/133",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 97,
+        "output_tokens": 27,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/681",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 89,
+        "output_tokens": 49,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/658",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 90,
+        "output_tokens": 47,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/65",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 83,
+        "output_tokens": 42,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/400",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 91,
+        "output_tokens": 22,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/546",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 92,
+        "output_tokens": 43,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/57",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 94,
+        "output_tokens": 61,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/391",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 94,
+        "output_tokens": 38,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/873",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 83,
+        "output_tokens": 49,
+        "truncated": false
+      }
+    ],
+    "cert-5": [
+      {
+        "task_id": "MBPP/270",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 93,
+        "output_tokens": 59,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/568",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 84,
+        "output_tokens": 20,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/815",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 107,
+        "output_tokens": 115,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/885",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 98,
+        "output_tokens": 188,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/50",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 89,
+        "output_tokens": 25,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/785",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 86,
+        "output_tokens": 28,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/332",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 86,
+        "output_tokens": 51,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/78",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 94,
+        "output_tokens": 66,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/302",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 93,
+        "output_tokens": 63,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/506",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 91,
+        "output_tokens": 53,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/736",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 93,
+        "output_tokens": 70,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/97",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 86,
+        "output_tokens": 57,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/218",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 93,
+        "output_tokens": 69,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/579",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 98,
+        "output_tokens": 136,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/783",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 90,
+        "output_tokens": 260,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/819",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 93,
+        "output_tokens": 93,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/351",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 94,
+        "output_tokens": 62,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/156",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 92,
+        "output_tokens": 24,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/163",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 87,
+        "output_tokens": 83,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/687",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 95,
+        "output_tokens": 38,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/317",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 88,
+        "output_tokens": 91,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/916",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 102,
+        "output_tokens": 80,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/252",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 84,
+        "output_tokens": 42,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/664",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 91,
+        "output_tokens": 80,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/485",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 93,
+        "output_tokens": 94,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/541",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 89,
+        "output_tokens": 107,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/311",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 88,
+        "output_tokens": 72,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/191",
+        "passed": false,
+        "status": "format",
+        "input_tokens": 94,
+        "output_tokens": 46,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/12",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 92,
+        "output_tokens": 18,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/729",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 90,
+        "output_tokens": 33,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/32",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 91,
+        "output_tokens": 51,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/639",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 102,
+        "output_tokens": 47,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/695",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 104,
+        "output_tokens": 51,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/570",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 95,
+        "output_tokens": 47,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/641",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 85,
+        "output_tokens": 93,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/30",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 97,
+        "output_tokens": 64,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/513",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 94,
+        "output_tokens": 32,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/299",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 89,
+        "output_tokens": 25,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/458",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 86,
+        "output_tokens": 18,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/886",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 94,
+        "output_tokens": 19,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/739",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 89,
+        "output_tokens": 99,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/144",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 95,
+        "output_tokens": 55,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/879",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 99,
+        "output_tokens": 42,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/733",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 97,
+        "output_tokens": 115,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/471",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 92,
+        "output_tokens": 62,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/421",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 88,
+        "output_tokens": 33,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/566",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 86,
+        "output_tokens": 23,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/810",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 95,
+        "output_tokens": 46,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/533",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 92,
+        "output_tokens": 32,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/621",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 92,
+        "output_tokens": 73,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/960",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 84,
+        "output_tokens": 101,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/609",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 92,
+        "output_tokens": 49,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/706",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 95,
+        "output_tokens": 92,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/402",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 91,
+        "output_tokens": 121,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/486",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 91,
+        "output_tokens": 50,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/226",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 92,
+        "output_tokens": 40,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/581",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 90,
+        "output_tokens": 41,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/462",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 90,
+        "output_tokens": 101,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/941",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 90,
+        "output_tokens": 42,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/517",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 90,
+        "output_tokens": 54,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/16",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 89,
+        "output_tokens": 39,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/744",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 91,
+        "output_tokens": 25,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/460",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 85,
+        "output_tokens": 21,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/843",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 102,
+        "output_tokens": 122,
+        "truncated": false
+      }
+    ],
+    "cert-6": [
+      {
+        "task_id": "MBPP/770",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 93,
+        "output_tokens": 53,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/766",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 91,
+        "output_tokens": 39,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/792",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 91,
+        "output_tokens": 41,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/742",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 94,
+        "output_tokens": 29,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/714",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 92,
+        "output_tokens": 158,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/15",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 85,
+        "output_tokens": 47,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/841",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 91,
+        "output_tokens": 60,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/871",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 97,
+        "output_tokens": 54,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/106",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 91,
+        "output_tokens": 25,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/350",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 92,
+        "output_tokens": 89,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/142",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 94,
+        "output_tokens": 51,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/404",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 86,
+        "output_tokens": 21,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/494",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 88,
+        "output_tokens": 38,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/390",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 93,
+        "output_tokens": 23,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/258",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 91,
+        "output_tokens": 30,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/467",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 90,
+        "output_tokens": 32,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/357",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 89,
+        "output_tokens": 50,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/112",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 87,
+        "output_tokens": 33,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/724",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 94,
+        "output_tokens": 33,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/103",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 89,
+        "output_tokens": 194,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/574",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 89,
+        "output_tokens": 55,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/61",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 96,
+        "output_tokens": 91,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/100",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 90,
+        "output_tokens": 57,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/723",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 94,
+        "output_tokens": 101,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/11",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 94,
+        "output_tokens": 71,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/473",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 99,
+        "output_tokens": 142,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/432",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 96,
+        "output_tokens": 32,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/398",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 91,
+        "output_tokens": 43,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/124",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 87,
+        "output_tokens": 39,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/339",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 92,
+        "output_tokens": 106,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/440",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 91,
+        "output_tokens": 93,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/320",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 99,
+        "output_tokens": 100,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/472",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 90,
+        "output_tokens": 46,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/365",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 89,
+        "output_tokens": 59,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/679",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 89,
+        "output_tokens": 31,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/510",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 99,
+        "output_tokens": 147,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/856",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 93,
+        "output_tokens": 80,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/211",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 89,
+        "output_tokens": 68,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/799",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 90,
+        "output_tokens": 102,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/64",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 86,
+        "output_tokens": 25,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/674",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 88,
+        "output_tokens": 38,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/158",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 95,
+        "output_tokens": 67,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/961",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 86,
+        "output_tokens": 128,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/918",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 85,
+        "output_tokens": 111,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/476",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 92,
+        "output_tokens": 42,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/428",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 87,
+        "output_tokens": 101,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/134",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 101,
+        "output_tokens": 76,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/840",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 102,
+        "output_tokens": 120,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/928",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 92,
+        "output_tokens": 37,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/53",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 95,
+        "output_tokens": 35,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/884",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 104,
+        "output_tokens": 94,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/232",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 90,
+        "output_tokens": 25,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/784",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 93,
+        "output_tokens": 112,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/99",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 88,
+        "output_tokens": 18,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/25",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 93,
+        "output_tokens": 55,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/237",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 94,
+        "output_tokens": 100,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/406",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 87,
+        "output_tokens": 42,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/741",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 91,
+        "output_tokens": 23,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/925",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 91,
+        "output_tokens": 32,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/920",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 91,
+        "output_tokens": 26,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/75",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 96,
+        "output_tokens": 40,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/443",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 89,
+        "output_tokens": 49,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/505",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 88,
+        "output_tokens": 49,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/113",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 87,
+        "output_tokens": 29,
+        "truncated": false
+      }
+    ],
+    "cert-7": [
+      {
+        "task_id": "MBPP/366",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 97,
+        "output_tokens": 136,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/444",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 91,
+        "output_tokens": 40,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/54",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 87,
+        "output_tokens": 89,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/592",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 90,
+        "output_tokens": 65,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/17",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 85,
+        "output_tokens": 18,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/250",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 94,
+        "output_tokens": 19,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/536",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 87,
+        "output_tokens": 29,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/93",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 91,
+        "output_tokens": 17,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/360",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 87,
+        "output_tokens": 28,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/41",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 85,
+        "output_tokens": 28,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/585",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 95,
+        "output_tokens": 48,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/450",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 92,
+        "output_tokens": 34,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/549",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 93,
+        "output_tokens": 53,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/430",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 94,
+        "output_tokens": 74,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/165",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 100,
+        "output_tokens": 59,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/931",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 97,
+        "output_tokens": 35,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/872",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 94,
+        "output_tokens": 150,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/775",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 91,
+        "output_tokens": 44,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/114",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 89,
+        "output_tokens": 57,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/519",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 90,
+        "output_tokens": 24,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/825",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 92,
+        "output_tokens": 40,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/397",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 89,
+        "output_tokens": 34,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/891",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 94,
+        "output_tokens": 23,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/919",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 85,
+        "output_tokens": 31,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/287",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 91,
+        "output_tokens": 35,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/325",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 95,
+        "output_tokens": 117,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/974",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 89,
+        "output_tokens": 114,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/954",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 94,
+        "output_tokens": 37,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/322",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 91,
+        "output_tokens": 38,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/456",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 89,
+        "output_tokens": 25,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/966",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 88,
+        "output_tokens": 23,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/827",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 94,
+        "output_tokens": 43,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/722",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 96,
+        "output_tokens": 51,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/952",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 92,
+        "output_tokens": 105,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/957",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 91,
+        "output_tokens": 55,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/389",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 87,
+        "output_tokens": 77,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/798",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 85,
+        "output_tokens": 15,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/500",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 88,
+        "output_tokens": 22,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/439",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 89,
+        "output_tokens": 22,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/153",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 92,
+        "output_tokens": 55,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/814",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 88,
+        "output_tokens": 86,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/613",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 94,
+        "output_tokens": 44,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/745",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 99,
+        "output_tokens": 78,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/558",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 91,
+        "output_tokens": 140,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/185",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 92,
+        "output_tokens": 63,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/275",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 95,
+        "output_tokens": 55,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/869",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 105,
+        "output_tokens": 46,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/219",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 93,
+        "output_tokens": 50,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/705",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 89,
+        "output_tokens": 28,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/101",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 92,
+        "output_tokens": 174,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/229",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 101,
+        "output_tokens": 50,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/82",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 84,
+        "output_tokens": 28,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/948",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 88,
+        "output_tokens": 20,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/490",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 92,
+        "output_tokens": 75,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/532",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 94,
+        "output_tokens": 41,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/70",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 91,
+        "output_tokens": 25,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/834",
+        "passed": false,
+        "status": "format",
+        "input_tokens": 100,
+        "output_tokens": 288,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/839",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 91,
+        "output_tokens": 26,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/917",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 93,
+        "output_tokens": 35,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/563",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 86,
+        "output_tokens": 26,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/454",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 86,
+        "output_tokens": 41,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/692",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 92,
+        "output_tokens": 69,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/743",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 96,
+        "output_tokens": 83,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/278",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 94,
+        "output_tokens": 43,
+        "truncated": false
+      }
+    ],
+    "cert-8": [
+      {
+        "task_id": "MBPP/504",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 90,
+        "output_tokens": 31,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/515",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 93,
+        "output_tokens": 186,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/864",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 93,
+        "output_tokens": 26,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/610",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 94,
+        "output_tokens": 37,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/630",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 90,
+        "output_tokens": 104,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/446",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 96,
+        "output_tokens": 50,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/702",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 100,
+        "output_tokens": 290,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/586",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 95,
+        "output_tokens": 35,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/640",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 87,
+        "output_tokens": 93,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/968",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 92,
+        "output_tokens": 59,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/345",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 93,
+        "output_tokens": 33,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/601",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 95,
+        "output_tokens": 153,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/593",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 86,
+        "output_tokens": 51,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/959",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 84,
+        "output_tokens": 18,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/913",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 88,
+        "output_tokens": 31,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/376",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 97,
+        "output_tokens": 72,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/427",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 95,
+        "output_tokens": 62,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/720",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 91,
+        "output_tokens": 36,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/282",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 92,
+        "output_tokens": 33,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/62",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 85,
+        "output_tokens": 15,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/81",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 91,
+        "output_tokens": 37,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/433",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 94,
+        "output_tokens": 23,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/542",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 98,
+        "output_tokens": 27,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/425",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 93,
+        "output_tokens": 62,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/279",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 86,
+        "output_tokens": 111,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/477",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 86,
+        "output_tokens": 15,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/172",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 123,
+        "output_tokens": 52,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/493",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 115,
+        "output_tokens": 341,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/901",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 87,
+        "output_tokens": 54,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/697",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 91,
+        "output_tokens": 30,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/636",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 98,
+        "output_tokens": 76,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/700",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 98,
+        "output_tokens": 32,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/853",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 90,
+        "output_tokens": 154,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/168",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 90,
+        "output_tokens": 17,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/900",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 86,
+        "output_tokens": 30,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/487",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 94,
+        "output_tokens": 35,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/117",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 90,
+        "output_tokens": 47,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/817",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 98,
+        "output_tokens": 38,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/128",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 94,
+        "output_tokens": 40,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/51",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 93,
+        "output_tokens": 39,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/888",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 96,
+        "output_tokens": 92,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/13",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 86,
+        "output_tokens": 47,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/912",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 88,
+        "output_tokens": 51,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/620",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 89,
+        "output_tokens": 156,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/157",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 87,
+        "output_tokens": 94,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/773",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 94,
+        "output_tokens": 266,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/45",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 87,
+        "output_tokens": 29,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/963",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 88,
+        "output_tokens": 26,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/161",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 93,
+        "output_tokens": 30,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/929",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 90,
+        "output_tokens": 23,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/512",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 89,
+        "output_tokens": 83,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/655",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 92,
+        "output_tokens": 30,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/690",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 87,
+        "output_tokens": 45,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/656",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 95,
+        "output_tokens": 55,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/626",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 93,
+        "output_tokens": 120,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/881",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 93,
+        "output_tokens": 112,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/412",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 86,
+        "output_tokens": 27,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/221",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 90,
+        "output_tokens": 34,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/898",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 95,
+        "output_tokens": 18,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/862",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 93,
+        "output_tokens": 86,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/638",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 85,
+        "output_tokens": 105,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/319",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 92,
+        "output_tokens": 35,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/670",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 92,
+        "output_tokens": 42,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/326",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 93,
+        "output_tokens": 60,
+        "truncated": false
+      }
+    ],
+    "cert-9": [
+      {
+        "task_id": "MBPP/52",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 92,
+        "output_tokens": 20,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/249",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 93,
+        "output_tokens": 34,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/108",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 99,
+        "output_tokens": 70,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/789",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 87,
+        "output_tokens": 18,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/499",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 84,
+        "output_tokens": 21,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/584",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 93,
+        "output_tokens": 68,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/327",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 97,
+        "output_tokens": 57,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/174",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 91,
+        "output_tokens": 43,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/76",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 90,
+        "output_tokens": 93,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/618",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 90,
+        "output_tokens": 33,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/501",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 92,
+        "output_tokens": 115,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/924",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 86,
+        "output_tokens": 23,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/94",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 89,
+        "output_tokens": 27,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/905",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 91,
+        "output_tokens": 34,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/683",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 95,
+        "output_tokens": 68,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/208",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 91,
+        "output_tokens": 41,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/526",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 94,
+        "output_tokens": 73,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/794",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 98,
+        "output_tokens": 35,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/369",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 94,
+        "output_tokens": 31,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/378",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 90,
+        "output_tokens": 44,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/361",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 88,
+        "output_tokens": 24,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/824",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 86,
+        "output_tokens": 27,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/331",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 87,
+        "output_tokens": 49,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/503",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 87,
+        "output_tokens": 33,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/395",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 94,
+        "output_tokens": 99,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/298",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 94,
+        "output_tokens": 66,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/712",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 86,
+        "output_tokens": 80,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/355",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 91,
+        "output_tokens": 78,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/39",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 103,
+        "output_tokens": 198,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/380",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 87,
+        "output_tokens": 32,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/564",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 90,
+        "output_tokens": 57,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/96",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 88,
+        "output_tokens": 67,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/502",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 85,
+        "output_tokens": 17,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/37",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 91,
+        "output_tokens": 34,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/730",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 85,
+        "output_tokens": 60,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/772",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 92,
+        "output_tokens": 43,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/171",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 87,
+        "output_tokens": 19,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/470",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 92,
+        "output_tokens": 42,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/316",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 97,
+        "output_tokens": 105,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/860",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 94,
+        "output_tokens": 38,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/419",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 101,
+        "output_tokens": 53,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/264",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 88,
+        "output_tokens": 50,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/86",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 86,
+        "output_tokens": 29,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/938",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 98,
+        "output_tokens": 170,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/707",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 91,
+        "output_tokens": 58,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/244",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 92,
+        "output_tokens": 32,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/806",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 91,
+        "output_tokens": 73,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/56",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 90,
+        "output_tokens": 33,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/234",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 84,
+        "output_tokens": 17,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/260",
+        "passed": false,
+        "status": "timeout",
+        "input_tokens": 92,
+        "output_tokens": 171,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/259",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 91,
+        "output_tokens": 49,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/598",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 89,
+        "output_tokens": 56,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/857",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 91,
+        "output_tokens": 21,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/349",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 89,
+        "output_tokens": 23,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/646",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 96,
+        "output_tokens": 39,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/330",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 95,
+        "output_tokens": 36,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/307",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 92,
+        "output_tokens": 27,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/198",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 92,
+        "output_tokens": 98,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/354",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 93,
+        "output_tokens": 27,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/855",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 90,
+        "output_tokens": 44,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/787",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 91,
+        "output_tokens": 42,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/761",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 89,
+        "output_tokens": 21,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/660",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 104,
+        "output_tokens": 260,
+        "truncated": false
+      },
+      {
+        "task_id": "MBPP/277",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 86,
+        "output_tokens": 31,
+        "truncated": false
+      }
+    ],
+    "ood": [
+      {
+        "task_id": "HumanEval/0",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 180,
+        "output_tokens": 161,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/1",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 171,
+        "output_tokens": 175,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/2",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 141,
+        "output_tokens": 112,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/3",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 175,
+        "output_tokens": 54,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/4",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 173,
+        "output_tokens": 150,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/5",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 148,
+        "output_tokens": 127,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/6",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 168,
+        "output_tokens": 143,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/7",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 149,
+        "output_tokens": 105,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/8",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 168,
+        "output_tokens": 158,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/9",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 156,
+        "output_tokens": 163,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/10",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 198,
+        "output_tokens": 140,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/11",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 138,
+        "output_tokens": 81,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/12",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 158,
+        "output_tokens": 81,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/13",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 128,
+        "output_tokens": 90,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/14",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 115,
+        "output_tokens": 79,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/15",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 124,
+        "output_tokens": 81,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/16",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 126,
+        "output_tokens": 85,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/17",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 228,
+        "output_tokens": 232,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/18",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 144,
+        "output_tokens": 147,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/19",
+        "passed": false,
+        "status": "format",
+        "input_tokens": 161,
+        "output_tokens": 232,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/20",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 222,
+        "output_tokens": 208,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/21",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 181,
+        "output_tokens": 164,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/22",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 148,
+        "output_tokens": 105,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/23",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 99,
+        "output_tokens": 47,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/24",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 109,
+        "output_tokens": 73,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/25",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 184,
+        "output_tokens": 231,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/26",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 140,
+        "output_tokens": 122,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/27",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 104,
+        "output_tokens": 53,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/28",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 113,
+        "output_tokens": 62,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/29",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 143,
+        "output_tokens": 99,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/30",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 174,
+        "output_tokens": 134,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/31",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 162,
+        "output_tokens": 198,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/32",
+        "passed": false,
+        "status": "restricted",
+        "input_tokens": 317,
+        "output_tokens": 384,
+        "truncated": true
+      },
+      {
+        "task_id": "HumanEval/33",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 206,
+        "output_tokens": 246,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/34",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 133,
+        "output_tokens": 82,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/35",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 143,
+        "output_tokens": 91,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/36",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 140,
+        "output_tokens": 136,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/37",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 179,
+        "output_tokens": 208,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/38",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 214,
+        "output_tokens": 135,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/39",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 155,
+        "output_tokens": 160,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/40",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 215,
+        "output_tokens": 254,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/41",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 207,
+        "output_tokens": 159,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/42",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 169,
+        "output_tokens": 124,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/43",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 213,
+        "output_tokens": 85,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/44",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 153,
+        "output_tokens": 115,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/45",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 102,
+        "output_tokens": 56,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/46",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 228,
+        "output_tokens": 117,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/47",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 137,
+        "output_tokens": 131,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/48",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 127,
+        "output_tokens": 81,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/49",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 172,
+        "output_tokens": 128,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/50",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 147,
+        "output_tokens": 123,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/51",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 178,
+        "output_tokens": 147,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/52",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 140,
+        "output_tokens": 97,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/53",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 110,
+        "output_tokens": 62,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/54",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 196,
+        "output_tokens": 32,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/55",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 111,
+        "output_tokens": 123,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/56",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 148,
+        "output_tokens": 68,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/57",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 147,
+        "output_tokens": 70,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/58",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 179,
+        "output_tokens": 138,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/59",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 125,
+        "output_tokens": 129,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/60",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 160,
+        "output_tokens": 120,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/61",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 145,
+        "output_tokens": 68,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/62",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 166,
+        "output_tokens": 75,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/63",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 206,
+        "output_tokens": 94,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/64",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 182,
+        "output_tokens": 172,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/65",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 142,
+        "output_tokens": 105,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/66",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 176,
+        "output_tokens": 134,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/67",
+        "passed": false,
+        "status": "format",
+        "input_tokens": 282,
+        "output_tokens": 254,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/68",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 371,
+        "output_tokens": 187,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/69",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 221,
+        "output_tokens": 215,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/70",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 180,
+        "output_tokens": 182,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/71",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 179,
+        "output_tokens": 198,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/72",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 286,
+        "output_tokens": 245,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/73",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 213,
+        "output_tokens": 202,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/74",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 249,
+        "output_tokens": 121,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/75",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 139,
+        "output_tokens": 122,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/76",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 198,
+        "output_tokens": 50,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/77",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 169,
+        "output_tokens": 163,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/78",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 371,
+        "output_tokens": 353,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/79",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 203,
+        "output_tokens": 201,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/80",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 177,
+        "output_tokens": 190,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/81",
+        "passed": false,
+        "status": "restricted",
+        "input_tokens": 326,
+        "output_tokens": 384,
+        "truncated": true
+      },
+      {
+        "task_id": "HumanEval/82",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 137,
+        "output_tokens": 186,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/83",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 100,
+        "output_tokens": 93,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/84",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 203,
+        "output_tokens": 254,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/85",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 111,
+        "output_tokens": 83,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/86",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 186,
+        "output_tokens": 185,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/87",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 315,
+        "output_tokens": 197,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/88",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 259,
+        "output_tokens": 270,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/89",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 166,
+        "output_tokens": 187,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/90",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 180,
+        "output_tokens": 165,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/91",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 163,
+        "output_tokens": 158,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/92",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 191,
+        "output_tokens": 179,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/93",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 165,
+        "output_tokens": 195,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/94",
+        "passed": false,
+        "status": "restricted",
+        "input_tokens": 383,
+        "output_tokens": 384,
+        "truncated": true
+      },
+      {
+        "task_id": "HumanEval/95",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 229,
+        "output_tokens": 103,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/96",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 211,
+        "output_tokens": 236,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/97",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 169,
+        "output_tokens": 129,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/98",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 128,
+        "output_tokens": 110,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/99",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 220,
+        "output_tokens": 216,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/100",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 188,
+        "output_tokens": 210,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/101",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 172,
+        "output_tokens": 130,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/102",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 155,
+        "output_tokens": 149,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/103",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 206,
+        "output_tokens": 169,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/104",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 171,
+        "output_tokens": 179,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/105",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 335,
+        "output_tokens": 268,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/106",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 182,
+        "output_tokens": 245,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/107",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 270,
+        "output_tokens": 301,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/108",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 184,
+        "output_tokens": 170,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/109",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 355,
+        "output_tokens": 108,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/110",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 253,
+        "output_tokens": 262,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/111",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 207,
+        "output_tokens": 197,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/112",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 218,
+        "output_tokens": 42,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/113",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 238,
+        "output_tokens": 270,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/114",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 144,
+        "output_tokens": 137,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/115",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 382,
+        "output_tokens": 32,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/116",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 226,
+        "output_tokens": 233,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/117",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 237,
+        "output_tokens": 175,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/118",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 205,
+        "output_tokens": 149,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/119",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 224,
+        "output_tokens": 262,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/120",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 279,
+        "output_tokens": 55,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/121",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 159,
+        "output_tokens": 131,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/122",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 193,
+        "output_tokens": 168,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/123",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 288,
+        "output_tokens": 324,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/124",
+        "passed": false,
+        "status": "format",
+        "input_tokens": 345,
+        "output_tokens": 114,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/125",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 197,
+        "output_tokens": 61,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/126",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 305,
+        "output_tokens": 154,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/127",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 310,
+        "output_tokens": 129,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/128",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 178,
+        "output_tokens": 201,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/129",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 452,
+        "output_tokens": 225,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/130",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 291,
+        "output_tokens": 113,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/131",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 130,
+        "output_tokens": 139,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/132",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 189,
+        "output_tokens": 160,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/133",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 217,
+        "output_tokens": 178,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/134",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 193,
+        "output_tokens": 193,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/135",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 159,
+        "output_tokens": 50,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/136",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 194,
+        "output_tokens": 216,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/137",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 197,
+        "output_tokens": 219,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/138",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 133,
+        "output_tokens": 131,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/139",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 153,
+        "output_tokens": 130,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/140",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 162,
+        "output_tokens": 215,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/141",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 270,
+        "output_tokens": 97,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/142",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 227,
+        "output_tokens": 239,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/143",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 205,
+        "output_tokens": 318,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/144",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 213,
+        "output_tokens": 92,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/145",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 177,
+        "output_tokens": 222,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/146",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 185,
+        "output_tokens": 210,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/147",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 224,
+        "output_tokens": 259,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/148",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 267,
+        "output_tokens": 157,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/149",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 243,
+        "output_tokens": 79,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/150",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 146,
+        "output_tokens": 153,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/151",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 195,
+        "output_tokens": 168,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/152",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 286,
+        "output_tokens": 36,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/153",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 333,
+        "output_tokens": 81,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/154",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 185,
+        "output_tokens": 80,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/155",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 124,
+        "output_tokens": 132,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/156",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 164,
+        "output_tokens": 274,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/157",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 165,
+        "output_tokens": 139,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/158",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 176,
+        "output_tokens": 208,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/159",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 346,
+        "output_tokens": 48,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/160",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 263,
+        "output_tokens": 311,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/161",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 167,
+        "output_tokens": 156,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/162",
+        "passed": true,
+        "status": "pass",
+        "input_tokens": 142,
+        "output_tokens": 116,
+        "truncated": false
+      },
+      {
+        "task_id": "HumanEval/163",
+        "passed": false,
+        "status": "fail",
+        "input_tokens": 162,
+        "output_tokens": 156,
+        "truncated": false
+      }
+    ]
+  }
+}
