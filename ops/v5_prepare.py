@@ -1,4 +1,4 @@
-"""Prepare only the seed-17 CPU simulations while 11 uses the device."""
+"""Prepare seed-17 kitchen partners and simulations while 11 uses the device."""
 
 import fcntl
 import os
@@ -11,13 +11,14 @@ from suite5.core import DEV, Job, authorize, config, source_id, sources
 STORE = relay.STORE
 
 
-def install(staging, run):
+def install(staging, run, files=None):
     # A concurrent official worker always wins. Only link complete files from
     # the isolated cache, never its partials, decisions or evaluation outputs.
-    files = [
-        *staging.glob(f"bc/*-{DEV}.pt"),
-        *staging.glob(f"dev/{DEV}/shared/pairs/*/*/*.json"),
-    ]
+    if files is None:
+        files = [
+            *staging.glob(f"bc/*-{DEV}.pt"),
+            *staging.glob(f"dev/{DEV}/shared/pairs/*/*/*.json"),
+        ]
     for src in files:
         dst = run / src.relative_to(staging)
         dst.parent.mkdir(parents=True, exist_ok=True)
@@ -25,6 +26,36 @@ def install(staging, run):
             os.link(src, dst)
         except FileExistsError:
             continue
+
+
+def partners():
+    from importlib import import_module
+
+    from suite4.worlds import kitchen
+
+    planner = import_module("11_CERT_RSI.planner_v5")
+    src = sources("11")
+    key = source_id(src)
+    run = STORE / "runs/11" / key
+    staging = STORE / "prep/11" / key
+    spec = config("11")
+    job = Job("11", run, DEV, 0, spec)
+    if (run / "freeze.json").exists() or relay.receipt("11"):
+        return
+    authorize(job)
+    prep = Job("11", staging, DEV, 0, spec)
+    authorize(prep)
+    for layout in (*planner.FIT_LAYOUTS, planner.CERT_LAYOUT, planner.TRANSFER["dev"]):
+        rel = Path("bc") / f"{layout}-{job.rng('partner', 0)}.pt"
+        if (run / rel).exists():
+            continue
+        kitchen(prep, layout)
+        if (run / "freeze.json").exists() or relay.receipt("11"):
+            return
+        if sources("11") != src:
+            raise RuntimeError("11 source drift")
+        install(staging, run, [staging / rel])
+        print("CPU 11 partner ready", layout, flush=True)
 
 
 def prepare():
@@ -81,6 +112,7 @@ def main():
             and int(limit) - int((cg / "memory.current").read_text()) < 6 * 2**30
         ):
             return
+        partners()
         prepare()
 
 

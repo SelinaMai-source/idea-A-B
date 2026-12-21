@@ -111,6 +111,33 @@ class Parallel(unittest.TestCase):
         worker.preview(12)
         self.panel.assert_not_called()
 
+    def test_prepare_only_dev_kitchens_and_resume(self):
+        calls = []
+
+        def clone(job, layout):
+            self.assertEqual((job.stage, job.split, job.seed), ("11", "dev", 17))
+            calls.append(layout)
+            relay.atomic(
+                job.run / "bc" / f"{layout}-{job.rng('partner', 0)}.pt", "fixture"
+            )
+
+        planner = SimpleNamespace(
+            FIT_LAYOUTS=("a", "b"), CERT_LAYOUT="c", TRANSFER={"dev": "d", "test": "e"}
+        )
+        modules = {
+            "suite4.worlds": SimpleNamespace(kitchen=clone),
+            "11_CERT_RSI.planner_v5": planner,
+        }
+        with (
+            patch.multiple(v5_prepare, STORE=self.store, sources=lambda _: self.src),
+            patch.dict(sys.modules, modules),
+        ):
+            v5_prepare.partners()
+            v5_prepare.partners()
+        self.assertEqual(calls, list("abcd"))
+        self.assertEqual(len(list((self.run / "bc").glob("*.pt"))), 4)
+        self.assertFalse((self.run / "test").exists())
+
     def test_cpu_cache_install(self):
         stage, dest = self.store / "prep", self.store / "dest"
         pair = "dev/17/shared/pairs/dev/layout/2.json"
