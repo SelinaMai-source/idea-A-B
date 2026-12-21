@@ -45,3 +45,7 @@ Each published report is regenerated from its JSON and checked against the seed 
 The v4 supervisor records 08 as skipped after publishing 15. The recorded results for retired 12, 13 and 14 remain available. The v5 supervisor publishes 03, 11, 05 and 10 in order. It emits a review link for 03 and 10 immediately after each remote commit is verified, including when a failed development gate leaves the test locked. The status command shows these entries from the local review directory.
 
 ## Publication records
+
+### 03 · Safe-Shield-RSI
+
+[Dev only](03_NG_CVaR_SI/REPORT_v5.md) · Source `2ce6166c6fb3c06fa22c` · Metrics SHA-256 `aa59a6302dccdf31dc45ae9b459545e4911f6f9bc110095f6a5453ba8855ac8d`
