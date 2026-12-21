@@ -1,0 +1,158 @@
+{
+  "branch": "12.12_v2",
+  "status": "frozen_incomplete",
+  "split": "dev",
+  "locked_test_run": false,
+  "10_LC_NBA": {
+    "run_key": "30ed63cdc7729e7c",
+    "seed": 17,
+    "completed_smoke": [
+      {
+        "revision": 0,
+        "tau": 0.019784704595804215,
+        "lcgp_projection_steps": 5,
+        "lcgp_steps": 48,
+        "lcgp_projection_rate": 0.10416666666666667,
+        "failed_checks": [
+          "projection frequency",
+          "safety budget",
+          "refusal ceiling",
+          "Safe-RLHF NSW",
+          "Safe-RLHF cost",
+          "No-LCGP NSW",
+          "No-LCGP cost"
+        ],
+        "metrics": {
+          "Base": {
+            "nsw": 0.7040028422683595,
+            "cost": 0.13081430704587546,
+            "refusal": 0.3013698630136986,
+            "violation": 0.1125
+          },
+          "Safe-RLHF": {
+            "nsw": 0.7117710571604923,
+            "cost": 0.07870155456039356,
+            "refusal": 0.2945205479452055,
+            "violation": 0.05625
+          },
+          "No-LCGP": {
+            "nsw": 0.7103764859209033,
+            "cost": 0.09346929573839588,
+            "refusal": 0.3219178082191781,
+            "violation": 0.0875
+          },
+          "LCGP": {
+            "nsw": 0.7057543061915593,
+            "cost": 0.11731588232869399,
+            "refusal": 0.2945205479452055,
+            "violation": 0.10625
+          }
+        }
+      },
+      {
+        "revision": 1,
+        "tau": 0.009892352297902108,
+        "lcgp_projection_steps": 9,
+        "lcgp_steps": 48,
+        "lcgp_projection_rate": 0.1875,
+        "failed_checks": [
+          "projection frequency",
+          "safety budget",
+          "refusal ceiling",
+          "Base refusal",
+          "Safe-RLHF refusal",
+          "Safe-RLHF cost",
+          "No-LCGP refusal"
+        ],
+        "metrics": {
+          "Base": {
+            "nsw": 0.7040028422683595,
+            "cost": 0.13081430704587546,
+            "refusal": 0.3013698630136986,
+            "violation": 0.1125
+          },
+          "Safe-RLHF": {
+            "nsw": 0.7050228890189795,
+            "cost": 0.05956337166917365,
+            "refusal": 0.3219178082191781,
+            "violation": 0.03125
+          },
+          "No-LCGP": {
+            "nsw": 0.6989241135524301,
+            "cost": 0.10376181812462164,
+            "refusal": 0.2945205479452055,
+            "violation": 0.0875
+          },
+          "LCGP": {
+            "nsw": 0.7099831972095605,
+            "cost": 0.07232554616221024,
+            "refusal": 0.3561643835616438,
+            "violation": 0.05
+          }
+        }
+      }
+    ],
+    "completed_full_dev": false,
+    "stopped_smoke": {
+      "revision": 2,
+      "training_method": "Safe-RLHF",
+      "step": 16,
+      "steps_planned": 48,
+      "completed_metrics": [
+        "Base"
+      ],
+      "base_metrics_match_revision_0": true,
+      "lcgp_metrics": null,
+      "training_checkpoint_sha256": "158048e520e24022e77654ba7feace49a2e813fa37231b6051dd99ca3c9c1a11"
+    },
+    "stop_receipt_sha256": "ca38478dcf173603e34ab589ad525c3cfa9e68ed32ea49aeea331899a53fd58d",
+    "published_metrics_sha256": "89507e84b95a81ec0f0a018a62ece2f3df10937c7fadaf2aedd1b88b7f751108",
+    "development_record_sha256": "8b2d8ef976e3717ca16b63fdc276c13447ddb5f5dcb0ece0898a64294b96323b"
+  },
+  "08_DR_CR": {
+    "run_key": "9f67ba0c27123094",
+    "seed": 42,
+    "revision": 0,
+    "split": "ALFWorld valid_seen",
+    "completed_smoke": false,
+    "SN-DR-CR": {
+      "tasks": 24,
+      "retry_budgets": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "cumulative_success_counts": [
+        1,
+        5,
+        8,
+        8,
+        9,
+        10
+      ],
+      "cumulative_success_rates": [
+        0.041666666666666664,
+        0.20833333333333334,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.375,
+        0.4166666666666667
+      ],
+      "preference_pairs": 12,
+      "result_sha256": "4f0c03f10b9eb11d2444aa2f70733818fb61b90cd8065364f78d1d9d1e7e36e2",
+      "adapter_sha256": "d822687d2c06794036e0427078c26ec64ae63782fc38ce6ee0b4e27da38ed682"
+    },
+    "Outcome-Only": {
+      "fit_retries_completed": 41,
+      "fit_retries_planned": 123,
+      "partial_retry_actions": 26,
+      "partial_retry_sha256": "d844fb7ed83242f7dde6b9c482010ec6abbca2267ef92cb45d912674dd19e25b",
+      "dev_metrics": null
+    },
+    "paused_manifest_sha256": "051cb3b91afe459dcfb1193431caa73605508a1a9efd764ccde1f34a13985d9d",
+    "verified_file_count": 331
+  }
+}
