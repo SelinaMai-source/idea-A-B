@@ -112,10 +112,25 @@ class _Replay:
         return self.text
 
 
+_TEXTGRAD_DEFAULT = 320
+
+
+def _textgrad_limit():
+    """Use a separate CERT_HOME for the follow-up, since proposal caches omit caps."""
+    limit = int(os.environ.get("CERT_TEXTGRAD_MAX_TOKENS", _TEXTGRAD_DEFAULT))
+    if not _TEXTGRAD_DEFAULT <= limit <= 2048:
+        raise ValueError("CERT_TEXTGRAD_MAX_TOKENS must be between 320 and 2048")
+    original = Path(__file__).resolve().parents[2] / "cert_run"
+    if limit != _TEXTGRAD_DEFAULT and HOME.resolve() == original.resolve():
+        raise ValueError("Use a fresh CERT_HOME for larger TextGrad token limits")
+    return limit
+
+
 def _textgrad(best, feedback, seed, count):
     import textgrad as tg
     from textgrad.autograd.llm_ops import BACKWARD_SYSTEM_PROMPT, LLMCall
 
+    limit = _textgrad_limit()
     instruction = best.get("prompt_state", {}).get("instruction", CODE)
     shuffled = list(feedback)
     random.Random(seed).shuffle(shuffled)
@@ -168,7 +183,7 @@ def _textgrad(best, feedback, seed, count):
         msg = LLMCall._construct_llm_base_backward_prompt(arguments)
         grads.append((BACKWARD_SYSTEM_PROMPT, msg))
         graphs.append((parameter, response))
-    gradients = _ask([s + "\n\n" + m for s, m in grads], seed, 320)
+    gradients = _ask([s + "\n\n" + m for s, m in grads], seed, limit)
     update_requests = []
     for i, ((parameter, response), gradient) in enumerate(
         zip(graphs, gradients, strict=True)
@@ -190,7 +205,7 @@ def _textgrad(best, feedback, seed, count):
         )
         pair = (optimizer.optimizer_system_prompt, optimizer._update_prompt(parameter))
         update_requests.append((i, optimizer, pair))
-    updates = _ask([s + "\n\n" + m for _, _, (s, m) in update_requests], seed + 1, 320)
+    updates = _ask([s + "\n\n" + m for _, _, (s, m) in update_requests], seed + 1, limit)
     items = []
     by_index = {
         i: (opt, pair, r)
@@ -225,6 +240,11 @@ def _textgrad(best, feedback, seed, count):
                     error = None
                 else:
                     error = "unchanged, empty or oversized update"
+        if limit != _TEXTGRAD_DEFAULT:
+            info["max_tokens"] = limit
+            for stage, row in zip(("gradient", "update"), costs):
+                info[f"{stage}_tokens"] = int(row["output_tokens"])
+                info[f"{stage}_truncated"] = bool(row["truncated"])
         items.append(
             _item(best, info, f"TextGrad 0.1.8 fit shard {i}", _cost(costs), error)
         )
