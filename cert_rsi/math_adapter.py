@@ -10,6 +10,7 @@ import os
 import sys
 
 ACTIVE = os.environ.get("CERT_BENCHMARK") == "math"
+PILOT = ACTIVE and os.environ.get("CERT_MATH_PILOT") == "1"
 
 
 def activate() -> None:

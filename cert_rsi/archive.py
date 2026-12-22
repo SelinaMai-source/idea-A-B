@@ -22,7 +22,7 @@ REVISIONS = {
     "ADAS": "2702bee8fefda42255efc5be9f60e3bd3db96ae4",
     "DGM": "a565fd2d1dca504ef5104a7cc0f3bdc4ab9b4fd2",
 }
-FIT_N = 24
+FIT_N = 64 if math_adapter.PILOT else 24
 MAX_EVALUATIONS = 3
 CONTRACT = (
     math_adapter.CONTRACT

@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from . import base, sandbox
 from .data import load_humaneval, split_mbpp
 from .infer import CODE, HOME, digest, read, save
-from .math_adapter import ACTIVE, INSTRUCTION
+from .math_adapter import ACTIVE, INSTRUCTION, PILOT
 
 if ACTIVE:
     CODE = INSTRUCTION
@@ -23,7 +23,7 @@ BASE = {
     "optimizer_seconds": 0.0,
 }
 # Common budget for every searcher and every admission rule.
-LIMIT = 384
+LIMIT = 1024 if PILOT else 384
 CALLS = 5
 
 
