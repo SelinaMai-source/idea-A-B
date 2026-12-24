@@ -1,3 +1,5 @@
+> **12.24_v1** · [FQL 与 OGBench Cube 三方向实验](fql_rsi/README.md) · [CPU 流程测试](fql_rsi/smoke/smoke.md)
+
 # Idea A / Idea B 可行性烟测 v1
 
 本地根目录：`/Users/grantwright/Research/idea-A-B`。目标分支：`v1`。远程：https://github.com/SelinaMai-source/idea-A-B.git

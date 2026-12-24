@@ -1,0 +1,5496 @@
+{
+  "config": {
+    "env_name": "cube-single-play-singletask-task1-v0",
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "offline_steps": 10,
+    "n_gens": 5,
+    "online_steps_per_gen": 5,
+    "eval_episodes": 1,
+    "selection_episodes": 2,
+    "selection_noise": 5.0,
+    "half_life": 500,
+    "alpha": 300.0,
+    "cost": 0.2,
+    "strength": 0.1,
+    "omega": 3.0,
+    "smoke": true,
+    "candidates": 5,
+    "batch_size": 16,
+    "horizon": 8
+  },
+  "methods": {
+    "drift": [
+      "FQL-Online",
+      "RLPD-Balanced",
+      "FQL-Balanced",
+      "SNR-Only",
+      "SNR-Decay-RSI"
+    ],
+    "stationary": [
+      "FQL-Online",
+      "Action-Penalty-FQL",
+      "Uniform-Q-Steering",
+      "Uniform-Cost-Steering",
+      "ECS-Steering-RSI",
+      "Equal-Weight-RSI",
+      "Greedy-RSI",
+      "SSOR-RSI"
+    ]
+  },
+  "backend": "cpu",
+  "device": "cpu",
+  "fql_commit": "e8cd16eb490332924dfa2492097219f181765933",
+  "implementation": "reconstructed from text, not the original Canvas runner",
+  "dataset_sha256": {
+    "cube-single-play-v0.npz": "80f3b6fd27f4f9d9e9eb6f0d07d6951559012f45b1e15ea4046ef8ecd8d3684e",
+    "cube-single-play-v0-val.npz": "96d07401bdebdc3f0ea6d56ed1333863e0962f441483adc2c43b83105046eb00"
+  },
+  "source_sha256": {
+    "cube.py": "c977f472cd41de54941ec560a71ac726a92039066288f449fea92f55514e1d83",
+    "experiment.py": "95f3b86d9f7d859235f068067e3e41264f63748d358e9bf99e4922add4fa20cd",
+    "icml27_gpu_runner.py": "267accfb92fa121a3885236ffe426147a8b9707fd1a75773ae238312d65b030d",
+    "replay.py": "c260327ffd1918d145e7e752902599956711ed76982ccadfcbbb69f3b18e5e18",
+    "report.py": "4c9fbd5f50510d42adcf92c6a2c9e7f5ece57aacf52e86ce7cc563eaaac5ae3c",
+    "ssor.py": "cc953556dc344398cea902fb66c4a92b9f4b7d3ecc320e8e91e11d710aefbae4",
+    "steering.py": "6b89ff2263c70ca261b75a651cb8854433640ebb4a4450c7944a1769f10318c1",
+    "training.py": "42b221a61853fac7bae5de3ae3f08f03c61f15b580c04d17c81ac708200225f2"
+  },
+  "versions": {
+    "jax": "0.4.35",
+    "jaxlib": "0.4.34",
+    "flax": "0.10.2",
+    "optax": "0.2.4",
+    "numpy": "1.26.4",
+    "ogbench": "1.1.0",
+    "gymnasium": "0.29.1",
+    "mujoco": "3.2.7"
+  },
+  "complete": true,
+  "runs": [
+    {
+      "seed": 42,
+      "suite": "drift",
+      "method": "FQL-Online",
+      "generations": [
+        {
+          "generation": 1,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.04994487070611545,
+          "episodes": [
+            {
+              "env_seed": 341830459,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.04994487070611545
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "mass_factor": 1.5,
+          "cube_mass_kg": 0.11904000000000002,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.06993149939392294,
+          "episodes": [
+            {
+              "env_seed": 423855435,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.06993149939392294
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "mass_factor": 1.5,
+          "cube_mass_kg": 0.11904000000000002,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.03953643622142928,
+          "episodes": [
+            {
+              "env_seed": 144390997,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.03953643622142928
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "mass_factor": 0.7,
+          "cube_mass_kg": 0.055552000000000004,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.12182394095829555,
+          "episodes": [
+            {
+              "env_seed": 1078704056,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.12182394095829555
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "mass_factor": 0.7,
+          "cube_mass_kg": 0.055552000000000004,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.1416115052998066,
+          "episodes": [
+            {
+              "env_seed": 1958295868,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.1416115052998066
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "suite": "drift",
+      "method": "RLPD-Balanced",
+      "generations": [
+        {
+          "generation": 1,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.7651538636003222,
+          "episodes": [
+            {
+              "env_seed": 341830459,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.7651538636003222
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "mass_factor": 1.5,
+          "cube_mass_kg": 0.11904000000000002,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.8794939305101123,
+          "episodes": [
+            {
+              "env_seed": 423855435,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.8794939305101123
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "mass_factor": 1.5,
+          "cube_mass_kg": 0.11904000000000002,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.7377937947000776,
+          "episodes": [
+            {
+              "env_seed": 144390997,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.7377937947000776
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "mass_factor": 0.7,
+          "cube_mass_kg": 0.055552000000000004,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.6965965586049216,
+          "episodes": [
+            {
+              "env_seed": 1078704056,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.6965965586049216
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "mass_factor": 0.7,
+          "cube_mass_kg": 0.055552000000000004,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.6015211577926364,
+          "episodes": [
+            {
+              "env_seed": 1958295868,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.6015211577926364
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "suite": "drift",
+      "method": "FQL-Balanced",
+      "generations": [
+        {
+          "generation": 1,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.049533383920788765,
+          "episodes": [
+            {
+              "env_seed": 341830459,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.049533383920788765
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "mass_factor": 1.5,
+          "cube_mass_kg": 0.11904000000000002,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.06802735078547682,
+          "episodes": [
+            {
+              "env_seed": 423855435,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.06802735078547682
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "mass_factor": 1.5,
+          "cube_mass_kg": 0.11904000000000002,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.03928199955927474,
+          "episodes": [
+            {
+              "env_seed": 144390997,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.03928199955927474
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "mass_factor": 0.7,
+          "cube_mass_kg": 0.055552000000000004,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.12331616027014596,
+          "episodes": [
+            {
+              "env_seed": 1078704056,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.12331616027014596
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "mass_factor": 0.7,
+          "cube_mass_kg": 0.055552000000000004,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.14749085849949292,
+          "episodes": [
+            {
+              "env_seed": 1958295868,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.14749085849949292
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "suite": "drift",
+      "method": "SNR-Only",
+      "generations": [
+        {
+          "generation": 1,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "mean_actor_step_fraction": 0.05000000074505806,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.05168112739920616,
+          "episodes": [
+            {
+              "env_seed": 341830459,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.05168112739920616
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "mass_factor": 1.5,
+          "cube_mass_kg": 0.11904000000000002,
+          "mean_actor_step_fraction": 0.05000000074505806,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.06953275030744928,
+          "episodes": [
+            {
+              "env_seed": 423855435,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.06953275030744928
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "mass_factor": 1.5,
+          "cube_mass_kg": 0.11904000000000002,
+          "mean_actor_step_fraction": 0.05000000074505806,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.04096991129751716,
+          "episodes": [
+            {
+              "env_seed": 144390997,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.04096991129751716
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "mass_factor": 0.7,
+          "cube_mass_kg": 0.055552000000000004,
+          "mean_actor_step_fraction": 0.05000000074505806,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.12272502801248006,
+          "episodes": [
+            {
+              "env_seed": 1078704056,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.12272502801248006
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "mass_factor": 0.7,
+          "cube_mass_kg": 0.055552000000000004,
+          "mean_actor_step_fraction": 0.05000000074505806,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.10560313119952168,
+          "episodes": [
+            {
+              "env_seed": 1958295868,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.10560313119952168
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "suite": "drift",
+      "method": "SNR-Decay-RSI",
+      "generations": [
+        {
+          "generation": 1,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "mean_actor_step_fraction": 0.05000000074505806,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.05168604478240013,
+          "episodes": [
+            {
+              "env_seed": 341830459,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.05168604478240013
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "mass_factor": 1.5,
+          "cube_mass_kg": 0.11904000000000002,
+          "mean_actor_step_fraction": 0.05000000074505806,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.06955852266401052,
+          "episodes": [
+            {
+              "env_seed": 423855435,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.06955852266401052
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "mass_factor": 1.5,
+          "cube_mass_kg": 0.11904000000000002,
+          "mean_actor_step_fraction": 0.05000000074505806,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.04097537011174219,
+          "episodes": [
+            {
+              "env_seed": 144390997,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.04097537011174219
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "mass_factor": 0.7,
+          "cube_mass_kg": 0.055552000000000004,
+          "mean_actor_step_fraction": 0.05000000074505806,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.12272375183446067,
+          "episodes": [
+            {
+              "env_seed": 1078704056,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.12272375183446067
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "mass_factor": 0.7,
+          "cube_mass_kg": 0.055552000000000004,
+          "mean_actor_step_fraction": 0.05000000074505806,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.10561226986880813,
+          "episodes": [
+            {
+              "env_seed": 1958295868,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.10561226986880813
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "suite": "stationary",
+      "method": "FQL-Online",
+      "generations": [
+        {
+          "generation": 1,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.04994487070611545,
+          "episodes": [
+            {
+              "env_seed": 341830459,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.04994487070611545
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.06993149939392294,
+          "episodes": [
+            {
+              "env_seed": 423855435,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.06993149939392294
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.03953643622142928,
+          "episodes": [
+            {
+              "env_seed": 144390997,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.03953643622142928
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.12182394095829555,
+          "episodes": [
+            {
+              "env_seed": 1078704056,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.12182394095829555
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.1416115052998066,
+          "episodes": [
+            {
+              "env_seed": 1958295868,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.1416115052998066
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "suite": "stationary",
+      "method": "Action-Penalty-FQL",
+      "generations": [
+        {
+          "generation": 1,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.0499449082251106,
+          "episodes": [
+            {
+              "env_seed": 341830459,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.0499449082251106
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.06993150258702892,
+          "episodes": [
+            {
+              "env_seed": 423855435,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.06993150258702892
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.03953645484788077,
+          "episodes": [
+            {
+              "env_seed": 144390997,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.03953645484788077
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.12182397395372391,
+          "episodes": [
+            {
+              "env_seed": 1078704056,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.12182397395372391
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.14161152232970511,
+          "episodes": [
+            {
+              "env_seed": 1958295868,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.14161152232970511
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "suite": "stationary",
+      "method": "Uniform-Q-Steering",
+      "generations": [
+        {
+          "generation": 1,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.7972626004900251,
+          "episodes": [
+            {
+              "env_seed": 341830459,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.7972626004900251
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 1.0039551087788172,
+          "episodes": [
+            {
+              "env_seed": 423855435,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 1.0039551087788172
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 1.1158173935753959,
+          "episodes": [
+            {
+              "env_seed": 144390997,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 1.1158173935753959
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 1.1834890331540788,
+          "episodes": [
+            {
+              "env_seed": 1078704056,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 1.1834890331540788
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 1.0154364109039307,
+          "episodes": [
+            {
+              "env_seed": 1958295868,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 1.0154364109039307
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "suite": "stationary",
+      "method": "Uniform-Cost-Steering",
+      "generations": [
+        {
+          "generation": 1,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.7773044790540423,
+          "episodes": [
+            {
+              "env_seed": 341830459,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.7773044790540423
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.9760157040187291,
+          "episodes": [
+            {
+              "env_seed": 423855435,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.9760157040187291
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 1.0797579969678606,
+          "episodes": [
+            {
+              "env_seed": 144390997,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 1.0797579969678606
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 1.152768313884735,
+          "episodes": [
+            {
+              "env_seed": 1078704056,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 1.152768313884735
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.9974642481122699,
+          "episodes": [
+            {
+              "env_seed": 1958295868,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.9974642481122699
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "suite": "stationary",
+      "method": "ECS-Steering-RSI",
+      "generations": [
+        {
+          "generation": 1,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.7771215523992266,
+          "episodes": [
+            {
+              "env_seed": 341830459,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.7771215523992266
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.9754216841288975,
+          "episodes": [
+            {
+              "env_seed": 423855435,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.9754216841288975
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 1.0794789578233446,
+          "episodes": [
+            {
+              "env_seed": 144390997,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 1.0794789578233446
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 1.1536467330796378,
+          "episodes": [
+            {
+              "env_seed": 1078704056,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 1.1536467330796378
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.9973706432751247,
+          "episodes": [
+            {
+              "env_seed": 1958295868,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.9973706432751247
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "suite": "stationary",
+      "method": "Equal-Weight-RSI",
+      "generations": [
+        {
+          "generation": 1,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -16.772902306366426,
+              -10.272438543810326,
+              -9.108719279209863,
+              -9.309780712233717,
+              -8.719713687630053
+            ],
+            [
+              0.44188134033881,
+              -7.405112467682693,
+              -6.239590121419564,
+              -5.710619912609801,
+              -9.158028671594495
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.051325012530599325,
+          "episodes": [
+            {
+              "env_seed": 341830459,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.051325012530599325
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -7.85085451151303,
+              -7.191207583239557,
+              -11.05592024502997,
+              -14.110254011651628,
+              -14.816567771371002
+            ],
+            [
+              -1.763019171803328,
+              -3.036054938744514,
+              -7.771232702469391,
+              -3.546373406025676,
+              -17.881237164824924
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.0702091773439731,
+          "episodes": [
+            {
+              "env_seed": 423855435,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.0702091773439731
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -9.116863236938528,
+              -3.377800902644542,
+              -11.30634291828744,
+              -9.863081410144309,
+              -8.690840819922906
+            ],
+            [
+              -4.91740155265953,
+              -8.079942196046158,
+              -6.1517242930507905,
+              -9.725258003388651,
+              0.07330848158187386
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.040709727709846835,
+          "episodes": [
+            {
+              "env_seed": 144390997,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.040709727709846835
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -6.840523545260808,
+              -11.533764535483446,
+              -8.410991619952318,
+              -2.935062376983705,
+              -10.113889690306376
+            ],
+            [
+              -16.38318514190805,
+              -10.047435416759628,
+              -8.598940297394812,
+              -0.737093913927227,
+              -9.67994892830668
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.122049765927451,
+          "episodes": [
+            {
+              "env_seed": 1078704056,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.122049765927451
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -7.876056881659939,
+              -1.5341455381785263,
+              -12.385690601261368,
+              -3.35077755056766,
+              -2.9579312005959526
+            ],
+            [
+              2.3111131923007235,
+              -9.096743981307332,
+              -6.895547211565809,
+              -7.918850517804503,
+              -16.01945050161663
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.11120791866311006,
+          "episodes": [
+            {
+              "env_seed": 1958295868,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.11120791866311006
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "suite": "stationary",
+      "method": "Greedy-RSI",
+      "generations": [
+        {
+          "generation": 1,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -16.772902306366426,
+              -10.272438543810326,
+              -9.108719279209863,
+              -9.309780712233717,
+              -8.719713687630053
+            ],
+            [
+              0.44188134033881,
+              -7.405112467682693,
+              -6.239590121419564,
+              -5.710619912609801,
+              -9.158028671594495
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.05133345031312534,
+          "episodes": [
+            {
+              "env_seed": 341830459,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.05133345031312534
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -7.85085451151303,
+              -7.191207583239557,
+              -11.05592024502997,
+              -14.110254011651628,
+              -14.816567771371002
+            ],
+            [
+              -1.763019171803328,
+              -3.036054938744514,
+              -7.771232702469391,
+              -3.546373406025676,
+              -17.881237164824924
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.07020785632942404,
+          "episodes": [
+            {
+              "env_seed": 423855435,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.07020785632942404
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -9.116863236938528,
+              -3.377800902644542,
+              -11.30634291828744,
+              -9.863081410144309,
+              -8.690840819922906
+            ],
+            [
+              -4.91740155265953,
+              -8.079942196046158,
+              -6.1517242930507905,
+              -9.725258003388651,
+              0.07330848158187386
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.04076094912098987,
+          "episodes": [
+            {
+              "env_seed": 144390997,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.04076094912098987
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -6.840523545260808,
+              -11.533764535483446,
+              -8.410991619952318,
+              -2.935062376983705,
+              -10.113889690306376
+            ],
+            [
+              -16.38318514190805,
+              -10.047435416759628,
+              -8.598940297394812,
+              -0.737093913927227,
+              -9.67994892830668
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.12200607252972466,
+          "episodes": [
+            {
+              "env_seed": 1078704056,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.12200607252972466
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -7.876056881659939,
+              -1.5341455381785263,
+              -12.385690601261368,
+              -3.35077755056766,
+              -2.9579312005959526
+            ],
+            [
+              2.3111131923007235,
+              -9.096743981307332,
+              -6.895547211565809,
+              -7.918850517804503,
+              -16.01945050161663
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.1110872087467994,
+          "episodes": [
+            {
+              "env_seed": 1958295868,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.1110872087467994
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "suite": "stationary",
+      "method": "SSOR-RSI",
+      "generations": [
+        {
+          "generation": 1,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            0.04522091239999351,
+            0.0,
+            0.41559653143720104,
+            0.5391825561628054,
+            0.0
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -16.772902306366426,
+              -10.272438543810326,
+              -9.108719279209863,
+              -9.309780712233717,
+              -8.719713687630053
+            ],
+            [
+              0.44188134033881,
+              -7.405112467682693,
+              -6.239590121419564,
+              -5.710619912609801,
+              -9.158028671594495
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.05133468019110816,
+          "episodes": [
+            {
+              "env_seed": 341830459,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.05133468019110816
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            0.5146228882253174,
+            0.47608343883445303,
+            0.0,
+            0.009293672940229486,
+            0.0
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -7.85085451151303,
+              -7.191207583239557,
+              -11.05592024502997,
+              -14.110254011651628,
+              -14.816567771371002
+            ],
+            [
+              -1.763019171803328,
+              -3.036054938744514,
+              -7.771232702469391,
+              -3.546373406025676,
+              -17.881237164824924
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.07022227453333992,
+          "episodes": [
+            {
+              "env_seed": 423855435,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.07022227453333992
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            0.02294081325888716,
+            0.3230938096894469,
+            0.0,
+            0.0,
+            0.6539653770516659
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -9.116863236938528,
+              -3.377800902644542,
+              -11.30634291828744,
+              -9.863081410144309,
+              -8.690840819922906
+            ],
+            [
+              -4.91740155265953,
+              -8.079942196046158,
+              -6.1517242930507905,
+              -9.725258003388651,
+              0.07330848158187386
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.0407353974878788,
+          "episodes": [
+            {
+              "env_seed": 144390997,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.0407353974878788
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            0.0,
+            0.0,
+            0.0034426157186060002,
+            0.9965573842813941,
+            0.0
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -6.840523545260808,
+              -11.533764535483446,
+              -8.410991619952318,
+              -2.935062376983705,
+              -10.113889690306376
+            ],
+            [
+              -16.38318514190805,
+              -10.047435416759628,
+              -8.598940297394812,
+              -0.737093913927227,
+              -9.67994892830668
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.12204231321811676,
+          "episodes": [
+            {
+              "env_seed": 1078704056,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.12204231321811676
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            0.6332927208972225,
+            0.21003670547469974,
+            0.0,
+            0.15667057362807751,
+            0.0
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -7.876056881659939,
+              -1.5341455381785263,
+              -12.385690601261368,
+              -3.35077755056766,
+              -2.9579312005959526
+            ],
+            [
+              2.3111131923007235,
+              -9.096743981307332,
+              -6.895547211565809,
+              -7.918850517804503,
+              -16.01945050161663
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.11105460899748973,
+          "episodes": [
+            {
+              "env_seed": 1958295868,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.11105460899748973
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 123,
+      "suite": "drift",
+      "method": "FQL-Online",
+      "generations": [
+        {
+          "generation": 1,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.1266660215333104,
+          "episodes": [
+            {
+              "env_seed": 1830654994,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.1266660215333104
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "mass_factor": 1.5,
+          "cube_mass_kg": 0.11904000000000002,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.33590880275837015,
+          "episodes": [
+            {
+              "env_seed": 681937684,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.33590880275837015
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "mass_factor": 1.5,
+          "cube_mass_kg": 0.11904000000000002,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.2615943673465933,
+          "episodes": [
+            {
+              "env_seed": 1591065360,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.2615943673465933
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "mass_factor": 0.7,
+          "cube_mass_kg": 0.055552000000000004,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.07842426454382283,
+          "episodes": [
+            {
+              "env_seed": 1991076941,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.07842426454382283
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "mass_factor": 0.7,
+          "cube_mass_kg": 0.055552000000000004,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.06136588479525277,
+          "episodes": [
+            {
+              "env_seed": 1263229094,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.06136588479525277
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 123,
+      "suite": "drift",
+      "method": "RLPD-Balanced",
+      "generations": [
+        {
+          "generation": 1,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.6911746188998222,
+          "episodes": [
+            {
+              "env_seed": 1830654994,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.6911746188998222
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "mass_factor": 1.5,
+          "cube_mass_kg": 0.11904000000000002,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.8465676435402462,
+          "episodes": [
+            {
+              "env_seed": 681937684,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.8465676435402462
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "mass_factor": 1.5,
+          "cube_mass_kg": 0.11904000000000002,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.6375111394694873,
+          "episodes": [
+            {
+              "env_seed": 1591065360,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.6375111394694873
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "mass_factor": 0.7,
+          "cube_mass_kg": 0.055552000000000004,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.659093092594828,
+          "episodes": [
+            {
+              "env_seed": 1991076941,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.659093092594828
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "mass_factor": 0.7,
+          "cube_mass_kg": 0.055552000000000004,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 1.0815729243414742,
+          "episodes": [
+            {
+              "env_seed": 1263229094,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 1.0815729243414742
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 123,
+      "suite": "drift",
+      "method": "FQL-Balanced",
+      "generations": [
+        {
+          "generation": 1,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.12675507300134217,
+          "episodes": [
+            {
+              "env_seed": 1830654994,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.12675507300134217
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "mass_factor": 1.5,
+          "cube_mass_kg": 0.11904000000000002,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.3474161523793425,
+          "episodes": [
+            {
+              "env_seed": 681937684,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.3474161523793425
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "mass_factor": 1.5,
+          "cube_mass_kg": 0.11904000000000002,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.2826025454061372,
+          "episodes": [
+            {
+              "env_seed": 1591065360,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.2826025454061372
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "mass_factor": 0.7,
+          "cube_mass_kg": 0.055552000000000004,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.0877326452838523,
+          "episodes": [
+            {
+              "env_seed": 1991076941,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.0877326452838523
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "mass_factor": 0.7,
+          "cube_mass_kg": 0.055552000000000004,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.06964654468798212,
+          "episodes": [
+            {
+              "env_seed": 1263229094,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.06964654468798212
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 123,
+      "suite": "drift",
+      "method": "SNR-Only",
+      "generations": [
+        {
+          "generation": 1,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "mean_actor_step_fraction": 0.05000000074505806,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.12942080252936908,
+          "episodes": [
+            {
+              "env_seed": 1830654994,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.12942080252936908
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "mass_factor": 1.5,
+          "cube_mass_kg": 0.11904000000000002,
+          "mean_actor_step_fraction": 0.1105000764131546,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.34211347890751703,
+          "episodes": [
+            {
+              "env_seed": 681937684,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.34211347890751703
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "mass_factor": 1.5,
+          "cube_mass_kg": 0.11904000000000002,
+          "mean_actor_step_fraction": 0.0728810727596283,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.2722987271845341,
+          "episodes": [
+            {
+              "env_seed": 1591065360,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.2722987271845341
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "mass_factor": 0.7,
+          "cube_mass_kg": 0.055552000000000004,
+          "mean_actor_step_fraction": 0.07451772391796112,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.08690376632979938,
+          "episodes": [
+            {
+              "env_seed": 1991076941,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.08690376632979938
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "mass_factor": 0.7,
+          "cube_mass_kg": 0.055552000000000004,
+          "mean_actor_step_fraction": 0.05000000074505806,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.06562703874494348,
+          "episodes": [
+            {
+              "env_seed": 1263229094,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.06562703874494348
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 123,
+      "suite": "drift",
+      "method": "SNR-Decay-RSI",
+      "generations": [
+        {
+          "generation": 1,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "mean_actor_step_fraction": 0.05000000074505806,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.12941582461020776,
+          "episodes": [
+            {
+              "env_seed": 1830654994,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.12941582461020776
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "mass_factor": 1.5,
+          "cube_mass_kg": 0.11904000000000002,
+          "mean_actor_step_fraction": 0.20234924852848052,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.34257894488317625,
+          "episodes": [
+            {
+              "env_seed": 681937684,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.34257894488317625
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "mass_factor": 1.5,
+          "cube_mass_kg": 0.11904000000000002,
+          "mean_actor_step_fraction": 0.05000000074505806,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.272833665566785,
+          "episodes": [
+            {
+              "env_seed": 1591065360,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.272833665566785
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "mass_factor": 0.7,
+          "cube_mass_kg": 0.055552000000000004,
+          "mean_actor_step_fraction": 0.05000000074505806,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.08681739707078252,
+          "episodes": [
+            {
+              "env_seed": 1991076941,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.08681739707078252
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "mass_factor": 0.7,
+          "cube_mass_kg": 0.055552000000000004,
+          "mean_actor_step_fraction": 0.05000000074505806,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.06571655361247915,
+          "episodes": [
+            {
+              "env_seed": 1263229094,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.06571655361247915
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 123,
+      "suite": "stationary",
+      "method": "FQL-Online",
+      "generations": [
+        {
+          "generation": 1,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.1266660215333104,
+          "episodes": [
+            {
+              "env_seed": 1830654994,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.1266660215333104
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.33590880275837015,
+          "episodes": [
+            {
+              "env_seed": 681937684,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.33590880275837015
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.2615943673465933,
+          "episodes": [
+            {
+              "env_seed": 1591065360,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.2615943673465933
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.07842426454382283,
+          "episodes": [
+            {
+              "env_seed": 1991076941,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.07842426454382283
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.06136588479525277,
+          "episodes": [
+            {
+              "env_seed": 1263229094,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.06136588479525277
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 123,
+      "suite": "stationary",
+      "method": "Action-Penalty-FQL",
+      "generations": [
+        {
+          "generation": 1,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.12666600543473447,
+          "episodes": [
+            {
+              "env_seed": 1830654994,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.12666600543473447
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.3359089099935123,
+          "episodes": [
+            {
+              "env_seed": 681937684,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.3359089099935123
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.2615943194500038,
+          "episodes": [
+            {
+              "env_seed": 1591065360,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.2615943194500038
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.07842408918908664,
+          "episodes": [
+            {
+              "env_seed": 1991076941,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.07842408918908664
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.061365868896245956,
+          "episodes": [
+            {
+              "env_seed": 1263229094,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.061365868896245956
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 123,
+      "suite": "stationary",
+      "method": "Uniform-Q-Steering",
+      "generations": [
+        {
+          "generation": 1,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.6161001154354641,
+          "episodes": [
+            {
+              "env_seed": 1830654994,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.6161001154354641
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 1.0247184996094023,
+          "episodes": [
+            {
+              "env_seed": 681937684,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 1.0247184996094023
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 1.496700461421694,
+          "episodes": [
+            {
+              "env_seed": 1591065360,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 1.496700461421694
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 1.24771648645401,
+          "episodes": [
+            {
+              "env_seed": 1991076941,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 1.24771648645401
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.8451321721076965,
+          "episodes": [
+            {
+              "env_seed": 1263229094,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.8451321721076965
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 123,
+      "suite": "stationary",
+      "method": "Uniform-Cost-Steering",
+      "generations": [
+        {
+          "generation": 1,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.5878868358475822,
+          "episodes": [
+            {
+              "env_seed": 1830654994,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.5878868358475822
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.9942006013755288,
+          "episodes": [
+            {
+              "env_seed": 681937684,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.9942006013755288
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 1.4649899389062608,
+          "episodes": [
+            {
+              "env_seed": 1591065360,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 1.4649899389062608
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 1.2002368484224593,
+          "episodes": [
+            {
+              "env_seed": 1991076941,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 1.2002368484224593
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.8190833457878658,
+          "episodes": [
+            {
+              "env_seed": 1263229094,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.8190833457878658
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 123,
+      "suite": "stationary",
+      "method": "ECS-Steering-RSI",
+      "generations": [
+        {
+          "generation": 1,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.5867646847452436,
+          "episodes": [
+            {
+              "env_seed": 1830654994,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.5867646847452436
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.993906158687813,
+          "episodes": [
+            {
+              "env_seed": 681937684,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.993906158687813
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 1.4642535958971297,
+          "episodes": [
+            {
+              "env_seed": 1591065360,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 1.4642535958971297
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 1.1991265160696847,
+          "episodes": [
+            {
+              "env_seed": 1991076941,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 1.1991265160696847
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.8183400673525674,
+          "episodes": [
+            {
+              "env_seed": 1263229094,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.8183400673525674
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 123,
+      "suite": "stationary",
+      "method": "Equal-Weight-RSI",
+      "generations": [
+        {
+          "generation": 1,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              3.4700161051053016,
+              -10.318680979738083,
+              -2.6537270532237605,
+              -13.380513987401137,
+              -7.37358200439997
+            ],
+            [
+              -11.04953624864188,
+              -11.011649879641169,
+              -12.899198630127744,
+              -13.847264149575437,
+              -7.410308129713712
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.1290287355493222,
+          "episodes": [
+            {
+              "env_seed": 1830654994,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.1290287355493222
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -5.069474883293743,
+              -5.103829537679199,
+              -7.715099157152108,
+              -15.283621382694784,
+              -10.667840433202127
+            ],
+            [
+              -11.483306734337933,
+              -13.075828015252341,
+              -13.49164745740588,
+              -3.3022554366031747,
+              -10.359087382209546
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.34172120530690464,
+          "episodes": [
+            {
+              "env_seed": 681937684,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.34172120530690464
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -9.242177330173375,
+              -6.695579857231236,
+              -16.659905687976963,
+              -9.03069423245384,
+              -6.02150065803694
+            ],
+            [
+              -5.645958695741916,
+              -7.122095544508258,
+              -4.6265010459731615,
+              -9.466748921268966,
+              -13.587847278706002
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.2710279870246138,
+          "episodes": [
+            {
+              "env_seed": 1591065360,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.2710279870246138
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -11.894012570014493,
+              -9.376271870463375,
+              -9.455255909334532,
+              -11.066320992040406,
+              -6.998406700614662
+            ],
+            [
+              -3.374441218294164,
+              -8.089234866164476,
+              -4.314498543809046,
+              1.7337657834647064,
+              -17.131167481421038
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.08587710532758917,
+          "episodes": [
+            {
+              "env_seed": 1991076941,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.08587710532758917
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -8.925430821574409,
+              -21.91485459894018,
+              -0.2831378470523713,
+              -6.121616664131106,
+              -5.413481142964733
+            ],
+            [
+              -2.564287624560121,
+              6.461420579079501,
+              4.230521706115507,
+              -4.421489865374841,
+              -3.348616770013999
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.06582312984392047,
+          "episodes": [
+            {
+              "env_seed": 1263229094,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.06582312984392047
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 123,
+      "suite": "stationary",
+      "method": "Greedy-RSI",
+      "generations": [
+        {
+          "generation": 1,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              3.4700161051053016,
+              -10.318680979738083,
+              -2.6537270532237605,
+              -13.380513987401137,
+              -7.37358200439997
+            ],
+            [
+              -11.04953624864188,
+              -11.011649879641169,
+              -12.899198630127744,
+              -13.847264149575437,
+              -7.410308129713712
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.12897451514644281,
+          "episodes": [
+            {
+              "env_seed": 1830654994,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.12897451514644281
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -5.069474883293743,
+              -5.103829537679199,
+              -7.715099157152108,
+              -15.283621382694784,
+              -10.667840433202127
+            ],
+            [
+              -11.483306734337933,
+              -13.075828015252341,
+              -13.49164745740588,
+              -3.3022554366031747,
+              -10.359087382209546
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.341781153476664,
+          "episodes": [
+            {
+              "env_seed": 681937684,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.341781153476664
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -9.242177330173375,
+              -6.695579857231236,
+              -16.659905687976963,
+              -9.03069423245384,
+              -6.02150065803694
+            ],
+            [
+              -5.645958695741916,
+              -7.122095544508258,
+              -4.6265010459731615,
+              -9.466748921268966,
+              -13.587847278706002
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.271445879978793,
+          "episodes": [
+            {
+              "env_seed": 1591065360,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.271445879978793
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -11.894012570014493,
+              -9.376271870463375,
+              -9.455255909334532,
+              -11.066320992040406,
+              -6.998406700614662
+            ],
+            [
+              -3.374441218294164,
+              -8.089234866164476,
+              -4.314498543809046,
+              1.7337657834647064,
+              -17.131167481421038
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.08629232804690089,
+          "episodes": [
+            {
+              "env_seed": 1991076941,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.08629232804690089
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -8.925430821574409,
+              -21.91485459894018,
+              -0.2831378470523713,
+              -6.121616664131106,
+              -5.413481142964733
+            ],
+            [
+              -2.564287624560121,
+              6.461420579079501,
+              4.230521706115507,
+              -4.421489865374841,
+              -3.348616770013999
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.06665170478767582,
+          "episodes": [
+            {
+              "env_seed": 1263229094,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.06665170478767582
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 123,
+      "suite": "stationary",
+      "method": "SSOR-RSI",
+      "generations": [
+        {
+          "generation": 1,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            0.6955282516290572,
+            0.0,
+            0.12470804897502347,
+            0.0,
+            0.17976369939591932
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              3.4700161051053016,
+              -10.318680979738083,
+              -2.6537270532237605,
+              -13.380513987401137,
+              -7.37358200439997
+            ],
+            [
+              -11.04953624864188,
+              -11.011649879641169,
+              -12.899198630127744,
+              -13.847264149575437,
+              -7.410308129713712
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.12899972325456993,
+          "episodes": [
+            {
+              "env_seed": 1830654994,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.12899972325456993
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            0.637352119681796,
+            0.23193839191176788,
+            0.0,
+            0.13070948840643612,
+            0.0
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -5.069474883293743,
+              -5.103829537679199,
+              -7.715099157152108,
+              -15.283621382694784,
+              -10.667840433202127
+            ],
+            [
+              -11.483306734337933,
+              -13.075828015252341,
+              -13.49164745740588,
+              -3.3022554366031747,
+              -10.359087382209546
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.3417494672217539,
+          "episodes": [
+            {
+              "env_seed": 681937684,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.3417494672217539
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            0.4180827473984051,
+            0.5819172526015949,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -9.242177330173375,
+              -6.695579857231236,
+              -16.659905687976963,
+              -9.03069423245384,
+              -6.02150065803694
+            ],
+            [
+              -5.645958695741916,
+              -7.122095544508258,
+              -4.6265010459731615,
+              -9.466748921268966,
+              -13.587847278706002
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.27120805797832354,
+          "episodes": [
+            {
+              "env_seed": 1591065360,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.27120805797832354
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            0.07542246394958187,
+            0.0,
+            0.23139492657706892,
+            0.6931826094733492,
+            0.0
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -11.894012570014493,
+              -9.376271870463375,
+              -9.455255909334532,
+              -11.066320992040406,
+              -6.998406700614662
+            ],
+            [
+              -3.374441218294164,
+              -8.089234866164476,
+              -4.314498543809046,
+              1.7337657834647064,
+              -17.131167481421038
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.08614162808018071,
+          "episodes": [
+            {
+              "env_seed": 1991076941,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.08614162808018071
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -8.925430821574409,
+              -21.91485459894018,
+              -0.2831378470523713,
+              -6.121616664131106,
+              -5.413481142964733
+            ],
+            [
+              -2.564287624560121,
+              6.461420579079501,
+              4.230521706115507,
+              -4.421489865374841,
+              -3.348616770013999
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.06631819112226367,
+          "episodes": [
+            {
+              "env_seed": 1263229094,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.06631819112226367
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 2026,
+      "suite": "drift",
+      "method": "FQL-Online",
+      "generations": [
+        {
+          "generation": 1,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.23586636994566237,
+          "episodes": [
+            {
+              "env_seed": 2020218223,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.23586636994566237
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "mass_factor": 1.5,
+          "cube_mass_kg": 0.11904000000000002,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.07196949834802321,
+          "episodes": [
+            {
+              "env_seed": 725496544,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.07196949834802321
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "mass_factor": 1.5,
+          "cube_mass_kg": 0.11904000000000002,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.07052397355437279,
+          "episodes": [
+            {
+              "env_seed": 1574813781,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.07052397355437279
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "mass_factor": 0.7,
+          "cube_mass_kg": 0.055552000000000004,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.0955428107242499,
+          "episodes": [
+            {
+              "env_seed": 1071853014,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.0955428107242499
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "mass_factor": 0.7,
+          "cube_mass_kg": 0.055552000000000004,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.05169197118708065,
+          "episodes": [
+            {
+              "env_seed": 651745663,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.05169197118708065
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 2026,
+      "suite": "drift",
+      "method": "RLPD-Balanced",
+      "generations": [
+        {
+          "generation": 1,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.8818643348557609,
+          "episodes": [
+            {
+              "env_seed": 2020218223,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.8818643348557609
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "mass_factor": 1.5,
+          "cube_mass_kg": 0.11904000000000002,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.6186219879559108,
+          "episodes": [
+            {
+              "env_seed": 725496544,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.6186219879559108
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "mass_factor": 1.5,
+          "cube_mass_kg": 0.11904000000000002,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.6649072532142911,
+          "episodes": [
+            {
+              "env_seed": 1574813781,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.6649072532142911
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "mass_factor": 0.7,
+          "cube_mass_kg": 0.055552000000000004,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.8267729410103389,
+          "episodes": [
+            {
+              "env_seed": 1071853014,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.8267729410103389
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "mass_factor": 0.7,
+          "cube_mass_kg": 0.055552000000000004,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.8190264254808426,
+          "episodes": [
+            {
+              "env_seed": 651745663,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.8190264254808426
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 2026,
+      "suite": "drift",
+      "method": "FQL-Balanced",
+      "generations": [
+        {
+          "generation": 1,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.2355182585971696,
+          "episodes": [
+            {
+              "env_seed": 2020218223,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.2355182585971696
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "mass_factor": 1.5,
+          "cube_mass_kg": 0.11904000000000002,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.06932219011443001,
+          "episodes": [
+            {
+              "env_seed": 725496544,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.06932219011443001
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "mass_factor": 1.5,
+          "cube_mass_kg": 0.11904000000000002,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.07060171424278192,
+          "episodes": [
+            {
+              "env_seed": 1574813781,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.07060171424278192
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "mass_factor": 0.7,
+          "cube_mass_kg": 0.055552000000000004,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.09633807159428086,
+          "episodes": [
+            {
+              "env_seed": 1071853014,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.09633807159428086
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "mass_factor": 0.7,
+          "cube_mass_kg": 0.055552000000000004,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.05310906656086445,
+          "episodes": [
+            {
+              "env_seed": 651745663,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.05310906656086445
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 2026,
+      "suite": "drift",
+      "method": "SNR-Only",
+      "generations": [
+        {
+          "generation": 1,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "mean_actor_step_fraction": 0.12279387935996056,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.24022563653332846,
+          "episodes": [
+            {
+              "env_seed": 2020218223,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.24022563653332846
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "mass_factor": 1.5,
+          "cube_mass_kg": 0.11904000000000002,
+          "mean_actor_step_fraction": 0.05000000074505806,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.05759455396660736,
+          "episodes": [
+            {
+              "env_seed": 725496544,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.05759455396660736
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "mass_factor": 1.5,
+          "cube_mass_kg": 0.11904000000000002,
+          "mean_actor_step_fraction": 0.05000000074505806,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.06783237308263779,
+          "episodes": [
+            {
+              "env_seed": 1574813781,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.06783237308263779
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "mass_factor": 0.7,
+          "cube_mass_kg": 0.055552000000000004,
+          "mean_actor_step_fraction": 0.05000000074505806,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.06570674971278224,
+          "episodes": [
+            {
+              "env_seed": 1071853014,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.06570674971278224
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "mass_factor": 0.7,
+          "cube_mass_kg": 0.055552000000000004,
+          "mean_actor_step_fraction": 0.05000000074505806,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.03900639316998422,
+          "episodes": [
+            {
+              "env_seed": 651745663,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.03900639316998422
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 2026,
+      "suite": "drift",
+      "method": "SNR-Decay-RSI",
+      "generations": [
+        {
+          "generation": 1,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "mean_actor_step_fraction": 0.055711738765239716,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.24065123179129191,
+          "episodes": [
+            {
+              "env_seed": 2020218223,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.24065123179129191
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "mass_factor": 1.5,
+          "cube_mass_kg": 0.11904000000000002,
+          "mean_actor_step_fraction": 0.05000000074505806,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.05720949545502663,
+          "episodes": [
+            {
+              "env_seed": 725496544,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.05720949545502663
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "mass_factor": 1.5,
+          "cube_mass_kg": 0.11904000000000002,
+          "mean_actor_step_fraction": 0.05000000074505806,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.06782787452851023,
+          "episodes": [
+            {
+              "env_seed": 1574813781,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.06782787452851023
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "mass_factor": 0.7,
+          "cube_mass_kg": 0.055552000000000004,
+          "mean_actor_step_fraction": 0.05000000074505806,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.06528352334031037,
+          "episodes": [
+            {
+              "env_seed": 1071853014,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.06528352334031037
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "mass_factor": 0.7,
+          "cube_mass_kg": 0.055552000000000004,
+          "mean_actor_step_fraction": 0.05000000074505806,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.03895485816922571,
+          "episodes": [
+            {
+              "env_seed": 651745663,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.03895485816922571
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 2026,
+      "suite": "stationary",
+      "method": "FQL-Online",
+      "generations": [
+        {
+          "generation": 1,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.23586636994566237,
+          "episodes": [
+            {
+              "env_seed": 2020218223,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.23586636994566237
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.07196949834802321,
+          "episodes": [
+            {
+              "env_seed": 725496544,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.07196949834802321
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.07052397355437279,
+          "episodes": [
+            {
+              "env_seed": 1574813781,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.07052397355437279
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.0955428107242499,
+          "episodes": [
+            {
+              "env_seed": 1071853014,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.0955428107242499
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.05169197118708065,
+          "episodes": [
+            {
+              "env_seed": 651745663,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.05169197118708065
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 2026,
+      "suite": "stationary",
+      "method": "Action-Penalty-FQL",
+      "generations": [
+        {
+          "generation": 1,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.23586636462381907,
+          "episodes": [
+            {
+              "env_seed": 2020218223,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.23586636462381907
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.07196949608623981,
+          "episodes": [
+            {
+              "env_seed": 725496544,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.07196949608623981
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.07052400122795786,
+          "episodes": [
+            {
+              "env_seed": 1574813781,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.07052400122795786
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.09554320214582342,
+          "episodes": [
+            {
+              "env_seed": 1071853014,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.09554320214582342
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.05169237298624856,
+          "episodes": [
+            {
+              "env_seed": 651745663,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.05169237298624856
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 2026,
+      "suite": "stationary",
+      "method": "Uniform-Q-Steering",
+      "generations": [
+        {
+          "generation": 1,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 1.3839073777198792,
+          "episodes": [
+            {
+              "env_seed": 2020218223,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 1.3839073777198792
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.8620050863495895,
+          "episodes": [
+            {
+              "env_seed": 725496544,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.8620050863495895
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 1.100190554346357,
+          "episodes": [
+            {
+              "env_seed": 1574813781,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 1.100190554346357
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.6161882025854928,
+          "episodes": [
+            {
+              "env_seed": 1071853014,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.6161882025854928
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.9964259352002826,
+          "episodes": [
+            {
+              "env_seed": 651745663,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.9964259352002826
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 2026,
+      "suite": "stationary",
+      "method": "Uniform-Cost-Steering",
+      "generations": [
+        {
+          "generation": 1,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 1.3384255937167577,
+          "episodes": [
+            {
+              "env_seed": 2020218223,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 1.3384255937167577
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.8356734828225204,
+          "episodes": [
+            {
+              "env_seed": 725496544,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.8356734828225204
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 1.0705116646630424,
+          "episodes": [
+            {
+              "env_seed": 1574813781,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 1.0705116646630424
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.5943897919995444,
+          "episodes": [
+            {
+              "env_seed": 1071853014,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.5943897919995444
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.9807039669581822,
+          "episodes": [
+            {
+              "env_seed": 651745663,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.9807039669581822
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 2026,
+      "suite": "stationary",
+      "method": "ECS-Steering-RSI",
+      "generations": [
+        {
+          "generation": 1,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 1.3363295367785863,
+          "episodes": [
+            {
+              "env_seed": 2020218223,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 1.3363295367785863
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.8353767959134919,
+          "episodes": [
+            {
+              "env_seed": 725496544,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.8353767959134919
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 1.0714688386235918,
+          "episodes": [
+            {
+              "env_seed": 1574813781,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 1.0714688386235918
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.5936436184814998,
+          "episodes": [
+            {
+              "env_seed": 1071853014,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.5936436184814998
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.9800088277884892,
+          "episodes": [
+            {
+              "env_seed": 651745663,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.9800088277884892
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 2026,
+      "suite": "stationary",
+      "method": "Equal-Weight-RSI",
+      "generations": [
+        {
+          "generation": 1,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -3.507200058322848,
+              -6.38216847563722,
+              -7.893353096685861,
+              -3.274752514720343,
+              -12.68736639966887
+            ],
+            [
+              -1.5907628855088172,
+              -9.158373365729098,
+              -4.124617609519485,
+              -5.5483336807865165,
+              -6.060407048673116
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.23965906777552196,
+          "episodes": [
+            {
+              "env_seed": 2020218223,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.23965906777552196
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -8.855057813719947,
+              -3.604595715115929,
+              -15.575543429440792,
+              -0.6169850779361088,
+              -19.888683211099167
+            ],
+            [
+              -11.213340684278654,
+              -10.701485204687172,
+              -7.705712803990732,
+              -8.82882247975953,
+              -12.944009671834209
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.05956517505858626,
+          "episodes": [
+            {
+              "env_seed": 725496544,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.05956517505858626
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -16.434844435946037,
+              -15.307032230228053,
+              -7.822490141292561,
+              -8.003835065505388,
+              -5.550072197752908
+            ],
+            [
+              -6.627398724898358,
+              6.3340744151321235,
+              -9.922663877749168,
+              -16.9441487032382,
+              -8.41803240117394
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.06795039267412253,
+          "episodes": [
+            {
+              "env_seed": 1574813781,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.06795039267412253
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -7.793995768653547,
+              -6.79765759829017,
+              -2.5201085554998084,
+              -7.735827036788289,
+              -12.17562904850514
+            ],
+            [
+              -10.367020675350416,
+              -5.713459466165769,
+              -6.283585114963795,
+              -1.06940361708223,
+              -12.479052932691289
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.06872602924704552,
+          "episodes": [
+            {
+              "env_seed": 1071853014,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.06872602924704552
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -4.982271148276197,
+              -9.18577438440475,
+              -14.16009049637222,
+              -2.221603466602656,
+              -9.512269371901377
+            ],
+            [
+              -0.10842358098196936,
+              -14.862421808601813,
+              -10.305645769243895,
+              -10.581938404915764,
+              -7.003547021292888
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.039861915832651515,
+          "episodes": [
+            {
+              "env_seed": 651745663,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.039861915832651515
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 2026,
+      "suite": "stationary",
+      "method": "Greedy-RSI",
+      "generations": [
+        {
+          "generation": 1,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -3.507200058322848,
+              -6.38216847563722,
+              -7.893353096685861,
+              -3.274752514720343,
+              -12.68736639966887
+            ],
+            [
+              -1.5907628855088172,
+              -9.158373365729098,
+              -4.124617609519485,
+              -5.5483336807865165,
+              -6.060407048673116
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.23952458798885345,
+          "episodes": [
+            {
+              "env_seed": 2020218223,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.23952458798885345
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -8.855057813719947,
+              -3.604595715115929,
+              -15.575543429440792,
+              -0.6169850779361088,
+              -19.888683211099167
+            ],
+            [
+              -11.213340684278654,
+              -10.701485204687172,
+              -7.705712803990732,
+              -8.82882247975953,
+              -12.944009671834209
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.05943074103976999,
+          "episodes": [
+            {
+              "env_seed": 725496544,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.05943074103976999
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -16.434844435946037,
+              -15.307032230228053,
+              -7.822490141292561,
+              -8.003835065505388,
+              -5.550072197752908
+            ],
+            [
+              -6.627398724898358,
+              6.3340744151321235,
+              -9.922663877749168,
+              -16.9441487032382,
+              -8.41803240117394
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.06788729370704719,
+          "episodes": [
+            {
+              "env_seed": 1574813781,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.06788729370704719
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -7.793995768653547,
+              -6.79765759829017,
+              -2.5201085554998084,
+              -7.735827036788289,
+              -12.17562904850514
+            ],
+            [
+              -10.367020675350416,
+              -5.713459466165769,
+              -6.283585114963795,
+              -1.06940361708223,
+              -12.479052932691289
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.06874480630670275,
+          "episodes": [
+            {
+              "env_seed": 1071853014,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.06874480630670275
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -4.982271148276197,
+              -9.18577438440475,
+              -14.16009049637222,
+              -2.221603466602656,
+              -9.512269371901377
+            ],
+            [
+              -0.10842358098196936,
+              -14.862421808601813,
+              -10.305645769243895,
+              -10.581938404915764,
+              -7.003547021292888
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.03996319031076772,
+          "episodes": [
+            {
+              "env_seed": 651745663,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.03996319031076772
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 2026,
+      "suite": "stationary",
+      "method": "SSOR-RSI",
+      "generations": [
+        {
+          "generation": 1,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            0.6813027700640755,
+            0.0,
+            0.0026964100105500554,
+            0.3160008199253745,
+            0.0
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -3.507200058322848,
+              -6.38216847563722,
+              -7.893353096685861,
+              -3.274752514720343,
+              -12.68736639966887
+            ],
+            [
+              -1.5907628855088172,
+              -9.158373365729098,
+              -4.124617609519485,
+              -5.5483336807865165,
+              -6.060407048673116
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.2395817232983453,
+          "episodes": [
+            {
+              "env_seed": 2020218223,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.2395817232983453
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            0.0,
+            0.3501932098584501,
+            0.0,
+            0.64980679014155,
+            0.0
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -8.855057813719947,
+              -3.604595715115929,
+              -15.575543429440792,
+              -0.6169850779361088,
+              -19.888683211099167
+            ],
+            [
+              -11.213340684278654,
+              -10.701485204687172,
+              -7.705712803990732,
+              -8.82882247975953,
+              -12.944009671834209
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.05945799260267189,
+          "episodes": [
+            {
+              "env_seed": 725496544,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.05945799260267189
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            0.0,
+            0.6992080093745213,
+            0.0,
+            0.0,
+            0.3007919906254787
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -16.434844435946037,
+              -15.307032230228053,
+              -7.822490141292561,
+              -8.003835065505388,
+              -5.550072197752908
+            ],
+            [
+              -6.627398724898358,
+              6.3340744151321235,
+              -9.922663877749168,
+              -16.9441487032382,
+              -8.41803240117394
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.06788031118256706,
+          "episodes": [
+            {
+              "env_seed": 1574813781,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.06788031118256706
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            0.0,
+            0.15218603060809788,
+            0.42396331993739583,
+            0.4238506494545063,
+            0.0
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -7.793995768653547,
+              -6.79765759829017,
+              -2.5201085554998084,
+              -7.735827036788289,
+              -12.17562904850514
+            ],
+            [
+              -10.367020675350416,
+              -5.713459466165769,
+              -6.283585114963795,
+              -1.06940361708223,
+              -12.479052932691289
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.06871284690818616,
+          "episodes": [
+            {
+              "env_seed": 1071853014,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.06871284690818616
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "mass_factor": 1.0,
+          "cube_mass_kg": 0.07936000000000001,
+          "weights": [
+            0.7490777479828445,
+            0.0,
+            0.0,
+            0.24642673737999346,
+            0.0044955146371618675
+          ],
+          "selection_returns": [
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          ],
+          "selection_noisy": [
+            [
+              -4.982271148276197,
+              -9.18577438440475,
+              -14.16009049637222,
+              -2.221603466602656,
+              -9.512269371901377
+            ],
+            [
+              -0.10842358098196936,
+              -14.862421808601813,
+              -10.305645769243895,
+              -10.581938404915764,
+              -7.003547021292888
+            ]
+          ],
+          "return": -8.0,
+          "success": 0.0,
+          "jitter": 0.03990910980584366,
+          "episodes": [
+            {
+              "env_seed": 651745663,
+              "length": 8,
+              "return": -8.0,
+              "success": 0,
+              "jitter": 0.03990910980584366
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "offline_evaluations": [
+    {
+      "seed": 42,
+      "return": -8.0,
+      "success": 0.0,
+      "jitter": 0.0807651047195707,
+      "episodes": [
+        {
+          "env_seed": 435546797,
+          "length": 8,
+          "return": -8.0,
+          "success": 0,
+          "jitter": 0.0807651047195707
+        }
+      ]
+    },
+    {
+      "seed": 123,
+      "return": -8.0,
+      "success": 0.0,
+      "jitter": 0.12483924361211914,
+      "episodes": [
+        {
+          "env_seed": 337318484,
+          "length": 8,
+          "return": -8.0,
+          "success": 0,
+          "jitter": 0.12483924361211914
+        }
+      ]
+    },
+    {
+      "seed": 2026,
+      "return": -8.0,
+      "success": 0.0,
+      "jitter": 0.05293451116553375,
+      "episodes": [
+        {
+          "env_seed": 985415279,
+          "length": 8,
+          "return": -8.0,
+          "success": 0,
+          "jitter": 0.05293451116553375
+        }
+      ]
+    }
+  ],
+  "offline_transitions": 1000000
+}
